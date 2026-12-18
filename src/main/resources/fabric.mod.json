@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "mysticalcreatures",
+  "version": "${version}",
+  "name": "Mystical Creatures",
+  "description": "Monstros e criaturas fantásticas para o overworld, o Nether e o End.\n\nPorte particular a partir de vários mods de criaturas, sem distribuição.\n\nCriador: Tainan Fermino Peres",
+  "authors": ["Tainan Fermino Peres"],
+  "license": "LicenseRef-Particular",
+  "icon": "assets/mysticalcreatures/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["net.mysticalcreatures.MysticalCreatures"],
+    "client": ["net.mysticalcreatures.client.MysticalCreaturesClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.4",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

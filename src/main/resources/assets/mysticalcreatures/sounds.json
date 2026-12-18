@@ -1,0 +1,929 @@
+{
+  "entity.goblin.ambient": {
+    "sounds": [
+      "mysticalcreatures:gob/goblin_ambient1",
+      "mysticalcreatures:gob/goblin_ambient2",
+      "mysticalcreatures:gob/goblin_ambient3",
+      "mysticalcreatures:gob/goblin_ambient4"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.goblin.hurt": {
+    "sounds": [
+      "mysticalcreatures:gob/goblin_hurt1",
+      "mysticalcreatures:gob/goblin_hurt2",
+      "mysticalcreatures:gob/goblin_hurt3",
+      "mysticalcreatures:gob/goblin_hurt4",
+      "mysticalcreatures:gob/goblin_hurt5"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.goblin.death": {
+    "sounds": [
+      "mysticalcreatures:gob/goblin_death1",
+      "mysticalcreatures:gob/goblin_death2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.goblin_raider.ambient": {
+    "sounds": [
+      "mysticalcreatures:gob/goblin_raider_ambient1",
+      "mysticalcreatures:gob/goblin_raider_ambient2",
+      "mysticalcreatures:gob/goblin_raider_ambient3",
+      "mysticalcreatures:gob/goblin_raider_ambient4"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.goblin_raider.hurt": {
+    "sounds": [
+      "mysticalcreatures:gob/goblin_raider_hurt1",
+      "mysticalcreatures:gob/goblin_raider_hurt2",
+      "mysticalcreatures:gob/goblin_raider_hurt3",
+      "mysticalcreatures:gob/goblin_raider_hurt4",
+      "mysticalcreatures:gob/goblin_raider_hurt5"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.goblin_raider.death": {
+    "sounds": [
+      "mysticalcreatures:gob/goblin_raider_death1",
+      "mysticalcreatures:gob/goblin_raider_death2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.goblin_runt.ambient": {
+    "sounds": [
+      "mysticalcreatures:gob/goblin_runt_ambient1",
+      "mysticalcreatures:gob/goblin_runt_ambient2",
+      "mysticalcreatures:gob/goblin_runt_ambient3",
+      "mysticalcreatures:gob/goblin_runt_ambient4",
+      "mysticalcreatures:gob/goblin_runt_ambient5",
+      "mysticalcreatures:gob/goblin_runt_ambient6"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.goblin_runt.hurt": {
+    "sounds": [
+      "mysticalcreatures:gob/goblin_runt_hurt1",
+      "mysticalcreatures:gob/goblin_runt_hurt2",
+      "mysticalcreatures:gob/goblin_runt_hurt3",
+      "mysticalcreatures:gob/goblin_runt_hurt4",
+      "mysticalcreatures:gob/goblin_runt_hurt5",
+      "mysticalcreatures:gob/goblin_runt_hurt6"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.goblin_runt.death": {
+    "sounds": [
+      "mysticalcreatures:gob/goblin_runt_death1",
+      "mysticalcreatures:gob/goblin_runt_death2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.goblin_brat.ambient": {
+    "sounds": [
+      "mysticalcreatures:gob/goblin_brat_ambient1",
+      "mysticalcreatures:gob/goblin_brat_ambient2",
+      "mysticalcreatures:gob/goblin_brat_ambient3",
+      "mysticalcreatures:gob/goblin_brat_ambient4",
+      "mysticalcreatures:gob/goblin_brat_ambient5",
+      "mysticalcreatures:gob/goblin_brat_ambient6"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.goblin_brat.hurt": {
+    "sounds": [
+      "mysticalcreatures:gob/goblin_brat_hurt1",
+      "mysticalcreatures:gob/goblin_brat_hurt2",
+      "mysticalcreatures:gob/goblin_brat_hurt3",
+      "mysticalcreatures:gob/goblin_brat_hurt4",
+      "mysticalcreatures:gob/goblin_brat_hurt5",
+      "mysticalcreatures:gob/goblin_brat_hurt6"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.goblin_brat.death": {
+    "sounds": [
+      "mysticalcreatures:gob/goblin_brat_death1",
+      "mysticalcreatures:gob/goblin_brat_death2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.goblin_whelp.ambient": {
+    "sounds": [
+      "mysticalcreatures:gob/goblin_whelp_ambient1",
+      "mysticalcreatures:gob/goblin_whelp_ambient2",
+      "mysticalcreatures:gob/goblin_whelp_ambient3",
+      "mysticalcreatures:gob/goblin_whelp_ambient4",
+      "mysticalcreatures:gob/goblin_whelp_ambient5",
+      "mysticalcreatures:gob/goblin_whelp_ambient6"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.goblin_whelp.hurt": {
+    "sounds": [
+      "mysticalcreatures:gob/goblin_whelp_hurt1",
+      "mysticalcreatures:gob/goblin_whelp_hurt2",
+      "mysticalcreatures:gob/goblin_whelp_hurt3",
+      "mysticalcreatures:gob/goblin_whelp_hurt4",
+      "mysticalcreatures:gob/goblin_whelp_hurt5",
+      "mysticalcreatures:gob/goblin_whelp_hurt6"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.goblin_whelp.death": {
+    "sounds": [
+      "mysticalcreatures:gob/goblin_whelp_death1",
+      "mysticalcreatures:gob/goblin_whelp_death2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.cave_goblin.hurt": {
+    "sounds": [
+      "mysticalcreatures:gob/cave_goblin_hurt1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.cave_goblin.death": {
+    "sounds": [
+      "mysticalcreatures:gob/cave_goblin_death1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.goblin_knight.ambient": {
+    "sounds": [
+      "mysticalcreatures:gob/goblin_knight_ambient1",
+      "mysticalcreatures:gob/goblin_knight_ambient2",
+      "mysticalcreatures:gob/goblin_knight_ambient3",
+      "mysticalcreatures:gob/goblin_knight_ambient4"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.goblin_knight.hurt": {
+    "sounds": [
+      "mysticalcreatures:gob/goblin_knight_hurt1",
+      "mysticalcreatures:gob/goblin_knight_hurt2",
+      "mysticalcreatures:gob/goblin_knight_hurt3",
+      "mysticalcreatures:gob/goblin_knight_hurt4",
+      "mysticalcreatures:gob/goblin_knight_hurt5",
+      "mysticalcreatures:gob/goblin_knight_hurt6",
+      "mysticalcreatures:gob/goblin_knight_hurt7",
+      "mysticalcreatures:gob/goblin_knight_hurt8"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.goblin_knight.death": {
+    "sounds": [
+      "mysticalcreatures:gob/goblin_knight_death1",
+      "mysticalcreatures:gob/goblin_knight_death2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.goblin_champion.ambient": {
+    "sounds": [
+      "mysticalcreatures:gob/goblin_champion_ambient1",
+      "mysticalcreatures:gob/goblin_champion_ambient2",
+      "mysticalcreatures:gob/goblin_champion_ambient3",
+      "mysticalcreatures:gob/goblin_champion_ambient4"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.goblin_champion.hurt": {
+    "sounds": [
+      "mysticalcreatures:gob/goblin_champion_hurt1",
+      "mysticalcreatures:gob/goblin_champion_hurt2",
+      "mysticalcreatures:gob/goblin_champion_hurt3",
+      "mysticalcreatures:gob/goblin_champion_hurt4",
+      "mysticalcreatures:gob/goblin_champion_hurt5",
+      "mysticalcreatures:gob/goblin_champion_hurt6",
+      "mysticalcreatures:gob/goblin_champion_hurt7",
+      "mysticalcreatures:gob/goblin_champion_hurt8"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.goblin_champion.death": {
+    "sounds": [
+      "mysticalcreatures:gob/goblin_champion_death1",
+      "mysticalcreatures:gob/goblin_champion_death2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.goblin_leader.ambient": {
+    "sounds": [
+      "mysticalcreatures:gob/goblin_leader_ambient1",
+      "mysticalcreatures:gob/goblin_leader_ambient2",
+      "mysticalcreatures:gob/goblin_leader_ambient3",
+      "mysticalcreatures:gob/goblin_leader_ambient4"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.goblin_leader.hurt": {
+    "sounds": [
+      "mysticalcreatures:gob/goblin_leader_hurt1",
+      "mysticalcreatures:gob/goblin_leader_hurt2",
+      "mysticalcreatures:gob/goblin_leader_hurt3",
+      "mysticalcreatures:gob/goblin_leader_hurt4",
+      "mysticalcreatures:gob/goblin_leader_hurt5",
+      "mysticalcreatures:gob/goblin_leader_hurt6",
+      "mysticalcreatures:gob/goblin_leader_hurt7",
+      "mysticalcreatures:gob/goblin_leader_hurt8"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.goblin_leader.death": {
+    "sounds": [
+      "mysticalcreatures:gob/goblin_leader_death1",
+      "mysticalcreatures:gob/goblin_leader_death2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.goblin_shaman.ambient": {
+    "sounds": [
+      "mysticalcreatures:gob/goblin_shaman_ambient1",
+      "mysticalcreatures:gob/goblin_shaman_ambient2",
+      "mysticalcreatures:gob/goblin_shaman_ambient3",
+      "mysticalcreatures:gob/goblin_shaman_ambient4",
+      "mysticalcreatures:gob/goblin_shaman_ambient5",
+      "mysticalcreatures:gob/goblin_shaman_ambient6",
+      "mysticalcreatures:gob/goblin_shaman_ambient7"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.goblin_shaman.hurt": {
+    "sounds": [
+      "mysticalcreatures:gob/goblin_shaman_hurt1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.goblin_shaman.death": {
+    "sounds": [
+      "mysticalcreatures:gob/goblin_shaman_death1",
+      "mysticalcreatures:gob/goblin_shaman_death2",
+      "mysticalcreatures:gob/goblin_shaman_death3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.goblin_blacksmith.ambient": {
+    "sounds": [
+      "mysticalcreatures:gob/goblin_blacksmith_ambient1",
+      "mysticalcreatures:gob/goblin_blacksmith_ambient2",
+      "mysticalcreatures:gob/goblin_blacksmith_ambient3",
+      "mysticalcreatures:gob/goblin_blacksmith_ambient4"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.goblin_blacksmith.hurt": {
+    "sounds": [
+      "mysticalcreatures:gob/goblin_blacksmith_hurt1",
+      "mysticalcreatures:gob/goblin_blacksmith_hurt2",
+      "mysticalcreatures:gob/goblin_blacksmith_hurt3",
+      "mysticalcreatures:gob/goblin_blacksmith_hurt4",
+      "mysticalcreatures:gob/goblin_blacksmith_hurt5"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.goblin_blacksmith.death": {
+    "sounds": [
+      "mysticalcreatures:gob/goblin_blacksmith_death1",
+      "mysticalcreatures:gob/goblin_blacksmith_death2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.goblin_engineer.ambient": {
+    "sounds": [
+      "mysticalcreatures:gob/goblin_engineer_ambient1",
+      "mysticalcreatures:gob/goblin_engineer_ambient2",
+      "mysticalcreatures:gob/goblin_engineer_ambient3",
+      "mysticalcreatures:gob/goblin_engineer_ambient4",
+      "mysticalcreatures:gob/goblin_engineer_ambient5",
+      "mysticalcreatures:gob/goblin_engineer_ambient6"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.goblin_engineer.hurt": {
+    "sounds": [
+      "mysticalcreatures:gob/goblin_engineer_hurt1",
+      "mysticalcreatures:gob/goblin_engineer_hurt2",
+      "mysticalcreatures:gob/goblin_engineer_hurt3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.goblin_engineer.death": {
+    "sounds": [
+      "mysticalcreatures:gob/goblin_engineer_death1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.goblin_wanderer.ambient": {
+    "sounds": [
+      "mysticalcreatures:gob/goblin_wanderer_ambient1",
+      "mysticalcreatures:gob/goblin_wanderer_ambient2",
+      "mysticalcreatures:gob/goblin_wanderer_ambient3",
+      "mysticalcreatures:gob/goblin_wanderer_ambient4",
+      "mysticalcreatures:gob/goblin_wanderer_ambient5",
+      "mysticalcreatures:gob/goblin_wanderer_ambient6",
+      "mysticalcreatures:gob/goblin_wanderer_ambient7",
+      "mysticalcreatures:gob/goblin_wanderer_ambient8"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.goblin_wanderer.hurt": {
+    "sounds": [
+      "mysticalcreatures:gob/goblin_wanderer_hurt1",
+      "mysticalcreatures:gob/goblin_wanderer_hurt2",
+      "mysticalcreatures:gob/goblin_wanderer_hurt3",
+      "mysticalcreatures:gob/goblin_wanderer_hurt4"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.goblin_wanderer.death": {
+    "sounds": [
+      "mysticalcreatures:gob/goblin_wanderer_death1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.grobot.ambient": {
+    "sounds": [
+      "mysticalcreatures:gob/grobot_ambient1",
+      "mysticalcreatures:gob/grobot_ambient2",
+      "mysticalcreatures:gob/grobot_ambient3",
+      "mysticalcreatures:gob/grobot_ambient4"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.grobot.hurt": {
+    "sounds": [
+      "mysticalcreatures:gob/grobot_hurt1",
+      "mysticalcreatures:gob/grobot_hurt2",
+      "mysticalcreatures:gob/grobot_hurt3",
+      "mysticalcreatures:gob/grobot_hurt4",
+      "mysticalcreatures:gob/grobot_hurt5"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.grobot.death": {
+    "sounds": [
+      "mysticalcreatures:gob/grobot_death1",
+      "mysticalcreatures:gob/grobot_death2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.glitteron.ambient": {
+    "sounds": [
+      "mysticalcreatures:gob/glitteron_ambient1",
+      "mysticalcreatures:gob/glitteron_ambient2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.glitteron.death": {
+    "sounds": [
+      "mysticalcreatures:gob/glitteron_death1",
+      "mysticalcreatures:gob/glitteron_death2",
+      "mysticalcreatures:gob/glitteron_death3",
+      "mysticalcreatures:gob/glitteron_death4"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.chubby_glitteron.ambient": {
+    "sounds": [
+      "mysticalcreatures:gob/chubby_glitteron_ambient1",
+      "mysticalcreatures:gob/chubby_glitteron_ambient2",
+      "mysticalcreatures:gob/chubby_glitteron_ambient3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.chubby_glitteron.death": {
+    "sounds": [
+      "mysticalcreatures:gob/chubby_glitteron_death1",
+      "mysticalcreatures:gob/chubby_glitteron_death2",
+      "mysticalcreatures:gob/chubby_glitteron_death3",
+      "mysticalcreatures:gob/chubby_glitteron_death4"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.corpse_eater.ambient": {
+    "sounds": [
+      "mysticalcreatures:leg/corpse_eater_ambient1",
+      "mysticalcreatures:leg/corpse_eater_ambient2",
+      "mysticalcreatures:leg/corpse_eater_ambient3",
+      "mysticalcreatures:leg/corpse_eater_ambient4"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.corpse_eater.hurt": {
+    "sounds": [
+      "mysticalcreatures:leg/corpse_eater_hurt1",
+      "mysticalcreatures:leg/corpse_eater_hurt2",
+      "mysticalcreatures:leg/corpse_eater_hurt3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.corpse_eater.death": {
+    "sounds": [
+      "mysticalcreatures:leg/corpse_eater_death1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.forest_mojo.ambient": {
+    "sounds": [
+      "mysticalcreatures:leg/forest_mojo_ambient1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.forest_mojo.hurt": {
+    "sounds": [
+      "mysticalcreatures:leg/forest_mojo_hurt1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.forest_mojo.death": {
+    "sounds": [
+      "mysticalcreatures:leg/forest_mojo_death1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.desert_mojo.ambient": {
+    "sounds": [
+      "mysticalcreatures:leg/desert_mojo_ambient1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.desert_mojo.hurt": {
+    "sounds": [
+      "mysticalcreatures:leg/desert_mojo_hurt1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.desert_mojo.death": {
+    "sounds": [
+      "mysticalcreatures:leg/desert_mojo_death1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.hound.ambient": {
+    "sounds": [
+      "mysticalcreatures:leg/hound_ambient1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.hound.hurt": {
+    "sounds": [
+      "mysticalcreatures:leg/hound_hurt1",
+      "mysticalcreatures:leg/hound_hurt2",
+      "mysticalcreatures:leg/hound_hurt3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.hound.death": {
+    "sounds": [
+      "mysticalcreatures:leg/hound_death1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.wisp.ambient": {
+    "sounds": [
+      "mysticalcreatures:leg/wisp_ambient1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.wisp.death": {
+    "sounds": [
+      "mysticalcreatures:leg/wisp_death1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.nether_wisp.ambient": {
+    "sounds": [
+      "mysticalcreatures:leg/nether_wisp_ambient1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.nether_wisp.death": {
+    "sounds": [
+      "mysticalcreatures:leg/nether_wisp_death1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.ender_wisp.ambient": {
+    "sounds": [
+      "mysticalcreatures:leg/ender_wisp_ambient1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.ender_wisp.death": {
+    "sounds": [
+      "mysticalcreatures:leg/ender_wisp_death1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.ghost.ambient": {
+    "sounds": [
+      "mysticalcreatures:gho/ghost_ambient1",
+      "mysticalcreatures:gho/ghost_ambient2",
+      "mysticalcreatures:gho/ghost_ambient3",
+      "mysticalcreatures:gho/ghost_ambient4",
+      "mysticalcreatures:gho/ghost_ambient5",
+      "mysticalcreatures:gho/ghost_ambient6",
+      "mysticalcreatures:gho/ghost_ambient7"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.ghost.hurt": {
+    "sounds": [
+      "mysticalcreatures:gho/ghost_hurt1",
+      "mysticalcreatures:gho/ghost_hurt2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.ghost.death": {
+    "sounds": [
+      "mysticalcreatures:gho/ghost_death1",
+      "mysticalcreatures:gho/ghost_death2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.small_ghost.ambient": {
+    "sounds": [
+      "mysticalcreatures:gho/small_ghost_ambient1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.small_ghost.hurt": {
+    "sounds": [
+      "mysticalcreatures:gho/small_ghost_hurt1",
+      "mysticalcreatures:gho/small_ghost_hurt2",
+      "mysticalcreatures:gho/small_ghost_hurt3",
+      "mysticalcreatures:gho/small_ghost_hurt4"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.small_ghost.death": {
+    "sounds": [
+      "mysticalcreatures:gho/small_ghost_death1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.kodama.ambient": {
+    "sounds": [
+      "mysticalcreatures:gho/kodama_ambient1",
+      "mysticalcreatures:gho/kodama_ambient2",
+      "mysticalcreatures:gho/kodama_ambient3",
+      "mysticalcreatures:gho/kodama_ambient4",
+      "mysticalcreatures:gho/kodama_ambient5",
+      "mysticalcreatures:gho/kodama_ambient6",
+      "mysticalcreatures:gho/kodama_ambient7",
+      "mysticalcreatures:gho/kodama_ambient8"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.mossy_kodama.ambient": {
+    "sounds": [
+      "mysticalcreatures:gho/mossy_kodama_ambient1",
+      "mysticalcreatures:gho/mossy_kodama_ambient2",
+      "mysticalcreatures:gho/mossy_kodama_ambient3",
+      "mysticalcreatures:gho/mossy_kodama_ambient4",
+      "mysticalcreatures:gho/mossy_kodama_ambient5",
+      "mysticalcreatures:gho/mossy_kodama_ambient6",
+      "mysticalcreatures:gho/mossy_kodama_ambient7",
+      "mysticalcreatures:gho/mossy_kodama_ambient8"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.elder_kodama.ambient": {
+    "sounds": [
+      "mysticalcreatures:gho/elder_kodama_ambient1",
+      "mysticalcreatures:gho/elder_kodama_ambient2",
+      "mysticalcreatures:gho/elder_kodama_ambient3",
+      "mysticalcreatures:gho/elder_kodama_ambient4",
+      "mysticalcreatures:gho/elder_kodama_ambient5",
+      "mysticalcreatures:gho/elder_kodama_ambient6",
+      "mysticalcreatures:gho/elder_kodama_ambient7",
+      "mysticalcreatures:gho/elder_kodama_ambient8"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.griffon.ambient": {
+    "sounds": [
+      "mysticalcreatures:myt/griffon_ambient1",
+      "mysticalcreatures:myt/griffon_ambient2",
+      "mysticalcreatures:myt/griffon_ambient3",
+      "mysticalcreatures:myt/griffon_ambient4"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.griffon.hurt": {
+    "sounds": [
+      "mysticalcreatures:myt/griffon_hurt1",
+      "mysticalcreatures:myt/griffon_hurt2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.griffon.death": {
+    "sounds": [
+      "mysticalcreatures:myt/griffon_death1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.dragon.ambient": {
+    "sounds": [
+      "mysticalcreatures:myt/dragon_ambient1",
+      "mysticalcreatures:myt/dragon_ambient2",
+      "mysticalcreatures:myt/dragon_ambient3",
+      "mysticalcreatures:myt/dragon_ambient4",
+      "mysticalcreatures:myt/dragon_ambient5"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.dragon.hurt": {
+    "sounds": [
+      "mysticalcreatures:myt/dragon_hurt1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.dragon.death": {
+    "sounds": [
+      "mysticalcreatures:myt/dragon_death1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.firebird.ambient": {
+    "sounds": [
+      "mysticalcreatures:myt/firebird_ambient1",
+      "mysticalcreatures:myt/firebird_ambient2",
+      "mysticalcreatures:myt/firebird_ambient3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.firebird.hurt": {
+    "sounds": [
+      "mysticalcreatures:myt/firebird_hurt1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.firebird.death": {
+    "sounds": [
+      "mysticalcreatures:myt/firebird_death1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.courier_bird.ambient": {
+    "sounds": [
+      "mysticalcreatures:myt/courier_bird_ambient1",
+      "mysticalcreatures:myt/courier_bird_ambient2",
+      "mysticalcreatures:myt/courier_bird_ambient3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.courier_bird.hurt": {
+    "sounds": [
+      "mysticalcreatures:myt/courier_bird_hurt1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.courier_bird.death": {
+    "sounds": [
+      "mysticalcreatures:myt/courier_bird_death1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.nether_bat.ambient": {
+    "sounds": [
+      "mysticalcreatures:myt/nether_bat_ambient1",
+      "mysticalcreatures:myt/nether_bat_ambient2",
+      "mysticalcreatures:myt/nether_bat_ambient3",
+      "mysticalcreatures:myt/nether_bat_ambient4",
+      "mysticalcreatures:myt/nether_bat_ambient5"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.nether_bat.hurt": {
+    "sounds": [
+      "mysticalcreatures:myt/nether_bat_hurt1",
+      "mysticalcreatures:myt/nether_bat_hurt2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.nether_bat.death": {
+    "sounds": [
+      "mysticalcreatures:myt/nether_bat_death1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.giant_moth.ambient": {
+    "sounds": [
+      "mysticalcreatures:myt/giant_moth_ambient1",
+      "mysticalcreatures:myt/giant_moth_ambient2",
+      "mysticalcreatures:myt/giant_moth_ambient3",
+      "mysticalcreatures:myt/giant_moth_ambient4",
+      "mysticalcreatures:myt/giant_moth_ambient5"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.giant_moth.hurt": {
+    "sounds": [
+      "mysticalcreatures:myt/giant_moth_hurt1",
+      "mysticalcreatures:myt/giant_moth_hurt2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.giant_moth.death": {
+    "sounds": [
+      "mysticalcreatures:myt/giant_moth_death1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.colelytra.ambient": {
+    "sounds": [
+      "mysticalcreatures:myt/colelytra_ambient1",
+      "mysticalcreatures:myt/colelytra_ambient2",
+      "mysticalcreatures:myt/colelytra_ambient3",
+      "mysticalcreatures:myt/colelytra_ambient4",
+      "mysticalcreatures:myt/colelytra_ambient5"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.colelytra.hurt": {
+    "sounds": [
+      "mysticalcreatures:myt/colelytra_hurt1",
+      "mysticalcreatures:myt/colelytra_hurt2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.colelytra.death": {
+    "sounds": [
+      "mysticalcreatures:myt/colelytra_death1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.nightmare.ambient": {
+    "sounds": [
+      "minecraft:mob/horse/idle1",
+      "minecraft:mob/horse/idle2",
+      "minecraft:mob/horse/idle3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.nightmare.hurt": {
+    "sounds": [
+      "minecraft:mob/horse/hit1",
+      "minecraft:mob/horse/hit2",
+      "minecraft:mob/horse/hit3",
+      "minecraft:mob/horse/hit4"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.nightmare.death": {
+    "sounds": [
+      "minecraft:mob/horse/death"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.dire_wolf.ambient": {
+    "sounds": [
+      "mysticalcreatures:myt/dire_wolf_ambient1",
+      "mysticalcreatures:myt/dire_wolf_ambient2",
+      "mysticalcreatures:myt/dire_wolf_ambient3",
+      "mysticalcreatures:myt/dire_wolf_ambient4",
+      {
+        "name": "minecraft:entity.wolf.ambient",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.dire_wolf.hurt": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.wolf.hurt",
+        "type": "event"
+      },
+      {
+        "name": "minecraft:entity.wolf.hurt",
+        "type": "event"
+      },
+      {
+        "name": "minecraft:entity.wolf.hurt",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.dire_wolf.death": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.wolf.death",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.acencia.ambient": {
+    "sounds": [
+      "mysticalcreatures:myt/acencia_ambient1",
+      "mysticalcreatures:myt/acencia_ambient2",
+      "mysticalcreatures:myt/acencia_ambient3",
+      "mysticalcreatures:myt/acencia_ambient4"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.acencia.hurt": {
+    "sounds": [
+      "mysticalcreatures:myt/acencia_hurt1",
+      "mysticalcreatures:myt/acencia_hurt2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.acencia.death": {
+    "sounds": [
+      "mysticalcreatures:myt/acencia_death1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.riding_lizard.ambient": {
+    "sounds": [
+      "mysticalcreatures:myt/riding_lizard_ambient1",
+      "mysticalcreatures:myt/riding_lizard_ambient2",
+      "mysticalcreatures:myt/riding_lizard_ambient3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.riding_lizard.hurt": {
+    "sounds": [
+      "mysticalcreatures:myt/riding_lizard_hurt1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.riding_lizard.death": {
+    "sounds": [
+      "mysticalcreatures:myt/riding_lizard_death1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.ground_lizard.ambient": {
+    "sounds": [
+      "mysticalcreatures:myt/ground_lizard_ambient1",
+      "mysticalcreatures:myt/ground_lizard_ambient2",
+      "mysticalcreatures:myt/ground_lizard_ambient3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.ground_lizard.hurt": {
+    "sounds": [
+      "mysticalcreatures:myt/ground_lizard_hurt1",
+      "mysticalcreatures:myt/ground_lizard_hurt2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.ground_lizard.death": {
+    "sounds": [
+      "mysticalcreatures:myt/ground_lizard_death1",
+      "mysticalcreatures:myt/ground_lizard_death2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.nudibranch.ambient": {
+    "sounds": [
+      "mysticalcreatures:myt/nudibranch_ambient1",
+      "mysticalcreatures:myt/nudibranch_ambient2",
+      "mysticalcreatures:myt/nudibranch_ambient3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.nudibranch.hurt": {
+    "sounds": [
+      "mysticalcreatures:myt/nudibranch_hurt1",
+      "mysticalcreatures:myt/nudibranch_hurt2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.nudibranch.death": {
+    "sounds": [
+      "mysticalcreatures:myt/nudibranch_death1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.archelon.ambient": {
+    "sounds": [
+      "mysticalcreatures:myt/archelon_ambient1",
+      "mysticalcreatures:myt/archelon_ambient2",
+      "mysticalcreatures:myt/archelon_ambient3",
+      "mysticalcreatures:myt/archelon_ambient4",
+      "mysticalcreatures:myt/archelon_ambient5",
+      "mysticalcreatures:myt/archelon_ambient6"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.archelon.hurt": {
+    "sounds": [
+      "mysticalcreatures:myt/archelon_hurt1",
+      "mysticalcreatures:myt/archelon_hurt2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.archelon.death": {
+    "sounds": [
+      "mysticalcreatures:myt/archelon_death1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  }
+}

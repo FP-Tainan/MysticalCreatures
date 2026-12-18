@@ -1,0 +1,87 @@
+# Mystical Creatures: lista de criaturas (83)
+
+| id | Nome | Nome em inglês |
+|---|---|---|
+| yeti | Yeti | Yeti |
+| arid_yeti | Yeti do deserto | Arid Yeti |
+| tree_ent | Ent | Tree Ent |
+| gilded_ent | Ent dourado | Gilded Ent |
+| mummy | Múmia | Mummy |
+| red_mummy | Múmia vermelha | Red Mummy |
+| bone_stalker | Espreitador de ossos | Bone Stalker |
+| bogged_bone_stalker | Espreitador do pântano | Bogged Bone Stalker |
+| ember | Brasa | Ember |
+| soul_ember | Brasa de almas | Soul Ember |
+| the_furnace | A Fornalha | The Furnace |
+| soul_furnace | Fornalha de almas | Soul Furnace |
+| horseless_headsman | Carrasco sem cavalo | Horseless Headsman |
+| hermit_king | Rei eremita | Hermit King |
+| golden_hermit_king | Rei eremita dourado | Golden Hermit King |
+| sand_crab | Caranguejo-da-areia | Sand Crab |
+| piglin_executioner | Piglin carrasco | Piglin Executioner |
+| basalt_executioner | Carrasco do basalto | Basalt Executioner |
+| pumpkin_minion | Lacaio de abóbora | Pumpkin Minion |
+| scarecrow | O Espantalho | The Scarecrow |
+| scarecrow_minion | Espantalho menor | Scarecrow Minion |
+| vile_gator | Jacaré vil | Vile Gator |
+| frigid_gator | Jacaré gélido | Frigid Gator |
+| witch_doctor | Curandeiro | Witch Doctor |
+| woodland_witch_doctor | Curandeiro da floresta | Woodland Witch Doctor |
+| orc_grunt | Orc | Orc Grunt |
+| orc_ranger | Orc batedor | Orc Ranger |
+| orc_shaman | Orc xamã | Orc Shaman |
+| orc_warlord | Senhor da guerra orc | Orc Warlord |
+| imp | Diabrete | Imp |
+| imp_guard | Diabrete guarda | Imp Guard |
+| chort | Chort | Chort |
+| demon | Demônio | Demon |
+| demon_minion | Lacaio demoníaco | Demon Minion |
+| demon_lord | Lorde demônio | Demon Lord |
+| ancient_demon_lord | Lorde demônio ancestral | Ancient Demon Lord |
+| creepling | Rastejantezinho | Creepling |
+| halloweed | Abóbora-daninha | Halloweed |
+| goblin | Goblin | Goblin |
+| goblin_raider | Goblin saqueador | Goblin Raider |
+| goblin_runt | Goblinzinho | Goblin Runt |
+| goblin_brat | Goblin pivete | Goblin Brat |
+| goblin_whelp | Goblin fedelho | Goblin Whelp |
+| cave_goblin | Goblin das cavernas | Cave Goblin |
+| goblin_knight | Goblin cavaleiro | Goblin Knight |
+| goblin_champion | Goblin campeão | Goblin Champion |
+| goblin_leader | Chefe goblin | Goblin Leader |
+| goblin_shaman | Goblin xamã | Goblin Shaman |
+| goblin_blacksmith | Goblin ferreiro | Goblin Blacksmith |
+| goblin_engineer | Goblin engenheiro | Goblin Engineer |
+| goblin_wanderer | Goblin andarilho | Wanderer Goblin |
+| grobot | Grobô | Grobot |
+| glitteron | Glitteron | Glitteron |
+| chubby_glitteron | Glitteron gorducho | Chubby Glitteron |
+| corpse_eater | Devorador de cadáveres | Corpse Eater |
+| forest_mojo | Mojo da floresta | Forest Mojo |
+| desert_mojo | Mojo do deserto | Desert Mojo |
+| hound | Cão das raízes | Root Hound |
+| wisp | Fogo-fátuo | Wisp |
+| nether_wisp | Fogo-fátuo do Nether | Nether Wisp |
+| ender_wisp | Fogo-fátuo do End | Ender Wisp |
+| ghost | Fantasma | Ghost |
+| small_ghost | Fantasminha | Small Ghost |
+| kodama | Kodama | Kodama |
+| mossy_kodama | Kodama musgoso | Mossy Kodama |
+| elder_kodama | Kodama ancião | Elder Kodama |
+| warrior_gnome | Gnomo guerreiro | Warrior Gnome |
+| archer_gnome | Gnomo arqueiro | Archer Gnome |
+| healing_gnome | Gnomo curandeiro | Healing Gnome |
+| griffon | Grifo | Griffon |
+| dragon | Dragão | Dragon |
+| firebird | Pássaro de fogo | Firebird |
+| courier_bird | Ave mensageira | Courier Bird |
+| nether_bat | Morcego gigante | Giant Bat |
+| giant_moth | Mariposa gigante | Giant Moth |
+| colelytra | Besouro colelytra | Colelytra |
+| nightmare | Pesadelo | Nightmare |
+| dire_wolf | Lobo atroz | Dire Wolf |
+| acencia | Acência | Acencia |
+| riding_lizard | Lagarto de montaria | Riding Lizard |
+| ground_lizard | Lagarto rasteiro | Ground Lizard |
+| nudibranch | Nudibrânquio gigante | Giant Nudibranch |
+| archelon | Arquelônio | Archelon |
