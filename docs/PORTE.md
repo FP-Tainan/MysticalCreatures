@@ -10,7 +10,12 @@ Os levantamentos completos de cada mod (com bytecode lido por `javap`, nada exec
 
 ## Onde estamos
 
-**32% (166 de 516 pontos)**, depois da fatia 1. Antes dela, o mod estava em 16% (83 de 516).
+**30% (154 de 520 pontos)**, depois da fatia 1 e das suas decisões de 19/12/2026.
+
+A fatia 1 levou o mod de 16% para 32% (166 de 516). As decisões mudaram a lista: o kodama e os goblins pequenos
+voltam a ser uma criatura cada, como no original, e entram 4 criaturas novas. A lista continua com 83, mas as 4
+novas e as 2 juntadas ainda não têm base nem dados (12 pontos a refazer), e o comportamento das novas aumentou a
+base da conta para 520.
 
 ### A conta
 
@@ -30,58 +35,62 @@ Somam-se as peças que vêm junto:
 | base do Luminous Beasts (ataque em área com atraso, fases por vida, morte segurada) | 4 |
 | base dos goblins (facção, alerta, casa e sono, escudo) | 3 |
 | base de domar (fantasmas, gnomos, creepling, glitteron) | 3 |
-| itens do Luminous Beasts: 19 troféus (3), 10 discos (2), 10 itens-assinatura (5) | 10 |
+| itens do Luminous Beasts: troféus (3), 10 discos (2), 10 itens-assinatura (5) | 10 |
 | itens dos goblins (couros, tangas, armas, bombas, carne, moeda, maça) | 5 |
 | creeping_sprout | 1 |
 | cajado de invocação e penas brilhantes das montarias | 2 |
 | acampamento orc, acampamento goblin, estátua dos gnomos (4 cada) | 12 |
 
-Total: 83 (base) + 83 (dados) + 300 (comportamento) + 20 (bases) + 18 (itens) + 12 (estruturas) = **516**.
+Total: 83 (base) + 83 (dados) + 304 (comportamento) + 20 (bases) + 18 (itens) + 12 (estruturas) = **520**.
 
-Pronto hoje: as 83 bases e os 83 dados = 166. Nenhum comportamento conta ainda: mesmo os demônios mais simples
-(molde do MCreator, igual à IA genérica) ainda têm sons e imunidades do original por fazer.
+O comportamento soma 152 unidades (P = 1, M = 2, G = 3) × 2 = 304.
 
-Se você decidir tirar uma peça (por exemplo, não portar os discos), ela sai da conta e a porcentagem sobe.
+Pronto hoje: 77 bases e 77 dados = 154. Faltam base e dados das 4 novas (engenheira goblin, Sombra, Sombra do
+pântano, Cherry Tree Ent) e das 2 juntadas (kodama com 5 variantes, goblin_runt com 3). Nenhum comportamento conta
+ainda: mesmo os demônios mais simples (molde do MCreator, igual à IA genérica) ainda têm sons e imunidades do
+original por fazer.
+
+Se uma peça sair (por exemplo, se a licença não deixar portar os discos), ela sai da conta e a porcentagem sobe.
 
 ## Fatias
 
 | # | fatia | pontos | estado |
 |---|---|---|---|
-| 1 | **Dados fiéis** das 83 (atributos, caixa, spawn, saque, escala do modelo) e provas | 83 | feita |
-| 2 | **Demônios, Creep & Crop e Orcs**: sons do original, imunidades, rugido dos orcs, flecha do ranger, poção do xamã, lacaio temporário, invocação do lorde e o lorde ancestral de 10%, resistência do halloweed (o creepling vai inteiro para a fatia 6) | 38 | próxima |
-| 3 | **Legendary Creatures**: spawn por evento (devorador e mojos), investida e mordida de raiz do hound, fuga e bolsa de XP dos fogos-fátuos, Doom Fire | 22 |  |
-| 4 | **Base do Luminous Beasts + feras de corpo a corpo**: yeti, ents, múmias, crocodilos, bone stalkers | 4 + 38 |  |
-| 5 | **Feras com invocação e projétil**: fornalhas e embers, executores, headsman e espantalho com lacaios, hermit kings e caranguejos, feiticeiros | 50 |  |
-| 6 | **Base de domar**: fantasmas, kodamas, gnomos, creepling (selvagem e domado) | 3 + 36 |  |
-| 7 | **Goblins**: facção, arqueiros, escudo, xamã, engenheiro, grobô, glitterons | 3 + 60 |  |
-| 8 | **Montarias**: base de montaria + as 14 | 10 + 56 |  |
-| 9 | **Itens que vêm junto** (se você confirmar) | 18 |  |
-| 10 | **Estruturas**: acampamentos e estátua (se você confirmar); aí sai o spawn provisório | 12 |  |
+| 1 | **Dados fiéis** das 83 (atributos, caixa, spawn, saque, escala do modelo) e provas | 83 (6 refeitos na fatia 2) | feita |
+| 2 | **Lista nova**: kodama com as 5 variantes e goblin_runt com as 3 (modelo próprio por variante no desenho); saem mossy_kodama, elder_kodama, goblin_brat e goblin_whelp; entram engenheira goblin, Sombra, Sombra do pântano e Cherry Tree Ent (modelo, texturas, ovo, nomes e dados lidos do jar); conversor de modelo em Java, porque o `port.js` precisa de Node | 12 | próxima |
+| 3 | **Demônios, Creep & Crop e Orcs**: sons do original, imunidades, rugido dos orcs, flecha do ranger, poção do xamã, lacaio temporário, invocação do lorde e o lorde ancestral de 10%, resistência do halloweed (o creepling vai inteiro para a fatia 7) | 38 |  |
+| 4 | **Legendary Creatures**: spawn por evento (devorador e mojos), investida e mordida de raiz do hound, fuga e bolsa de XP dos fogos-fátuos, Doom Fire | 22 |  |
+| 5 | **Base do Luminous Beasts + feras de corpo a corpo**: yeti, ents (com o Cherry), múmias, crocodilos, bone stalkers e as Sombras | 4 + 46 |  |
+| 6 | **Feras com invocação e projétil**: fornalhas e embers, executores, headsman e espantalho com lacaios, hermit kings e caranguejos, feiticeiros | 50 |  |
+| 7 | **Base de domar**: fantasmas, kodama, gnomos, creepling (selvagem e domado) | 3 + 32 |  |
+| 8 | **Goblins**: facção, arqueiros, escudo, xamã, engenheiro, engenheira e grobô, glitterons | 3 + 60 |  |
+| 9 | **Montarias**: base de montaria + as 14 | 10 + 56 |  |
+| 10 | **Itens que vêm junto**: troféus, itens-assinatura, itens dos goblins, creeping_sprout, cajado e penas; os discos só depois de conferir a licença das músicas | 18 |  |
+| 11 | **Estruturas**: acampamento orc, acampamento goblin e estátua dos gnomos; aí sai o spawn provisório | 12 |  |
 
-O creepling vai inteiro na fatia 6, porque o que falta nele é quase todo a parte domada.
+Depois da fatia 2, o mod volta a 32% (166 de 520).
 
-## Decisões que são suas
+O creepling vai inteiro na fatia 7, porque o que falta nele é quase todo a parte domada.
 
-1. **Kodama.** No original é **um** kodama com 5 variantes (peso 25). O porte o dividiu em três espécies (kodama,
-   mossy_kodama, elder_kodama); duas são invenção, e 2 das 5 texturas originais não vieram. Juntar num só, como no
-   original, ou manter os três?
-2. **Gobs.** goblin_runt, goblin_brat e goblin_whelp são **uma** criatura no original (`gobs`, 3 texturas). Juntar
-   ou manter os três?
-3. **Itens que vêm junto.** O saque de 19 feras do Luminous Beasts e de 10 goblins é só de itens do mod original
-   (troféus, discos de música feitos por fãs, itens-assinatura com armaduras; couros, tangas, armas, bombas, carne e
-   moeda). Portar esses itens? Os discos trazem músicas de terceiros: antes de copiar, é preciso conferir a licença.
-   Até lá, essas 29 criaturas ficam com o saque provisório do porte.
-4. **Estruturas.** Os orcs e 14 dos 16 goblins só nascem nos acampamentos; os gnomos só na estátua da vila. Portar
-   as estruturas (e aí tirar o spawn provisório) ou ficar com o spawn natural?
-5. **Quem ficou de fora.** Os mods têm criaturas que o porte não trouxe e de que algumas das 83 dependem: a
-   engenheira goblin (é ela quem invoca o grobô), o drone curandeiro, bardo, taverneiro e mercador dos goblins; as
-   Sombras do bone stalker; o Cherry Tree Ent (hoje é a variante 2 do tree_ent). Entram na lista?
+## Decisões tomadas (19/12/2026)
+
+1. **Kodama** volta a ser uma criatura só, com as 5 variantes do original (as texturas 1 e 3, que não vieram, entram
+   na fatia 2). mossy_kodama e elder_kodama saem.
+2. **Goblins pequenos**: goblin_runt fica, com as 3 texturas e os 3 modelos do `gobs` original. goblin_brat e
+   goblin_whelp saem.
+3. **Itens dos mods originais**: portar todos. Os discos só depois de conferir a licença das músicas; se ela não
+   deixar, eles saem da conta. Até a fatia 10, as 29 criaturas que só soltam esses itens ficam com o saque provisório.
+4. **Estruturas**: portar as três. Quando cada uma existir, o spawn provisório de quem nasce nela sai.
+5. **Entram na lista**: a engenheira goblin (invoca os grobôs), a Sombra e a Sombra do pântano (invocadas pelos bone
+   stalkers) e o Cherry Tree Ent como criatura própria. Ficam de fora: o drone curandeiro, o bardo, o taverneiro, o
+   mercador, os gobs bêbados e a isca dos goblins. A Sombra domada do original (invocada pelo item bone_rattle) vira a
+   mesma Sombra com dono, na fatia de itens.
 
 ## O que a fatia 1 decidiu (pode ser revisto)
 
 - **Spawn provisório.** Orcs e goblins combatentes nascem no escuro nos biomas do acampamento; gnomos, perto de
   aldeão. Chefes do acampamento (orc_warlord, goblin_champion, goblin_leader), ferreiro e glitterons ficam só no ovo
-  até a estrutura existir, porque no original há um por acampamento.
+  até a estrutura existir, porque no original há um por acampamento. Tudo isso sai na fatia 11.
 - **Sem spawn natural, como no original:** gilded_ent, ember, soul_ember, sand_crab, pumpkin_minion, scarecrow_minion,
   demon_minion, ancient_demon_lord, corpse_eater, orc_warlord, grobot. Até a fatia do comportamento delas (invocação,
   evento), aparecem só pelo ovo.
@@ -95,14 +104,14 @@ O creepling vai inteiro na fatia 6, porque o que falta nele é quase todo a part
 - **Montarias** sem saque (no original elas só derrubam o inventário) e com velocidade 0,28 (o original sorteia de 0,23
   a 0,34). As que atacam o jogador à vista (dragon, nether_bat, nightmare, riding_lizard) ficaram hostis.
 - **Variantes.** Os orcs usam uma textura só no original; o porte sorteia entre as que estão no jar. O tree_ent tem a
-  variante 2 (Cherry Tree Ent) com peso 1 contra 9.
+  variante 2 (Cherry Tree Ent) com peso 1 contra 9 até a fatia 2, quando o Cherry vira criatura própria.
 
 ## Inventário
 
 Legenda do tamanho do comportamento: **P** pequeno, **M** médio, **G** grande (ver a conta). "Fazer" é o que falta além
-dos dados, que a fatia 1 já trouxe para todas.
+dos dados, que a fatia 1 já trouxe para todas, menos as marcadas com **(fatia 2)**, que ainda precisam de base e dados.
 
-### Luminous Beasts (NeoForge 1.21.1, MCreator + GeckoLib; todas `Monster`) — 25
+### Luminous Beasts (NeoForge 1.21.1, MCreator + GeckoLib; todas `Monster`) — 28
 
 Todas: ataque especial em área com atraso (18 delas), fases por vida, morte com animação segurada, textura de brilho
 (`*glow.png`) que o porte não usa. Saque: troféu ou disco + item-assinatura 40% (à espera dos itens). Spawn de noite,
@@ -112,12 +121,15 @@ peso 1 a 3, grupo 1.
 |---|---|---|---|
 | yeti | Yeti | área (17 t, raio 4), combo no 4º golpe, fase 50% com bolas de neve congelantes; anda em neve fofa | G |
 | arid_yeti | Arid Yeti | igual ao yeti, bola de terra (lentidão) | P |
-| tree_ent | Tree Ent (+ Cherry Tree Ent na variante 2) | área (17 t, raio 4), quebra folhas (desligado no original) | M |
+| tree_ent | Tree Ent | área (17 t, raio 4), quebra folhas (desligado no original) | M |
+| cherry_tree_ent **(fatia 2)** | Cherry Tree Ent | igual ao tree_ent, no bosque de cerejeiras; textura `raretreeent`; atributos ainda por ler | P |
 | gilded_ent | Gilded Tree Ent | golpe próprio de 12; solta ouro a cada 25 de vida; textura certa é `gilded_tree_ent` | M |
 | mummy | Mummy | maldição pela textura, 2 fases "change" (cura 20, troca a maldição) | M |
 | red_mummy | Red Mummy | igual à mummy | P |
 | bone_stalker | Bone Stalker | área rápida + Escuridão, invisível e salto, invoca 2 Sombras duas vezes | G |
 | bogged_bone_stalker | Bogged Bone Stalker | igual, com Sombra do pântano; modelo certo é `rarebonestalker` | M |
+| shadow **(fatia 2)** | Shadow | voadora, 20 de vida, atira bola assombrada (Escuridão por 7 s); só invocada; modelo `stalker` | M |
+| bogged_shadow **(fatia 2)** | Bogged Shadow | igual à Sombra | P |
 | ember | Ember | golpe com 40% de fogo; só invocado | P |
 | soul_ember | Soul Ember | igual ao ember | P |
 | the_furnace | The Furnace | pancada lenta (35 t, raio 5,5), 3 fases invocando embers, imune a flechas, sons próprios | G |
@@ -167,7 +179,7 @@ Todos: máquina de estados própria (vagar, rugido "aggro", perseguir), só mira
 | creepling | CreeplingEntity (+ CreeplingTamedEntity) | domar com vela, seguir/sentar, curar com farinha de osso; só o domado brilha; sons de creeper | G |
 | halloweed | HalloweedEntity | Resistência II permanente, tirada por golpe de enxada; sons de creeper | M |
 
-### Goblins Tyranny (NeoForge 1.21.1, GeckoLib; `PathfinderMob`) — 16
+### Goblins Tyranny (NeoForge 1.21.1, GeckoLib; `PathfinderMob`) — 15
 
 Todos: `GoblinCombatGoal` com papéis, facção (só miram jogador, avisam aliados), casa e sono à noite. Spawn: só no
 acampamento, menos o goblin das cavernas e o andarilho.
@@ -176,7 +188,7 @@ acampamento, menos o goblin das cavernas e o andarilho.
 |---|---|---|---|
 | goblin | GoblinHunterEntity | arqueiro (arco com Impacto I, flecha 2) | M |
 | goblin_raider | GoblinHuntsmanEntity | igual ao goblin | P |
-| goblin_runt / goblin_brat / goblin_whelp | GobsEntity (uma só, 3 texturas) | golpe "bonk", corre quando tem alvo | P cada |
+| goblin_runt **(fatia 2)** | GobsEntity (3 variantes, cada uma com modelo e textura) | golpe "bonk", corre quando tem alvo | P |
 | cave_goblin | CaveGoblinEntity | foge de tudo; saque por textura (feito) | M |
 | goblin_knight | KnightGoblinEntity | corpo a corpo + escudo | M |
 | goblin_champion | ChampionGoblinEntity | corpo a corpo + escudo | M |
@@ -184,8 +196,9 @@ acampamento, menos o goblin das cavernas e o andarilho.
 | goblin_shaman | ShamanGoblinEntity | fogo e veneno em área, cura aliados | G |
 | goblin_blacksmith | BlacksmithGoblinEntity | corpo a corpo; forja fica fora | P |
 | goblin_engineer | EngineerGoblinEntity | bombas comum, de fogo e de gás | G |
+| goblin_engineeress **(fatia 2)** | EngineeressGoblinEntity | invoca até 2 grobôs (recarga 160 t); modelo `goblin_engineer_2` | M |
 | goblin_wanderer | WandererGoblinEntity | troca moeda por prêmio | P |
-| grobot | GrobotEntity | fusível e explosão, vive ~10 s | M |
+| grobot | GrobotEntity | fusível e explosão, vive ~10 s; invocado pela engenheira ou pela maça goblin | M |
 | glitteron | GlitteronEntity | domar, sentar, inventário 2 + armadura | G |
 | chubby_glitteron | ChubbyGlitteronEntity | montaria com inventário de 54 | G |
 
@@ -201,15 +214,13 @@ acampamento, menos o goblin das cavernas e o andarilho.
 | nether_wisp | NetherWispEntity | bolsa de 80 XP | P |
 | ender_wisp | EnderWispEntity | bolsa de 240 XP | P |
 
-### Ghosts (Fabric 1.21.1, GeckoLib; `TamableAnimal`) — 5
+### Ghosts (Fabric 1.21.1, GeckoLib; `TamableAnimal`) — 3
 
 | criatura | original | fazer | tam. |
 |---|---|---|---|
 | ghost | GhostEntity | domar com baga brilhante, modos, atravessa blocos, desencantar por XP, tochas, salva o dono com totem | G |
 | small_ghost | SmallGhostEntity | pega, arranca e planta mudas; foge | M |
-| kodama | KodamaEntity (variantes 0, 1, 3) | troca ametista por muda, chocalho no crepúsculo | M |
-| mossy_kodama | (variante 2 do kodama) | segue o kodama | P |
-| elder_kodama | (variante 4 do kodama) | segue o kodama | P |
+| kodama **(fatia 2)** | KodamaEntity (5 variantes, cada uma com modelo e textura; faltam a 1 e a 3) | troca ametista por muda, chocalho no crepúsculo | M |
 
 ### Gnyfty Gnomes (Fabric 1.21.1, GeckoLib + SmartBrainLib; `TamableAnimal`) — 3
 
@@ -248,6 +259,7 @@ Hoje os modelos mostram sela, rédea e baús sempre (os ossos precisam ligar e d
 - `tools/ConverteSaque.java` + `tools/saques.txt`: converte as tabelas de saque originais para o formato do 26.4.
   Rodar na raiz: `java -cp <gson.jar> tools/ConverteSaque.java tools/saques.txt`.
 - `tools/port.js`: gerou modelos, texturas e sons. **Não rodar de novo** (apagaria os dados e as tabelas da fatia 1).
+  Ele precisa de Node, que não está instalado: os modelos novos da fatia 2 saem de um conversor em Java.
 
 ## Provas
 
