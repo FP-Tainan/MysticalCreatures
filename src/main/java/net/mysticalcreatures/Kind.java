@@ -7,19 +7,43 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.mysticalcreatures.entity.Creature;
 
-/** Um tipo de criatura: tamanho, força, temperamento, onde nasce e quais texturas usa. A lista sai de {@link GeneratedKinds}. */
+/**
+ * Um tipo de criatura: tamanho, força, temperamento, onde nasce e quais texturas usa. A lista está em {@link Kinds},
+ * com os números dos mods originais.
+ */
 public final class Kind {
     /** HOSTILE ataca jogador à vista; NEUTRAL só revida; PASSIVE nunca ataca. */
     public enum Temper { HOSTILE, NEUTRAL, PASSIVE }
 
     /** GROUND anda, FLY voa, SWIM vive na água. */
     public enum Move { GROUND, FLY, SWIM }
+
+    /** Onde, no bioma escolhido, a criatura pode nascer sozinha. */
+    public enum SpawnRule {
+        /** Regra dos monstros do jogo: só no escuro. */
+        DARK,
+        /** Em chão firme, sem olhar a luz (o Nether e o End dos mods originais). */
+        GROUND,
+        /** Em chão firme com céu à vista, com qualquer luz, de dia ou de noite. */
+        SURFACE,
+        /** Em chão firme e claro, como os animais. */
+        OPEN,
+        /** Só de noite, em chão firme com luz do céu e sem luz de bloco (as feras do Luminous Beasts). */
+        NIGHT,
+        /** Em caverna: sem céu à vista e no escuro. */
+        CAVE,
+        /** Na água, abaixo do nível do mar. */
+        WATER,
+        /** Em chão firme, com um aldeão a até 64 blocos. */
+        VILLAGE
+    }
 
     public static final List<ResourceKey<Biome>> FORESTS = List.of(Biomes.FOREST, Biomes.BIRCH_FOREST, Biomes.FLOWER_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.CHERRY_GROVE);
     public static final List<ResourceKey<Biome>> DARK = List.of(Biomes.DARK_FOREST, Biomes.PALE_GARDEN);
@@ -61,12 +85,35 @@ public final class Kind {
     public final double health, damage, speed;
     public final Temper temper;
     public final List<ResourceKey<Biome>> biomes = new ArrayList<>();
+    /** Biomas por etiqueta, somados a {@link #biomes}; e os que ficam de fora mesmo estando numa delas. */
+    public final List<TagKey<Biome>> biomeTags = new ArrayList<>(), excludedTags = new ArrayList<>();
     public final int weight, minGroup, maxGroup;
     public final List<String> variants;
     public boolean fireImmune, burnsInSun;
     public Move move = Move.GROUND;
     /** Variantes que têm uma segunda textura {@code <variante>_glow.png}, que brilha no escuro. */
     public List<String> glowing = List.of();
+    /** Peso de cada variante ao nascer; vazio = todas iguais. */
+    public int[] variantWeights = new int[0];
+    public double armor, knockbackResistance, followRange = 16.0;
+    /** XP ao morrer; negativo = o padrão do jogo (5 para hostis; 1 a 3 para os outros, como os animais). */
+    public int xp = -1;
+    public SpawnRule spawnRule;
+    /** Faixa de altura para nascer sozinha. */
+    public int minY = Integer.MIN_VALUE, maxY = Integer.MAX_VALUE;
+    /** Temperatura do bioma precisa passar desta para nascer (NaN = qualquer uma). */
+    public float minTemperature = Float.NaN;
+    /** Fase da lua exigida para nascer (0 = cheia; -1 = qualquer). */
+    public int moonPhase = -1;
+    /** Chance de cada tentativa de spawn vingar, depois do bioma. */
+    public float chance = 1.0F;
+    /** Teto: com tantas desta criatura a até {@link #CAP_RADIUS} blocos, outra não nasce sozinha (0 = sem teto). */
+    public int cap;
+    public static final int CAP_RADIUS = 128;
+    /** Cada variante tem a sua tabela de saque, {@code entities/<variante>}. */
+    public boolean lootByVariant;
+    /** Grupo de spawn quando não é o do temperamento (o goblin das cavernas é ambiente, como o morcego). */
+    public MobCategory group;
     private EntityType<Creature> type;
 
     Kind(String id, double width, double height, double health, double damage, double speed, Temper temper,
@@ -83,7 +130,110 @@ public final class Kind {
         this.minGroup = minGroup;
         this.maxGroup = maxGroup;
         this.variants = List.of(variants);
+        this.spawnRule = temper == Temper.HOSTILE ? SpawnRule.DARK : SpawnRule.OPEN;
         BY_ID.put(id, this);
+    }
+
+    Kind armor(double armor) {
+        this.armor = armor;
+        return this;
+    }
+
+    /** Resistência a empurrão, de 0 a 1. */
+    Kind knockback(double resistance) {
+        this.knockbackResistance = resistance;
+        return this;
+    }
+
+    Kind follow(double range) {
+        this.followRange = range;
+        return this;
+    }
+
+    Kind xp(int xp) {
+        this.xp = xp;
+        return this;
+    }
+
+    Kind rule(SpawnRule rule) {
+        this.spawnRule = rule;
+        return this;
+    }
+
+    @SafeVarargs
+    final Kind tags(TagKey<Biome>... tags) {
+        this.biomeTags.addAll(List.of(tags));
+        return this;
+    }
+
+    @SafeVarargs
+    final Kind except(TagKey<Biome>... tags) {
+        this.excludedTags.addAll(List.of(tags));
+        return this;
+    }
+
+    Kind minY(int y) {
+        this.minY = y;
+        return this;
+    }
+
+    Kind maxY(int y) {
+        this.maxY = y;
+        return this;
+    }
+
+    Kind moon(int phase) {
+        this.moonPhase = phase;
+        return this;
+    }
+
+    Kind chance(float chance) {
+        this.chance = chance;
+        return this;
+    }
+
+    Kind cap(int cap) {
+        this.cap = cap;
+        return this;
+    }
+
+    Kind lootByVariant() {
+        this.lootByVariant = true;
+        return this;
+    }
+
+    Kind group(MobCategory group) {
+        this.group = group;
+        return this;
+    }
+
+    Kind minTemperature(float temperature) {
+        this.minTemperature = temperature;
+        return this;
+    }
+
+    Kind weights(int... weights) {
+        if (weights.length != this.variants.size()) throw new IllegalArgumentException(this.id + ": um peso por variante");
+        this.variantWeights = weights;
+        return this;
+    }
+
+    /** Sorteia a variante de quem nasce, pelos pesos quando há. */
+    public int pickVariant(net.minecraft.util.RandomSource random) {
+        if (this.variantWeights.length == 0) return random.nextInt(this.variants.size());
+        int total = 0;
+        for (int w : this.variantWeights) total += w;
+        int roll = random.nextInt(total);
+        for (int i = 0; i < this.variantWeights.length; i++) {
+            roll -= this.variantWeights[i];
+            if (roll < 0) return i;
+        }
+        return 0;
+    }
+
+    /** Nasce sozinha em algum bioma? */
+    public boolean spawnsNaturally() {
+        return this.weight > 0 && (!this.biomes.isEmpty() || !this.biomeTags.isEmpty());
     }
 
     /** Imune a fogo e lava. */
@@ -110,11 +260,13 @@ public final class Kind {
 
     Kind swims() {
         this.move = Move.SWIM;
+        this.spawnRule = SpawnRule.WATER;
         return this;
     }
 
-    /** Hostis entram na cota de monstros (somem no pacífico); o resto, na de criaturas. */
+    /** Hostis entram na cota de monstros (somem no pacífico); o resto, na de criaturas, salvo outro {@link #group}. */
     public MobCategory category() {
+        if (this.group != null) return this.group;
         return this.temper == Temper.HOSTILE ? MobCategory.MONSTER : MobCategory.CREATURE;
     }
 

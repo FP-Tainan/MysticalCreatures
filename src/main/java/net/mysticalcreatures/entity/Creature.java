@@ -1,13 +1,16 @@
 package net.mysticalcreatures.entity;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.attribute.EnvironmentAttributes;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
@@ -23,12 +26,16 @@ import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.mysticalcreatures.Kind;
 import net.mysticalcreatures.MysticalCreatures;
 import org.jspecify.annotations.Nullable;
@@ -42,7 +49,9 @@ public class Creature extends Monster {
 
     public Creature(EntityType<? extends Creature> type, Level level) {
         super(type, level);
-        this.xpReward = (int) Math.clamp(kind().health / 4.0, 1.0, 50.0);
+        Kind kind = kind();
+        // sem número do original: 5 para hostis (o do Monster), 1 a 3 para os outros (o dos animais)
+        this.xpReward = kind.xp >= 0 ? kind.xp : kind.temper == Kind.Temper.HOSTILE ? 5 : 1 + this.random.nextInt(3);
         switch (kind().move) {
             case FLY -> this.moveControl = new net.minecraft.world.entity.ai.control.FlyingMoveControl(this, 20, true);
             case SWIM -> {
@@ -103,9 +112,10 @@ public class Creature extends Monster {
                 .add(Attributes.MAX_HEALTH, kind.health)
                 .add(Attributes.ATTACK_DAMAGE, kind.damage)
                 .add(Attributes.MOVEMENT_SPEED, kind.speed)
-                .add(Attributes.FOLLOW_RANGE, 24.0)
-                .add(Attributes.FLYING_SPEED, kind.speed * 2.0)
-                .add(Attributes.KNOCKBACK_RESISTANCE, Math.clamp(kind.width * kind.height / 6.0, 0.0, 0.9))
+                .add(Attributes.FOLLOW_RANGE, kind.followRange)
+                .add(Attributes.FLYING_SPEED, kind.speed)
+                .add(Attributes.ARMOR, kind.armor)
+                .add(Attributes.KNOCKBACK_RESISTANCE, Math.clamp(kind.knockbackResistance, 0.0, 1.0))
                 .add(Attributes.STEP_HEIGHT, kind.height > 2.0F ? 1.0 : 0.6);
     }
 
@@ -153,18 +163,81 @@ public class Creature extends Monster {
 
     @Override
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, EntitySpawnReason reason, @Nullable SpawnGroupData spawnData) {
-        this.setVariant(this.random.nextInt(kind().variants.size()));
+        this.setVariant(kind().pickVariant(this.random));
         return super.finalizeSpawn(level, difficulty, reason, spawnData);
     }
 
-    /** Hostis nascem no escuro, como os monstros do jogo; os outros, em chão firme com céu por perto. */
+    /** Onde a criatura pode nascer sozinha: a regra do {@link Kind.SpawnRule}, mais altura, lua, chance e teto. */
     public static boolean checkSpawnRules(EntityType<Creature> type, ServerLevelAccessor level, EntitySpawnReason reason, BlockPos pos, RandomSource random) {
         Kind kind = Kind.of(type);
-        if (kind.move == Kind.Move.SWIM) return level.getFluidState(pos).is(net.minecraft.tags.FluidTags.WATER) && pos.getY() <= level.getSeaLevel();
-        if (kind.temper == Kind.Temper.HOSTILE) return Monster.checkMonsterSpawnRules(type, level, reason, pos, random);
-        BlockPos ground = pos.below();
-        if (!level.getBlockState(ground).isFaceSturdy(level, ground, net.minecraft.core.Direction.UP)) return false;
-        return EntitySpawnReason.ignoresLightRequirements(reason) || !level.dimensionType().hasSkyLight() || level.getBrightness(LightLayer.SKY, pos) > 8;
+        boolean natural = reason == EntitySpawnReason.NATURAL || reason == EntitySpawnReason.CHUNK_GENERATION;
+        if (natural) {
+            if (pos.getY() < kind.minY || pos.getY() > kind.maxY) return false;
+            if (kind.chance < 1.0F && random.nextFloat() >= kind.chance) return false;
+            if (kind.moonPhase >= 0 && level.environmentAttributes().getValue(EnvironmentAttributes.MOON_PHASE, Vec3.atCenterOf(pos)).index() != kind.moonPhase) return false;
+            if (kind.cap > 0 && level.getEntities(type, new AABB(pos).inflate(Kind.CAP_RADIUS), e -> true).size() >= kind.cap) return false;
+        }
+        boolean anyLight = EntitySpawnReason.ignoresLightRequirements(reason);
+        BlockPos below = pos.below();
+        boolean ground = EntitySpawnReason.isSpawner(reason) || level.getBlockState(below).isValidSpawn(level, below, type);
+        return switch (kind.spawnRule) {
+            case DARK -> Monster.checkMonsterSpawnRules(type, level, reason, pos, random);
+            case WATER -> level.getFluidState(pos).is(net.minecraft.tags.FluidTags.WATER) && pos.getY() <= level.getSeaLevel();
+            case GROUND -> ground;
+            case SURFACE -> ground && (anyLight || level.canSeeSky(pos));
+            case OPEN -> ground && (anyLight || level.getRawBrightness(pos, 0) > 8);
+            case NIGHT -> ground && (anyLight || level.getLevel().isDarkOutside()
+                    && level.getBrightness(LightLayer.SKY, pos) > 0 && level.getBrightness(LightLayer.BLOCK, pos) == 0);
+            case CAVE -> ground && (anyLight || !level.canSeeSky(pos) && level.getRawBrightness(pos, 0) < 8);
+            case VILLAGE -> ground && (!natural || !level.getEntitiesOfClass(Villager.class, new AABB(pos).inflate(64.0)).isEmpty());
+        };
+    }
+
+    // ---------------------------------------------------------------- monstro só quem é hostil
+
+    /** Só os hostis impedem o jogador de dormir; um kodama por perto não. */
+    @Override
+    public boolean isPreventingPlayerRest(ServerLevel level, Player player) {
+        return kind().temper == Kind.Temper.HOSTILE;
+    }
+
+    /** Monstros e bichos de ambiente somem longe do jogador; os outros ficam, como animais. */
+    @Override
+    public boolean removeWhenFarAway(double distSqr) {
+        return kind().category() != net.minecraft.world.entity.MobCategory.CREATURE && super.removeWhenFarAway(distSqr);
+    }
+
+    /**
+     * Monstro procura o escuro (e por isso não nasce sob luz forte); bicho manso, e hostil que nasce com qualquer luz
+     * ({@link Kind.SpawnRule#SURFACE}), anda por onde for.
+     */
+    @Override
+    public float getWalkTargetValue(BlockPos pos, net.minecraft.world.level.LevelReader level) {
+        Kind kind = kind();
+        return kind.temper == Kind.Temper.HOSTILE && kind.spawnRule != Kind.SpawnRule.SURFACE ? super.getWalkTargetValue(pos, level) : 0.0F;
+    }
+
+    // ---------------------------------------------------------------- saque
+
+    /** Tabela de saque da variante, para quem solta coisas diferentes conforme a textura (o goblin das cavernas). */
+    public ResourceKey<LootTable> variantLootTable() {
+        Kind kind = kind();
+        return ResourceKey.create(Registries.LOOT_TABLE, MysticalCreatures.id("entities/" + kind.variants.get(Math.clamp(this.getVariant(), 0, kind.variants.size() - 1))));
+    }
+
+    @Override
+    protected void dropFromLootTable(ServerLevel level, DamageSource source, boolean playerKilled) {
+        // uma tabela posta por comando (DeathLootTable) vale mais que a da variante
+        if (kind().lootByVariant && this.getLootTable().equals(this.getType().getDefaultLootTable())) {
+            this.dropFromLootTable(level, source, playerKilled, this.variantLootTable());
+        } else {
+            super.dropFromLootTable(level, source, playerKilled);
+        }
+    }
+
+    @Override
+    public net.minecraft.sounds.SoundSource getSoundSource() {
+        return kind().temper == Kind.Temper.HOSTILE ? net.minecraft.sounds.SoundSource.HOSTILE : net.minecraft.sounds.SoundSource.NEUTRAL;
     }
 
     // ---------------------------------------------------------------- ataque

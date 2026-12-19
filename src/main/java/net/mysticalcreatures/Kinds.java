@@ -1,0 +1,212 @@
+package net.mysticalcreatures;
+
+import static net.minecraft.world.level.biome.Biomes.*;
+import static net.mysticalcreatures.Kind.SpawnRule.*;
+import static net.mysticalcreatures.Kind.Temper.*;
+
+import java.util.List;
+import net.fabricmc.fabric.api.tag.convention.v2.ConventionalBiomeTags;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.BiomeTags;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.level.biome.Biome;
+
+/**
+ * As 83 criaturas. Saiu do tools/port.js, mas desde a fatia 1 do porte é mantida à mão: vida, dano, velocidade, caixa,
+ * armadura, XP e spawn vêm dos mods originais, criatura por criatura (ver docs/PORTE.md). Não rodar o port.js de novo:
+ * ele gravaria por cima um GeneratedKinds.java com os números estimados pelo tamanho do modelo.
+ */
+final class Kinds {
+    static final List<String> SOUND_EVENTS = List.of("goblin.ambient", "goblin.hurt", "goblin.death", "goblin_raider.ambient", "goblin_raider.hurt", "goblin_raider.death", "goblin_runt.ambient", "goblin_runt.hurt", "goblin_runt.death", "goblin_brat.ambient", "goblin_brat.hurt", "goblin_brat.death", "goblin_whelp.ambient", "goblin_whelp.hurt", "goblin_whelp.death", "cave_goblin.hurt", "cave_goblin.death", "goblin_knight.ambient", "goblin_knight.hurt", "goblin_knight.death", "goblin_champion.ambient", "goblin_champion.hurt", "goblin_champion.death", "goblin_leader.ambient", "goblin_leader.hurt", "goblin_leader.death", "goblin_shaman.ambient", "goblin_shaman.hurt", "goblin_shaman.death", "goblin_blacksmith.ambient", "goblin_blacksmith.hurt", "goblin_blacksmith.death", "goblin_engineer.ambient", "goblin_engineer.hurt", "goblin_engineer.death", "goblin_wanderer.ambient", "goblin_wanderer.hurt", "goblin_wanderer.death", "grobot.ambient", "grobot.hurt", "grobot.death", "glitteron.ambient", "glitteron.death", "chubby_glitteron.ambient", "chubby_glitteron.death", "corpse_eater.ambient", "corpse_eater.hurt", "corpse_eater.death", "forest_mojo.ambient", "forest_mojo.hurt", "forest_mojo.death", "desert_mojo.ambient", "desert_mojo.hurt", "desert_mojo.death", "hound.ambient", "hound.hurt", "hound.death", "wisp.ambient", "wisp.death", "nether_wisp.ambient", "nether_wisp.death", "ender_wisp.ambient", "ender_wisp.death", "ghost.ambient", "ghost.hurt", "ghost.death", "small_ghost.ambient", "small_ghost.hurt", "small_ghost.death", "kodama.ambient", "mossy_kodama.ambient", "elder_kodama.ambient", "griffon.ambient", "griffon.hurt", "griffon.death", "dragon.ambient", "dragon.hurt", "dragon.death", "firebird.ambient", "firebird.hurt", "firebird.death", "courier_bird.ambient", "courier_bird.hurt", "courier_bird.death", "nether_bat.ambient", "nether_bat.hurt", "nether_bat.death", "giant_moth.ambient", "giant_moth.hurt", "giant_moth.death", "colelytra.ambient", "colelytra.hurt", "colelytra.death", "nightmare.ambient", "nightmare.hurt", "nightmare.death", "dire_wolf.ambient", "dire_wolf.hurt", "dire_wolf.death", "acencia.ambient", "acencia.hurt", "acencia.death", "riding_lizard.ambient", "riding_lizard.hurt", "riding_lizard.death", "ground_lizard.ambient", "ground_lizard.hurt", "ground_lizard.death", "nudibranch.ambient", "nudibranch.hurt", "nudibranch.death", "archelon.ambient", "archelon.hurt", "archelon.death");
+
+    private Kinds() {}
+
+    /** Biomas do acampamento orc (o porte usa como spawn natural até o acampamento existir). */
+    private static final List<ResourceKey<Biome>> ORC_CAMP = List.of(PLAINS, SUNFLOWER_PLAINS, SAVANNA, SAVANNA_PLATEAU, WINDSWEPT_SAVANNA);
+
+    static void bootstrap() {
+        // ---- Luminous Beasts: todas Monster no original, nascem de noite (ou no Nether), peso 1 a 3, grupo 1
+        new Kind("yeti", 1.2, 2.5, 190, 12, 0.22, HOSTILE, List.of(SNOWY_SLOPES, SNOWY_PLAINS, SNOWY_TAIGA, FROZEN_PEAKS, ICE_SPIKES), 3, 1, 1, "yeti")
+                .armor(5).knockback(1).follow(32).xp(0).rule(NIGHT);
+        new Kind("arid_yeti", 1.2, 2.7, 240, 15, 0.22, HOSTILE, List.of(SAVANNA, SAVANNA_PLATEAU, WINDSWEPT_SAVANNA), 1, 1, 1, "arid_yeti")
+                .armor(5).knockback(1).follow(32).xp(0).rule(NIGHT);
+        // a variante 2 é o Cherry Tree Ent, rara no original
+        new Kind("tree_ent", 1.2, 3.5, 180, 12, 0.22, HOSTILE, List.of(FOREST), 2, 1, 1, "tree_ent_1", "tree_ent_2")
+                .weights(9, 1).armor(4).knockback(1).follow(32).xp(0).rule(NIGHT);
+        new Kind("gilded_ent", 1.2, 3.5, 150, 9, 0.24, HOSTILE, Kind.NONE, 0, 1, 1, "gilded_ent")
+                .armor(5).knockback(1).xp(0);
+        new Kind("mummy", 0.6, 2.2, 170, 12, 0.25, HOSTILE, List.of(DESERT), 3, 1, 1, "mummy_1", "mummy_2", "mummy_3")
+                .armor(5).knockback(1).xp(0).rule(NIGHT);
+        new Kind("red_mummy", 0.6, 2.2, 225, 14, 0.25, HOSTILE, List.of(BADLANDS, ERODED_BADLANDS), 1, 1, 1, "red_mummy_1", "red_mummy_2", "red_mummy_3", "red_mummy_4")
+                .armor(5).knockback(1).xp(0).rule(NIGHT);
+        new Kind("bone_stalker", 1.8, 2.0, 190, 9, 0.24, HOSTILE, List.of(DARK_FOREST), 3, 1, 1, "bone_stalker")
+                .armor(5).knockback(1).xp(0).rule(NIGHT);
+        new Kind("bogged_bone_stalker", 1.6, 2.0, 225, 11, 0.24, HOSTILE, List.of(SWAMP), 1, 1, 1, "bogged_bone_stalker")
+                .armor(5).knockback(1).xp(0).rule(NIGHT);
+        new Kind("ember", 0.7, 0.7, 13, 3, 0.28, HOSTILE, Kind.NONE, 0, 1, 1, "ember").xp(5).fireImmune();
+        new Kind("soul_ember", 0.7, 0.7, 20, 3, 0.28, HOSTILE, Kind.NONE, 0, 1, 1, "soul_ember").xp(5).fireImmune();
+        new Kind("the_furnace", 2.7, 5.0, 300, 16, 0.24, HOSTILE, List.of(NETHER_WASTES), 1, 1, 1, "the_furnace")
+                .armor(4).knockback(1).xp(10).rule(GROUND).chance(0.75F).fireImmune();
+        new Kind("soul_furnace", 2.7, 5.0, 360, 18, 0.24, HOSTILE, List.of(SOUL_SAND_VALLEY), 1, 1, 1, "soul_furnace")
+                .armor(4).knockback(1).xp(10).rule(GROUND).chance(0.4F).fireImmune();
+        new Kind("horseless_headsman", 1.3, 2.8, 300, 16, 0.24, HOSTILE, List.of(TAIGA, OLD_GROWTH_SPRUCE_TAIGA), 3, 1, 1, "horseless_headsman")
+                .knockback(0.7).xp(25).rule(NIGHT).moon(1).fireImmune();
+        new Kind("hermit_king", 1.3, 1.5, 170, 10, 0.27, HOSTILE, List.of(BEACH), 3, 1, 1, "hermit_king")
+                .armor(15).knockback(1).xp(40).rule(NIGHT);
+        new Kind("golden_hermit_king", 1.3, 1.5, 210, 12, 0.27, HOSTILE, List.of(DESERT), 1, 1, 1, "golden_hermit_king")
+                .armor(15).knockback(1).xp(40).rule(NIGHT);
+        new Kind("sand_crab", 1.2, 0.9, 28, 4, 0.27, HOSTILE, Kind.NONE, 0, 1, 1, "sand_crab").armor(15).knockback(0.5).xp(10);
+        new Kind("piglin_executioner", 1.0, 2.8, 225, 14, 0.22, HOSTILE, List.of(NETHER_WASTES), 1, 1, 1, "piglin_executioner")
+                .armor(6).knockback(1).xp(100).rule(GROUND).fireImmune();
+        new Kind("basalt_executioner", 1.0, 2.8, 270, 16, 0.22, HOSTILE, List.of(BASALT_DELTAS), 1, 1, 1, "basalt_executioner")
+                .armor(6).knockback(1).xp(100).rule(GROUND).chance(0.4F).fireImmune();
+        new Kind("pumpkin_minion", 0.6, 2.2, 20, 7, 0.27, HOSTILE, Kind.NONE, 0, 1, 1, "pumpkin_minion").follow(32).xp(5);
+        new Kind("scarecrow", 1.3, 2.8, 340, 18, 0.24, HOSTILE, List.of(PLAINS, SUNFLOWER_PLAINS), 1, 1, 1, "scarecrow")
+                .knockback(0.7).xp(25).rule(NIGHT).moon(1).fireImmune();
+        new Kind("scarecrow_minion", 0.6, 2.2, 20, 7, 0.27, HOSTILE, Kind.NONE, 0, 1, 1, "scarecrow_minion").follow(32).xp(5);
+        new Kind("vile_gator", 1.5, 1.2, 190, 10, 0.22, HOSTILE, List.of(SWAMP, MANGROVE_SWAMP), 3, 1, 1, "vile_gator")
+                .armor(7).knockback(1).follow(32).xp(0).rule(NIGHT);
+        new Kind("frigid_gator", 1.5, 1.2, 225, 12, 0.2, HOSTILE, List.of(ICE_SPIKES, FROZEN_OCEAN, DEEP_FROZEN_OCEAN), 1, 1, 1, "frigid_gator")
+                .armor(7).knockback(1).follow(32).xp(0).rule(NIGHT);
+        // feiticeiros atacam com feitiço; até lá, o golpe genérico usa o dano do atributo (3)
+        new Kind("witch_doctor", 0.9, 2.0, 190, 3, 0.23, HOSTILE, List.of(SPARSE_JUNGLE), 3, 1, 1, "witch_doctor")
+                .knockback(0.5).follow(64).xp(0).rule(NIGHT);
+        new Kind("woodland_witch_doctor", 0.9, 2.0, 250, 3, 0.23, HOSTILE, List.of(OLD_GROWTH_PINE_TAIGA, OLD_GROWTH_SPRUCE_TAIGA), 1, 1, 1, "woodland_witch_doctor")
+                .knockback(0.5).follow(64).xp(0).rule(NIGHT);
+
+        // ---- The Orcs: só nascem no acampamento; até ele existir, nascem no escuro nos biomas dele.
+        // O ranger atira flechas (dano ~3) e o xamã bate fraco e joga veneno; o golpe genérico usa esses números.
+        new Kind("orc_grunt", 1.5, 2.25, 40, 5, 0.3, HOSTILE, ORC_CAMP, 6, 1, 3, "orc_grunt_1", "orc_grunt_2", "orc_grunt_3")
+                .tags(BiomeTags.IS_JUNGLE, BiomeTags.IS_FOREST, BiomeTags.IS_TAIGA).follow(24).xp(0);
+        new Kind("orc_ranger", 1.5, 2.25, 20, 3, 0.3, HOSTILE, ORC_CAMP, 4, 1, 2, "orc_ranger_1", "orc_ranger_2", "orc_ranger_3")
+                .tags(BiomeTags.IS_JUNGLE, BiomeTags.IS_FOREST, BiomeTags.IS_TAIGA).follow(32).xp(0);
+        new Kind("orc_shaman", 1.5, 2.25, 20, 1.25, 0.3, HOSTILE, ORC_CAMP, 2, 1, 1, "orc_shaman_1", "orc_shaman_2")
+                .tags(BiomeTags.IS_JUNGLE, BiomeTags.IS_FOREST, BiomeTags.IS_TAIGA).follow(24).xp(0);
+        // chefe do acampamento: um por acampamento, sem spawn solto
+        new Kind("orc_warlord", 1.5, 2.25, 150, 10, 0.3, HOSTILE, Kind.NONE, 0, 1, 1, "orc_warlord_1", "orc_warlord_2").follow(24).xp(0);
+
+        // ---- Imps & Demons (MCreator): no Nether, qualquer bioma; o chort é da superfície
+        new Kind("imp", 0.8, 1.4, 30, 5, 0.26, HOSTILE, Kind.NONE, 10, 1, 3, "imp")
+                .tags(BiomeTags.IS_NETHER).knockback(0.8).xp(5).rule(GROUND).fireImmune();
+        new Kind("imp_guard", 0.9, 1.4, 45, 5, 0.26, HOSTILE, Kind.NONE, 8, 1, 3, "imp_guard")
+                .tags(BiomeTags.IS_NETHER).armor(2).knockback(1).xp(7).rule(GROUND).fireImmune();
+        new Kind("chort", 0.8, 1.4, 15, 5, 0.26, HOSTILE, Kind.NONE, 10, 1, 3, "chort").tags(BiomeTags.IS_OVERWORLD).knockback(0.4).xp(4);
+        new Kind("demon", 0.9, 1.9, 50, 8, 0.29, HOSTILE, Kind.NONE, 8, 1, 3, "demon")
+                .tags(BiomeTags.IS_NETHER).knockback(0.8).xp(8).rule(GROUND).fireImmune().glows("demon");
+        // só invocado pelos lordes
+        new Kind("demon_minion", 0.9, 1.9, 50, 8, 0.33, HOSTILE, Kind.NONE, 0, 1, 1, "demon_minion").xp(0).fireImmune();
+        new Kind("demon_lord", 0.9, 2.9, 100, 9, 0.27, HOSTILE, Kind.NONE, 2, 1, 1, "demon_lord")
+                .tags(BiomeTags.IS_NETHER).knockback(1).xp(20).rule(GROUND).fireImmune().glows("demon_lord");
+        // só aparece como 10% dos lordes que nascem
+        new Kind("ancient_demon_lord", 0.9, 2.9, 200, 14, 0.27, HOSTILE, Kind.NONE, 0, 1, 1, "ancient_demon_lord")
+                .knockback(1).xp(35).fireImmune().glows("ancient_demon_lord");
+
+        // ---- Creep & Crop: superfície acima de Y 60, fora de deserto, badlands e frio
+        new Kind("creepling", 0.7, 0.9, 15, 5, 0.28, HOSTILE, Kind.NONE, 18, 1, 3, "creepling")
+                .tags(BiomeTags.IS_OVERWORLD).except(ConventionalBiomeTags.IS_DESERT, BiomeTags.IS_BADLANDS).minY(61).minTemperature(0).xp(5);
+        new Kind("halloweed", 0.9, 1.9, 30, 7, 0.27, HOSTILE, Kind.NONE, 12, 1, 3, "halloweed")
+                .tags(BiomeTags.IS_OVERWORLD).except(ConventionalBiomeTags.IS_DESERT, BiomeTags.IS_BADLANDS).minY(61).minTemperature(0).knockback(1).xp(8);
+
+        // ---- Goblins Tyranny: 14 das 16 só nascem no acampamento goblin. Até ele existir, os combatentes comuns nascem
+        // no escuro nos biomas dele; chefes, ferreiro e glitterons ficam só no ovo. Arqueiros, xamã e engenheiro atacam à
+        // distância; até lá, o golpe genérico usa o dano do projétil (2).
+        new Kind("goblin", 0.6, 1.7, 20, 2, 0.3, HOSTILE, List.of(MEADOW), 6, 1, 2, "goblin")
+                .tags(ConventionalBiomeTags.IS_PLAINS, ConventionalBiomeTags.IS_SNOWY_PLAINS, ConventionalBiomeTags.IS_SAVANNA).knockback(1).follow(32).xp(0);
+        new Kind("goblin_raider", 0.6, 1.7, 25, 2, 0.3, HOSTILE, List.of(MEADOW), 4, 1, 2, "goblin_raider")
+                .tags(ConventionalBiomeTags.IS_PLAINS, ConventionalBiomeTags.IS_SNOWY_PLAINS, ConventionalBiomeTags.IS_SAVANNA).knockback(1).follow(32).xp(0);
+        new Kind("goblin_runt", 0.9, 1.0, 9, 3, 0.2, HOSTILE, List.of(MEADOW), 4, 2, 3, "goblin_runt")
+                .tags(ConventionalBiomeTags.IS_PLAINS, ConventionalBiomeTags.IS_SNOWY_PLAINS, ConventionalBiomeTags.IS_SAVANNA).follow(32).xp(0);
+        new Kind("goblin_brat", 0.9, 1.0, 9, 3, 0.2, HOSTILE, List.of(MEADOW), 4, 2, 3, "goblin_brat")
+                .tags(ConventionalBiomeTags.IS_PLAINS, ConventionalBiomeTags.IS_SNOWY_PLAINS, ConventionalBiomeTags.IS_SAVANNA).follow(32).xp(0);
+        new Kind("goblin_whelp", 0.9, 1.0, 9, 3, 0.2, HOSTILE, List.of(MEADOW), 4, 2, 3, "goblin_whelp")
+                .tags(ConventionalBiomeTags.IS_PLAINS, ConventionalBiomeTags.IS_SNOWY_PLAINS, ConventionalBiomeTags.IS_SAVANNA).follow(32).xp(0);
+        // ambiente como o morcego, em caverna abaixo de Y 50; nunca ataca; o saque é o minério da textura
+        new Kind("cave_goblin", 0.6, 1.2, 10, 0, 0.3, PASSIVE, Kind.NONE, 4, 1, 1, "cave_goblin_1", "cave_goblin_2", "cave_goblin_3", "cave_goblin_4")
+                .tags(BiomeTags.IS_OVERWORLD).group(MobCategory.AMBIENT).rule(CAVE).maxY(49).lootByVariant().xp(0);
+        new Kind("goblin_knight", 1.0, 2.1, 60, 6, 0.3, HOSTILE, List.of(MEADOW), 2, 1, 1, "goblin_knight")
+                .tags(ConventionalBiomeTags.IS_PLAINS, ConventionalBiomeTags.IS_SNOWY_PLAINS, ConventionalBiomeTags.IS_SAVANNA).knockback(1).follow(24).xp(0);
+        new Kind("goblin_champion", 1.0, 2.1, 100, 6, 0.3, HOSTILE, Kind.NONE, 0, 1, 1, "goblin_champion").knockback(1).follow(24).xp(0);
+        new Kind("goblin_leader", 1.0, 2.1, 80, 6, 0.3, HOSTILE, Kind.NONE, 0, 1, 1, "goblin_leader").knockback(1).follow(24).xp(0);
+        new Kind("goblin_shaman", 0.7, 1.7, 30, 2, 0.2, HOSTILE, List.of(MEADOW), 1, 1, 1, "goblin_shaman")
+                .tags(ConventionalBiomeTags.IS_PLAINS, ConventionalBiomeTags.IS_SNOWY_PLAINS, ConventionalBiomeTags.IS_SAVANNA).knockback(1).follow(24).xp(0).glows("goblin_shaman");
+        new Kind("goblin_blacksmith", 1.0, 2.1, 10, 3, 0.3, NEUTRAL, Kind.NONE, 0, 1, 1, "goblin_blacksmith").knockback(1).xp(0);
+        new Kind("goblin_engineer", 0.5, 1.4, 15, 2, 0.2, HOSTILE, List.of(MEADOW), 1, 1, 1, "goblin_engineer")
+                .tags(ConventionalBiomeTags.IS_PLAINS, ConventionalBiomeTags.IS_SNOWY_PLAINS, ConventionalBiomeTags.IS_SAVANNA).knockback(1).follow(32).xp(0);
+        new Kind("goblin_wanderer", 0.8, 1.5, 20, 0, 0.3, PASSIVE, Kind.NONE, 1, 1, 1, "goblin_wanderer")
+                .tags(BiomeTags.IS_OVERWORLD).knockback(0.2).xp(0).glows("goblin_wanderer");
+        // só invocado (pela engenheira, que ficou fora do porte, ou pela maça goblin)
+        new Kind("grobot", 0.5, 0.8, 1, 0, 0.2, HOSTILE, Kind.NONE, 0, 1, 1, "grobot").knockback(1).follow(32).xp(0);
+        new Kind("glitteron", 0.7, 0.3, 10, 0, 0.3, PASSIVE, Kind.NONE, 0, 1, 1, "glitteron").knockback(1).follow(32).xp(0).glows("glitteron");
+        new Kind("chubby_glitteron", 1.5, 1.3, 50, 0, 0.15, PASSIVE, Kind.NONE, 0, 1, 1, "chubby_glitteron")
+                .armor(5).knockback(0.1).follow(32).xp(0).glows("chubby_glitteron");
+
+        // ---- Legendary Creatures: os hostis nascem na superfície com qualquer luz (teto de 3 por região, no lugar da
+        // categoria própria de 5 do original); os fogos-fátuos dão a "bolsa" de XP ao morrer
+        // nasce por evento (0,5% ao jogador matar), não por bioma
+        new Kind("corpse_eater", 0.6, 1.2, 8, 4, 0.2, HOSTILE, Kind.NONE, 0, 1, 1, "corpse_eater").knockback(0.5).xp(5).glows("corpse_eater");
+        new Kind("forest_mojo", 1.0, 1.0, 10, 3, 0.35, HOSTILE, Kind.NONE, 20, 1, 1, "forest_mojo")
+                .tags(BiomeTags.IS_FOREST).knockback(0.5).follow(20).xp(4).rule(SURFACE).cap(3);
+        new Kind("desert_mojo", 1.0, 1.0, 10, 3, 0.35, HOSTILE, Kind.NONE, 20, 1, 1, "desert_mojo")
+                .tags(ConventionalBiomeTags.IS_DESERT).knockback(0.5).follow(20).xp(4).rule(SURFACE).cap(3);
+        new Kind("hound", 1.3, 1.3, 20, 5, 0.31, HOSTILE, Kind.NONE, 20, 1, 2, "hound")
+                .tags(BiomeTags.IS_FOREST).knockback(1).follow(20).xp(5).rule(SURFACE).cap(3);
+        new Kind("wisp", 0.8, 1.0, 1, 0, 0.35, PASSIVE, Kind.NONE, 20, 1, 1, "wisp")
+                .tags(ConventionalBiomeTags.IS_PLAINS, BiomeTags.IS_FOREST).knockback(0.5).xp(30).rule(SURFACE).flies().glows("wisp");
+        new Kind("nether_wisp", 0.8, 1.0, 1, 0, 0.35, PASSIVE, Kind.NONE, 20, 1, 1, "nether_wisp")
+                .tags(BiomeTags.IS_NETHER).knockback(0.5).xp(80).rule(GROUND).flies().glows("nether_wisp");
+        new Kind("ender_wisp", 0.8, 1.0, 1, 0, 0.35, PASSIVE, Kind.NONE, 20, 1, 1, "ender_wisp")
+                .tags(BiomeTags.IS_END).knockback(0.5).xp(240).rule(GROUND).flies().glows("ender_wisp");
+
+        // ---- Ghosts: nenhum ataca; fantasma e kodama só de noite
+        new Kind("ghost", 0.6, 0.6, 20, 0, 0.3, PASSIVE, Kind.NONE, 5, 1, 2, "ghost")
+                .tags(BiomeTags.IS_FOREST).rule(NIGHT).flies().fireImmune().glows("ghost");
+        new Kind("small_ghost", 0.4, 0.4, 10, 0, 0.3, PASSIVE, List.of(FLOWER_FOREST), 4, 1, 2, "small_ghost")
+                .tags(BiomeTags.IS_FOREST, ConventionalBiomeTags.IS_SWAMP).rule(GROUND).flies().fireImmune().glows("small_ghost");
+        // no original é um kodama só, com 5 variantes, peso 25; o porte dividiu em três (ver docs/PORTE.md)
+        new Kind("kodama", 0.4, 0.8, 6, 0, 0.24, PASSIVE, List.of(OLD_GROWTH_SPRUCE_TAIGA), 15, 1, 3, "kodama").tags(BiomeTags.IS_FOREST).rule(NIGHT);
+        new Kind("mossy_kodama", 0.4, 0.8, 6, 0, 0.24, PASSIVE, List.of(OLD_GROWTH_SPRUCE_TAIGA), 5, 1, 3, "mossy_kodama").tags(BiomeTags.IS_FOREST).rule(NIGHT);
+        new Kind("elder_kodama", 0.4, 0.8, 6, 0, 0.24, PASSIVE, List.of(OLD_GROWTH_SPRUCE_TAIGA), 5, 1, 3, "elder_kodama").tags(BiomeTags.IS_FOREST).rule(NIGHT);
+
+        // ---- Gnyfty Gnomes: no original vêm da estátua nas fazendas da vila; até ela existir, nascem perto de aldeão.
+        // O arqueiro atira flechas (dano 2 no golpe genérico até lá).
+        new Kind("warrior_gnome", 0.6, 1.4, 30, 5, 0.28, NEUTRAL, Kind.NONE, 3, 1, 1, "warrior_gnome").tags(BiomeTags.IS_OVERWORLD).follow(24).rule(VILLAGE);
+        new Kind("archer_gnome", 0.6, 1.4, 18, 2, 0.26, NEUTRAL, Kind.NONE, 3, 1, 1, "archer_gnome").tags(BiomeTags.IS_OVERWORLD).follow(24).rule(VILLAGE);
+        new Kind("healing_gnome", 0.6, 1.4, 24, 0, 0.24, PASSIVE, Kind.NONE, 2, 1, 1, "healing_gnome").tags(BiomeTags.IS_OVERWORLD).rule(VILLAGE);
+
+        // ---- Mythic Mounts: montarias (cavalo no original), sem saque. Velocidade ~0,28 (o original sorteia 0,23 a 0,34).
+        // Os pesos altos do original vinham com chance, frequência por chunk e teto global; aqui viram peso menor + teto.
+        new Kind("griffon", 1.4375, 2.3125, 35, 7, 0.28, NEUTRAL, List.of(WINDSWEPT_HILLS, WINDSWEPT_GRAVELLY_HILLS, WINDSWEPT_FOREST, SNOWY_SLOPES, JAGGED_PEAKS), 10, 1, 1,
+                "griffon_1", "griffon_2", "griffon_3", "griffon_4", "griffon_5", "griffon_6")
+                .knockback(1).rule(SURFACE).minY(100).chance(0.7F).flies();
+        new Kind("dragon", 3.625, 3.6875, 40, 10, 0.28, HOSTILE, Kind.NONE, 5, 1, 1, "dragon_1", "dragon_2", "dragon_3", "dragon_4", "dragon_5", "dragon_6", "dragon_7")
+                .tags(BiomeTags.IS_OVERWORLD).knockback(1).rule(CAVE).chance(0.1F).cap(1).flies().fireImmune();
+        new Kind("firebird", 1.5, 1.375, 20, 3, 0.28, NEUTRAL, Kind.NONE, 1, 1, 1, "firebird_1", "firebird_2", "firebird_3", "firebird_4")
+                .tags(BiomeTags.IS_OVERWORLD).weights(5, 5, 5, 1).knockback(1).rule(VILLAGE).minY(60).chance(0.02F).cap(1).flies().fireImmune();
+        // anda, não voa; foge do jogador
+        new Kind("courier_bird", 1.0, 1.5, 20, 4, 0.28, NEUTRAL, List.of(JUNGLE, SPARSE_JUNGLE, BAMBOO_JUNGLE), 12, 2, 4,
+                "courier_bird_1", "courier_bird_2", "courier_bird_3", "courier_bird_4", "courier_bird_5", "courier_bird_6", "courier_bird_7")
+                .knockback(0.5).rule(SURFACE);
+        new Kind("nether_bat", 2.0, 1.75, 25, 4, 0.28, HOSTILE, List.of(CRIMSON_FOREST, WARPED_FOREST), 5, 1, 1, "nether_bat_1", "nether_bat_2", "nether_bat_3")
+                .knockback(0.5).rule(GROUND).cap(4).flies().fireImmune();
+        new Kind("giant_moth", 2.0, 1.125, 10, 2, 0.28, PASSIVE, List.of(DARK_FOREST), 10, 1, 1, "giant_moth_1", "giant_moth_2", "giant_moth_3", "giant_moth_4", "giant_moth_5")
+                .rule(SURFACE).chance(0.7F).flies();
+        new Kind("colelytra", 2.0, 1.8125, 14, 2, 0.28, PASSIVE, List.of(MUSHROOM_FIELDS), 10, 3, 3, "colelytra_1", "colelytra_2", "colelytra_3", "colelytra_4")
+                .knockback(1).rule(SURFACE).flies();
+        new Kind("nightmare", 1.75, 2.25, 35, 5, 0.28, HOSTILE, List.of(BASALT_DELTAS, SOUL_SAND_VALLEY), 10, 2, 3,
+                "nightmare_1", "nightmare_2", "nightmare_3", "nightmare_4", "nightmare_5", "nightmare_6")
+                .weights(5, 5, 1, 1, 5, 1).knockback(1).rule(GROUND).chance(0.25F).cap(5).fireImmune();
+        new Kind("dire_wolf", 1.25, 2.6875, 30, 7, 0.28, NEUTRAL, Kind.NONE, 10, 2, 4, "dire_wolf_1", "dire_wolf_2", "dire_wolf_3", "dire_wolf_4")
+                .tags(ConventionalBiomeTags.IS_OLD_GROWTH).knockback(1).rule(SURFACE);
+        new Kind("acencia", 1.75, 2.1875, 28, 10, 0.28, NEUTRAL, List.of(GROVE, SNOWY_TAIGA), 10, 2, 3, "acencia_1", "acencia_2", "acencia_3", "acencia_4", "acencia_5")
+                .knockback(1).rule(SURFACE);
+        new Kind("riding_lizard", 1.0, 1.75, 20, 3, 0.28, HOSTILE, List.of(DESERT), 1, 2, 3, "riding_lizard_1", "riding_lizard_2", "riding_lizard_3", "riding_lizard_4")
+                .knockback(0.5).rule(SURFACE).chance(0.5F).cap(3);
+        // foge quando apanha; nasce em caverna, no grupo dos monstros
+        new Kind("ground_lizard", 2.375, 1.75, 35, 4, 0.28, PASSIVE, Kind.NONE, 5, 1, 1, "ground_lizard_1", "ground_lizard_2", "ground_lizard_3")
+                .tags(BiomeTags.IS_OVERWORLD).group(MobCategory.MONSTER).knockback(1).rule(CAVE).minY(60).cap(1);
+        new Kind("nudibranch", 1.5625, 1.6875, 25, 3, 0.28, NEUTRAL, List.of(WARM_OCEAN), 20, 2, 4, "nudibranch_1", "nudibranch_2", "nudibranch_3", "nudibranch_4", "nudibranch_5")
+                .knockback(1).swims();
+        new Kind("archelon", 3.9375, 3.4375, 60, 6, 0.28, NEUTRAL, List.of(DEEP_LUKEWARM_OCEAN), 1, 1, 1, "archelon_1", "archelon_2", "archelon_3", "archelon_4")
+                .weights(14, 4, 1, 1).knockback(1).chance(0.1F).cap(2).swims();
+    }
+}

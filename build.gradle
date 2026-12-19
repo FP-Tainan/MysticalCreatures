@@ -39,12 +39,51 @@ java {
     targetCompatibility = JavaVersion.VERSION_25
 }
 
-// Testes no mundo (src/gametest): não entram no jar. O de cliente abre o jogo, monta a vitrine e tira fotos.
+// Testes no mundo (src/gametest): rodam no build e não entram no jar. O de cliente abre o jogo, monta a vitrine e tira fotos.
 fabricApi {
     configureTests {
         createSourceSet = true
         modId = "mysticalcreatures-test"
-        enableGameTests = false
+        enableGameTests = true
         enableClientGameTests = true
+    }
+}
+
+// Rodar só uma parte dos testes, para não esperar a suíte inteira a cada fatia:
+//   ./gradlew runClientGameTest -PtestesCliente=Showcase
+//   ./gradlew runClientGameTest -PtestesCliente=Showcase,Goblin
+//   ./gradlew runGameTest -PtestesServidor=MobAttributes
+// Cada nome é o começo do nome da classe de teste. Sem a propriedade, roda tudo.
+def testesCliente = project.findProperty('testesCliente')?.toString()
+def testesServidor = project.findProperty('testesServidor')?.toString()
+
+// os de cliente não têm filtro no Fabric: a lista de classes do fabric.mod.json dos testes sai cortada
+tasks.named('processGametestResources') {
+    inputs.property 'testesCliente', testesCliente ?: ''
+    doLast {
+        if (!testesCliente) return
+        def arquivo = new File(destinationDir, 'fabric.mod.json')
+        def mod = new groovy.json.JsonSlurper().parse(arquivo)
+        def começos = testesCliente.split(',')*.trim().findAll { it }
+        def todos = mod.entrypoints['fabric-client-gametest'] ?: []
+        def escolhidos = todos.findAll { classe ->
+            def nome = classe.substring(classe.lastIndexOf('.') + 1)
+            começos.any { nome.startsWith(it) }
+        }
+        if (escolhidos.isEmpty()) {
+            throw new GradleException("Nenhum teste de cliente começa com: ${começos.join(', ')}")
+        }
+        mod.entrypoints['fabric-client-gametest'] = escolhidos
+        arquivo.setText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(mod)), 'UTF-8')
+        logger.lifecycle("Testes de cliente escolhidos (${escolhidos.size()} de ${todos.size()}): "
+                + escolhidos.collect { it.substring(it.lastIndexOf('.') + 1) }.join(', '))
+    }
+}
+
+// os de servidor têm: o nome de cada um é mysticalcreatures-test:<classe_em_minúsculas_com_sublinhado>_<método>
+tasks.matching { it.name == 'runGameTest' }.configureEach {
+    if (testesServidor) {
+        def começo = testesServidor.trim().replaceAll(/([a-z0-9])([A-Z])/, '$1_$2').toLowerCase()
+        jvmArgs("-Dfabric-api.gametest.filter=mysticalcreatures-test:${começo}*")
     }
 }

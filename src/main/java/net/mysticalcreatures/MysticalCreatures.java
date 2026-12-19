@@ -3,9 +3,9 @@ package net.mysticalcreatures;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.function.Predicate;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
-import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.core.Registry;
@@ -15,6 +15,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.entity.SpawnPlacements;
@@ -23,6 +24,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.SpawnEggItem;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.mysticalcreatures.entity.Creature;
 import org.jspecify.annotations.Nullable;
@@ -43,10 +45,17 @@ public final class MysticalCreatures implements ModInitializer {
         return Identifier.fromNamespaceAndPath(MODID, path);
     }
 
+    /** O bioma está na lista ou numa das etiquetas, não está numa etiqueta excluída e é quente o bastante. */
+    public static boolean spawnsIn(Kind kind, ResourceKey<Biome> biome, Predicate<TagKey<Biome>> hasTag, float temperature) {
+        boolean listed = kind.biomes.contains(biome) || kind.biomeTags.stream().anyMatch(hasTag);
+        if (!listed || kind.excludedTags.stream().anyMatch(hasTag)) return false;
+        return Float.isNaN(kind.minTemperature) || temperature > kind.minTemperature;
+    }
+
     @Override
     public void onInitialize() {
-        GeneratedKinds.bootstrap();
-        for (String event : GeneratedKinds.SOUND_EVENTS) {
+        Kinds.bootstrap();
+        for (String event : Kinds.SOUND_EVENTS) {
             Identifier soundId = id("entity." + event);
             SOUNDS.put(event, Registry.register(BuiltInRegistries.SOUND_EVENT, soundId, SoundEvent.createVariableRangeEvent(soundId)));
         }
@@ -56,12 +65,15 @@ public final class MysticalCreatures implements ModInitializer {
                     .sized(kind.width, kind.height)
                     .clientTrackingRange(10);
             if (kind.fireImmune) builder = builder.fireImmune();
+            // no 26.4 quem tira o monstro do pacífico é o tipo, não a classe
+            if (kind.temper == Kind.Temper.HOSTILE) builder = builder.notInPeaceful();
             EntityType<Creature> type = Registry.register(BuiltInRegistries.ENTITY_TYPE, key, builder.build(key));
             kind.bind(type);
             FabricDefaultAttributeRegistry.register(type, Creature.attributes(kind).build());
-            SpawnPlacements.register(type, kind.move == Kind.Move.SWIM ? SpawnPlacementTypes.IN_WATER : SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Creature::checkSpawnRules);
-            if (kind.weight > 0 && !kind.biomes.isEmpty()) {
-                BiomeModifications.addSpawn(BiomeSelectors.includeByKey(kind.biomes), kind.category(), type, kind.weight, kind.minGroup, kind.maxGroup);
+            if (kind.move == Kind.Move.SWIM) SpawnPlacements.register(type, SpawnPlacementTypes.IN_WATER, Heightmap.Types.OCEAN_FLOOR, Creature::checkSpawnRules);
+            else SpawnPlacements.register(type, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Creature::checkSpawnRules);
+            if (kind.spawnsNaturally()) {
+                BiomeModifications.addSpawn(context -> spawnsIn(kind, context.getBiomeKey(), context::hasTag, context.getBiome().getBaseTemperature()), kind.category(), type, kind.weight, kind.minGroup, kind.maxGroup);
             }
 
             ResourceKey<Item> eggKey = ResourceKey.create(Registries.ITEM, id(kind.id + "_spawn_egg"));

@@ -1,5 +1,9 @@
 // Gera o Mystical Creatures a partir dos mods de origem: modelos (JSON lido por JsonModels), texturas, sons, ovos,
 // drops, traduções, GeneratedKinds.java e GeneratedModels.java.
+// ATENÇÃO: desde a fatia 1 do porte (docs/PORTE.md) os dados das criaturas ficam em Kinds.java e as tabelas de saque
+// saem de tools/ConverteSaque.java, mantidos à mão com os números dos mods originais. Rodar este script de novo
+// apagaria as tabelas convertidas e criaria um GeneratedKinds.java com números estimados pelo tamanho do modelo.
+// Ele fica como registro de como os modelos, as texturas e os sons foram convertidos.
 // Uso (na raiz do projeto): node tools/port.js [pasta dos mods extraídos]
 const fs = require('fs'), path = require('path');
 const { convertGeo, convertAnims } = require('./geo.js');

@@ -1,0 +1,42 @@
+# Pares para tools/ConverteSaque.java: <id no porte> = <tabela do mod original>.
+# Só entram as criaturas cujo saque original é vanilla (ou vanilla + item de mod, que sai com "-").
+# As que soltam só itens do mod original (troféus, discos e itens do Luminous Beasts; couros, tangas, armas e
+# carne dos goblins) ficam com a tabela provisória até a fatia de itens (ver docs/PORTE.md).
+# As que não têm saque no original (montarias, fantasmas, gnomos, invocados) têm tabela vazia, escrita à mão.
+
+# The Orcs
+orc_grunt = C:/Users/taina/Downloads/Base Extras/Mobs/TheOrcs-fabric-1.20.x-1.0/data/theorcs/loot_tables/entities/orc_grunt.json
+orc_ranger = C:/Users/taina/Downloads/Base Extras/Mobs/TheOrcs-fabric-1.20.x-1.0/data/theorcs/loot_tables/entities/orc_ranger.json
+orc_shaman = C:/Users/taina/Downloads/Base Extras/Mobs/TheOrcs-fabric-1.20.x-1.0/data/theorcs/loot_tables/entities/orc_shaman.json
+orc_warlord = C:/Users/taina/Downloads/Base Extras/Mobs/TheOrcs-fabric-1.20.x-1.0/data/theorcs/loot_tables/entities/orc_boss.json
+
+# Imps & Demons
+imp = C:/Users/taina/Downloads/Base Extras/Mobs/realmrpg_imps_and_demons_0.9.1_forge_1.20.1/data/realmrpg_demons/loot_tables/entities/imp.json
+imp_guard = C:/Users/taina/Downloads/Base Extras/Mobs/realmrpg_imps_and_demons_0.9.1_forge_1.20.1/data/realmrpg_demons/loot_tables/entities/imp_guard.json
+chort = C:/Users/taina/Downloads/Base Extras/Mobs/realmrpg_imps_and_demons_0.9.1_forge_1.20.1/data/realmrpg_demons/loot_tables/entities/chort.json
+demon = C:/Users/taina/Downloads/Base Extras/Mobs/realmrpg_imps_and_demons_0.9.1_forge_1.20.1/data/realmrpg_demons/loot_tables/entities/demon.json
+demon_lord = C:/Users/taina/Downloads/Base Extras/Mobs/realmrpg_imps_and_demons_0.9.1_forge_1.20.1/data/realmrpg_demons/loot_tables/entities/demon_lord.json
+ancient_demon_lord = C:/Users/taina/Downloads/Base Extras/Mobs/realmrpg_imps_and_demons_0.9.1_forge_1.20.1/data/realmrpg_demons/loot_tables/entities/ancient_demon_lord.json
+
+# Creep & Crop (o creeping_sprout vem com a fatia de itens)
+creepling = C:/Users/taina/Downloads/Base Extras/Mobs/realmrpg_creep_and_crop_1.0.2_forge_1.20.1/data/realmrpg_creep/loot_tables/entities/creepling.json
+halloweed = C:/Users/taina/Downloads/Base Extras/Mobs/realmrpg_creep_and_crop_1.0.2_forge_1.20.1/data/realmrpg_creep/loot_tables/entities/halloweed.json
+
+# Legendary Creatures
+corpse_eater = C:/Users/taina/Downloads/Base Extras/Mobs/legendarycreatures-1.20.1-1.1.2.1/data/legendarycreatures/loot_tables/entities/corpse_eater.json
+forest_mojo = C:/Users/taina/Downloads/Base Extras/Mobs/legendarycreatures-1.20.1-1.1.2.1/data/legendarycreatures/loot_tables/entities/forest_mojo.json
+desert_mojo = C:/Users/taina/Downloads/Base Extras/Mobs/legendarycreatures-1.20.1-1.1.2.1/data/legendarycreatures/loot_tables/entities/desert_mojo.json
+hound = C:/Users/taina/Downloads/Base Extras/Mobs/legendarycreatures-1.20.1-1.1.2.1/data/legendarycreatures/loot_tables/entities/hound.json
+wisp = C:/Users/taina/Downloads/Base Extras/Mobs/legendarycreatures-1.20.1-1.1.2.1/data/legendarycreatures/loot_tables/entities/wisp.json
+nether_wisp = C:/Users/taina/Downloads/Base Extras/Mobs/legendarycreatures-1.20.1-1.1.2.1/data/legendarycreatures/loot_tables/entities/nether_wisp.json
+ender_wisp = C:/Users/taina/Downloads/Base Extras/Mobs/legendarycreatures-1.20.1-1.1.2.1/data/legendarycreatures/loot_tables/entities/ender_wisp.json
+
+# Goblins Tyranny: o goblin das cavernas solta o minério da sua textura (variantes 1 a 4)
+cave_goblin_1 = C:/Users/taina/Downloads/Base Extras/Mobs/goblins_tyranny-neoforge-1.21.1-1.2.5/data/goblins_tyranny/loot_table/entities/coal_cave_goblin.json
+cave_goblin_2 = C:/Users/taina/Downloads/Base Extras/Mobs/goblins_tyranny-neoforge-1.21.1-1.2.5/data/goblins_tyranny/loot_table/entities/copper_cave_goblin.json
+cave_goblin_3 = C:/Users/taina/Downloads/Base Extras/Mobs/goblins_tyranny-neoforge-1.21.1-1.2.5/data/goblins_tyranny/loot_table/entities/iron_cave_goblin.json
+cave_goblin_4 = C:/Users/taina/Downloads/Base Extras/Mobs/goblins_tyranny-neoforge-1.21.1-1.2.5/data/goblins_tyranny/loot_table/entities/gold_cave_goblin.json
+
+# Itens que mudaram de nome ou que são do mod original
+item minecraft:chain = minecraft:iron_chain
+item realmrpg_creep:creeping_sprout = -

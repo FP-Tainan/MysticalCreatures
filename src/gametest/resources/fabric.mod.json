@@ -5,6 +5,13 @@
   "name": "Mystical Creatures Game Tests",
   "environment": "*",
   "entrypoints": {
-    "fabric-client-gametest": ["net.mysticalcreatures.test.ShowcaseClientTest"]
+    "fabric-gametest": [
+      "net.mysticalcreatures.test.CreatureBaseGameTest",
+      "net.mysticalcreatures.test.CreatureDataGameTest",
+      "net.mysticalcreatures.test.MobAttributesGameTest"
+    ],
+    "fabric-client-gametest": [
+      "net.mysticalcreatures.test.ShowcaseClientTest"
+    ]
   }
 }

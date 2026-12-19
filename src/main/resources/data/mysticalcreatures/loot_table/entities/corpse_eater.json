@@ -2,6 +2,7 @@
   "type": "minecraft:entity",
   "pools": [
     {
+      "bonus_rolls": 0,
       "entries": [
         {
           "type": "minecraft:item",
@@ -10,46 +11,18 @@
               "type": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
-                "max": 3,
-                "min": 1
+                "max": 8,
+                "min": 4
               }
             },
             {
               "type": "minecraft:enchanted_count_increase",
+              "enchantment": "minecraft:looting",
               "count": {
                 "type": "minecraft:uniform",
-                "max": 1,
-                "min": 0
-              },
-              "enchantment": "minecraft:looting"
-            }
-          ],
-          "name": "minecraft:rotten_flesh"
-        }
-      ],
-      "rolls": 1
-    },
-    {
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "modifier": [
-            {
-              "type": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 2,
-                "min": 0
+                "max": 6,
+                "min": 3
               }
-            },
-            {
-              "type": "minecraft:enchanted_count_increase",
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 1,
-                "min": 0
-              },
-              "enchantment": "minecraft:looting"
             }
           ],
           "name": "minecraft:bone"

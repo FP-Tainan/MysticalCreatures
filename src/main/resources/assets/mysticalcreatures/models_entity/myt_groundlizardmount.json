@@ -1,7 +1,7 @@
 {
   "texW": 256,
   "texH": 64,
-  "scale": 1,
+  "scale": 1.1,
   "parts": [
     {
       "name": "scale",
