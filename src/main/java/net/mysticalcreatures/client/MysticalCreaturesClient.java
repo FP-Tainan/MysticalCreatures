@@ -1,5 +1,9 @@
 package net.mysticalcreatures.client;
 
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 import java.util.function.Function;
 import java.util.function.Supplier;
 import net.fabricmc.api.ClientModInitializer;
@@ -15,13 +19,27 @@ import net.mysticalcreatures.Kind;
 public final class MysticalCreaturesClient implements ClientModInitializer {
     /** Por onde {@link GeneratedModels} registra as camadas de modelo e liga cada criatura ao seu modelo. */
     static final class Registrar {
+        private final Set<ModelLayerLocation> layers = new HashSet<>();
+
         void layer(ModelLayerLocation location, Supplier<LayerDefinition> definition) {
-            ModelLayerRegistry.registerModelLayer(location, definition::get);
+            if (this.layers.add(location)) ModelLayerRegistry.registerModelLayer(location, definition::get);
         }
 
         void kind(String id, float shadow, ModelLayerLocation layer, Function<ModelPart, ? extends EntityModel<CreatureRenderState>> factory) {
             Kind kind = Kind.byId(id);
-            EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, kind.type(), context -> new CreatureRenderer(context, kind, factory.apply(context.bakeLayer(layer)), shadow));
+            EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, kind.type(), context -> new CreatureRenderer(context, kind, List.of(factory.apply(context.bakeLayer(layer))), shadow));
+        }
+
+        /** Criatura com um modelo por variante, na ordem das variantes (como o kodama e os gobs no original). */
+        void kind(String id, float shadow, String... models) {
+            Kind kind = Kind.byId(id);
+            if (models.length != kind.variants.size()) throw new IllegalArgumentException(id + ": um modelo por variante");
+            for (String name : models) this.layer(JsonModels.location(name), () -> JsonModels.layer(name));
+            EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, kind.type(), context -> {
+                List<EntityModel<CreatureRenderState>> baked = new ArrayList<>();
+                for (String name : models) baked.add(new JsonModel(context.bakeLayer(JsonModels.location(name)), name));
+                return new CreatureRenderer(context, kind, baked, shadow);
+            });
         }
     }
 

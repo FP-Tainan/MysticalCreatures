@@ -1,6 +1,6 @@
 package net.mysticalcreatures.client;
 
-/** Gerado por tools/port.js: não editar à mão. */
+/** Saiu do tools/port.js; desde a fatia 2 do porte é mantido à mão (o port.js não deve rodar de novo). */
 final class GeneratedModels {
     private GeneratedModels() {}
 
@@ -9,6 +9,7 @@ final class GeneratedModels {
         r.layer(JsonModels.location("lb_treeent"), () -> JsonModels.layer("lb_treeent"));
         r.layer(JsonModels.location("lb_mummy"), () -> JsonModels.layer("lb_mummy"));
         r.layer(JsonModels.location("lb_bonestalker"), () -> JsonModels.layer("lb_bonestalker"));
+        r.layer(JsonModels.location("lb_stalker"), () -> JsonModels.layer("lb_stalker"));
         r.layer(JsonModels.location("lb_ember"), () -> JsonModels.layer("lb_ember"));
         r.layer(JsonModels.location("lb_furnace"), () -> JsonModels.layer("lb_furnace"));
         r.layer(JsonModels.location("lb_headsman"), () -> JsonModels.layer("lb_headsman"));
@@ -45,6 +46,7 @@ final class GeneratedModels {
         r.layer(JsonModels.location("gob_goblin_shaman"), () -> JsonModels.layer("gob_goblin_shaman"));
         r.layer(JsonModels.location("gob_blacksmith_goblin"), () -> JsonModels.layer("gob_blacksmith_goblin"));
         r.layer(JsonModels.location("gob_goblin_engineer"), () -> JsonModels.layer("gob_goblin_engineer"));
+        r.layer(JsonModels.location("gob_goblin_engineer_2"), () -> JsonModels.layer("gob_goblin_engineer_2"));
         r.layer(JsonModels.location("gob_wanderer_goblin"), () -> JsonModels.layer("gob_wanderer_goblin"));
         r.layer(JsonModels.location("gob_grobot"), () -> JsonModels.layer("gob_grobot"));
         r.layer(JsonModels.location("gob_glitteron"), () -> JsonModels.layer("gob_glitteron"));
@@ -79,11 +81,14 @@ final class GeneratedModels {
         r.kind("yeti", 0.66F, JsonModels.location("lb_yeti"), root -> new JsonModel(root, "lb_yeti"));
         r.kind("arid_yeti", 0.66F, JsonModels.location("lb_yeti"), root -> new JsonModel(root, "lb_yeti"));
         r.kind("tree_ent", 0.66F, JsonModels.location("lb_treeent"), root -> new JsonModel(root, "lb_treeent"));
+        r.kind("cherry_tree_ent", 0.70F, JsonModels.location("lb_treeent"), root -> new JsonModel(root, "lb_treeent"));
         r.kind("gilded_ent", 0.66F, JsonModels.location("lb_treeent"), root -> new JsonModel(root, "lb_treeent"));
         r.kind("mummy", 0.42F, JsonModels.location("lb_mummy"), root -> new JsonModel(root, "lb_mummy"));
         r.kind("red_mummy", 0.42F, JsonModels.location("lb_mummy"), root -> new JsonModel(root, "lb_mummy"));
         r.kind("bone_stalker", 1.32F, JsonModels.location("lb_bonestalker"), root -> new JsonModel(root, "lb_bonestalker"));
         r.kind("bogged_bone_stalker", 1.32F, JsonModels.location("lb_bonestalker"), root -> new JsonModel(root, "lb_bonestalker"));
+        r.kind("shadow", 0.0F, JsonModels.location("lb_stalker"), root -> new JsonModel(root, "lb_stalker"));
+        r.kind("bogged_shadow", 0.0F, JsonModels.location("lb_stalker"), root -> new JsonModel(root, "lb_stalker"));
         r.kind("ember", 0.30F, JsonModels.location("lb_ember"), root -> new JsonModel(root, "lb_ember"));
         r.kind("soul_ember", 0.30F, JsonModels.location("lb_ember"), root -> new JsonModel(root, "lb_ember"));
         r.kind("the_furnace", 1.50F, JsonModels.location("lb_furnace"), root -> new JsonModel(root, "lb_furnace"));
@@ -116,9 +121,7 @@ final class GeneratedModels {
         r.kind("halloweed", 0.84F, JsonModels.location("crp_halloweed"), root -> new JsonModel(root, "crp_halloweed"));
         r.kind("goblin", 0.36F, JsonModels.location("gob_goblin_1"), root -> new JsonModel(root, "gob_goblin_1"));
         r.kind("goblin_raider", 0.42F, JsonModels.location("gob_goblin_2"), root -> new JsonModel(root, "gob_goblin_2"));
-        r.kind("goblin_runt", 0.60F, JsonModels.location("gob_mini_gobelin"), root -> new JsonModel(root, "gob_mini_gobelin"));
-        r.kind("goblin_brat", 0.66F, JsonModels.location("gob_mini_gobelin_2"), root -> new JsonModel(root, "gob_mini_gobelin_2"));
-        r.kind("goblin_whelp", 0.48F, JsonModels.location("gob_mini_gobelin_3"), root -> new JsonModel(root, "gob_mini_gobelin_3"));
+        r.kind("goblin_runt", 0.60F, "gob_mini_gobelin", "gob_mini_gobelin_2", "gob_mini_gobelin_3");
         r.kind("cave_goblin", 0.42F, JsonModels.location("gob_cavegoblin"), root -> new JsonModel(root, "gob_cavegoblin"));
         r.kind("goblin_knight", 0.84F, JsonModels.location("gob_knight"), root -> new JsonModel(root, "gob_knight"));
         r.kind("goblin_champion", 0.84F, JsonModels.location("gob_champion"), root -> new JsonModel(root, "gob_champion"));
@@ -126,6 +129,7 @@ final class GeneratedModels {
         r.kind("goblin_shaman", 0.66F, JsonModels.location("gob_goblin_shaman"), root -> new JsonModel(root, "gob_goblin_shaman"));
         r.kind("goblin_blacksmith", 0.72F, JsonModels.location("gob_blacksmith_goblin"), root -> new JsonModel(root, "gob_blacksmith_goblin"));
         r.kind("goblin_engineer", 0.36F, JsonModels.location("gob_goblin_engineer"), root -> new JsonModel(root, "gob_goblin_engineer"));
+        r.kind("goblin_engineeress", 0.36F, JsonModels.location("gob_goblin_engineer_2"), root -> new JsonModel(root, "gob_goblin_engineer_2"));
         r.kind("goblin_wanderer", 0.54F, JsonModels.location("gob_wanderer_goblin"), root -> new JsonModel(root, "gob_wanderer_goblin"));
         r.kind("grobot", 0.48F, JsonModels.location("gob_grobot"), root -> new JsonModel(root, "gob_grobot"));
         r.kind("glitteron", 0.24F, JsonModels.location("gob_glitteron"), root -> new JsonModel(root, "gob_glitteron"));
@@ -139,9 +143,7 @@ final class GeneratedModels {
         r.kind("ender_wisp", 0.54F, JsonModels.location("leg_wisp"), root -> new JsonModel(root, "leg_wisp"));
         r.kind("ghost", 0.24F, JsonModels.location("gho_ghost"), root -> new JsonModel(root, "gho_ghost"));
         r.kind("small_ghost", 0.24F, JsonModels.location("gho_small_ghost"), root -> new JsonModel(root, "gho_small_ghost"));
-        r.kind("kodama", 0.24F, JsonModels.location("gho_kodama_0"), root -> new JsonModel(root, "gho_kodama_0"));
-        r.kind("mossy_kodama", 0.24F, JsonModels.location("gho_kodama_2"), root -> new JsonModel(root, "gho_kodama_2"));
-        r.kind("elder_kodama", 0.24F, JsonModels.location("gho_kodama_4"), root -> new JsonModel(root, "gho_kodama_4"));
+        r.kind("kodama", 0.24F, "gho_kodama_0", "gho_kodama_0", "gho_kodama_2", "gho_kodama_3", "gho_kodama_4");
         r.kind("warrior_gnome", 0.48F, JsonModels.location("gno_warrior_gnome"), root -> new JsonModel(root, "gno_warrior_gnome"));
         r.kind("archer_gnome", 0.36F, JsonModels.location("gno_archer_gnome"), root -> new JsonModel(root, "gno_archer_gnome"));
         r.kind("healing_gnome", 0.36F, JsonModels.location("gno_healing_gnome"), root -> new JsonModel(root, "gno_healing_gnome"));

@@ -10,12 +10,11 @@ Os levantamentos completos de cada mod (com bytecode lido por `javap`, nada exec
 
 ## Onde estamos
 
-**30% (154 de 520 pontos)**, depois da fatia 1 e das suas decisões de 19/12/2026.
+**32% (166 de 520 pontos)**, depois da fatia 2.
 
-A fatia 1 levou o mod de 16% para 32% (166 de 516). As decisões mudaram a lista: o kodama e os goblins pequenos
-voltam a ser uma criatura cada, como no original, e entram 4 criaturas novas. A lista continua com 83, mas as 4
-novas e as 2 juntadas ainda não têm base nem dados (12 pontos a refazer), e o comportamento das novas aumentou a
-base da conta para 520.
+A fatia 1 levou o mod de 16% para 32% (166 de 516). As suas decisões de 19/12/2026 mudaram a lista: o kodama e os
+goblins pequenos voltaram a ser uma criatura cada, como no original, e entraram 4 criaturas novas. Isso baixou o mod
+para 30% (154 de 520), e a fatia 2 refez base e dados dessas 6, voltando a 32%.
 
 ### A conta
 
@@ -45,10 +44,8 @@ Total: 83 (base) + 83 (dados) + 304 (comportamento) + 20 (bases) + 18 (itens) + 
 
 O comportamento soma 152 unidades (P = 1, M = 2, G = 3) × 2 = 304.
 
-Pronto hoje: 77 bases e 77 dados = 154. Faltam base e dados das 4 novas (engenheira goblin, Sombra, Sombra do
-pântano, Cherry Tree Ent) e das 2 juntadas (kodama com 5 variantes, goblin_runt com 3). Nenhum comportamento conta
-ainda: mesmo os demônios mais simples (molde do MCreator, igual à IA genérica) ainda têm sons e imunidades do
-original por fazer.
+Pronto hoje: as 83 bases e os 83 dados = 166. Nenhum comportamento conta ainda: mesmo os demônios mais simples (molde
+do MCreator, igual à IA genérica) ainda têm sons e imunidades do original por fazer.
 
 Se uma peça sair (por exemplo, se a licença não deixar portar os discos), ela sai da conta e a porcentagem sobe.
 
@@ -56,9 +53,9 @@ Se uma peça sair (por exemplo, se a licença não deixar portar os discos), ela
 
 | # | fatia | pontos | estado |
 |---|---|---|---|
-| 1 | **Dados fiéis** das 83 (atributos, caixa, spawn, saque, escala do modelo) e provas | 83 (6 refeitos na fatia 2) | feita |
-| 2 | **Lista nova**: kodama com as 5 variantes e goblin_runt com as 3 (modelo próprio por variante no desenho); saem mossy_kodama, elder_kodama, goblin_brat e goblin_whelp; entram engenheira goblin, Sombra, Sombra do pântano e Cherry Tree Ent (modelo, texturas, ovo, nomes e dados lidos do jar); conversor de modelo em Java, porque o `port.js` precisa de Node | 12 | próxima |
-| 3 | **Demônios, Creep & Crop e Orcs**: sons do original, imunidades, rugido dos orcs, flecha do ranger, poção do xamã, lacaio temporário, invocação do lorde e o lorde ancestral de 10%, resistência do halloweed (o creepling vai inteiro para a fatia 7) | 38 |  |
+| 1 | **Dados fiéis** das 83 (atributos, caixa, spawn, saque, escala do modelo) e provas | 83 | feita |
+| 2 | **Lista nova**: kodama com as 5 variantes e goblin_runt com as 3 (modelo próprio por variante no desenho); saem mossy_kodama, elder_kodama, goblin_brat e goblin_whelp; entram engenheira goblin, Sombra, Sombra do pântano e Cherry Tree Ent (modelo, texturas, ovo, nomes e dados lidos do jar); conversor de modelo em Java, porque o `port.js` precisa de Node | 12 | feita |
+| 3 | **Demônios, Creep & Crop e Orcs**: sons do original, imunidades, rugido dos orcs, flecha do ranger, poção do xamã, lacaio temporário, invocação do lorde e o lorde ancestral de 10%, resistência do halloweed (o creepling vai inteiro para a fatia 7) | 38 | próxima |
 | 4 | **Legendary Creatures**: spawn por evento (devorador e mojos), investida e mordida de raiz do hound, fuga e bolsa de XP dos fogos-fátuos, Doom Fire | 22 |  |
 | 5 | **Base do Luminous Beasts + feras de corpo a corpo**: yeti, ents (com o Cherry), múmias, crocodilos, bone stalkers e as Sombras | 4 + 46 |  |
 | 6 | **Feras com invocação e projétil**: fornalhas e embers, executores, headsman e espantalho com lacaios, hermit kings e caranguejos, feiticeiros | 50 |  |
@@ -68,16 +65,14 @@ Se uma peça sair (por exemplo, se a licença não deixar portar os discos), ela
 | 10 | **Itens que vêm junto**: troféus, itens-assinatura, itens dos goblins, creeping_sprout, cajado e penas; os discos só depois de conferir a licença das músicas | 18 |  |
 | 11 | **Estruturas**: acampamento orc, acampamento goblin e estátua dos gnomos; aí sai o spawn provisório | 12 |  |
 
-Depois da fatia 2, o mod volta a 32% (166 de 520).
-
 O creepling vai inteiro na fatia 7, porque o que falta nele é quase todo a parte domada.
 
 ## Decisões tomadas (19/12/2026)
 
-1. **Kodama** volta a ser uma criatura só, com as 5 variantes do original (as texturas 1 e 3, que não vieram, entram
-   na fatia 2). mossy_kodama e elder_kodama saem.
+1. **Kodama** volta a ser uma criatura só, com as 5 variantes do original (as texturas 1 e 3, que não
+   tinham vindo, entraram na fatia 2). mossy_kodama e elder_kodama saíram.
 2. **Goblins pequenos**: goblin_runt fica, com as 3 texturas e os 3 modelos do `gobs` original. goblin_brat e
-   goblin_whelp saem.
+   goblin_whelp saíram.
 3. **Itens dos mods originais**: portar todos. Os discos só depois de conferir a licença das músicas; se ela não
    deixar, eles saem da conta. Até a fatia 10, as 29 criaturas que só soltam esses itens ficam com o saque provisório.
 4. **Estruturas**: portar as três. Quando cada uma existir, o spawn provisório de quem nasce nela sai.
@@ -86,30 +81,30 @@ O creepling vai inteiro na fatia 7, porque o que falta nele é quase todo a part
    mercador, os gobs bêbados e a isca dos goblins. A Sombra domada do original (invocada pelo item bone_rattle) vira a
    mesma Sombra com dono, na fatia de itens.
 
-## O que a fatia 1 decidiu (pode ser revisto)
+## O que as fatias 1 e 2 decidiram (pode ser revisto)
 
 - **Spawn provisório.** Orcs e goblins combatentes nascem no escuro nos biomas do acampamento; gnomos, perto de
   aldeão. Chefes do acampamento (orc_warlord, goblin_champion, goblin_leader), ferreiro e glitterons ficam só no ovo
   até a estrutura existir, porque no original há um por acampamento. Tudo isso sai na fatia 11.
 - **Sem spawn natural, como no original:** gilded_ent, ember, soul_ember, sand_crab, pumpkin_minion, scarecrow_minion,
-  demon_minion, ancient_demon_lord, corpse_eater, orc_warlord, grobot. Até a fatia do comportamento delas (invocação,
-  evento), aparecem só pelo ovo.
+  demon_minion, ancient_demon_lord, corpse_eater, orc_warlord, grobot, shadow, bogged_shadow. Até a fatia do
+  comportamento delas (invocação, evento), aparecem só pelo ovo.
 - **Teto por região.** O Legendary tem uma categoria de spawn própria (até 5) e as montarias, um teto global. Aqui
   viram um teto por criatura num raio de 128 blocos (`Kind.cap`), e os pesos altos do original (50, 100) viram pesos
   menores, porque vinham junto de chance e frequência por chunk.
 - **Ataque à distância provisório.** Ranger, goblins arqueiros, xamãs, engenheiro, feiticeiros e gnomo arqueiro ainda
   usam o golpe genérico, com o dano do projétil do original (2 ou 3).
+  A engenheira goblin, que no original não bate (só invoca grobôs), persegue com dano 0.
 - **XP.** Onde o levantamento achou o número, ele está em `Kinds`; orcs e goblins dão 0, como a classe-mãe deles. Onde
   não achou, vale o padrão do jogo (5 para hostis, 1 a 3 para os outros).
 - **Montarias** sem saque (no original elas só derrubam o inventário) e com velocidade 0,28 (o original sorteia de 0,23
   a 0,34). As que atacam o jogador à vista (dragon, nether_bat, nightmare, riding_lizard) ficaram hostis.
-- **Variantes.** Os orcs usam uma textura só no original; o porte sorteia entre as que estão no jar. O tree_ent tem a
-  variante 2 (Cherry Tree Ent) com peso 1 contra 9 até a fatia 2, quando o Cherry vira criatura própria.
+- **Variantes.** Os orcs usam uma textura só no original; o porte sorteia entre as que estão no jar.
 
 ## Inventário
 
 Legenda do tamanho do comportamento: **P** pequeno, **M** médio, **G** grande (ver a conta). "Fazer" é o que falta além
-dos dados, que a fatia 1 já trouxe para todas, menos as marcadas com **(fatia 2)**, que ainda precisam de base e dados.
+dos dados, que as fatias 1 e 2 já trouxeram para todas.
 
 ### Luminous Beasts (NeoForge 1.21.1, MCreator + GeckoLib; todas `Monster`) — 28
 
@@ -122,14 +117,14 @@ peso 1 a 3, grupo 1.
 | yeti | Yeti | área (17 t, raio 4), combo no 4º golpe, fase 50% com bolas de neve congelantes; anda em neve fofa | G |
 | arid_yeti | Arid Yeti | igual ao yeti, bola de terra (lentidão) | P |
 | tree_ent | Tree Ent | área (17 t, raio 4), quebra folhas (desligado no original) | M |
-| cherry_tree_ent **(fatia 2)** | Cherry Tree Ent | igual ao tree_ent, no bosque de cerejeiras; textura `raretreeent`; atributos ainda por ler | P |
+| cherry_tree_ent | Cherry Tree Ent | igual ao tree_ent, no bosque de cerejeiras; só na sombra (luz do céu até 7), a qualquer hora; textura `raretreeent` | P |
 | gilded_ent | Gilded Tree Ent | golpe próprio de 12; solta ouro a cada 25 de vida; textura certa é `gilded_tree_ent` | M |
 | mummy | Mummy | maldição pela textura, 2 fases "change" (cura 20, troca a maldição) | M |
 | red_mummy | Red Mummy | igual à mummy | P |
 | bone_stalker | Bone Stalker | área rápida + Escuridão, invisível e salto, invoca 2 Sombras duas vezes | G |
 | bogged_bone_stalker | Bogged Bone Stalker | igual, com Sombra do pântano; modelo certo é `rarebonestalker` | M |
-| shadow **(fatia 2)** | Shadow | voadora, 20 de vida, atira bola assombrada (Escuridão por 7 s); só invocada; modelo `stalker` | M |
-| bogged_shadow **(fatia 2)** | Bogged Shadow | igual à Sombra | P |
+| shadow | Shadow | voadora, 20 de vida, atira bola assombrada (Escuridão por 7 s); só invocada; modelo `stalker`; a textura é animada (8 quadros), por enquanto só o primeiro | M |
+| bogged_shadow | Bogged Shadow | igual à Sombra | P |
 | ember | Ember | golpe com 40% de fogo; só invocado | P |
 | soul_ember | Soul Ember | igual ao ember | P |
 | the_furnace | The Furnace | pancada lenta (35 t, raio 5,5), 3 fases invocando embers, imune a flechas, sons próprios | G |
@@ -188,7 +183,7 @@ acampamento, menos o goblin das cavernas e o andarilho.
 |---|---|---|---|
 | goblin | GoblinHunterEntity | arqueiro (arco com Impacto I, flecha 2) | M |
 | goblin_raider | GoblinHuntsmanEntity | igual ao goblin | P |
-| goblin_runt **(fatia 2)** | GobsEntity (3 variantes, cada uma com modelo e textura) | golpe "bonk", corre quando tem alvo | P |
+| goblin_runt | GobsEntity (3 variantes, cada uma com modelo e textura) | golpe "bonk", corre quando tem alvo; saque por textura (tangas) vem com os itens | P |
 | cave_goblin | CaveGoblinEntity | foge de tudo; saque por textura (feito) | M |
 | goblin_knight | KnightGoblinEntity | corpo a corpo + escudo | M |
 | goblin_champion | ChampionGoblinEntity | corpo a corpo + escudo | M |
@@ -196,7 +191,7 @@ acampamento, menos o goblin das cavernas e o andarilho.
 | goblin_shaman | ShamanGoblinEntity | fogo e veneno em área, cura aliados | G |
 | goblin_blacksmith | BlacksmithGoblinEntity | corpo a corpo; forja fica fora | P |
 | goblin_engineer | EngineerGoblinEntity | bombas comum, de fogo e de gás | G |
-| goblin_engineeress **(fatia 2)** | EngineeressGoblinEntity | invoca até 2 grobôs (recarga 160 t); modelo `goblin_engineer_2` | M |
+| goblin_engineeress | EngineeressGoblinEntity | invoca até 2 grobôs (recarga 160 t); modelo `goblin_engineer_2`; hoje o engenheiro usa os sons dela, como saiu do port.js | M |
 | goblin_wanderer | WandererGoblinEntity | troca moeda por prêmio | P |
 | grobot | GrobotEntity | fusível e explosão, vive ~10 s; invocado pela engenheira ou pela maça goblin | M |
 | glitteron | GlitteronEntity | domar, sentar, inventário 2 + armadura | G |
@@ -220,7 +215,7 @@ acampamento, menos o goblin das cavernas e o andarilho.
 |---|---|---|---|
 | ghost | GhostEntity | domar com baga brilhante, modos, atravessa blocos, desencantar por XP, tochas, salva o dono com totem | G |
 | small_ghost | SmallGhostEntity | pega, arranca e planta mudas; foge | M |
-| kodama **(fatia 2)** | KodamaEntity (5 variantes, cada uma com modelo e textura; faltam a 1 e a 3) | troca ametista por muda, chocalho no crepúsculo | M |
+| kodama | KodamaEntity (5 variantes, cada uma com modelo e textura; a 1 só sem sorteio) | troca ametista por muda, chocalho no crepúsculo | M |
 
 ### Gnyfty Gnomes (Fabric 1.21.1, GeckoLib + SmartBrainLib; `TamableAnimal`) — 3
 
@@ -259,7 +254,10 @@ Hoje os modelos mostram sela, rédea e baús sempre (os ossos precisam ligar e d
 - `tools/ConverteSaque.java` + `tools/saques.txt`: converte as tabelas de saque originais para o formato do 26.4.
   Rodar na raiz: `java -cp <gson.jar> tools/ConverteSaque.java tools/saques.txt`.
 - `tools/port.js`: gerou modelos, texturas e sons. **Não rodar de novo** (apagaria os dados e as tabelas da fatia 1).
-  Ele precisa de Node, que não está instalado: os modelos novos da fatia 2 saem de um conversor em Java.
+  Ele precisa de Node, que não está instalado.
+- `tools/Porte.java`: o conversor de modelos (`modelo`), o gerador de ovos (`ovo`) e o recorte do primeiro quadro de
+  textura animada (`quadro`), refeitos em Java a partir do port.js, com o mesmo resultado. Rodar na raiz:
+  `java -cp <gson.jar> tools/Porte.java modelo <geo.json> <animation.json> <saída.json> [escala] [papel=animação]`.
 
 ## Provas
 
@@ -268,5 +266,7 @@ Hoje os modelos mostram sela, rédea e baús sempre (os ossos precisam ligar e d
   natural cai em algum bioma.
 - `CreatureBaseGameTest`: só as hostis agem como monstro.
 - `ShowcaseClientTest` (cliente): foto de cada criatura.
+- `VariantModelsClientTest` (cliente): kodama e gobs desenhados com o modelo de cada variante; fotos das variantes e
+  das criaturas novas da fatia 2.
 
 Filtros: `./gradlew runGameTest -PtestesServidor=MobAttributes` e `./gradlew runClientGameTest -PtestesCliente=Showcase`.

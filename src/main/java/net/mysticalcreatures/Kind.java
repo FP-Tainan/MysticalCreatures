@@ -42,7 +42,9 @@ public final class Kind {
         /** Na água, abaixo do nível do mar. */
         WATER,
         /** Em chão firme, com um aldeão a até 64 blocos. */
-        VILLAGE
+        VILLAGE,
+        /** Em chão firme na sombra, a qualquer hora: sem luz de bloco, luz do céu até 7 e fora de caverna (o Cherry Tree Ent). */
+        SHADE
     }
 
     public static final List<ResourceKey<Biome>> FORESTS = List.of(Biomes.FOREST, Biomes.BIRCH_FOREST, Biomes.FLOWER_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.CHERRY_GROVE);

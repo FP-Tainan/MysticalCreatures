@@ -11,7 +11,8 @@
       "net.mysticalcreatures.test.MobAttributesGameTest"
     ],
     "fabric-client-gametest": [
-      "net.mysticalcreatures.test.ShowcaseClientTest"
+      "net.mysticalcreatures.test.ShowcaseClientTest",
+      "net.mysticalcreatures.test.VariantModelsClientTest"
     ]
   }
 }

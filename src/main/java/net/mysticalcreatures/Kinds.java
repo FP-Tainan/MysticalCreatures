@@ -17,7 +17,7 @@ import net.minecraft.world.level.biome.Biome;
  * ele gravaria por cima um GeneratedKinds.java com os números estimados pelo tamanho do modelo.
  */
 final class Kinds {
-    static final List<String> SOUND_EVENTS = List.of("goblin.ambient", "goblin.hurt", "goblin.death", "goblin_raider.ambient", "goblin_raider.hurt", "goblin_raider.death", "goblin_runt.ambient", "goblin_runt.hurt", "goblin_runt.death", "goblin_brat.ambient", "goblin_brat.hurt", "goblin_brat.death", "goblin_whelp.ambient", "goblin_whelp.hurt", "goblin_whelp.death", "cave_goblin.hurt", "cave_goblin.death", "goblin_knight.ambient", "goblin_knight.hurt", "goblin_knight.death", "goblin_champion.ambient", "goblin_champion.hurt", "goblin_champion.death", "goblin_leader.ambient", "goblin_leader.hurt", "goblin_leader.death", "goblin_shaman.ambient", "goblin_shaman.hurt", "goblin_shaman.death", "goblin_blacksmith.ambient", "goblin_blacksmith.hurt", "goblin_blacksmith.death", "goblin_engineer.ambient", "goblin_engineer.hurt", "goblin_engineer.death", "goblin_wanderer.ambient", "goblin_wanderer.hurt", "goblin_wanderer.death", "grobot.ambient", "grobot.hurt", "grobot.death", "glitteron.ambient", "glitteron.death", "chubby_glitteron.ambient", "chubby_glitteron.death", "corpse_eater.ambient", "corpse_eater.hurt", "corpse_eater.death", "forest_mojo.ambient", "forest_mojo.hurt", "forest_mojo.death", "desert_mojo.ambient", "desert_mojo.hurt", "desert_mojo.death", "hound.ambient", "hound.hurt", "hound.death", "wisp.ambient", "wisp.death", "nether_wisp.ambient", "nether_wisp.death", "ender_wisp.ambient", "ender_wisp.death", "ghost.ambient", "ghost.hurt", "ghost.death", "small_ghost.ambient", "small_ghost.hurt", "small_ghost.death", "kodama.ambient", "mossy_kodama.ambient", "elder_kodama.ambient", "griffon.ambient", "griffon.hurt", "griffon.death", "dragon.ambient", "dragon.hurt", "dragon.death", "firebird.ambient", "firebird.hurt", "firebird.death", "courier_bird.ambient", "courier_bird.hurt", "courier_bird.death", "nether_bat.ambient", "nether_bat.hurt", "nether_bat.death", "giant_moth.ambient", "giant_moth.hurt", "giant_moth.death", "colelytra.ambient", "colelytra.hurt", "colelytra.death", "nightmare.ambient", "nightmare.hurt", "nightmare.death", "dire_wolf.ambient", "dire_wolf.hurt", "dire_wolf.death", "acencia.ambient", "acencia.hurt", "acencia.death", "riding_lizard.ambient", "riding_lizard.hurt", "riding_lizard.death", "ground_lizard.ambient", "ground_lizard.hurt", "ground_lizard.death", "nudibranch.ambient", "nudibranch.hurt", "nudibranch.death", "archelon.ambient", "archelon.hurt", "archelon.death");
+    static final List<String> SOUND_EVENTS = List.of("goblin.ambient", "goblin.hurt", "goblin.death", "goblin_raider.ambient", "goblin_raider.hurt", "goblin_raider.death", "goblin_runt.ambient", "goblin_runt.hurt", "goblin_runt.death", "cave_goblin.hurt", "cave_goblin.death", "goblin_knight.ambient", "goblin_knight.hurt", "goblin_knight.death", "goblin_champion.ambient", "goblin_champion.hurt", "goblin_champion.death", "goblin_leader.ambient", "goblin_leader.hurt", "goblin_leader.death", "goblin_shaman.ambient", "goblin_shaman.hurt", "goblin_shaman.death", "goblin_blacksmith.ambient", "goblin_blacksmith.hurt", "goblin_blacksmith.death", "goblin_engineer.ambient", "goblin_engineer.hurt", "goblin_engineer.death", "goblin_engineeress.ambient", "goblin_engineeress.hurt", "goblin_engineeress.death", "goblin_wanderer.ambient", "goblin_wanderer.hurt", "goblin_wanderer.death", "grobot.ambient", "grobot.hurt", "grobot.death", "glitteron.ambient", "glitteron.death", "chubby_glitteron.ambient", "chubby_glitteron.death", "corpse_eater.ambient", "corpse_eater.hurt", "corpse_eater.death", "forest_mojo.ambient", "forest_mojo.hurt", "forest_mojo.death", "desert_mojo.ambient", "desert_mojo.hurt", "desert_mojo.death", "hound.ambient", "hound.hurt", "hound.death", "wisp.ambient", "wisp.death", "nether_wisp.ambient", "nether_wisp.death", "ender_wisp.ambient", "ender_wisp.death", "ghost.ambient", "ghost.hurt", "ghost.death", "small_ghost.ambient", "small_ghost.hurt", "small_ghost.death", "kodama.ambient", "griffon.ambient", "griffon.hurt", "griffon.death", "dragon.ambient", "dragon.hurt", "dragon.death", "firebird.ambient", "firebird.hurt", "firebird.death", "courier_bird.ambient", "courier_bird.hurt", "courier_bird.death", "nether_bat.ambient", "nether_bat.hurt", "nether_bat.death", "giant_moth.ambient", "giant_moth.hurt", "giant_moth.death", "colelytra.ambient", "colelytra.hurt", "colelytra.death", "nightmare.ambient", "nightmare.hurt", "nightmare.death", "dire_wolf.ambient", "dire_wolf.hurt", "dire_wolf.death", "acencia.ambient", "acencia.hurt", "acencia.death", "riding_lizard.ambient", "riding_lizard.hurt", "riding_lizard.death", "ground_lizard.ambient", "ground_lizard.hurt", "ground_lizard.death", "nudibranch.ambient", "nudibranch.hurt", "nudibranch.death", "archelon.ambient", "archelon.hurt", "archelon.death");
 
     private Kinds() {}
 
@@ -30,9 +30,11 @@ final class Kinds {
                 .armor(5).knockback(1).follow(32).xp(0).rule(NIGHT);
         new Kind("arid_yeti", 1.2, 2.7, 240, 15, 0.22, HOSTILE, List.of(SAVANNA, SAVANNA_PLATEAU, WINDSWEPT_SAVANNA), 1, 1, 1, "arid_yeti")
                 .armor(5).knockback(1).follow(32).xp(0).rule(NIGHT);
-        // a variante 2 é o Cherry Tree Ent, rara no original
-        new Kind("tree_ent", 1.2, 3.5, 180, 12, 0.22, HOSTILE, List.of(FOREST), 2, 1, 1, "tree_ent_1", "tree_ent_2")
-                .weights(9, 1).armor(4).knockback(1).follow(32).xp(0).rule(NIGHT);
+        new Kind("tree_ent", 1.2, 3.5, 180, 12, 0.22, HOSTILE, List.of(FOREST), 2, 1, 1, "tree_ent")
+                .armor(4).knockback(1).follow(32).xp(0).rule(NIGHT);
+        // a variante rara do ent, no bosque de cerejeiras, a qualquer hora, desde que na sombra
+        new Kind("cherry_tree_ent", 1.2, 3.5, 240, 15, 0.22, HOSTILE, List.of(CHERRY_GROVE), 1, 1, 1, "cherry_tree_ent")
+                .armor(4).knockback(1).follow(32).xp(0).rule(SHADE);
         new Kind("gilded_ent", 1.2, 3.5, 150, 9, 0.24, HOSTILE, Kind.NONE, 0, 1, 1, "gilded_ent")
                 .armor(5).knockback(1).xp(0);
         new Kind("mummy", 0.6, 2.2, 170, 12, 0.25, HOSTILE, List.of(DESERT), 3, 1, 1, "mummy_1", "mummy_2", "mummy_3")
@@ -43,6 +45,11 @@ final class Kinds {
                 .armor(5).knockback(1).xp(0).rule(NIGHT);
         new Kind("bogged_bone_stalker", 1.6, 2.0, 225, 11, 0.24, HOSTILE, List.of(SWAMP), 1, 1, 1, "bogged_bone_stalker")
                 .armor(5).knockback(1).xp(0).rule(NIGHT);
+        // as Sombras só nascem invocadas pelos bone stalkers; até a fatia deles, só pelo ovo
+        new Kind("shadow", 1.4, 1.4, 20, 9, 0.32, HOSTILE, Kind.NONE, 0, 1, 1, "shadow")
+                .armor(5).knockback(1).follow(32).xp(0).flies();
+        new Kind("bogged_shadow", 1.4, 1.4, 35, 9, 0.32, HOSTILE, Kind.NONE, 0, 1, 1, "bogged_shadow")
+                .armor(5).knockback(1).follow(32).xp(0).flies();
         new Kind("ember", 0.7, 0.7, 13, 3, 0.28, HOSTILE, Kind.NONE, 0, 1, 1, "ember").xp(5).fireImmune();
         new Kind("soul_ember", 0.7, 0.7, 20, 3, 0.28, HOSTILE, Kind.NONE, 0, 1, 1, "soul_ember").xp(5).fireImmune();
         new Kind("the_furnace", 2.7, 5.0, 300, 16, 0.24, HOSTILE, List.of(NETHER_WASTES), 1, 1, 1, "the_furnace")
@@ -114,11 +121,8 @@ final class Kinds {
                 .tags(ConventionalBiomeTags.IS_PLAINS, ConventionalBiomeTags.IS_SNOWY_PLAINS, ConventionalBiomeTags.IS_SAVANNA).knockback(1).follow(32).xp(0);
         new Kind("goblin_raider", 0.6, 1.7, 25, 2, 0.3, HOSTILE, List.of(MEADOW), 4, 1, 2, "goblin_raider")
                 .tags(ConventionalBiomeTags.IS_PLAINS, ConventionalBiomeTags.IS_SNOWY_PLAINS, ConventionalBiomeTags.IS_SAVANNA).knockback(1).follow(32).xp(0);
-        new Kind("goblin_runt", 0.9, 1.0, 9, 3, 0.2, HOSTILE, List.of(MEADOW), 4, 2, 3, "goblin_runt")
-                .tags(ConventionalBiomeTags.IS_PLAINS, ConventionalBiomeTags.IS_SNOWY_PLAINS, ConventionalBiomeTags.IS_SAVANNA).follow(32).xp(0);
-        new Kind("goblin_brat", 0.9, 1.0, 9, 3, 0.2, HOSTILE, List.of(MEADOW), 4, 2, 3, "goblin_brat")
-                .tags(ConventionalBiomeTags.IS_PLAINS, ConventionalBiomeTags.IS_SNOWY_PLAINS, ConventionalBiomeTags.IS_SAVANNA).follow(32).xp(0);
-        new Kind("goblin_whelp", 0.9, 1.0, 9, 3, 0.2, HOSTILE, List.of(MEADOW), 4, 2, 3, "goblin_whelp")
+        // os gobs do original: uma criatura, três variantes com modelo e textura próprios
+        new Kind("goblin_runt", 0.9, 1.0, 9, 3, 0.2, HOSTILE, List.of(MEADOW), 12, 2, 3, "goblin_runt_1", "goblin_runt_2", "goblin_runt_3")
                 .tags(ConventionalBiomeTags.IS_PLAINS, ConventionalBiomeTags.IS_SNOWY_PLAINS, ConventionalBiomeTags.IS_SAVANNA).follow(32).xp(0);
         // ambiente como o morcego, em caverna abaixo de Y 50; nunca ataca; o saque é o minério da textura
         new Kind("cave_goblin", 0.6, 1.2, 10, 0, 0.3, PASSIVE, Kind.NONE, 4, 1, 1, "cave_goblin_1", "cave_goblin_2", "cave_goblin_3", "cave_goblin_4")
@@ -132,9 +136,12 @@ final class Kinds {
         new Kind("goblin_blacksmith", 1.0, 2.1, 10, 3, 0.3, NEUTRAL, Kind.NONE, 0, 1, 1, "goblin_blacksmith").knockback(1).xp(0);
         new Kind("goblin_engineer", 0.5, 1.4, 15, 2, 0.2, HOSTILE, List.of(MEADOW), 1, 1, 1, "goblin_engineer")
                 .tags(ConventionalBiomeTags.IS_PLAINS, ConventionalBiomeTags.IS_SNOWY_PLAINS, ConventionalBiomeTags.IS_SAVANNA).knockback(1).follow(32).xp(0);
+        // no original não bate (dano 0): invoca até 2 grobôs; até a fatia dos goblins, só persegue
+        new Kind("goblin_engineeress", 0.5, 1.4, 15, 0, 0.2, HOSTILE, List.of(MEADOW), 1, 1, 1, "goblin_engineeress")
+                .tags(ConventionalBiomeTags.IS_PLAINS, ConventionalBiomeTags.IS_SNOWY_PLAINS, ConventionalBiomeTags.IS_SAVANNA).knockback(1).follow(32).xp(0);
         new Kind("goblin_wanderer", 0.8, 1.5, 20, 0, 0.3, PASSIVE, Kind.NONE, 1, 1, 1, "goblin_wanderer")
                 .tags(BiomeTags.IS_OVERWORLD).knockback(0.2).xp(0).glows("goblin_wanderer");
-        // só invocado (pela engenheira, que ficou fora do porte, ou pela maça goblin)
+        // só invocado (pela engenheira ou pela maça goblin)
         new Kind("grobot", 0.5, 0.8, 1, 0, 0.2, HOSTILE, Kind.NONE, 0, 1, 1, "grobot").knockback(1).follow(32).xp(0);
         new Kind("glitteron", 0.7, 0.3, 10, 0, 0.3, PASSIVE, Kind.NONE, 0, 1, 1, "glitteron").knockback(1).follow(32).xp(0).glows("glitteron");
         new Kind("chubby_glitteron", 1.5, 1.3, 50, 0, 0.15, PASSIVE, Kind.NONE, 0, 1, 1, "chubby_glitteron")
@@ -162,10 +169,9 @@ final class Kinds {
                 .tags(BiomeTags.IS_FOREST).rule(NIGHT).flies().fireImmune().glows("ghost");
         new Kind("small_ghost", 0.4, 0.4, 10, 0, 0.3, PASSIVE, List.of(FLOWER_FOREST), 4, 1, 2, "small_ghost")
                 .tags(BiomeTags.IS_FOREST, ConventionalBiomeTags.IS_SWAMP).rule(GROUND).flies().fireImmune().glows("small_ghost");
-        // no original é um kodama só, com 5 variantes, peso 25; o porte dividiu em três (ver docs/PORTE.md)
-        new Kind("kodama", 0.4, 0.8, 6, 0, 0.24, PASSIVE, List.of(OLD_GROWTH_SPRUCE_TAIGA), 15, 1, 3, "kodama").tags(BiomeTags.IS_FOREST).rule(NIGHT);
-        new Kind("mossy_kodama", 0.4, 0.8, 6, 0, 0.24, PASSIVE, List.of(OLD_GROWTH_SPRUCE_TAIGA), 5, 1, 3, "mossy_kodama").tags(BiomeTags.IS_FOREST).rule(NIGHT);
-        new Kind("elder_kodama", 0.4, 0.8, 6, 0, 0.24, PASSIVE, List.of(OLD_GROWTH_SPRUCE_TAIGA), 5, 1, 3, "elder_kodama").tags(BiomeTags.IS_FOREST).rule(NIGHT);
+        // 5 variantes com modelo e textura próprios; quem nasce sorteia entre a 2 e a 5 (a 1 só aparece sem sorteio)
+        new Kind("kodama", 0.4, 0.8, 6, 0, 0.24, PASSIVE, List.of(OLD_GROWTH_SPRUCE_TAIGA), 25, 1, 3, "kodama_1", "kodama_2", "kodama_3", "kodama_4", "kodama_5")
+                .weights(0, 1, 1, 1, 1).tags(BiomeTags.IS_FOREST).rule(NIGHT);
 
         // ---- Gnyfty Gnomes: no original vêm da estátua nas fazendas da vila; até ela existir, nascem perto de aldeão.
         // O arqueiro atira flechas (dano 2 no golpe genérico até lá).

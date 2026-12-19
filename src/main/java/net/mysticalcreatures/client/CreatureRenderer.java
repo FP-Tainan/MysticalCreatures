@@ -1,25 +1,37 @@
 package net.mysticalcreatures.client;
 
+import com.mojang.blaze3d.vertex.PoseStack;
+import java.util.List;
 import net.minecraft.client.model.EntityModel;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.resources.Identifier;
 import net.mysticalcreatures.Kind;
 import net.mysticalcreatures.MysticalCreatures;
 import net.mysticalcreatures.entity.Creature;
 
-/** Renderizador único: escolhe a textura pela variante do indivíduo. */
+/** Renderizador único: escolhe a textura e, quando a variante tem um próprio, o modelo pela variante do indivíduo. */
 public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState, EntityModel<CreatureRenderState>> {
     private final Identifier[] textures;
     private final Identifier[] glows;
+    /** Um modelo por variante; quando a criatura tem um só, a lista tem um. */
+    private final List<EntityModel<CreatureRenderState>> models;
     private final boolean swims;
 
-    public CreatureRenderer(EntityRendererProvider.Context context, Kind kind, EntityModel<CreatureRenderState> model, float shadow) {
-        super(context, model, shadow);
+    public CreatureRenderer(EntityRendererProvider.Context context, Kind kind, List<EntityModel<CreatureRenderState>> models, float shadow) {
+        super(context, models.getFirst(), shadow);
+        this.models = List.copyOf(models);
         this.textures = kind.variants.stream().map(name -> MysticalCreatures.id("textures/entity/" + name + ".png")).toArray(Identifier[]::new);
         this.glows = kind.variants.stream().map(name -> kind.glowing.contains(name) ? MysticalCreatures.id("textures/entity/" + name + "_glow.png") : null).toArray(Identifier[]::new);
         this.swims = kind.move == Kind.Move.SWIM;
         if (!kind.glowing.isEmpty()) this.addLayer(new GlowLayer(this));
+    }
+
+    /** O modelo que a variante usa. */
+    public EntityModel<CreatureRenderState> modelFor(int variant) {
+        return this.models.get(Math.min(Math.max(variant, 0), this.models.size() - 1));
     }
 
     /** Segunda passada do modelo com a textura de brilho, sem sombra da luz do mundo. */
@@ -29,7 +41,7 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
         }
 
         @Override
-        public void submit(com.mojang.blaze3d.vertex.PoseStack poseStack, net.minecraft.client.renderer.SubmitNodeCollector collector, int light, CreatureRenderState state, float yRot, float xRot) {
+        public void submit(PoseStack poseStack, SubmitNodeCollector collector, int light, CreatureRenderState state, float yRot, float xRot) {
             if (state.glow == null) return;
             collector.order(1).submitModel(this.getParentModel(), state, poseStack, net.minecraft.client.renderer.rendertype.RenderTypes.eyes(state.glow),
                     light, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, state.outlineColor);
@@ -44,12 +56,20 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
     @Override
     public void extractRenderState(Creature entity, CreatureRenderState state, float partialTick) {
         super.extractRenderState(entity, state, partialTick);
-        state.texture = this.textures[Math.floorMod(entity.getVariant(), this.textures.length)];
-        state.glow = this.glows[Math.floorMod(entity.getVariant(), this.glows.length)];
+        state.variant = Math.floorMod(entity.getVariant(), this.textures.length);
+        state.texture = this.textures[state.variant];
+        state.glow = this.glows[state.variant];
         state.flying = entity.isFlying();
         state.aquatic = this.swims;
         state.running = entity.isAggressive();
         state.attackProgress = entity.attackProgress(partialTick);
+    }
+
+    /** Troca o modelo pelo da variante antes de desenhar: o desenho do jogo e as camadas usam o modelo do renderizador. */
+    @Override
+    public void submit(CreatureRenderState state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
+        this.model = this.modelFor(state.variant);
+        super.submit(state, poseStack, collector, camera);
     }
 
     @Override

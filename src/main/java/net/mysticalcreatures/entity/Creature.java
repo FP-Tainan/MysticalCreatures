@@ -190,6 +190,8 @@ public class Creature extends Monster {
                     && level.getBrightness(LightLayer.SKY, pos) > 0 && level.getBrightness(LightLayer.BLOCK, pos) == 0);
             case CAVE -> ground && (anyLight || !level.canSeeSky(pos) && level.getRawBrightness(pos, 0) < 8);
             case VILLAGE -> ground && (!natural || !level.getEntitiesOfClass(Villager.class, new AABB(pos).inflate(64.0)).isEmpty());
+            case SHADE -> ground && (anyLight || level.getBrightness(LightLayer.BLOCK, pos) == 0 && level.getBrightness(LightLayer.SKY, pos) <= 7
+                    && !level.getBlockState(pos).is(net.minecraft.world.level.block.Blocks.CAVE_AIR));
         };
     }
 

@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "mysticalcreatures:item/goblin_brat_spawn_egg"
-  }
-}

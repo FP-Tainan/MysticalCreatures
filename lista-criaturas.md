@@ -5,11 +5,14 @@
 | yeti | Yeti | Yeti |
 | arid_yeti | Yeti do deserto | Arid Yeti |
 | tree_ent | Ent | Tree Ent |
+| cherry_tree_ent | Ent de cerejeira | Cherry Tree Ent |
 | gilded_ent | Ent dourado | Gilded Ent |
 | mummy | Múmia | Mummy |
 | red_mummy | Múmia vermelha | Red Mummy |
 | bone_stalker | Espreitador de ossos | Bone Stalker |
 | bogged_bone_stalker | Espreitador do pântano | Bogged Bone Stalker |
+| shadow | Sombra | Shadow |
+| bogged_shadow | Sombra do pântano | Bogged Shadow |
 | ember | Brasa | Ember |
 | soul_ember | Brasa de almas | Soul Ember |
 | the_furnace | A Fornalha | The Furnace |
@@ -43,8 +46,6 @@
 | goblin | Goblin | Goblin |
 | goblin_raider | Goblin saqueador | Goblin Raider |
 | goblin_runt | Goblinzinho | Goblin Runt |
-| goblin_brat | Goblin pivete | Goblin Brat |
-| goblin_whelp | Goblin fedelho | Goblin Whelp |
 | cave_goblin | Goblin das cavernas | Cave Goblin |
 | goblin_knight | Goblin cavaleiro | Goblin Knight |
 | goblin_champion | Goblin campeão | Goblin Champion |
@@ -52,6 +53,7 @@
 | goblin_shaman | Goblin xamã | Goblin Shaman |
 | goblin_blacksmith | Goblin ferreiro | Goblin Blacksmith |
 | goblin_engineer | Goblin engenheiro | Goblin Engineer |
+| goblin_engineeress | Goblin engenheira | Goblin Engineeress |
 | goblin_wanderer | Goblin andarilho | Wanderer Goblin |
 | grobot | Grobô | Grobot |
 | glitteron | Glitteron | Glitteron |
@@ -66,8 +68,6 @@
 | ghost | Fantasma | Ghost |
 | small_ghost | Fantasminha | Small Ghost |
 | kodama | Kodama | Kodama |
-| mossy_kodama | Kodama musgoso | Mossy Kodama |
-| elder_kodama | Kodama ancião | Elder Kodama |
 | warrior_gnome | Gnomo guerreiro | Warrior Gnome |
 | archer_gnome | Gnomo arqueiro | Archer Gnome |
 | healing_gnome | Gnomo curandeiro | Healing Gnome |

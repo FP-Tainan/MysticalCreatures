@@ -80,64 +80,6 @@
     ],
     "subtitle": "subtitles.mysticalcreatures.death"
   },
-  "entity.goblin_brat.ambient": {
-    "sounds": [
-      "mysticalcreatures:gob/goblin_brat_ambient1",
-      "mysticalcreatures:gob/goblin_brat_ambient2",
-      "mysticalcreatures:gob/goblin_brat_ambient3",
-      "mysticalcreatures:gob/goblin_brat_ambient4",
-      "mysticalcreatures:gob/goblin_brat_ambient5",
-      "mysticalcreatures:gob/goblin_brat_ambient6"
-    ],
-    "subtitle": "subtitles.mysticalcreatures.ambient"
-  },
-  "entity.goblin_brat.hurt": {
-    "sounds": [
-      "mysticalcreatures:gob/goblin_brat_hurt1",
-      "mysticalcreatures:gob/goblin_brat_hurt2",
-      "mysticalcreatures:gob/goblin_brat_hurt3",
-      "mysticalcreatures:gob/goblin_brat_hurt4",
-      "mysticalcreatures:gob/goblin_brat_hurt5",
-      "mysticalcreatures:gob/goblin_brat_hurt6"
-    ],
-    "subtitle": "subtitles.mysticalcreatures.hurt"
-  },
-  "entity.goblin_brat.death": {
-    "sounds": [
-      "mysticalcreatures:gob/goblin_brat_death1",
-      "mysticalcreatures:gob/goblin_brat_death2"
-    ],
-    "subtitle": "subtitles.mysticalcreatures.death"
-  },
-  "entity.goblin_whelp.ambient": {
-    "sounds": [
-      "mysticalcreatures:gob/goblin_whelp_ambient1",
-      "mysticalcreatures:gob/goblin_whelp_ambient2",
-      "mysticalcreatures:gob/goblin_whelp_ambient3",
-      "mysticalcreatures:gob/goblin_whelp_ambient4",
-      "mysticalcreatures:gob/goblin_whelp_ambient5",
-      "mysticalcreatures:gob/goblin_whelp_ambient6"
-    ],
-    "subtitle": "subtitles.mysticalcreatures.ambient"
-  },
-  "entity.goblin_whelp.hurt": {
-    "sounds": [
-      "mysticalcreatures:gob/goblin_whelp_hurt1",
-      "mysticalcreatures:gob/goblin_whelp_hurt2",
-      "mysticalcreatures:gob/goblin_whelp_hurt3",
-      "mysticalcreatures:gob/goblin_whelp_hurt4",
-      "mysticalcreatures:gob/goblin_whelp_hurt5",
-      "mysticalcreatures:gob/goblin_whelp_hurt6"
-    ],
-    "subtitle": "subtitles.mysticalcreatures.hurt"
-  },
-  "entity.goblin_whelp.death": {
-    "sounds": [
-      "mysticalcreatures:gob/goblin_whelp_death1",
-      "mysticalcreatures:gob/goblin_whelp_death2"
-    ],
-    "subtitle": "subtitles.mysticalcreatures.death"
-  },
   "entity.cave_goblin.hurt": {
     "sounds": [
       "mysticalcreatures:gob/cave_goblin_hurt1"
@@ -291,26 +233,51 @@
   },
   "entity.goblin_engineer.ambient": {
     "sounds": [
-      "mysticalcreatures:gob/goblin_engineer_ambient1",
-      "mysticalcreatures:gob/goblin_engineer_ambient2",
-      "mysticalcreatures:gob/goblin_engineer_ambient3",
-      "mysticalcreatures:gob/goblin_engineer_ambient4",
-      "mysticalcreatures:gob/goblin_engineer_ambient5",
-      "mysticalcreatures:gob/goblin_engineer_ambient6"
+      "mysticalcreatures:gob/goblin_engineeress_ambient1",
+      "mysticalcreatures:gob/goblin_engineeress_ambient2",
+      "mysticalcreatures:gob/goblin_engineeress_ambient3",
+      "mysticalcreatures:gob/goblin_engineeress_ambient4",
+      "mysticalcreatures:gob/goblin_engineeress_ambient5",
+      "mysticalcreatures:gob/goblin_engineeress_ambient6"
     ],
     "subtitle": "subtitles.mysticalcreatures.ambient"
   },
   "entity.goblin_engineer.hurt": {
     "sounds": [
-      "mysticalcreatures:gob/goblin_engineer_hurt1",
-      "mysticalcreatures:gob/goblin_engineer_hurt2",
-      "mysticalcreatures:gob/goblin_engineer_hurt3"
+      "mysticalcreatures:gob/goblin_engineeress_hurt1",
+      "mysticalcreatures:gob/goblin_engineeress_hurt2",
+      "mysticalcreatures:gob/goblin_engineeress_hurt3"
     ],
     "subtitle": "subtitles.mysticalcreatures.hurt"
   },
   "entity.goblin_engineer.death": {
     "sounds": [
-      "mysticalcreatures:gob/goblin_engineer_death1"
+      "mysticalcreatures:gob/goblin_engineeress_death1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.goblin_engineeress.ambient": {
+    "sounds": [
+      "mysticalcreatures:gob/goblin_engineeress_ambient1",
+      "mysticalcreatures:gob/goblin_engineeress_ambient2",
+      "mysticalcreatures:gob/goblin_engineeress_ambient3",
+      "mysticalcreatures:gob/goblin_engineeress_ambient4",
+      "mysticalcreatures:gob/goblin_engineeress_ambient5",
+      "mysticalcreatures:gob/goblin_engineeress_ambient6"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.goblin_engineeress.hurt": {
+    "sounds": [
+      "mysticalcreatures:gob/goblin_engineeress_hurt1",
+      "mysticalcreatures:gob/goblin_engineeress_hurt2",
+      "mysticalcreatures:gob/goblin_engineeress_hurt3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.goblin_engineeress.death": {
+    "sounds": [
+      "mysticalcreatures:gob/goblin_engineeress_death1"
     ],
     "subtitle": "subtitles.mysticalcreatures.death"
   },
@@ -573,32 +540,6 @@
       "mysticalcreatures:gho/kodama_ambient6",
       "mysticalcreatures:gho/kodama_ambient7",
       "mysticalcreatures:gho/kodama_ambient8"
-    ],
-    "subtitle": "subtitles.mysticalcreatures.ambient"
-  },
-  "entity.mossy_kodama.ambient": {
-    "sounds": [
-      "mysticalcreatures:gho/mossy_kodama_ambient1",
-      "mysticalcreatures:gho/mossy_kodama_ambient2",
-      "mysticalcreatures:gho/mossy_kodama_ambient3",
-      "mysticalcreatures:gho/mossy_kodama_ambient4",
-      "mysticalcreatures:gho/mossy_kodama_ambient5",
-      "mysticalcreatures:gho/mossy_kodama_ambient6",
-      "mysticalcreatures:gho/mossy_kodama_ambient7",
-      "mysticalcreatures:gho/mossy_kodama_ambient8"
-    ],
-    "subtitle": "subtitles.mysticalcreatures.ambient"
-  },
-  "entity.elder_kodama.ambient": {
-    "sounds": [
-      "mysticalcreatures:gho/elder_kodama_ambient1",
-      "mysticalcreatures:gho/elder_kodama_ambient2",
-      "mysticalcreatures:gho/elder_kodama_ambient3",
-      "mysticalcreatures:gho/elder_kodama_ambient4",
-      "mysticalcreatures:gho/elder_kodama_ambient5",
-      "mysticalcreatures:gho/elder_kodama_ambient6",
-      "mysticalcreatures:gho/elder_kodama_ambient7",
-      "mysticalcreatures:gho/elder_kodama_ambient8"
     ],
     "subtitle": "subtitles.mysticalcreatures.ambient"
   },

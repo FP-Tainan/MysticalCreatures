@@ -9,6 +9,8 @@ public class CreatureRenderState extends LivingEntityRenderState {
     /** Textura que brilha no escuro, quando a variante tem. */
     public @Nullable Identifier glow;
     public boolean sleeping, flying, aquatic, running;
+    /** Variante do indivíduo, que escolhe a textura e, quando há, o modelo. */
+    public int variant;
     /** Avanço da animação de ataque, de 0 a 1; -1 quando não está atacando. */
     public float attackProgress = -1.0F;
 }
