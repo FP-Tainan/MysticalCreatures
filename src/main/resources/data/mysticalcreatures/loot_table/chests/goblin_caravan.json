@@ -1,0 +1,45 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "mysticalcreatures:chests/goblin_camp/trade_goods"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:map",
+          "modifier": [
+            {
+              "type": "minecraft:exploration_map",
+              "destination": "#mysticalcreatures:on_goblin_camp_maps",
+              "decoration": "minecraft:red_x",
+              "zoom": 2,
+              "search_radius": 100,
+              "skip_existing_chunks": false
+            },
+            {
+              "type": "minecraft:set_name",
+              "name": {
+                "translate": "filled_map.mysticalcreatures.goblin_camp"
+              },
+              "target": "item_name"
+            }
+          ]
+        }
+      ],
+      "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.02
+      }
+    }
+  ],
+  "random_sequence": "mysticalcreatures:chests/goblin_caravan"
+}

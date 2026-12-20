@@ -371,6 +371,7 @@ public final class GoblinItems {
             case WIND, BABY_WIND -> RareBeastItems.WIND_ITEM;
             case CRIMSON_SPIT -> RareBeastItems.CRIMSON_SHOT;
             case WARPED_SPIT -> RareBeastItems.WARPED_SHOT;
+            case HEALING -> TavernItems.HEALING_BALL;
             default -> null;
         };
     }

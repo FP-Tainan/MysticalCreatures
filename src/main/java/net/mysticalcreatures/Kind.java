@@ -250,7 +250,9 @@ public final class Kind {
      */
     public enum Goblin {
         NONE(false), HUNTER(true), HUNTSMAN(true), GOBS(true), CAVE(false), KNIGHT(true), CHAMPION(true), LEADER(true), SHAMAN(true),
-        BLACKSMITH(false), ENGINEER(true), ENGINEERESS(true), WANDERER(false), GROBOT(false), GLITTERON(false), CHUBBY(false);
+        BLACKSMITH(false), ENGINEER(true), ENGINEERESS(true), WANDERER(false), GROBOT(false), GLITTERON(false), CHUBBY(false),
+        /** Os da taverna e da caravana (fatia 12): o drone curandeiro, o bardo, o taverneiro, o mercador e os gobs bêbados. */
+        DROBLIN(false), BARD(false), BARTENDER(false), MERCHANT(false), DRUNK(true);
 
         public final boolean fights;
 

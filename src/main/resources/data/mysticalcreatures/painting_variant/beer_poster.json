@@ -1,0 +1,13 @@
+{
+  "asset_id": "mysticalcreatures:beer_poster",
+  "author": {
+    "color": "gray",
+    "translate": "painting.mysticalcreatures.beer_poster.author"
+  },
+  "height": 2,
+  "title": {
+    "color": "yellow",
+    "translate": "painting.mysticalcreatures.beer_poster.title"
+  },
+  "width": 1
+}

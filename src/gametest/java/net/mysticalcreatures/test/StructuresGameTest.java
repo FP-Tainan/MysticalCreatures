@@ -294,14 +294,14 @@ public class StructuresGameTest {
     // ---------------------------------------------------------------- acampamento goblin (Goblins Tyranny)
 
     /**
-     * Os 35 moldes do acampamento, lidos crus: cada bloco, criatura, pintura, tabela de saque e pool de encaixe que eles
+     * Os 36 moldes do acampamento, lidos crus: cada bloco, criatura, pintura, tabela de saque e pool de encaixe que eles
      * citam existe no jogo (um id que sobrou do mod original viraria ar ou sumiria sem aviso).
      */
     @GameTest(environment = STRUCTURES)
     public void goblinCampTemplatesUseOnlyKnownIds(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         var found = level.getServer().getResourceManager().listResources("structure/goblin_camp", id -> id.getPath().endsWith(".nbt"));
-        helper.assertTrue(found.size() == 35, "o acampamento goblin tem " + found.size() + " moldes, e não 35");
+        helper.assertTrue(found.size() == 36, "o acampamento goblin tem " + found.size() + " moldes, e não 36");
         var pools = level.registryAccess().lookupOrThrow(Registries.TEMPLATE_POOL);
         var paintings = level.registryAccess().lookupOrThrow(Registries.PAINTING_VARIANT);
         int goblins = 0;
@@ -565,7 +565,8 @@ public class StructuresGameTest {
         zombie.getAttribute(Attributes.MAX_HEALTH).setBaseValue(200.0);
         zombie.setHealth(200.0F);
         zombie.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.LEATHER_HELMET));
-        Creature tamed = (Creature) helper.spawnWithNoFreeWill(Kind.byId("archer_gnome").type(), new Vec3(6.5, 2, 4.5));
+        // o gnomo domado fica no alcance da estátua, mas fora da linha de tiro dela até o zumbi (x = 6,5)
+        Creature tamed = (Creature) helper.spawnWithNoFreeWill(Kind.byId("archer_gnome").type(), new Vec3(3.5, 2, 3.5));
         ServerPlayer player = helper.makeMockServerPlayerInLevel();
         player.setPos(helper.absoluteVec(new Vec3(2.5, 2, 6.5)));
         tamed.tame(player);

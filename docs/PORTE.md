@@ -14,9 +14,10 @@ O resumo que importa está aqui.
 **100% (560 de 560 pontos)** da lista de 89 criaturas. A fatia 11 trouxe as quatro estruturas: o acampamento orc, a
 estátua dos gnomos, o acampamento dos homens-lagarto e o acampamento goblin.
 
-**Na conta geral, 29% (612 de 2086).** A fatia 12 está pela metade: já vieram o espantalho do Legendary e as 7 feras
-que faltavam do Luminous Beasts (com os dois filhotes de fênix, que viraram criaturas próprias e somaram 4 pontos à conta,
-que foi de 2082 para 2086); faltam os 5 goblins da taverna, a taverna e a caravana.
+**Na conta geral, 31% (638 de 2086).** A fatia 12 terminou os 9 mods já portados: o espantalho do Legendary, as 7 feras
+que faltavam do Luminous Beasts (com os dois filhotes de fênix, que viraram criaturas próprias e somaram 4 pontos à
+conta, que foi de 2082 para 2086) e os 5 goblins da taverna e da caravana do Goblins Tyranny (o droblin, o bardo, o
+taverneiro, o mercador e os gobs bêbados), com a taverna de volta no acampamento goblin e a caravana.
 
 Antes da fatia 12: **27% (560 de 2082).** O pente fino de 20/12/2026 (`docs/PENTE-FINO.md`) leu os 44 mods da pasta
 Mobs e achou 254 criaturas míticas fora da lista: 13 nos 9 mods já portados e 241 em 20 mods novos (Ice and Fire,
@@ -103,7 +104,7 @@ Se uma peça sair (por exemplo, se a licença não deixar portar os discos), ela
 | 10 | **Itens que vêm junto**: troféus, 4 discos, itens-assinatura, itens dos goblins, creeping_sprout, cajado e penas | 17 | feita |
 | 10b | **Extras**: os 5 homens-lagarto do tral (disfarce, mulher-lagarto que cura, choca e vende a espada, escopeta e pá do engenheiro, os quatro golpes, a cauda e o elmo do bruto) e o elfo da floresta (arqueiro, bando que marcha, trocas, Arco Élfico), com os itens deles | 12 + 22 + 3 | feita |
 | 11 | **Estruturas**: acampamento orc, acampamento goblin, estátua dos gnomos e acampamento dos homens-lagarto (com o estandarte e o porta-estandarte); aí sai o spawn provisório | 16 | feita |
-| 12 | **Restos dos mods já portados**: fênix (com os filhotes), serpentes, reis cogumelo e Sombra domada (Luminous Beasts), o espantalho do Legendary e o droblin, o bardo, o taverneiro, o bêbado e o mercador dos goblins, com a taverna e a caravana de volta | 78 | em andamento (52 feitos) |
+| 12 | **Restos dos mods já portados**: fênix (com os filhotes), serpentes, reis cogumelo e Sombra domada (Luminous Beasts), o espantalho do Legendary e o droblin, o bardo, o taverneiro, o bêbado e o mercador dos goblins, com a taverna e a caravana de volta | 78 | feita |
 | 13 | **Luminous Overworld**: o Hollow e os 15 zumbis e esqueletos de bioma | 66 | a fazer |
 | 14 | **Dwarfs Tyranny**: a facção dos anões e os esqueletos | 3 + 64 | a fazer |
 | 15 | **Mo'Creatures**: wyvern, mantícora, espectros, ent, lobisomem, escorpião, ogros e golens | 88 | a fazer |
@@ -497,6 +498,28 @@ Feras raras do Luminous Beasts:
   original) é um bloco que pega fogo fácil.
 - **Fora:** os discos de outros autores (o lugar deles no saque ficou vazio, como nas outras feras) e as conquistas.
 
+Goblins da taverna e da caravana do Goblins Tyranny:
+
+- **Lojas.** O taverneiro e o mercador vendem pela tela de troca do jogo, no lugar das telas próprias com botões do
+  original, sem estoque e sem experiência. O mercador sorteia o catálogo na primeira conversa e o guarda. A marca de
+  quem já ganhou o chapéu de cogumelo (ensopado de cogumelos na mão, uma vez por jogador) é uma conquista escondida.
+- **Música do bardo.** A faixa do original é de outro autor e ficou fora; no lugar, uma melodia de violão de bloco
+  musical, que só toca com um jogador a 24 blocos e para durante a onda, como a do original.
+- **Droblin.** Não entra na etiqueta dos goblins (é um bicho domado do jogador). A bola de cura virou um tipo da bola
+  das feras; o item `healing_ball` continua no jogo, brilhante e sem uso, como no original, e sai de alguns baús.
+- **Gobs bêbados.** Não usam o alerta do jogo (que chamaria todas as criaturas do mod); o ferido chama os bêbados a 16
+  blocos e, ao entrar em luta, os goblins a 10, pelo alerta do acampamento. Dormir é o agachar dos outros goblins, e a
+  gravação guarda.
+- **Caneca.** Gasta o item ao empilhar (menos no criativo). As pilhas soltam as canecas que têm (1 a 4). Os itens de
+  prato e de garrafa do original e a pilha `liquor_bottles_4` ficaram fora: os pratos e as garrafas seguem soltando a
+  si mesmos.
+- **Bebidas.** A ardente e a mortal só se bebem com fome, como no original.
+- **Barris.** As bolas de fogo do barril ardente são a bola das feras, não uma entidade própria.
+- **Cogumelo-trampolim.** Modelo parado (o original se mexia), sem o encantamento "boing"; o som de cogumelo sai ao
+  cair nele, e não a cada passo.
+- **Caravana.** Igual à do original (14 biomas, espaçamento 30, separação 15); o mapa do baú (2%) aponta para o
+  acampamento goblin. O `goblins_spot` (casa, ruína, tenda e torre) ficou fora.
+
 ## Inventário
 
 Legenda do tamanho do comportamento: **P** pequeno, **M** médio, **G** grande (ver a conta). "Fazer" é o que falta além
@@ -579,10 +602,11 @@ Todos: máquina de estados própria (vagar, rugido "aggro", perseguir), só mira
 | creepling | CreeplingEntity (+ CreeplingTamedEntity) | domar com vela, seguir/sentar, curar com farinha de osso; só o domado brilha; sons de creeper (feito na fatia 7) | G |
 | halloweed | HalloweedEntity | Resistência II permanente, tirada por golpe de enxada; sons de creeper; imune a cacto (feito na fatia 3) | M |
 
-### Goblins Tyranny (NeoForge 1.21.1, GeckoLib; `PathfinderMob`) — 15 (feitos na fatia 8)
+### Goblins Tyranny (NeoForge 1.21.1, GeckoLib; `PathfinderMob`) — 20 (15 feitos na fatia 8, 5 na 12)
 
 Todos: `GoblinCombatGoal` com papéis, facção (só miram jogador, avisam aliados), casa e sono à noite. Spawn: só no
-acampamento, menos o goblin das cavernas e o andarilho.
+acampamento (o mercador, na caravana; o droblin, pelo item), menos o goblin das cavernas e o andarilho. Os da taverna
+não dormem à noite: o bardo, o taverneiro e o mercador ficam parados, e os bêbados dormem quando querem.
 
 | criatura | original | fazer | tam. |
 |---|---|---|---|
@@ -601,6 +625,11 @@ acampamento, menos o goblin das cavernas e o andarilho.
 | grobot | GrobotEntity | fusível e explosão, vive ~10 s; invocado pela engenheira ou pela maça goblin | M |
 | glitteron | GlitteronEntity | domar, sentar, inventário 2 + armadura | G |
 | chubby_glitteron | ChubbyGlitteronEntity | montaria com inventário de 54 | G |
+| droblin | DroblinEntity | domado pelo item; atira a bola de cura no dono ferido (fatia 12) | M |
+| goblin_bard | BardEntity | onda que empurra, aura de Força e Resistência, melodia (fatia 12) | M |
+| goblin_bartender | BartenderGoblinEntity | loja de bebidas, aceno (fatia 12) | P |
+| goblin_merchant | MerchantEntity | loja com 2 catálogos, chapéu de cogumelo, vira cogumelo na morte (fatia 12) | M |
+| drunk_goblin_runt | DrunkGobsEntity (3 variantes) | dorme, bebe, acorda os outros (fatia 12) | P |
 
 ### Legendary Creatures (Forge 1.20.1, GeckoLib; `PathfinderMob`) — 8 (7 feitas na fatia 4, o espantalho na 12)
 
@@ -773,10 +802,11 @@ com a textura do original. Sem saque (o original só soltava o que ela levava).
   tesouro com a picareta Fortuna III, os blocos convertidos e os 6 orcs fixos com o aldeão na jaula; ele só nasce no
   chão plano na faixa de altura e não nasce com degrau. A fazenda da aldeia, posta em dois pedaços, fica com uma
   estátua só; a estátua acorda o gnomo domado, que dorme e volta igual (nome, vida e dono); as estátuas fazem o trigo
-  crescer, dão Força e acertam o zumbi sem tocar no gnomo domado. O acampamento dos lagartos tem os 4 estandartes
+  crescer, dão Força e acertam o zumbi sem tocar no gnomo domado (que fica fora da linha de tiro, para uma flecha
+  desviada não o pegar). O acampamento dos lagartos tem os 4 estandartes
   virados para fora, os 4 baús com a tabela dele e os 6 lagartos fixos (o porta-estandarte com o estandarte nas
   costas); a estrutura só aceita pântano e mangue e puxa as torres pelo encaixe; o estandarte quebrado se solta, e o
-  porta-estandarte morto por jogador o solta. Os 35 moldes do acampamento goblin, lidos crus e passados pelo
+  porta-estandarte morto por jogador o solta. Os 36 moldes do acampamento goblin, lidos crus e passados pelo
   conversor do jogo, só citam blocos, bichos, pinturas, tabelas e pools que existem; o acampamento tem o espaçamento
   e os biomas certos, nasce no chão plano com o centro e as peças em volta e não nasce solto no ar; as fornalhas do
   ferreiro recebem só carvão no combustível, e o ferreiro fica; o chifre ignora o criativo e põe os goblins atrás do
@@ -788,5 +818,20 @@ com a textura do original. Sem saque (o original só soltava o que ela levava).
 - `MountsClientTest` (cliente): arreios e baús chegam ao cliente; fotos das pequenas e médias com as quatro armaduras
   (a de couro tingida), das grandes (colelytra em camadas, o fogo do pesadelo, a archelon de armadura, a geckotoa com os
   dois baús), sentada e dormindo, e do menu com o bicho no quadro.
+- `RareBeastsGameTest`: a fênix renasce filhote e atira; a serpente seca fora d'água e ruge; os reis cogumelo cospem
+  a infecção; a Sombra domada do chocalho; a pena de fênix guarda o inventário; a trouxa de esporos salva da morte;
+  os ovos chocam (com Toque Suave, caem) e os ninhos nascem nos biomas certos. A pena e os ovos olham só a área da
+  própria prova: no lote padrão, as provas vizinhas ficam a menos de 16 blocos.
+- `RareBeastsClientTest` (cliente): fotos das fênix e filhotes atirando, das serpentes, dos reis cogumelo, da Sombra
+  domada, do espantalho com os corvos, do chapéu de palha, dos ovos e de um ninho.
+- `TavernGameTest`: o droblin do item nasce domado e cura o dono ferido com a bola; o bardo empurra o jogador sem
+  ferir e anima os goblins por perto; o taverneiro vende as bebidas; o mercador sorteia e grava o catálogo, dá o chapéu
+  uma vez só (que na cabeça dá Super Pulo II), não leva dano de nuvem e vira cogumelo na morte; o bêbado ferido acorda
+  e põe os outros atrás de quem bateu, e o sono fica gravado; as canecas se empilham até 4 e soltam o que têm; as
+  bebidas; os barris estouram (o ardente, também com flecha); a taverna está no pool com peso 2, com os goblins dela, e
+  a caravana tem o espaçamento, o mercador, o baú e o mapa certos. Rodam nos lotes `tavern`, `tavern_bard`,
+  `tavern_drunk` e `tavern_barrels`.
+- `TavernClientTest` (cliente): fotos do droblin atirando, do bardo na onda, do taverneiro acenando, do mercador, dos
+  três bêbados (bebendo e dormindo), do chapéu num suporte e dos blocos novos.
 
 Filtros: `./gradlew runGameTest -PtestesServidor=MobAttributes` e `./gradlew runClientGameTest -PtestesCliente=Showcase`.

@@ -139,6 +139,11 @@
           "type": "minecraft:item",
           "name": "mysticalcreatures:goblin_hammer",
           "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "mysticalcreatures:droblin_item",
+          "weight": 1
         }
       ],
       "condition": {

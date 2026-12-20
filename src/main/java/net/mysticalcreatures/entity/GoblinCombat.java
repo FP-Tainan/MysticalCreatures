@@ -105,7 +105,7 @@ final class GoblinCombat extends Goal {
 
     static Role roleOf(Kind.Goblin goblin) {
         return switch (goblin) {
-            case GOBS -> Role.LIGHT;
+            case GOBS, DRUNK -> Role.LIGHT;
             case BLACKSMITH -> Role.BRAWLER;
             case KNIGHT, CHAMPION, LEADER -> Role.GUARD;
             case HUNTER, HUNTSMAN -> Role.ARCHER;

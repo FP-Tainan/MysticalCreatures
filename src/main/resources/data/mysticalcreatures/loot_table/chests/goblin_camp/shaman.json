@@ -166,6 +166,11 @@
             ],
             "type": "minecraft:enchant_randomly"
           }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "mysticalcreatures:healing_ball",
+          "weight": 1
         }
       ],
       "condition": {

@@ -20,7 +20,8 @@
       "net.mysticalcreatures.test.LuminousBossesGameTest",
       "net.mysticalcreatures.test.MobAttributesGameTest",
       "net.mysticalcreatures.test.MountsGameTest",
-      "net.mysticalcreatures.test.PetsGameTest"
+      "net.mysticalcreatures.test.PetsGameTest",
+      "net.mysticalcreatures.test.TavernGameTest"
     ],
     "fabric-client-gametest": [
       "net.mysticalcreatures.test.ActionsClientTest",
@@ -35,6 +36,7 @@
       "net.mysticalcreatures.test.RareBeastsClientTest",
       "net.mysticalcreatures.test.ShowcaseClientTest",
       "net.mysticalcreatures.test.StructuresClientTest",
+      "net.mysticalcreatures.test.TavernClientTest",
       "net.mysticalcreatures.test.VariantModelsClientTest"
     ]
   }

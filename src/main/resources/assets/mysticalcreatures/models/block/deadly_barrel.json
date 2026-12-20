@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "mysticalcreatures:block/goblin/barrel_bottom",
+    "up": "mysticalcreatures:block/goblin/barrel_top",
+    "north": "mysticalcreatures:block/goblin/deadly_side",
+    "east": "mysticalcreatures:block/goblin/deadly_side",
+    "south": "mysticalcreatures:block/goblin/deadly_side",
+    "west": "mysticalcreatures:block/goblin/deadly_side",
+    "particle": "mysticalcreatures:block/goblin/barrel_bottom"
+  }
+}

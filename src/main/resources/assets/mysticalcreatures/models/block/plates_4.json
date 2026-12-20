@@ -1,0 +1,9 @@
+{
+  "parent": "mysticalcreatures:block/goblin/plates4",
+  "textures": {
+    "0": "mysticalcreatures:block/goblin/plates",
+    "all": "mysticalcreatures:block/goblin/plates",
+    "particle": "mysticalcreatures:block/goblin/plates"
+  },
+  "render_type": "cutout"
+}

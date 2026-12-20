@@ -1,0 +1,245 @@
+{
+  "texW": 64,
+  "texH": 64,
+  "scale": 1,
+  "parts": [
+    {
+      "name": "head",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "cubes": []
+    },
+    {
+      "name": "armorHead",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "cubes": [],
+      "parent": "head"
+    },
+    {
+      "name": "armorHead__c0",
+      "parent": "armorHead",
+      "pos": [
+        0,
+        -8,
+        0.5
+      ],
+      "rot": [
+        -0.17453,
+        0,
+        0
+      ],
+      "cubes": [
+        {
+          "uv": [
+            0,
+            0
+          ],
+          "inflate": 0,
+          "mirror": false,
+          "from": [
+            -5.5,
+            -3,
+            -5
+          ],
+          "size": [
+            11,
+            6,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "name": "body",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "cubes": []
+    },
+    {
+      "name": "armorBody",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "cubes": [],
+      "parent": "body"
+    },
+    {
+      "name": "left_arm",
+      "pos": [
+        4,
+        2,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "cubes": []
+    },
+    {
+      "name": "armorLeftArm",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "cubes": [],
+      "parent": "left_arm"
+    },
+    {
+      "name": "right_arm",
+      "pos": [
+        -4,
+        2,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "cubes": []
+    },
+    {
+      "name": "armorRightArm",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "cubes": [],
+      "parent": "right_arm"
+    },
+    {
+      "name": "left_leg",
+      "pos": [
+        2,
+        12,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "cubes": []
+    },
+    {
+      "name": "armorLeftLeg",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "cubes": [],
+      "parent": "left_leg"
+    },
+    {
+      "name": "armorLeftBoot",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "cubes": [],
+      "parent": "left_leg"
+    },
+    {
+      "name": "right_leg",
+      "pos": [
+        -2,
+        12,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "cubes": []
+    },
+    {
+      "name": "armorRightLeg",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "cubes": [],
+      "parent": "right_leg"
+    },
+    {
+      "name": "armorRightBoot",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "cubes": [],
+      "parent": "right_leg"
+    }
+  ]
+}

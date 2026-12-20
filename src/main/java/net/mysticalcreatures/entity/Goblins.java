@@ -112,6 +112,8 @@ public final class Goblins {
         public int goldTicks;
         /** O glitteron sentado (no original, agachado e com a marca "Sitting"). */
         public boolean sitting;
+        /** Taverna: a recarga e os momentos da onda do bardo, a música, o aceno do taverneiro e o fim da animação de um golpe só. */
+        public int cooldown, shockAt = -1, waveAt = -1, musicPausedUntil, note, hello, actionUntil;
         @Nullable SimpleContainer inventory;
 
         void setHome(Mob mob) {
@@ -134,6 +136,10 @@ public final class Goblins {
 
     static void registerGoals(Creature mob, GoalSelector goals, GoalSelector targets) {
         Kind.Goblin goblin = mob.kind().goblin;
+        if (Tavern.handles(goblin)) {
+            Tavern.registerGoals(mob, goblin, goals, targets);
+            return;
+        }
         // "acordado" é não estar agachado; as condições leem o estado tarde, porque o jogo chama isto no construtor
         BooleanSupplier awake = () -> !mob.isShiftKeyDown();
         BooleanSupplier idle = () -> mob.getTarget() == null && !mob.isShiftKeyDown();
@@ -262,6 +268,10 @@ public final class Goblins {
         State state = mob.goblinState();
         Kind.Goblin goblin = mob.kind().goblin;
         if (GoblinFaction.isGoblin(mob)) GoblinFaction.updateCombat(mob);
+        if (Tavern.handles(goblin)) {
+            Tavern.tick(mob, level, state);
+            return;
+        }
         boolean canRest = mob.getTarget() == null && !state.acting;
         switch (goblin) {
             case HUNTER, HUNTSMAN, KNIGHT, CHAMPION, LEADER, SHAMAN, ENGINEER, ENGINEERESS -> GoblinFaction.updateRest(mob, canRest, true);
@@ -373,6 +383,11 @@ public final class Goblins {
     /** Antes do dano: imunidades do grobô e dos glitterons, o grupo que acorda, o fogo amigo e o escudo. */
     static boolean beforeHurt(Creature mob, ServerLevel level, DamageSource source) {
         Kind.Goblin goblin = mob.kind().goblin;
+        if (Tavern.handles(goblin)) {
+            if (!Tavern.beforeHurt(mob, level, source) || !GoblinFaction.canHarm(source.getEntity(), mob)) return false;
+            Tavern.afterHurt(mob);
+            return true;
+        }
         Entity direct = source.getDirectEntity();
         if ((goblin == Kind.Goblin.GROBOT || goblin == Kind.Goblin.GLITTERON || goblin == Kind.Goblin.CHUBBY)
                 && (direct instanceof AbstractThrownPotion || direct instanceof AreaEffectCloud)) {
@@ -645,6 +660,7 @@ public final class Goblins {
      */
     static @Nullable SoundEvent ambient(Creature mob) {
         Kind kind = mob.kind();
+        if (Tavern.handles(kind.goblin)) return Tavern.ambient(mob);
         return switch (kind.goblin) {
             case HUNTER, HUNTSMAN, GOBS, KNIGHT, CHAMPION, LEADER, ENGINEER -> mob.getRandom().nextInt(3) != 0 ? null
                     : MysticalCreatures.sound(kind, mob.isShiftKeyDown() ? "sleep" : "ambient");
@@ -658,6 +674,7 @@ public final class Goblins {
     static void finalizeSpawn(Creature mob, net.minecraft.world.level.ServerLevelAccessor level) {
         Kind.Goblin goblin = mob.kind().goblin;
         if (goblin != Kind.Goblin.CAVE && goblin != Kind.Goblin.WANDERER) mob.goblinState().setHome(mob);
+        Tavern.finalizeSpawn(mob);
         if (goblin == Kind.Goblin.GROBOT) {
             level.getLevel().sendParticles(ParticleTypes.LARGE_SMOKE, mob.getX(), mob.getY() + 0.2, mob.getZ(), 5, 0.3, 0.3, 0.3, 0.01);
         }
@@ -668,6 +685,10 @@ public final class Goblins {
      * gordo; o xamã some numa coluna de fumaça com o som próprio e deixa o crânio.
      */
     static void vanish(Creature mob, ServerLevel level) {
+        if (Tavern.handles(mob.kind().goblin)) {
+            Tavern.vanish(mob, level);
+            return;
+        }
         switch (mob.kind().goblin) {
             case CAVE, WANDERER, CHUBBY -> { }
             case SHAMAN -> {

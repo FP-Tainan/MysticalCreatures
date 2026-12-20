@@ -2,17 +2,17 @@
   "type": "minecraft:block",
   "pools": [
     {
-      "rolls": 1.0,
-      "bonus_rolls": 0.0,
+      "rolls": 1,
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "mysticalcreatures:mugs"
+          "name": "mysticalcreatures:mug"
         }
       ],
       "condition": {
         "type": "minecraft:survives_explosion"
       }
     }
-  ]
+  ],
+  "random_sequence": "mysticalcreatures:blocks/mugs"
 }

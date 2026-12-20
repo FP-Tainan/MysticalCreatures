@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "mysticalcreatures:goblin_caravan",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 1937604403,
+    "spacing": 30,
+    "separation": 15
+  }
+}

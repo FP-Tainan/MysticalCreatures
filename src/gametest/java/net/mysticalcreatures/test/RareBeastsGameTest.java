@@ -59,6 +59,11 @@ public class RareBeastsGameTest {
         return new AABB(helper.absolutePos(BlockPos.ZERO)).inflate(16.0);
     }
 
+    /** Só a área da própria prova: no lote padrão as provas vizinhas ficam a menos de 16 blocos. */
+    private static AABB own(GameTestHelper helper) {
+        return helper.getBounds().inflate(2.0);
+    }
+
     /**
      * Um jogador de sobrevivência de verdade na lista do servidor, que pode morrer e ser caçado. O do jogo
      * (makeMockServerPlayerInLevel) é sempre criativo e fica invulnerável até o cliente "carregar".
@@ -283,7 +288,7 @@ public class RareBeastsGameTest {
             player.experienceLevel = 10;
             player.hurtServer(level, level.damageSources().genericKill(), 1000.0F);
             helper.assertTrue(player.isDeadOrDying(), "o jogador não morreu");
-            helper.assertTrue(level.getEntitiesOfClass(ItemEntity.class, area(helper)).isEmpty(), "a morte soltou itens");
+            helper.assertTrue(level.getEntitiesOfClass(ItemEntity.class, own(helper)).isEmpty(), "a morte soltou itens");
             reborn = level.getServer().getPlayerList().respawn(player, false, Entity.RemovalReason.KILLED);
             helper.assertTrue(reborn.getInventory().getItem(5).is(Items.DIAMOND) && reborn.getInventory().getItem(5).getCount() == 7, "os diamantes não voltaram");
             helper.assertTrue(reborn.getOffhandItem().is(LuminousItems.YETI_HORN), "a mão secundária não voltou");
@@ -325,7 +330,7 @@ public class RareBeastsGameTest {
                 player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.STONE_PICKAXE));
                 helper.assertTrue(player.gameMode.destroyBlock(helper.absolutePos(pos)), "não deu para quebrar o ovo de " + entry.getKey());
                 String id = entry.getKey();
-                helper.assertTrue(level.getEntitiesOfClass(Creature.class, area(helper), c -> c.kind().id.equals(id)).size() == 1, "o ovo não chocou " + id);
+                helper.assertTrue(level.getEntitiesOfClass(Creature.class, own(helper), c -> c.kind().id.equals(id)).size() == 1, "o ovo não chocou " + id);
             }
             ItemStack silk = new ItemStack(Items.STONE_PICKAXE);
             silk.enchant(level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.SILK_TOUCH), 1);
@@ -333,8 +338,8 @@ public class RareBeastsGameTest {
             BlockPos pos = new BlockPos(1, 2, 4);
             helper.setBlock(pos, ModBlocks.EGGS.get("phoenix"));
             helper.assertTrue(player.gameMode.destroyBlock(helper.absolutePos(pos)), "não deu para quebrar o ovo com Toque Suave");
-            helper.assertTrue(level.getEntitiesOfClass(Creature.class, area(helper), c -> c.kind().id.equals("phoenix")).size() == 1, "com Toque Suave, o ovo chocou");
-            helper.assertTrue(level.getEntitiesOfClass(ItemEntity.class, area(helper), e -> e.getItem().is(ModBlocks.EGGS.get("phoenix").asItem())).size() == 1,
+            helper.assertTrue(level.getEntitiesOfClass(Creature.class, own(helper), c -> c.kind().id.equals("phoenix")).size() == 1, "com Toque Suave, o ovo chocou");
+            helper.assertTrue(level.getEntitiesOfClass(ItemEntity.class, own(helper), e -> e.getItem().is(ModBlocks.EGGS.get("phoenix").asItem())).size() == 1,
                     "com Toque Suave, o ovo não caiu");
         } finally {
             level.getServer().getPlayerList().remove(player);

@@ -69,7 +69,8 @@ public final class GoblinCampBlocks {
     /** Todos, na ordem de registro (para os testes e o cliente). */
     public static final Map<String, Block> ALL = new LinkedHashMap<>();
     public static Block GOBLIN_PODZOL, PODZOL_PATH, HUT_LOGS, MOSSY_HUT_LOGS, TOTEM_BLOCK, MOSSY_TOTEM_BLOCK, HUT_LOGS_SLAB, HUT_LOGS_WALL,
-            MOSSY_HUT_LOGS_WALL, HUT_SPIKE, HUT_TORCH, HUT_WINDOW, HUT_SHELF, TRAPPED_BARREL, ALARM_HORN, ENGINEER_WORKBENCH_1, ENGINEER_WORKBENCH_2;
+            MOSSY_HUT_LOGS_WALL, HUT_SPIKE, HUT_TORCH, HUT_WINDOW, HUT_SHELF, TRAPPED_BARREL, ALARM_HORN, ENGINEER_WORKBENCH_1, ENGINEER_WORKBENCH_2,
+            BLAZING_BARREL, DEADLY_BARREL, MUSHROOM_PAD;
 
     private GoblinCampBlocks() {}
 
@@ -171,6 +172,18 @@ public final class GoblinCampBlocks {
         ENGINEER_WORKBENCH_2 = net.minecraft.core.Registry.register(net.minecraft.core.registries.BuiltInRegistries.BLOCK, second,
                 new WorkbenchBlock(smallWood(0.6F).pushReaction(PushReaction.IGNORE_ENTITY).setId(second), false));
         ALL.put("engineer_workbench_2", ENGINEER_WORKBENCH_2);
+
+        // a taverna (fatia 12): as pilhas de 3 e 4 canecas (a caneca as empilha), a de 4 pratos, os barris de bebida, que
+        // explodem com projétil, e o cogumelo-trampolim que o mercador vira ao morrer
+        block("mugs_3", p -> new DecorBlock(p, same(box(2, 0, 2, 14, 4, 14))), smallWood(0.0F));
+        block("mugs_4", p -> new DecorBlock(p, same(box(1, 0, 1, 15, 4, 15))), smallWood(0.0F));
+        block("plates_4", p -> new WetDecorBlock(p, same(box(2, 0, 2, 14, 6, 14))), tableware());
+        BLAZING_BARREL = block("blazing_barrel", p -> new LiquorBarrelBlock(p, true), wood(1.0F));
+        DEADLY_BARREL = block("deadly_barrel", p -> new LiquorBarrelBlock(p, false), wood(1.0F));
+        net.fabricmc.fabric.api.registry.FlammableBlockRegistry.getDefaultInstance().add(BLAZING_BARREL, 20, 0);
+        net.fabricmc.fabric.api.registry.FlammableBlockRegistry.getDefaultInstance().add(DEADLY_BARREL, 20, 0);
+        MUSHROOM_PAD = block("mushroom_pad", MushroomPadBlock::new, BlockBehaviour.Properties.of().sound(BlockSoundSets.GRAVEL).strength(0.6F, 10.0F)
+                .jumpFactor(2.0F).noOcclusion().isRedstoneConductor((s, l, p) -> false));
     }
 
     private static BlockBehaviour.Properties tableware() {
@@ -538,6 +551,83 @@ public final class GoblinCampBlocks {
                 return net.minecraft.world.level.block.Blocks.AIR.defaultBlockState();
             }
             return super.updateShape(state, level, ticks, pos, direction, neighborPos, neighborState, random);
+        }
+    }
+
+    /**
+     * Os barris de bebida da taverna. Um projétil que bate quebra o barril (sem soltar nada). O ardente vira fogo,
+     * põe 6 s de fogo em tudo a até 7 blocos e espalha 30 bolas de fogo que caem em volta; o mortal dá Cegueira II e
+     * Veneno II por 4 s a tudo a até 6 blocos.
+     */
+    public static class LiquorBarrelBlock extends Block {
+        private final boolean blazing;
+
+        public LiquorBarrelBlock(BlockBehaviour.Properties properties, boolean blazing) {
+            super(properties);
+            this.blazing = blazing;
+        }
+
+        @Override
+        protected void onProjectileHit(Level level, BlockState state, BlockHitResult hit, net.minecraft.world.entity.projectile.Projectile projectile) {
+            if (level instanceof ServerLevel server) burst(server, hit.getBlockPos(), this.blazing);
+        }
+
+        public static void burst(ServerLevel level, BlockPos pos, boolean blazing) {
+            level.destroyBlock(pos, false);
+            Vec3 at = Vec3.atLowerCornerOf(pos);
+            AABB box = new AABB(at, at);
+            if (blazing) {
+                level.setBlockAndUpdate(pos, net.minecraft.world.level.block.Blocks.FIRE.defaultBlockState());
+                // no original, uma partícula própria de explosão de fogo
+                level.sendParticles(net.minecraft.core.particles.ParticleTypes.FLAME, at.x, at.y + 2.0, at.z, 30, 2.0, 2.0, 2.0, 0.1);
+                level.sendParticles(net.minecraft.core.particles.ParticleTypes.EXPLOSION, at.x, at.y, at.z, 2, 1.0, 1.0, 1.0, 0.0);
+                level.playSound(null, pos, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.NEUTRAL, 3.0F, 0.8F);
+                for (Entity entity : level.getEntities((Entity) null, box.inflate(7.0), entity -> true)) entity.igniteForSeconds(6.0F);
+                RandomSource random = level.getRandom();
+                for (int i = 0; i < 30; i++) {
+                    net.mysticalcreatures.entity.BeastBall ball = new net.mysticalcreatures.entity.BeastBall(level, at.x, at.y, at.z,
+                            net.mysticalcreatures.entity.BeastBall.Type.BARREL_FIRE);
+                    double up = i < 15 ? 0.3 + random.nextDouble() * 0.5 : random.nextDouble() * 0.5;
+                    ball.shoot(random.nextDouble() * 2.0 - 1.0, up, random.nextDouble() * 2.0 - 1.0, 1.0F, 0.0F);
+                    level.addFreshEntity(ball);
+                }
+            } else {
+                // no original, uma nuvem própria
+                level.sendParticles(new net.minecraft.core.particles.DustParticleOptions(0x7A9A3A, 2.0F), at.x, at.y + 2.0, at.z, 60, 3.0, 1.0, 3.0, 0.0);
+                level.sendParticles(net.minecraft.core.particles.ParticleTypes.EXPLOSION, at.x, at.y, at.z, 2, 1.0, 1.0, 1.0, 0.0);
+                level.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.NEUTRAL, 3.0F, 0.5F);
+                level.playSound(null, pos, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.NEUTRAL, 1.0F, 1.0F);
+                for (LivingEntity victim : level.getEntitiesOfClass(LivingEntity.class, box.inflate(6.0))) {
+                    victim.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.BLINDNESS, 80, 1, false, false));
+                    victim.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.POISON, 80, 1, false, false));
+                }
+            }
+        }
+    }
+
+    /**
+     * O cogumelo-trampolim: pula o dobro e faz o som de cogumelo em quem cai nele sem estar agachado. No original ele
+     * também se mexia (um modelo animado); aqui fica parado.
+     */
+    public static class MushroomPadBlock extends Block {
+        private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 7, 16);
+
+        public MushroomPadBlock(BlockBehaviour.Properties properties) {
+            super(properties);
+        }
+
+        @Override
+        protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+            return SHAPE;
+        }
+
+        @Override
+        public void fallOn(Level level, BlockState state, BlockPos pos, Entity entity, double fallDistance) {
+            if (!entity.isShiftKeyDown() && !level.isClientSide()) {
+                net.minecraft.sounds.SoundEvent sound = MysticalCreatures.sound("goblins.mushroom_landing");
+                if (sound != null) level.playSound(null, pos, sound, SoundSource.NEUTRAL, 1.0F, 1.0F);
+            }
+            super.fallOn(level, state, pos, entity, fallDistance);
         }
     }
 }

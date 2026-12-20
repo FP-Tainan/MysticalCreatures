@@ -83,7 +83,9 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
         /** A invocação da engenheira, os feitiços e a cura do xamã, o escudo dos guardas e a moeda do andarilho. */
         TURRET("turret"), FIRE("fire"), POISON("poison"), HEAL("heal"), BLOCK("block"), GOLD("gold"),
         /** O rugido da serpente do mar (fatia 12). */
-        THRASH("thrash");
+        THRASH("thrash"),
+        /** O bardo goblin (a onda), o taverneiro (o aceno e o susto) e os gobs bêbados (o gole). */
+        SHOCKWAVE("shockwave"), HELLO("hello"), FLINCH("hurt"), DRINK("drink");
 
         public final String role;
 

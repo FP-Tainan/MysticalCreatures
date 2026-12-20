@@ -1,4 +1,4 @@
-# Mystical Creatures: lista de criaturas (89)
+# Mystical Creatures: lista de criaturas (104)
 
 | id | Nome | Nome em inglês |
 |---|---|---|
@@ -30,6 +30,15 @@
 | frigid_gator | Jacaré gélido | Frigid Gator |
 | witch_doctor | Curandeiro | Witch Doctor |
 | woodland_witch_doctor | Curandeiro da floresta | Woodland Witch Doctor |
+| phoenix | Fênix | Phoenix |
+| baby_phoenix | Filhote de fênix | Baby Phoenix |
+| wind_phoenix | Fênix do vento | Wind Phoenix |
+| baby_wind_phoenix | Filhote de fênix do vento | Baby Wind Phoenix |
+| sea_viper | Serpente do mar | Sea Viper |
+| coral_sea_viper | Serpente do mar de coral | Coral Sea Viper |
+| crimson_mushlin_king | Rei cogumelo carmesim | Crimson Mushlin King |
+| warped_mushlin_king | Rei cogumelo distorcido | Warped Mushlin King |
+| tamed_shadow | Sombra domada | Tamed Shadow |
 | orc_grunt | Orc | Orc Grunt |
 | orc_ranger | Orc batedor | Orc Ranger |
 | orc_shaman | Orc xamã | Orc Shaman |
@@ -58,10 +67,16 @@
 | grobot | Grobô | Grobot |
 | glitteron | Glitteron | Glitteron |
 | chubby_glitteron | Glitteron gorducho | Chubby Glitteron |
+| droblin | Droblin | Droblin |
+| goblin_bard | Bardo Goblin | Goblin Bard |
+| goblin_bartender | Taverneiro Goblin | Goblin Bartender |
+| goblin_merchant | Mercador Goblin | Goblin Merchant |
+| drunk_goblin_runt | Goblinzinho Bêbado | Drunk Goblin Runt |
 | corpse_eater | Devorador de cadáveres | Corpse Eater |
 | forest_mojo | Mojo da floresta | Forest Mojo |
 | desert_mojo | Mojo do deserto | Desert Mojo |
 | hound | Cão das raízes | Root Hound |
+| field_scarecrow | Espantalho | Scarecrow |
 | wisp | Fogo-fátuo | Wisp |
 | nether_wisp | Fogo-fátuo do Nether | Nether Wisp |
 | ender_wisp | Fogo-fátuo do End | Ender Wisp |

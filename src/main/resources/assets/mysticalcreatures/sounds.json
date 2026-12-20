@@ -1398,5 +1398,93 @@
       "mysticalcreatures:lum/phoenix_scream"
     ],
     "subtitle": "subtitles.mysticalcreatures.phoenix.scream"
+  },
+  "entity.goblin_bard.hurt": {
+    "sounds": [
+      "mysticalcreatures:gob/em11"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.goblin_bard.shockwave"
+  },
+  "entity.goblin_bartender.ambient": {
+    "sounds": [
+      "mysticalcreatures:gob/bartender_idle_1",
+      "mysticalcreatures:gob/bartender_idle_2",
+      "mysticalcreatures:gob/bartender_idle_3",
+      "mysticalcreatures:gob/bartender_idle_4",
+      "mysticalcreatures:gob/bartender_idle_5",
+      "mysticalcreatures:gob/bartender_idle_6"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.goblin_merchant.ambient": {
+    "sounds": [
+      "mysticalcreatures:gob/merchant_idle_1",
+      "mysticalcreatures:gob/merchant_idle_3",
+      "mysticalcreatures:gob/merchant_idle_4",
+      "mysticalcreatures:gob/merchant_idle_5",
+      "mysticalcreatures:gob/merchant_idle_6",
+      "mysticalcreatures:gob/merchant_idle_7",
+      "mysticalcreatures:gob/merchant_idle_8",
+      "mysticalcreatures:gob/merchant_idle_9"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.goblin_merchant.hurt": {
+    "sounds": [
+      "mysticalcreatures:gob/merchant_hurt_1",
+      "mysticalcreatures:gob/merchant_hurt_2",
+      "mysticalcreatures:gob/merchant_hurt_3",
+      "mysticalcreatures:gob/merchant_hurt_4"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.goblin_merchant.death": {
+    "sounds": [
+      "mysticalcreatures:gob/merchant_die"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.goblin_merchant.death"
+  },
+  "entity.goblin_merchant.vanish": {
+    "sounds": [
+      "mysticalcreatures:gob/merchant_death"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.goblin_merchant.vanish"
+  },
+  "entity.drunk_goblin_runt.ambient": {
+    "sounds": [
+      "mysticalcreatures:gob/minigob_idle_1",
+      "mysticalcreatures:gob/minigob_idle_2",
+      "mysticalcreatures:gob/minigob_idle_3",
+      "mysticalcreatures:gob/minigob_idle_4",
+      "mysticalcreatures:gob/minigob_idle_5",
+      "mysticalcreatures:gob/minigob_idle_6"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.drunk_goblin_runt.hurt": {
+    "sounds": [
+      "mysticalcreatures:gob/minigob_hurt_1",
+      "mysticalcreatures:gob/minigob_hurt_2",
+      "mysticalcreatures:gob/minigob_hurt_3",
+      "mysticalcreatures:gob/minigob_hurt_4",
+      "mysticalcreatures:gob/minigob_hurt_5",
+      "mysticalcreatures:gob/minigob_hurt_6"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.goblins.buy_liquor": {
+    "sounds": [
+      "mysticalcreatures:gob/buyliquor_1",
+      "mysticalcreatures:gob/buyliquor_2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.goblins.buy_liquor"
+  },
+  "entity.goblins.mushroom_landing": {
+    "sounds": [
+      "mysticalcreatures:gob/landing_1",
+      "mysticalcreatures:gob/landing_2",
+      "mysticalcreatures:gob/landing_3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.goblins.mushroom_landing"
   }
 }

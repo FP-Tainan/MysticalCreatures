@@ -84,7 +84,9 @@ public final class MysticalCreatures implements ModInitializer {
             ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, id(kind.id));
             // as montarias do Mythic Mounts são uma classe própria (sela, baú, pulo carregado e o menu do cavalo); o elfo também (as trocas)
             EntityType.EntityFactory<Creature> factory = kind.mount != null ? net.mysticalcreatures.entity.MountCreature::new
-                    : kind.brain == Kind.Brain.ELF ? net.mysticalcreatures.entity.WoodElf::new : Creature::new;
+                    : kind.brain == Kind.Brain.ELF ? net.mysticalcreatures.entity.WoodElf::new
+                    // o taverneiro e o mercador goblins vendem pela tela de troca do jogo
+                    : kind.goblin == Kind.Goblin.BARTENDER || kind.goblin == Kind.Goblin.MERCHANT ? net.mysticalcreatures.entity.GoblinTrader::new : Creature::new;
             EntityType.Builder<Creature> builder = EntityType.Builder.<Creature>of(factory, kind.category())
                     .sized(kind.width, kind.height)
                     .clientTrackingRange(10);

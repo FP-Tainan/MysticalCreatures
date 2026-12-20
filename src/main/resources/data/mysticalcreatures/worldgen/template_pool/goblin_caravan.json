@@ -1,0 +1,24 @@
+{
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "mysticalcreatures:goblin_caravan",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "minecraft:block_ignore",
+              "blocks": [
+                "minecraft:structure_block",
+                "minecraft:grass_block"
+              ]
+            }
+          ]
+        },
+        "projection": "rigid"
+      }
+    }
+  ]
+}

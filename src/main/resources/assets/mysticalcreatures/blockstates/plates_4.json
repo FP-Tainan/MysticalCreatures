@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mysticalcreatures:block/plates_4"
+    },
+    "facing=east": {
+      "model": "mysticalcreatures:block/plates_4",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "mysticalcreatures:block/plates_4",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "mysticalcreatures:block/plates_4",
+      "y": 270
+    }
+  }
+}

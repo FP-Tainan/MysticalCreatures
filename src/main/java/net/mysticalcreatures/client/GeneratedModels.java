@@ -52,6 +52,10 @@ final class GeneratedModels {
         r.layer(JsonModels.location("gob_grobot"), () -> JsonModels.layer("gob_grobot"));
         r.layer(JsonModels.location("gob_glitteron"), () -> JsonModels.layer("gob_glitteron"));
         r.layer(JsonModels.location("gob_chubby_glitteron"), () -> JsonModels.layer("gob_chubby_glitteron"));
+        r.layer(JsonModels.location("gob_droblin"), () -> JsonModels.layer("gob_droblin"));
+        r.layer(JsonModels.location("gob_bard"), () -> JsonModels.layer("gob_bard"));
+        r.layer(JsonModels.location("gob_bartender_goblin"), () -> JsonModels.layer("gob_bartender_goblin"));
+        r.layer(JsonModels.location("gob_goblin_merchant"), () -> JsonModels.layer("gob_goblin_merchant"));
         r.layer(JsonModels.location("leg_corpse_eater"), () -> JsonModels.layer("leg_corpse_eater"));
         r.layer(JsonModels.location("leg_forest_mojo"), () -> JsonModels.layer("leg_forest_mojo"));
         r.layer(JsonModels.location("leg_desert_mojo"), () -> JsonModels.layer("leg_desert_mojo"));
@@ -154,6 +158,11 @@ final class GeneratedModels {
         r.kind("grobot", 0.48F, JsonModels.location("gob_grobot"), root -> new JsonModel(root, "gob_grobot"));
         r.kind("glitteron", 0.24F, JsonModels.location("gob_glitteron"), root -> new JsonModel(root, "gob_glitteron"));
         r.kind("chubby_glitteron", 1.08F, JsonModels.location("gob_chubby_glitteron"), root -> new JsonModel(root, "gob_chubby_glitteron"));
+        r.kind("droblin", 0.3F, JsonModels.location("gob_droblin"), root -> new JsonModel(root, "gob_droblin"));
+        r.kind("goblin_bard", 0.42F, JsonModels.location("gob_bard"), root -> new JsonModel(root, "gob_bard"));
+        r.kind("goblin_bartender", 0.42F, JsonModels.location("gob_bartender_goblin"), root -> new JsonModel(root, "gob_bartender_goblin"));
+        r.kind("goblin_merchant", 0.36F, JsonModels.location("gob_goblin_merchant"), root -> new JsonModel(root, "gob_goblin_merchant"));
+        r.kind("drunk_goblin_runt", 0.60F, "gob_mini_gobelin_drunk", "gob_mini_gobelin_2_drunk", "gob_mini_gobelin_3_drunk");
         r.kind("corpse_eater", 1.14F, JsonModels.location("leg_corpse_eater"), root -> new JsonModel(root, "leg_corpse_eater"));
         r.kind("forest_mojo", 1.56F, JsonModels.location("leg_forest_mojo"), root -> new JsonModel(root, "leg_forest_mojo"));
         r.kind("desert_mojo", 1.08F, JsonModels.location("leg_desert_mojo"), root -> new JsonModel(root, "leg_desert_mojo"));

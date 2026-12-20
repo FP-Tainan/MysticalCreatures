@@ -108,6 +108,16 @@
           "type": "minecraft:item",
           "name": "mysticalcreatures:wolf_hide",
           "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "mysticalcreatures:blazing_liquor",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "mysticalcreatures:deadly_liquor",
+          "weight": 2
         }
       ]
     },
@@ -128,6 +138,11 @@
           "type": "minecraft:item",
           "name": "mysticalcreatures:bomb_bag",
           "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "mysticalcreatures:healing_ball",
+          "weight": 1
         }
       ],
       "condition": {

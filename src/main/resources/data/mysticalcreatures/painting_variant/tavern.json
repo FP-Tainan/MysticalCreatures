@@ -1,0 +1,13 @@
+{
+  "asset_id": "mysticalcreatures:tavern",
+  "author": {
+    "color": "gray",
+    "translate": "painting.mysticalcreatures.tavern.author"
+  },
+  "height": 2,
+  "title": {
+    "color": "yellow",
+    "translate": "painting.mysticalcreatures.tavern.title"
+  },
+  "width": 4
+}

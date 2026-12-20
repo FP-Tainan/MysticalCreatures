@@ -9,6 +9,10 @@
     "mysticalcreatures:goblin_shaman",
     "mysticalcreatures:goblin_blacksmith",
     "mysticalcreatures:goblin_engineer",
-    "mysticalcreatures:goblin_engineeress"
+    "mysticalcreatures:goblin_engineeress",
+    "mysticalcreatures:goblin_bard",
+    "mysticalcreatures:goblin_bartender",
+    "mysticalcreatures:goblin_merchant",
+    "mysticalcreatures:drunk_goblin_runt"
   ]
 }

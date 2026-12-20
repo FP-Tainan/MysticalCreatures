@@ -111,6 +111,11 @@
             },
             "type": "minecraft:set_count"
           }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "mysticalcreatures:mug",
+          "weight": 2
         }
       ]
     },

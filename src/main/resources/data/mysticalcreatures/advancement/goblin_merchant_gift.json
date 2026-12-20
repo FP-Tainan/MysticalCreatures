@@ -1,0 +1,7 @@
+{
+  "criteria": {
+    "gift": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

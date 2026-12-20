@@ -52,7 +52,11 @@ public class BeastBall extends ThrowableBallProjectile {
         /** O cuspe do rei cogumelo carmesim: dano 1 a velocidade 1; infecta todos a até 3,5 blocos de onde cai. */
         CRIMSON_SPIT(Items.CRIMSON_FUNGUS, 1, 1),
         /** O do rei distorcido: a infecção distorcida, e Náusea em quem leva o cuspe. */
-        WARPED_SPIT(Items.WARPED_FUNGUS, 1, 1);
+        WARPED_SPIT(Items.WARPED_FUNGUS, 1, 1),
+        /** A bola de cura do droblin (fatia 12): sem queda, atravessa tudo e só pega no dono dele (Regeneração III por 5 s). */
+        HEALING(Items.SLIME_BALL, 0, 0),
+        /** As bolas de fogo do barril ardente: dano 5, 5 s de fogo, e põem fogo onde caem. */
+        BARREL_FIRE(Items.FIRE_CHARGE, 5, 0);
 
         final Item item;
         final int damage;
@@ -78,6 +82,12 @@ public class BeastBall extends ThrowableBallProjectile {
         this.type = type;
     }
 
+    /** Sem dono, saindo de um ponto (as bolas de fogo do barril ardente). */
+    public BeastBall(Level level, double x, double y, double z, Type type) {
+        super(Luminous.BEAST_BALL, x, y, z, level, new ItemStack(java.util.Objects.requireNonNullElse(net.mysticalcreatures.item.GoblinItems.ballItem(type), type.item)));
+        this.type = type;
+    }
+
     public Type type() {
         return this.type;
     }
@@ -90,7 +100,7 @@ public class BeastBall extends ThrowableBallProjectile {
     /** A queda das flechas, que o tiro da Sombra compensa mirando acima do alvo. */
     @Override
     protected double getDefaultGravity() {
-        return 0.05;
+        return this.type == Type.HEALING ? 0.0 : 0.05;
     }
 
     @Override
@@ -121,6 +131,8 @@ public class BeastBall extends ThrowableBallProjectile {
                 }
                 case CRIMSON_SPIT, WARPED_SPIT -> level.sendParticles(new net.minecraft.core.particles.DustParticleOptions(this.spitColor(), 1.0F),
                         this.getX(), this.getY(), this.getZ(), 2, 0.1, 0.1, 0.1, 0.0);
+                case HEALING -> this.healingTick(level);
+                case BARREL_FIRE -> level.sendParticles(ParticleTypes.FLAME, this.getX(), this.getY(), this.getZ(), 2, 0.1, 0.1, 0.1, 0.0);
             }
         }
     }
@@ -133,6 +145,21 @@ public class BeastBall extends ThrowableBallProjectile {
         }
     }
 
+    /**
+     * A bola de cura não bate em ninguém pelo caminho: olha o trecho que acabou de voar e, se passou pelo dono do
+     * droblin, cura e some; em 3 segundos some sozinha.
+     */
+    private void healingTick(ServerLevel level) {
+        level.sendParticles(ParticleTypes.HAPPY_VILLAGER, this.getX(), this.getY(), this.getZ(), 1, 0.05, 0.05, 0.05, 0.0);
+        LivingEntity patient = this.getOwner() instanceof Creature drone ? drone.getOwner() : null;
+        if (patient != null && patient.isAlive() && this.getBoundingBox().expandTowards(this.getDeltaMovement().scale(-1.0)).inflate(0.3).intersects(patient.getBoundingBox())) {
+            patient.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 100, 2, false, false), this.getEffectSource());
+            this.discard();
+        } else if (this.tickCount > 60) {
+            this.discard();
+        }
+    }
+
     private boolean bomb() {
         return this.type == Type.BOMB || this.type == Type.FIRE_BOMB || this.type == Type.GAS_BOMB;
     }
@@ -140,7 +167,7 @@ public class BeastBall extends ThrowableBallProjectile {
     /** O tiro de goblin atravessa goblins e disfarçados. */
     @Override
     protected boolean canHitEntity(net.minecraft.world.entity.Entity target) {
-        return super.canHitEntity(target) && GoblinFaction.canHarm(this, target);
+        return this.type != Type.HEALING && super.canHitEntity(target) && GoblinFaction.canHarm(this, target);
     }
 
     @Override
@@ -148,6 +175,11 @@ public class BeastBall extends ThrowableBallProjectile {
         super.onHitBlock(hitResult);
         // no bloco, a explosão sai no canto dele, como no original
         if (this.bomb() && this.level() instanceof ServerLevel level) this.explode(level, Vec3.atLowerCornerOf(hitResult.getBlockPos()));
+        // a bola do barril põe fogo do lado do bloco em que bate, como a bola de fogo pequena do jogo
+        if (this.type == Type.BARREL_FIRE && this.level() instanceof ServerLevel level) {
+            net.minecraft.core.BlockPos fire = hitResult.getBlockPos().relative(hitResult.getDirection());
+            if (level.isEmptyBlock(fire)) level.setBlockAndUpdate(fire, net.minecraft.world.level.block.BaseFireBlock.getState(level, fire));
+        }
         if (this.level() instanceof ServerLevel level) RareBeasts.ballLanded(level, this, hitResult.getLocation(), null, false);
     }
 
@@ -223,6 +255,7 @@ public class BeastBall extends ThrowableBallProjectile {
         }
         RareBeasts.ballLanded(level, this, this.position(), target, blocking);
         switch (this.type) {
+            case BARREL_FIRE -> target.igniteForSeconds(5.0F);
             case SNOW -> {
                 target.setTicksFrozen(target.getTicksFrozen() + 40);
                 target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 80, 1), this.getEffectSource());

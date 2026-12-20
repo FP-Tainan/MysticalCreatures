@@ -69,6 +69,7 @@ public final class MysticalCreaturesClient implements ClientModInitializer {
         ModelArmorRenderer.registerGeo("armor_fake_ears", "fake_goblin_ears", net.minecraft.world.entity.EquipmentSlot.HEAD, net.mysticalcreatures.item.GoblinItems.FAKE_GOBLIN_EARS);
         // a cabeça de lagarto do tral: o modelo Java convertido, no lugar da cabeça
         ModelArmorRenderer.registerGeo("armor_lizard_head", "lizard_head", net.minecraft.world.entity.EquipmentSlot.HEAD, net.mysticalcreatures.item.LizardItems.LIZARD_HEAD);
+        ModelArmorRenderer.registerGeo("armor_mushroom_hat", "mushroom_hat", net.minecraft.world.entity.EquipmentSlot.HEAD, net.mysticalcreatures.item.TavernItems.MUSHROOM_HAT);
         // o chapéu de palha do Legendary: a copa, a aba e as quatro palhas soltas, como o modelo Java do original
         ModelArmorRenderer.register("straw_hat", "straw_hat", head -> {
             net.minecraft.client.model.geom.builders.PartDefinition hat = head.addOrReplaceChild("hat", net.minecraft.client.model.geom.builders.CubeListBuilder.create()
