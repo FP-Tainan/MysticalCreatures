@@ -866,5 +866,98 @@
       "mysticalcreatures:myt/archelon_death1"
     ],
     "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.corpse_eater.spawn": {
+    "sounds": [
+      "mysticalcreatures:leg/corpse_eater_spawn1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.spawn"
+  },
+  "entity.corpse_eater.attack": {
+    "sounds": [
+      "mysticalcreatures:leg/corpse_eater_attack1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.attack"
+  },
+  "entity.corpse_eater.attack_hit": {
+    "sounds": [
+      "mysticalcreatures:leg/corpse_eater_attack_hit1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.attack_hit"
+  },
+  "entity.corpse_eater.step": {
+    "sounds": [
+      "mysticalcreatures:leg/corpse_eater_step1",
+      "mysticalcreatures:leg/corpse_eater_step2",
+      "mysticalcreatures:leg/corpse_eater_step3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.step"
+  },
+  "entity.forest_mojo.spawn": {
+    "sounds": [
+      "mysticalcreatures:leg/mojo_spawn1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.spawn"
+  },
+  "entity.forest_mojo.attack_hit": {
+    "sounds": [
+      "mysticalcreatures:leg/mojo_attack_hit1",
+      "mysticalcreatures:leg/mojo_attack_hit2",
+      "mysticalcreatures:leg/mojo_attack_hit3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.attack_hit"
+  },
+  "entity.forest_mojo.step": {
+    "sounds": [
+      "mysticalcreatures:leg/mojo_step1",
+      "mysticalcreatures:leg/mojo_step2",
+      "mysticalcreatures:leg/mojo_step3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.step"
+  },
+  "entity.desert_mojo.spawn": {
+    "sounds": [
+      "mysticalcreatures:leg/mojo_spawn1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.spawn"
+  },
+  "entity.desert_mojo.attack_hit": {
+    "sounds": [
+      "mysticalcreatures:leg/mojo_attack_hit1",
+      "mysticalcreatures:leg/mojo_attack_hit2",
+      "mysticalcreatures:leg/mojo_attack_hit3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.attack_hit"
+  },
+  "entity.desert_mojo.step": {
+    "sounds": [
+      "mysticalcreatures:leg/mojo_step1",
+      "mysticalcreatures:leg/mojo_step2",
+      "mysticalcreatures:leg/mojo_step3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.step"
+  },
+  "entity.hound.attack_hit": {
+    "sounds": [
+      "mysticalcreatures:leg/hound_attack_hit1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.attack_hit"
+  },
+  "entity.hound.root": {
+    "sounds": [
+      "mysticalcreatures:leg/hound_root1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.root"
+  },
+  "entity.hound.step": {
+    "sounds": [
+      "mysticalcreatures:leg/hound_step1",
+      "mysticalcreatures:leg/hound_step2",
+      "mysticalcreatures:leg/hound_step3",
+      "mysticalcreatures:leg/hound_step4",
+      "mysticalcreatures:leg/hound_step5",
+      "mysticalcreatures:leg/hound_step6"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.step"
   }
 }

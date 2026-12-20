@@ -10,12 +10,12 @@ Os levantamentos completos de cada mod (com bytecode lido por `javap`, nada exec
 
 ## Onde estamos
 
-**39% (204 de 520 pontos)**, depois da fatia 3.
+**43% (226 de 520 pontos)**, depois da fatia 4.
 
 A fatia 1 levou o mod de 16% para 32% (166 de 516). As suas decisões de 19/12/2026 mudaram a lista: o kodama e os
 goblins pequenos voltaram a ser uma criatura cada, como no original, e entraram 4 criaturas novas. Isso baixou o mod
 para 30% (154 de 520), e a fatia 2 refez base e dados dessas 6, voltando a 32%. A fatia 3 trouxe o comportamento
-dos orcs, dos demônios e do halloweed (38 pontos).
+dos orcs, dos demônios e do halloweed (38 pontos), e a fatia 4, o das 7 do Legendary Creatures (22 pontos).
 
 ### A conta
 
@@ -46,7 +46,8 @@ Total: 83 (base) + 83 (dados) + 304 (comportamento) + 20 (bases) + 18 (itens) + 
 O comportamento soma 152 unidades (P = 1, M = 2, G = 3) × 2 = 304.
 
 Pronto hoje: as 83 bases e os 83 dados = 166, mais o comportamento das 12 criaturas da fatia 3 (4 orcs, 7 demônios e
-o halloweed) = 38. Total 204.
+o halloweed) = 38 e o das 7 da fatia 4 (devorador M, os dois mojos P, cão G, fogo-fátuo M, os outros dois P) = 22.
+Total 226.
 
 Se uma peça sair (por exemplo, se a licença não deixar portar os discos), ela sai da conta e a porcentagem sobe.
 
@@ -57,8 +58,8 @@ Se uma peça sair (por exemplo, se a licença não deixar portar os discos), ela
 | 1 | **Dados fiéis** das 83 (atributos, caixa, spawn, saque, escala do modelo) e provas | 83 | feita |
 | 2 | **Lista nova**: kodama com as 5 variantes e goblin_runt com as 3 (modelo próprio por variante no desenho); saem mossy_kodama, elder_kodama, goblin_brat e goblin_whelp; entram engenheira goblin, Sombra, Sombra do pântano e Cherry Tree Ent (modelo, texturas, ovo, nomes e dados lidos do jar); conversor de modelo em Java, porque o `port.js` precisa de Node | 12 | feita |
 | 3 | **Demônios, Creep & Crop e Orcs**: sons do original, imunidades, rugido dos orcs, flecha do ranger, poção do xamã, lacaio temporário, invocação do lorde e o lorde ancestral de 10%, resistência do halloweed (o creepling vai inteiro para a fatia 7) | 38 | feita |
-| 4 | **Legendary Creatures**: spawn por evento (devorador e mojos), investida e mordida de raiz do hound, fuga e bolsa de XP dos fogos-fátuos, Doom Fire | 22 | próxima |
-| 5 | **Base do Luminous Beasts + feras de corpo a corpo**: yeti, ents (com o Cherry), múmias, crocodilos, bone stalkers e as Sombras | 4 + 46 |  |
+| 4 | **Legendary Creatures**: spawn por evento (devorador e mojos), investida e mordida de raiz do hound, fuga e bolsa de XP dos fogos-fátuos, Doom Fire | 22 | feita |
+| 5 | **Base do Luminous Beasts + feras de corpo a corpo**: yeti, ents (com o Cherry), múmias, crocodilos, bone stalkers e as Sombras | 4 + 46 | próxima |
 | 6 | **Feras com invocação e projétil**: fornalhas e embers, executores, headsman e espantalho com lacaios, hermit kings e caranguejos, feiticeiros | 50 |  |
 | 7 | **Base de domar**: fantasmas, kodama, gnomos, creepling (selvagem e domado) | 3 + 32 |  |
 | 8 | **Goblins**: facção, arqueiros, escudo, xamã, engenheiro, engenheira e grobô, glitterons | 3 + 60 |  |
@@ -82,14 +83,14 @@ O creepling vai inteiro na fatia 7, porque o que falta nele é quase todo a part
    mercador, os gobs bêbados e a isca dos goblins. A Sombra domada do original (invocada pelo item bone_rattle) vira a
    mesma Sombra com dono, na fatia de itens.
 
-## O que as fatias 1 a 3 decidiram (pode ser revisto)
+## O que as fatias 1 a 4 decidiram (pode ser revisto)
 
 - **Spawn provisório.** Orcs e goblins combatentes nascem no escuro nos biomas do acampamento; gnomos, perto de
   aldeão. Chefes do acampamento (orc_warlord, goblin_champion, goblin_leader), ferreiro e glitterons ficam só no ovo
   até a estrutura existir, porque no original há um por acampamento. Tudo isso sai na fatia 11.
 - **Sem spawn natural, como no original:** gilded_ent, ember, soul_ember, sand_crab, pumpkin_minion, scarecrow_minion,
   demon_minion, ancient_demon_lord, corpse_eater, orc_warlord, grobot, shadow, bogged_shadow. Até a fatia do
-  comportamento delas (invocação, evento), aparecem só pelo ovo.
+  comportamento delas (invocação, evento), aparecem só pelo ovo. O devorador já nasce por evento (fatia 4).
 - **Teto por região.** O Legendary tem uma categoria de spawn própria (até 5) e as montarias, um teto global. Aqui
   viram um teto por criatura num raio de 128 blocos (`Kind.cap`), e os pesos altos do original (50, 100) viram pesos
   menores, porque vinham junto de chance e frequência por chunk.
@@ -112,6 +113,19 @@ O creepling vai inteiro na fatia 7, porque o que falta nele é quase todo a part
   ovo (o original não tinha), e quem nasce do ovo também some em 12 s.
 - **Imunidades do MCreator (fatia 3).** Os nomes internos foram decifrados pela ordem fixa do molde: demônios só
   fogo (o chort nem isso); lordes também Wither e caveira do Wither; Creep & Crop, cacto.
+- **Raiz (fatia 4).** O efeito do original prende só o jogador, a cada tick. No 26.4 o efeito roda só no servidor e
+  quem move o jogador é o cliente, então a Raiz virou modificador de atributo (velocidade e pulo −99%), que vale para
+  qualquer alvo. O som da mordida longa toca uma vez por mordida (o original o repete no cliente).
+- **Bolsa do fogo-fátuo (fatia 4).** É uma entidade própria (`wisp_purse`, uma para as três variantes), desenhada com o
+  modelo da bolsa e a textura e o brilho do fogo-fátuo que a deixou. O XP fica na bolsa, como no original.
+- **Nascimento por evento (fatia 4).** As chances e a lista de bichos que não fazem nascer o devorador são as padrão
+  do original, fixas em `Legendary` (o original lê de um JSON de configuração). Quem nasce de ovo também sai da terra,
+  como no original; por comando, não.
+- **Tempos do Legendary (fatia 4).** O golpe com tempo conta em ticks de jogo, como a animação; a investida e a mordida
+  de raiz do cão rodam a cada 2 ticks, como as metas do original.
+- **Partículas próprias (fatia 4).** A areia do mojo do deserto virou a poeira de areia do jogo, e o espirro de carne do
+  devorador, pedaços de bloco de verruga do Nether; o rastro do fogo-fátuo ficou de fora (o brilho já o marca). A
+  poeira da investida é a nuvem do jogo, e o passo dela usa o som de passo do próprio cão.
 
 ## Inventário
 
@@ -209,7 +223,7 @@ acampamento, menos o goblin das cavernas e o andarilho.
 | glitteron | GlitteronEntity | domar, sentar, inventário 2 + armadura | G |
 | chubby_glitteron | ChubbyGlitteronEntity | montaria com inventário de 54 | G |
 
-### Legendary Creatures (Forge 1.20.1, GeckoLib; `PathfinderMob`) — 7
+### Legendary Creatures (Forge 1.20.1, GeckoLib; `PathfinderMob`) — 7 (feitas na fatia 4)
 
 | criatura | original | fazer | tam. |
 |---|---|---|---|
@@ -283,6 +297,12 @@ Hoje os modelos mostram sela, rédea e baús sempre (os ossos precisam ligar e d
   que a enxada tira; imunidades e alcance fixo do MCreator.
 - `ActionsClientTest` (cliente): rugido, tiros e arremesso dos orcs chegam ao cliente; fotos de cada pose e do lacaio
   com brilho.
+- `LegendaryGameTest`: imunidades do Legendary; o golpe do mojo acerta no tick da animação; o devorador morto deixa
+  Doom Fire, que só fica em chão firme e queima; chances dos eventos e nascimento saindo da terra (evento e ovo, não
+  comando); a mordida de raiz prende, fere 3 por cima de armadura de diamante e firma o cão; a investida de longe acerta
+  e levanta o jogador; as três bolsas guardam 30, 80 e 240 de XP e o soltam.
+- `LegendaryClientTest` (cliente): nascimento, golpes, investida e mordida de raiz chegam ao cliente; fotos das poses,
+  do Doom Fire e das bolsas de dia e de noite; o fogo-fátuo foge de um jogador no modo sobrevivência.
 - `VariantModelsClientTest` (cliente): kodama e gobs desenhados com o modelo de cada variante; fotos das variantes e
   das criaturas novas da fatia 2.
 

@@ -6,12 +6,16 @@ import static net.mysticalcreatures.Kind.Temper.*;
 
 import java.util.List;
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalBiomeTags;
+import net.minecraft.core.particles.BlockParticleOption;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.block.Blocks;
 
 /**
  * As 83 criaturas. Saiu do tools/port.js, mas desde a fatia 1 do porte é mantida à mão: vida, dano, velocidade, caixa,
@@ -19,9 +23,14 @@ import net.minecraft.world.level.biome.Biome;
  * ele gravaria por cima um GeneratedKinds.java com os números estimados pelo tamanho do modelo.
  */
 final class Kinds {
-    static final List<String> SOUND_EVENTS = List.of("goblin.ambient", "goblin.hurt", "goblin.death", "goblin_raider.ambient", "goblin_raider.hurt", "goblin_raider.death", "goblin_runt.ambient", "goblin_runt.hurt", "goblin_runt.death", "cave_goblin.hurt", "cave_goblin.death", "goblin_knight.ambient", "goblin_knight.hurt", "goblin_knight.death", "goblin_champion.ambient", "goblin_champion.hurt", "goblin_champion.death", "goblin_leader.ambient", "goblin_leader.hurt", "goblin_leader.death", "goblin_shaman.ambient", "goblin_shaman.hurt", "goblin_shaman.death", "goblin_blacksmith.ambient", "goblin_blacksmith.hurt", "goblin_blacksmith.death", "goblin_engineer.ambient", "goblin_engineer.hurt", "goblin_engineer.death", "goblin_engineeress.ambient", "goblin_engineeress.hurt", "goblin_engineeress.death", "goblin_wanderer.ambient", "goblin_wanderer.hurt", "goblin_wanderer.death", "grobot.ambient", "grobot.hurt", "grobot.death", "glitteron.ambient", "glitteron.death", "chubby_glitteron.ambient", "chubby_glitteron.death", "corpse_eater.ambient", "corpse_eater.hurt", "corpse_eater.death", "forest_mojo.ambient", "forest_mojo.hurt", "forest_mojo.death", "desert_mojo.ambient", "desert_mojo.hurt", "desert_mojo.death", "hound.ambient", "hound.hurt", "hound.death", "wisp.ambient", "wisp.death", "nether_wisp.ambient", "nether_wisp.death", "ender_wisp.ambient", "ender_wisp.death", "ghost.ambient", "ghost.hurt", "ghost.death", "small_ghost.ambient", "small_ghost.hurt", "small_ghost.death", "kodama.ambient", "griffon.ambient", "griffon.hurt", "griffon.death", "dragon.ambient", "dragon.hurt", "dragon.death", "firebird.ambient", "firebird.hurt", "firebird.death", "courier_bird.ambient", "courier_bird.hurt", "courier_bird.death", "nether_bat.ambient", "nether_bat.hurt", "nether_bat.death", "giant_moth.ambient", "giant_moth.hurt", "giant_moth.death", "colelytra.ambient", "colelytra.hurt", "colelytra.death", "nightmare.ambient", "nightmare.hurt", "nightmare.death", "dire_wolf.ambient", "dire_wolf.hurt", "dire_wolf.death", "acencia.ambient", "acencia.hurt", "acencia.death", "riding_lizard.ambient", "riding_lizard.hurt", "riding_lizard.death", "ground_lizard.ambient", "ground_lizard.hurt", "ground_lizard.death", "nudibranch.ambient", "nudibranch.hurt", "nudibranch.death", "archelon.ambient", "archelon.hurt", "archelon.death");
+    static final List<String> SOUND_EVENTS = List.of("goblin.ambient", "goblin.hurt", "goblin.death", "goblin_raider.ambient", "goblin_raider.hurt", "goblin_raider.death", "goblin_runt.ambient", "goblin_runt.hurt", "goblin_runt.death", "cave_goblin.hurt", "cave_goblin.death", "goblin_knight.ambient", "goblin_knight.hurt", "goblin_knight.death", "goblin_champion.ambient", "goblin_champion.hurt", "goblin_champion.death", "goblin_leader.ambient", "goblin_leader.hurt", "goblin_leader.death", "goblin_shaman.ambient", "goblin_shaman.hurt", "goblin_shaman.death", "goblin_blacksmith.ambient", "goblin_blacksmith.hurt", "goblin_blacksmith.death", "goblin_engineer.ambient", "goblin_engineer.hurt", "goblin_engineer.death", "goblin_engineeress.ambient", "goblin_engineeress.hurt", "goblin_engineeress.death", "goblin_wanderer.ambient", "goblin_wanderer.hurt", "goblin_wanderer.death", "grobot.ambient", "grobot.hurt", "grobot.death", "glitteron.ambient", "glitteron.death", "chubby_glitteron.ambient", "chubby_glitteron.death", "corpse_eater.ambient", "corpse_eater.hurt", "corpse_eater.death", "forest_mojo.ambient", "forest_mojo.hurt", "forest_mojo.death", "desert_mojo.ambient", "desert_mojo.hurt", "desert_mojo.death", "hound.ambient", "hound.hurt", "hound.death", "corpse_eater.spawn", "corpse_eater.attack", "corpse_eater.attack_hit", "corpse_eater.step", "forest_mojo.spawn", "forest_mojo.attack_hit", "forest_mojo.step", "desert_mojo.spawn", "desert_mojo.attack_hit", "desert_mojo.step", "hound.attack_hit", "hound.root", "hound.step", "wisp.ambient", "wisp.death", "nether_wisp.ambient", "nether_wisp.death", "ender_wisp.ambient", "ender_wisp.death", "ghost.ambient", "ghost.hurt", "ghost.death", "small_ghost.ambient", "small_ghost.hurt", "small_ghost.death", "kodama.ambient", "griffon.ambient", "griffon.hurt", "griffon.death", "dragon.ambient", "dragon.hurt", "dragon.death", "firebird.ambient", "firebird.hurt", "firebird.death", "courier_bird.ambient", "courier_bird.hurt", "courier_bird.death", "nether_bat.ambient", "nether_bat.hurt", "nether_bat.death", "giant_moth.ambient", "giant_moth.hurt", "giant_moth.death", "colelytra.ambient", "colelytra.hurt", "colelytra.death", "nightmare.ambient", "nightmare.hurt", "nightmare.death", "dire_wolf.ambient", "dire_wolf.hurt", "dire_wolf.death", "acencia.ambient", "acencia.hurt", "acencia.death", "riding_lizard.ambient", "riding_lizard.hurt", "riding_lizard.death", "ground_lizard.ambient", "ground_lizard.hurt", "ground_lizard.death", "nudibranch.ambient", "nudibranch.hurt", "nudibranch.death", "archelon.ambient", "archelon.hurt", "archelon.death");
 
     private Kinds() {}
+
+    /** Os 7 tipos de dano que o Legendary Creatures ignora (nomes decifrados pela ordem do molde do MCreator e do Ice and Fire). */
+    @SuppressWarnings("unchecked")
+    private static final ResourceKey<DamageType>[] LEGENDARY_IMMUNE = new ResourceKey[] {DamageTypes.FALL, DamageTypes.DROWN, DamageTypes.CACTUS,
+            DamageTypes.IN_WALL, DamageTypes.FALLING_STALACTITE, DamageTypes.FALLING_ANVIL, DamageTypes.DRAGON_BREATH};
 
     /** Biomas do acampamento orc (o porte usa como spawn natural até o acampamento existir). */
     private static final List<ResourceKey<Biome>> ORC_CAMP = List.of(PLAINS, SUNFLOWER_PLAINS, SAVANNA, SAVANNA_PLATEAU, WINDSWEPT_SAVANNA);
@@ -167,21 +176,33 @@ final class Kinds {
                 .armor(5).knockback(0.1).follow(32).xp(0).glows("chubby_glitteron");
 
         // ---- Legendary Creatures: os hostis nascem na superfície com qualquer luz (teto de 3 por região, no lugar da
-        // categoria própria de 5 do original); os fogos-fátuos dão a "bolsa" de XP ao morrer
-        // nasce por evento (0,5% ao jogador matar), não por bioma
-        new Kind("corpse_eater", 0.6, 1.2, 8, 4, 0.2, HOSTILE, Kind.NONE, 0, 1, 1, "corpse_eater").knockback(0.5).xp(5).glows("corpse_eater");
+        // categoria própria de 5 do original); todos ignoram queda, afogamento, cacto, sufocamento, estalactite, bigorna
+        // e bafo do dragão; o golpe sai num tick fixo da animação; quem nasce de ovo ou por evento sai da terra
+        // o devorador nasce por evento (0,5% quando o jogador mata, ver Legendary), não por bioma; ao morrer espalha Doom Fire
+        new Kind("corpse_eater", 0.6, 1.2, 8, 4, 0.2, HOSTILE, Kind.NONE, 0, 1, 1, "corpse_eater").knockback(0.5).xp(5).glows("corpse_eater")
+                .immune(LEGENDARY_IMMUNE).strike(15, 7, 5, 1.6, 1.2).stares(12).wander(0.9, 20).birth(25).doomFire();
+        // também nascem por evento: 1% ao quebrar flores (floresta) ou cacto e arbusto seco (deserto)
         new Kind("forest_mojo", 1.0, 1.0, 10, 3, 0.35, HOSTILE, Kind.NONE, 20, 1, 1, "forest_mojo")
-                .tags(BiomeTags.IS_FOREST).knockback(0.5).follow(20).xp(4).rule(SURFACE).cap(3);
+                .tags(BiomeTags.IS_FOREST).knockback(0.5).follow(20).xp(4).rule(SURFACE).cap(3)
+                .immune(LEGENDARY_IMMUNE).strike(12, 6, 5, 1.0, 2.0).birth(15);
         new Kind("desert_mojo", 1.0, 1.0, 10, 3, 0.35, HOSTILE, Kind.NONE, 20, 1, 1, "desert_mojo")
-                .tags(ConventionalBiomeTags.IS_DESERT).knockback(0.5).follow(20).xp(4).rule(SURFACE).cap(3);
+                .tags(ConventionalBiomeTags.IS_DESERT).knockback(0.5).follow(20).xp(4).rule(SURFACE).cap(3)
+                .immune(LEGENDARY_IMMUNE).strike(11, 5, 5, 1.0, 2.0).birth(15)
+                .trail(new BlockParticleOption(ParticleTypes.FALLING_DUST, Blocks.SAND.defaultBlockState()), 3);
+        // mordida simples, investida de longe e mordida de raiz que prende (o alcance vem do comprimento, 1,4)
         new Kind("hound", 1.3, 1.3, 20, 5, 0.31, HOSTILE, Kind.NONE, 20, 1, 2, "hound")
-                .tags(BiomeTags.IS_FOREST).knockback(1).follow(20).xp(5).rule(SURFACE).cap(3);
+                .tags(BiomeTags.IS_FOREST).knockback(1).follow(20).xp(5).rule(SURFACE).cap(3)
+                .immune(LEGENDARY_IMMUNE).brain(Kind.Brain.HOUND).strike(12, 7, 5, 1.3, 2.8);
+        // fogem do jogador; o XP fica na bolsa que cai quando morrem (30, 80 e 240)
         new Kind("wisp", 0.8, 1.0, 1, 0, 0.35, PASSIVE, Kind.NONE, 20, 1, 1, "wisp")
-                .tags(ConventionalBiomeTags.IS_PLAINS, BiomeTags.IS_FOREST).knockback(0.5).xp(30).rule(SURFACE).flies().glows("wisp");
+                .tags(ConventionalBiomeTags.IS_PLAINS, BiomeTags.IS_FOREST).knockback(0.5).xp(0).rule(SURFACE).flies().glows("wisp")
+                .immune(LEGENDARY_IMMUNE).brain(Kind.Brain.WISP).purse(0);
         new Kind("nether_wisp", 0.8, 1.0, 1, 0, 0.35, PASSIVE, Kind.NONE, 20, 1, 1, "nether_wisp")
-                .tags(BiomeTags.IS_NETHER).knockback(0.5).xp(80).rule(GROUND).flies().glows("nether_wisp");
+                .tags(BiomeTags.IS_NETHER).knockback(0.5).xp(0).rule(GROUND).flies().glows("nether_wisp")
+                .immune(LEGENDARY_IMMUNE).brain(Kind.Brain.WISP).purse(1);
         new Kind("ender_wisp", 0.8, 1.0, 1, 0, 0.35, PASSIVE, Kind.NONE, 20, 1, 1, "ender_wisp")
-                .tags(BiomeTags.IS_END).knockback(0.5).xp(240).rule(GROUND).flies().glows("ender_wisp");
+                .tags(BiomeTags.IS_END).knockback(0.5).xp(0).rule(GROUND).flies().glows("ender_wisp")
+                .immune(LEGENDARY_IMMUNE).brain(Kind.Brain.WISP).purse(2);
 
         // ---- Ghosts: nenhum ataca; fantasma e kodama só de noite
         new Kind("ghost", 0.6, 0.6, 20, 0, 0.3, PASSIVE, Kind.NONE, 5, 1, 2, "ghost")

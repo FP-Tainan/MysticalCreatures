@@ -48,6 +48,11 @@ public class AbilitiesGameTest {
         return helper.getLevel().getEntitiesOfClass(type, new AABB(center.blockPosition()).inflate(32.0));
     }
 
+    /** Só bem perto: quem nasce no lugar da criatura, sem pegar o que as provas vizinhas fazem nascer. */
+    private static <T extends Entity> List<T> beside(GameTestHelper helper, Class<T> type, Creature center) {
+        return helper.getLevel().getEntitiesOfClass(type, new AABB(center.blockPosition()).inflate(3.0));
+    }
+
     @GameTest
     public void orcsShrugOffPoison(GameTestHelper helper) {
         for (String id : List.of("orc_grunt", "orc_ranger", "orc_shaman", "orc_warlord")) {
@@ -110,10 +115,10 @@ public class AbilitiesGameTest {
         Creature lord = helper.spawnWithNoFreeWill(Kind.byId("demon_lord").type(), new BlockPos(1, 2, 1));
         Player player = playerAt(helper, 1.5, 4.5);
         lord.setTarget(player);
-        List<Creature> minions = around(helper, Creature.class, lord).stream().filter(c -> c.kind().id.equals("demon_minion")).toList();
+        List<Creature> minions = beside(helper, Creature.class, lord).stream().filter(c -> c.kind().id.equals("demon_minion")).toList();
         helper.assertTrue(minions.size() == 2, "o lorde invocou " + minions.size() + " lacaios, não 2");
         lord.setTarget(null);
-        long again = around(helper, Creature.class, lord).stream().filter(c -> c.kind().id.equals("demon_minion")).count();
+        long again = beside(helper, Creature.class, lord).stream().filter(c -> c.kind().id.equals("demon_minion")).count();
         helper.assertTrue(again == 2, "o lorde invocou de novo dentro da recarga");
         minions.forEach(Entity::discard);
         lord.discard();
@@ -152,7 +157,7 @@ public class AbilitiesGameTest {
         helper.assertTrue(lord != null, "nenhum lorde nasceu ancestral em 400");
         helper.runAfterDelay(3, () -> {
             helper.assertTrue(lord.isRemoved(), "o lorde que nasceu ancestral continuou lorde");
-            List<Creature> ancient = around(helper, Creature.class, lord).stream().filter(c -> c.kind().id.equals("ancient_demon_lord")).toList();
+            List<Creature> ancient = beside(helper, Creature.class, lord).stream().filter(c -> c.kind().id.equals("ancient_demon_lord")).toList();
             helper.assertTrue(ancient.size() == 1, "apareceram " + ancient.size() + " lordes ancestrais, não 1");
             ancient.forEach(Entity::discard);
             helper.succeed();

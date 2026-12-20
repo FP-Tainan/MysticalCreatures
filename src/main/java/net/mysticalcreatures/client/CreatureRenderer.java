@@ -35,7 +35,7 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
     }
 
     /** Segunda passada do modelo com a textura de brilho, sem sombra da luz do mundo. */
-    private static final class GlowLayer extends net.minecraft.client.renderer.entity.layers.RenderLayer<CreatureRenderState, EntityModel<CreatureRenderState>> {
+    static final class GlowLayer extends net.minecraft.client.renderer.entity.layers.RenderLayer<CreatureRenderState, EntityModel<CreatureRenderState>> {
         GlowLayer(net.minecraft.client.renderer.entity.RenderLayerParent<CreatureRenderState, EntityModel<CreatureRenderState>> parent) {
             super(parent);
         }

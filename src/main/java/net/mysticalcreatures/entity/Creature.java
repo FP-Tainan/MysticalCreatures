@@ -29,6 +29,7 @@ import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
+import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
@@ -59,7 +60,13 @@ public class Creature extends Monster {
      * dos orcs). O nome é o papel da animação no modelo.
      */
     public enum Action {
-        NONE(""), ATTACK("attack"), ROAR("aggro"), SHOOT("shoot"), HEAVY_SHOOT("heavy"), THROW("throw");
+        NONE(""), ATTACK("attack"), ROAR("aggro"), SHOOT("shoot"), HEAVY_SHOOT("heavy"), THROW("throw"),
+        /** Saindo da terra (Legendary Creatures). */
+        SPAWN("spawn"),
+        /** O fim da investida do cão. */
+        CHARGE("charge"),
+        /** A mordida longa do cão, que prende. */
+        ROOT("root");
 
         public final String role;
 
@@ -78,6 +85,8 @@ public class Creature extends Monster {
     private boolean becoming;
     /** Onde o orc nasceu: o centro do passeio dele. */
     private @Nullable Vec3 home;
+    /** Ticks que faltam do nascimento saindo da terra; 0 = não está nascendo. */
+    private int birthLeft;
 
     public Creature(EntityType<? extends Creature> type, Level level) {
         super(type, level);
@@ -93,6 +102,8 @@ public class Creature extends Monster {
             }
             default -> { }
         }
+        // o fogo-fátuo flutua sempre, mesmo parado
+        if (kind.brain == Kind.Brain.WISP) this.setNoGravity(true);
     }
 
     @Override
@@ -165,10 +176,43 @@ public class Creature extends Monster {
                 // o molde do MCreator: golpe (1,2×), revide, passeio (0,8×), olhar em volta e caça ao jogador sem precisar vê-lo
                 this.goalSelector.addGoal(0, new FloatGoal(this));
                 this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.2, false));
-                if (kind.strolls) this.goalSelector.addGoal(3, new net.minecraft.world.entity.ai.goal.RandomStrollGoal(this, 0.8));
+                if (kind.strolls) this.goalSelector.addGoal(3, new RandomStrollGoal(this, 0.8));
                 this.goalSelector.addGoal(4, new RandomLookAroundGoal(this));
                 this.targetSelector.addGoal(2, new HurtByTargetGoal(this));
                 this.targetSelector.addGoal(5, new NearestAttackableTargetGoal<>(this, Player.class, false, false));
+                return;
+            }
+            case LEGENDARY -> {
+                // o devorador encara o jogador antes de golpear e passeia depois de olhar em volta; o mojo passeia antes
+                this.goalSelector.addGoal(1, new FloatGoal(this));
+                if (kind.staresAt > 0.0F) this.goalSelector.addGoal(3, new LookAtPlayerGoal(this, Player.class, kind.staresAt));
+                this.goalSelector.addGoal(4, new StrikeGoal(this, kind.strike, null));
+                this.goalSelector.addGoal(kind.staresAt > 0.0F ? 7 : 5, new RandomStrollGoal(this, kind.strollSpeed, kind.strollInterval));
+                this.goalSelector.addGoal(6, new RandomLookAroundGoal(this));
+                this.targetSelector.addGoal(2, new HurtByTargetGoal(this));
+                this.targetSelector.addGoal(5, new NearestAttackableTargetGoal<>(this, Player.class, true));
+                return;
+            }
+            case HOUND -> {
+                // investida de longe, mordida de raiz e, enquanto as duas recarregam, a mordida simples
+                HoundCharge charge = new HoundCharge(this);
+                HoundRoot root = new HoundRoot(this);
+                this.goalSelector.addGoal(1, new FloatGoal(this));
+                this.goalSelector.addGoal(3, charge);
+                this.goalSelector.addGoal(4, root);
+                this.goalSelector.addGoal(5, new StrikeGoal(this, kind.strike, () -> charge.canUse() || root.canUse()));
+                this.goalSelector.addGoal(8, new RandomStrollGoal(this, kind.strollSpeed, kind.strollInterval));
+                this.goalSelector.addGoal(9, new LookAtPlayerGoal(this, Player.class, 8.0F));
+                this.targetSelector.addGoal(2, new HurtByTargetGoal(this));
+                this.targetSelector.addGoal(7, new NearestAttackableTargetGoal<>(this, Player.class, true));
+                return;
+            }
+            case WISP -> {
+                this.goalSelector.addGoal(1, new net.minecraft.world.entity.ai.goal.PanicGoal(this, 5.0));
+                this.goalSelector.addGoal(2, new WispGoals.Flee(this));
+                this.goalSelector.addGoal(3, new RandomLookAroundGoal(this));
+                this.goalSelector.addGoal(4, new FloatGoal(this));
+                this.goalSelector.addGoal(5, new WispGoals.Wander(this));
                 return;
             }
             default -> { }
@@ -261,7 +305,108 @@ public class Creature extends Monster {
         // Resistência II por 10 horas, sem partículas; um golpe de enxada tira
         if (kind.hoeBreaksResistance) this.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 720000, 1, false, false));
         if (kind.becomes != null && this.random.nextFloat() < kind.becomesChance) this.becoming = true;
+        // do ovo também sai da terra, como no original
+        if (reason == EntitySpawnReason.SPAWN_ITEM_USE && kind.birthTicks > 0) this.startBirth();
         return super.finalizeSpawn(level, difficulty, reason, spawnData);
+    }
+
+    // ---------------------------------------------------------------- Legendary Creatures
+
+    /** Começa a sair da terra: a animação de nascimento, o som no primeiro tick e a terra voando. */
+    public void startBirth() {
+        int ticks = kind().birthTicks;
+        if (ticks <= 0) return;
+        this.birthLeft = ticks + 5;
+        this.setAction(Action.SPAWN);
+    }
+
+    /** Está saindo da terra. */
+    public boolean isBeingBorn() {
+        return this.birthLeft > 0;
+    }
+
+    private void tickBirth(ServerLevel level) {
+        Kind kind = kind();
+        int age = kind.birthTicks + 5 - this.birthLeft;
+        if (age == 1) {
+            SoundEvent sound = MysticalCreatures.sound(kind, "spawn");
+            if (sound != null) level.playSound(null, this.getX(), this.getY(), this.getZ(), sound, this.getSoundSource(), 10.0F, 1.0F);
+            // o devorador sai espirrando pedaços de carne (no original, uma partícula própria)
+            if (kind.doomFire) {
+                level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, net.minecraft.world.level.block.Blocks.NETHER_WART_BLOCK.defaultBlockState()),
+                        this.getX(), this.getY() + 0.3, this.getZ(), 30, 0.3, 0.2, 0.3, 0.1);
+            }
+        }
+        if (--this.birthLeft == 0 && this.action() == Action.SPAWN) this.setAction(Action.NONE);
+    }
+
+    /** Alcance ao quadrado do golpe com tempo: o do original, mais a largura do alvo. */
+    public double strikeReachSqr(LivingEntity target) {
+        Kind.Strike strike = kind().strike;
+        double reach = strike != null ? strike.reach() : this.getBbWidth() * 2.0;
+        return reach * reach + target.getBbWidth();
+    }
+
+    /** Toca um som próprio da criatura ("attack", "attack_hit", "root", "step"), se ela tiver. */
+    public void playOwnSound(String type, float volume) {
+        this.playOwnSound(type, volume, 1.0F);
+    }
+
+    public void playOwnSound(String type, float volume, float pitch) {
+        SoundEvent sound = MysticalCreatures.sound(kind(), type);
+        if (sound != null) this.playSound(sound, volume, pitch);
+    }
+
+    @Override
+    protected void playStepSound(BlockPos pos, net.minecraft.world.level.block.state.BlockState state) {
+        SoundEvent step = MysticalCreatures.sound(kind(), "step");
+        if (step != null) this.playSound(step, 1.0F, 1.0F);
+        else super.playStepSound(pos, state);
+    }
+
+    /** Ao sumir morto: o devorador espalha Doom Fire e o fogo-fátuo deixa a bolsa de XP. */
+    @Override
+    public void remove(RemovalReason reason) {
+        if (!this.isRemoved() && this.isDeadOrDying() && this.level() instanceof ServerLevel level) {
+            Kind kind = kind();
+            if (kind.doomFire) net.mysticalcreatures.Legendary.spreadDoomFire(level, this);
+            if (kind.purse >= 0) net.mysticalcreatures.Legendary.dropPurse(level, this, kind.purse);
+        }
+        super.remove(reason);
+    }
+
+    /** O fogo-fátuo não empurra nem é empurrado. */
+    @Override
+    public boolean isPushable() {
+        return kind().brain != Kind.Brain.WISP && super.isPushable();
+    }
+
+    @Override
+    protected void pushEntities() {
+        if (kind().brain != Kind.Brain.WISP) super.pushEntities();
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (this.level().isClientSide()) this.tickClientEffects();
+    }
+
+    /** Terra saindo do chão enquanto nasce e o rastro de partículas (a areia do mojo do deserto). */
+    private void tickClientEffects() {
+        Kind kind = kind();
+        if (this.action() == Action.SPAWN && kind.birthTicks > 0 && this.tickCount - this.actionStart < kind.birthTicks * 0.6F) {
+            net.minecraft.world.level.block.state.BlockState ground = this.level().getBlockState(this.blockPosition().below());
+            if (!ground.isAir()) {
+                net.minecraft.core.particles.BlockParticleOption dirt = new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, ground);
+                for (int i = 0; i < 6; i++) {
+                    this.level().addParticle(dirt, this.getRandomX(0.6), this.getY() + 0.1, this.getRandomZ(0.6), 0.0, 0.15, 0.0);
+                }
+            }
+        }
+        if (kind.trail != null && kind.trailEvery > 0 && this.tickCount % kind.trailEvery == 0) {
+            this.level().addParticle(kind.trail, this.getRandomX(0.6), this.getRandomY(), this.getRandomZ(0.6), 0.0, 0.0, 0.0);
+        }
     }
 
     // ---------------------------------------------------------------- habilidades do original
@@ -331,6 +476,7 @@ public class Creature extends Monster {
             this.becomeOther(level);
             return;
         }
+        if (this.birthLeft > 0) this.tickBirth(level);
         if (this.summonCooldown > 0) this.summonCooldown--;
         if (this.lifeLeft > 0 && --this.lifeLeft == 0) this.vanish(level);
     }
@@ -414,8 +560,11 @@ public class Creature extends Monster {
 
     @Override
     public boolean doHurtTarget(ServerLevel level, Entity target) {
-        this.attackAnimTicks = ATTACK_ANIM_TICKS;
-        level.broadcastEntityEvent(this, (byte) 4);
+        // o golpe com tempo já toca a animação dele pela ação
+        if (kind().strike == null) {
+            this.attackAnimTicks = ATTACK_ANIM_TICKS;
+            level.broadcastEntityEvent(this, (byte) 4);
+        }
         return super.doHurtTarget(level, target);
     }
 

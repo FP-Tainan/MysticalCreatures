@@ -168,5 +168,15 @@
   "itemGroup.mysticalcreatures": "Mystical Creatures",
   "subtitles.mysticalcreatures.ambient": "Creature grumbles",
   "subtitles.mysticalcreatures.hurt": "Creature hurts",
-  "subtitles.mysticalcreatures.death": "Creature dies"
+  "subtitles.mysticalcreatures.death": "Creature dies",
+  "block.mysticalcreatures.doom_fire": "Doom Fire",
+  "entity.mysticalcreatures.wisp_purse": "Wisp Purse",
+  "effect.mysticalcreatures.root": "Root",
+  "death.attack.mysticalcreatures.root_attack": "%1$s has been bitten to death",
+  "death.attack.mysticalcreatures.root_attack.player": "%1$s has been bitten to death by %2$s",
+  "subtitles.mysticalcreatures.spawn": "Creature rises from the ground",
+  "subtitles.mysticalcreatures.attack": "Creature attacks",
+  "subtitles.mysticalcreatures.attack_hit": "Creature bites",
+  "subtitles.mysticalcreatures.step": "Footsteps",
+  "subtitles.mysticalcreatures.root": "Hound holds on"
 }

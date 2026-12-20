@@ -45,6 +45,10 @@ public final class MysticalCreaturesClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        GeneratedModels.register(new Registrar());
+        Registrar registrar = new Registrar();
+        GeneratedModels.register(registrar);
+        // a bolsa do fogo-fátuo não é uma criatura: tem desenho próprio
+        registrar.layer(JsonModels.location(PurseRenderer.MODEL), () -> JsonModels.layer(PurseRenderer.MODEL));
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, net.mysticalcreatures.Legendary.WISP_PURSE, PurseRenderer::new);
     }
 }

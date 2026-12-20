@@ -168,5 +168,15 @@
   "itemGroup.mysticalcreatures": "Mystical Creatures",
   "subtitles.mysticalcreatures.ambient": "Criatura resmunga",
   "subtitles.mysticalcreatures.hurt": "Criatura se fere",
-  "subtitles.mysticalcreatures.death": "Criatura morre"
+  "subtitles.mysticalcreatures.death": "Criatura morre",
+  "block.mysticalcreatures.doom_fire": "Fogo da Perdição",
+  "entity.mysticalcreatures.wisp_purse": "Bolsa de Fogo-fátuo",
+  "effect.mysticalcreatures.root": "Raiz",
+  "death.attack.mysticalcreatures.root_attack": "%1$s foi mordido até a morte",
+  "death.attack.mysticalcreatures.root_attack.player": "%1$s foi mordido até a morte por %2$s",
+  "subtitles.mysticalcreatures.spawn": "Criatura sai da terra",
+  "subtitles.mysticalcreatures.attack": "Criatura ataca",
+  "subtitles.mysticalcreatures.attack_hit": "Criatura morde",
+  "subtitles.mysticalcreatures.step": "Passos",
+  "subtitles.mysticalcreatures.root": "Cão não larga"
 }

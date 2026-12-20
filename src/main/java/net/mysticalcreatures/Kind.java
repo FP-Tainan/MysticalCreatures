@@ -6,6 +6,7 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.sounds.SoundEvent;
@@ -230,7 +231,17 @@ public final class Kind {
      * (golpe, revide, passeio, olhar em volta e caça ao jogador mesmo sem vê-lo). ORC: a máquina de estados do The Orcs
      * (passeio em volta de casa, rugido, perseguição e golpe ou tiro).
      */
-    public enum Brain { GENERIC, MCREATOR, ORC }
+    /**
+     * Quem decide o que a criatura faz: a IA genérica, o molde do MCreator, a máquina de estados dos orcs, o golpe com
+     * tempo do Legendary Creatures (que o cão soma à investida e à mordida de raiz) e a fuga dos fogos-fátuos.
+     */
+    public enum Brain { GENERIC, MCREATOR, ORC, LEGENDARY, HOUND, WISP }
+
+    /**
+     * Golpe com tempo do Legendary Creatures: duração da animação, tick em que o dano sai, recarga depois dela, velocidade
+     * da perseguição e o alcance (o dobro da largura do original; o alcance ao quadrado soma a largura do alvo).
+     */
+    public record Strike(int duration, int hitTick, int cooldown, double speed, double reach) {}
 
     /** O que o orc faz à distância. */
     public enum Ranged { NONE, BOW, POTION }
@@ -262,6 +273,21 @@ public final class Kind {
     public float becomesChance;
     /** Nasce com Resistência II quase eterna, que um golpe de enxada tira (o halloweed). */
     public boolean hoeBreaksResistance;
+    public @Nullable Strike strike;
+    /** Ticks da animação de nascimento (sai da terra) de quem nasce de ovo ou por evento; 0 = não tem. */
+    public int birthTicks;
+    /** Ao morrer, espalha Doom Fire em volta (o devorador de cadáveres). */
+    public boolean doomFire;
+    /** Variante da bolsa de XP que fica ao morrer (o fogo-fátuo); -1 = não deixa. */
+    public int purse = -1;
+    /** Passeio do Legendary: velocidade e espera média, em ticks. */
+    public double strollSpeed = 0.6;
+    public int strollInterval = 40;
+    /** Antes de golpear, encara o jogador que está a até tantos blocos (o devorador); 0 = não. */
+    public float staresAt;
+    /** Partícula que a criatura solta a cada tantos ticks (a areia do mojo do deserto). */
+    public @Nullable ParticleOptions trail;
+    public int trailEvery;
 
     Kind brain(Brain brain) {
         this.brain = brain;
@@ -321,6 +347,45 @@ public final class Kind {
 
     Kind hoeBreaksResistance() {
         this.hoeBreaksResistance = true;
+        return this;
+    }
+
+    /** Golpe com tempo do Legendary Creatures. */
+    Kind strike(int duration, int hitTick, int cooldown, double speed, double reach) {
+        if (this.brain == Brain.GENERIC) this.brain = Brain.LEGENDARY;
+        this.strike = new Strike(duration, hitTick, cooldown, speed, reach);
+        return this;
+    }
+
+    Kind birth(int ticks) {
+        this.birthTicks = ticks;
+        return this;
+    }
+
+    Kind doomFire() {
+        this.doomFire = true;
+        return this;
+    }
+
+    Kind purse(int variant) {
+        this.purse = variant;
+        return this;
+    }
+
+    Kind wander(double speed, int interval) {
+        this.strollSpeed = speed;
+        this.strollInterval = interval;
+        return this;
+    }
+
+    Kind stares(float range) {
+        this.staresAt = range;
+        return this;
+    }
+
+    Kind trail(ParticleOptions particle, int every) {
+        this.trail = particle;
+        this.trailEvery = every;
         return this;
     }
 
