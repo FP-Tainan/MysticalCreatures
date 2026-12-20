@@ -10,7 +10,7 @@ Os levantamentos completos de cada mod (com bytecode lido por `javap`, nada exec
 
 ## Onde estamos
 
-**69% (361 de 520 pontos)**, depois da fatia 7.
+**82% (424 de 520 pontos)**, depois da fatia 8.
 
 A fatia 1 levou o mod de 16% para 32% (166 de 516). As suas decisões de 19/12/2026 mudaram a lista: o kodama e os
 goblins pequenos voltaram a ser uma criatura cada, como no original, e entraram 4 criaturas novas. Isso baixou o mod
@@ -18,7 +18,7 @@ para 30% (154 de 520), e a fatia 2 refez base e dados dessas 6, voltando a 32%. 
 dos orcs, dos demônios e do halloweed (38 pontos), a fatia 4, o das 7 do Legendary Creatures (22 pontos), e a
 fatia 5, a base do Luminous Beasts e as 13 feras de corpo a corpo dele (50 pontos), a fatia 6, as outras 15 feras
 dele, com invocação e projétil (50 pontos), e a fatia 7, a base de domar com os fantasmas, o kodama, os gnomos e o
-creepling (35 pontos).
+creepling (35 pontos), e a fatia 8, a base dos goblins e os 15 goblins e glitterons (63 pontos).
 
 ### A conta
 
@@ -52,7 +52,9 @@ Pronto hoje: as 83 bases e os 83 dados = 166, mais o comportamento das 12 criatu
 o halloweed) = 38, o das 7 da fatia 4 (devorador M, os dois mojos P, cão G, fogo-fátuo M, os outros dois P) = 22, a
 base do Luminous Beasts = 4 e o comportamento das 28 feras dele: 13 na fatia 5 = 46 e 15 na fatia 6 (fornalhas,
 headsman, hermit king, executor e feiticeiro G, os outros 10 P) = 50. Na fatia 7, a base de domar = 3 e o
-comportamento de fantasma e creepling (G) e de fantasminha, kodama e os 3 gnomos (M) = 32. Total 361.
+comportamento de fantasma e creepling (G) e de fantasminha, kodama e os 3 gnomos (M) = 32. Na fatia 8, a base dos
+goblins = 3 e o comportamento dos 15: xamã, engenheiro, glitteron e o gordo (G), goblin, o das cavernas, cavaleiro,
+campeão, líder, engenheira e grobô (M), raider, nanico, ferreiro e andarilho (P) = 60. Total 424.
 
 Se uma peça sair (por exemplo, se a licença não deixar portar os discos), ela sai da conta e a porcentagem sobe.
 
@@ -67,8 +69,8 @@ Se uma peça sair (por exemplo, se a licença não deixar portar os discos), ela
 | 5 | **Base do Luminous Beasts + feras de corpo a corpo**: yeti, ents (com o Cherry), múmias, crocodilos, bone stalkers e as Sombras | 4 + 46 | feita |
 | 6 | **Feras com invocação e projétil**: fornalhas e embers, executores, headsman e espantalho com lacaios, hermit kings e caranguejos, feiticeiros | 50 | feita |
 | 7 | **Base de domar**: fantasmas, kodama, gnomos, creepling (selvagem e domado) | 3 + 32 | feita |
-| 8 | **Goblins**: facção, arqueiros, escudo, xamã, engenheiro, engenheira e grobô, glitterons | 3 + 60 | próxima |
-| 9 | **Montarias**: base de montaria + as 14 | 10 + 56 |  |
+| 8 | **Goblins**: facção, arqueiros, escudo, xamã, engenheiro, engenheira e grobô, glitterons | 3 + 60 | feita |
+| 9 | **Montarias**: base de montaria + as 14 | 10 + 56 | próxima |
 | 10 | **Itens que vêm junto**: troféus, itens-assinatura, itens dos goblins, creeping_sprout, cajado e penas; os discos só depois de conferir a licença das músicas | 18 |  |
 | 11 | **Estruturas**: acampamento orc, acampamento goblin e estátua dos gnomos; aí sai o spawn provisório | 12 |  |
 
@@ -88,7 +90,7 @@ O creepling vai inteiro na fatia 7, porque o que falta nele é quase todo a part
    mercador, os gobs bêbados e a isca dos goblins. A Sombra domada do original (invocada pelo item bone_rattle) vira a
    mesma Sombra com dono, na fatia de itens.
 
-## O que as fatias 1 a 7 decidiram (pode ser revisto)
+## O que as fatias 1 a 8 decidiram (pode ser revisto)
 
 - **Spawn provisório.** Orcs e goblins combatentes nascem no escuro nos biomas do acampamento; gnomos, perto de
   aldeão. Chefes do acampamento (orc_warlord, goblin_champion, goblin_leader), ferreiro e glitterons ficam só no ovo
@@ -176,7 +178,9 @@ O creepling vai inteiro na fatia 7, porque o que falta nele é quase todo a part
   criativo. Só o dono manda sentar e seguir; qualquer um cura. A animação de ataque existe, mas o original nunca a toca,
   e aqui também não. Ficam as pequenas diferenças que já vinham: a regra de luz do spawn e a sombra de 0,4 (0,6 lá).
 - **Fantasmas (fatia 7).** O chunk do fantasma fica carregado para o totem achá-lo, como no original, mas é solto
-  quando ele morre, some ou muda de dimensão (o original deixava preso). O totem procura o fantasma em todos os mundos,
+  quando ele morre, some ou muda de dimensão (o original deixava preso). Desde a fatia 8 isso usa um ticket próprio dos
+  fantasmas, e não o chunk forçado do jogo: soltar o forçado desfazia também o `/forceload` do jogador (e o das
+  provas, o que travava a bateria). O totem procura o fantasma em todos os mundos,
   sem a lista do original, que tinha um erro. O fantasminha ganhou a variante da planta, que se enterra de noite em
   terra ou grama. Não vieram: a piscada do fantasma e o brilho pulsante do kodama. O capacete na cabeça do fantasma é
   desenhado como item, e o voo usa o controle do jogo no lugar do `GhostMoveControl`.
@@ -185,6 +189,28 @@ O creepling vai inteiro na fatia 7, porque o que falta nele é quase todo a part
   braços à frente para mirar e o direito no golpe. Ficam sem dono até a estátua (fatia 11). O arqueiro não fere de
   perto (só a flecha), o curandeiro segue a 24 blocos e nenhum revida sozinho nem nada (afundam), como no original.
   Falam com a voz do aldeão uma oitava acima.
+- **Goblins não são monstros (fatia 8).** Como no original (`PathfinderMob`), ficam no pacífico (só o combate para; a
+  cura do xamã não), não impedem o sono, falam no canal neutro e não somem longe, menos o das cavernas e o andarilho.
+  Goblin não fere goblin nem com flecha ou bomba (o tiro atravessa); o goblin das cavernas, o andarilho e o grobô sem
+  dono contam como goblins, mesmo fora da etiqueta `goblins`. O XP é o da tabela, uma vez só (o original dava em dobro
+  por um erro).
+- **Dormir e sentar (fatia 8).** Como no original, o goblin dorme e o glitteron senta agachado; o desenho troca a pose.
+  De noite, sem alvo, cada um volta para onde nasceu e dorme; quem apanha ou é tocado acorda o grupo (o ferreiro não
+  acorda ninguém ao ser tocado).
+- **Itens provisórios (fatia 8).** Até a fatia 10: a carne de goblin é a carne podre, a moeda é a pepita de ouro, a
+  armadura do glitteron e o disfarce ficam com a etiqueta vazia, e as bombas são a `beast_ball` desenhada como
+  dinamite, carga de fogo e olho de aranha fermentado. O andarilho solta a moeda e sorteia o prêmio da etiqueta
+  `wanderer_prizes`, com os itens do jogo da lista do original. O crânio do xamã e o resto do saque vêm com os itens; a
+  troca do ferreiro com quem está disfarçado também (hoje ele sempre recusa). A forja dele fica de fora.
+- **Efeitos (fatia 8).** As bombas e os feitiços não quebram nada. A bomba comum não empurra (o dano vem sem autor,
+  como no original). As partículas próprias da bomba de fogo e da nuvem de gás viraram chamas e pó verde do jogo. Os
+  goblins somem em fumaça sem o estalo do jogo; o xamã, numa coluna de fumaça com som próprio; o grobô e os glitterons
+  morrem de pé.
+- **Sons (fatia 8).** Os sons dos goblins foram refeitos a partir do `sounds.json` original, com os nomes de arquivo de
+  lá (o port.js tinha trocado vários: o engenheiro usava os da engenheira, o andarilho os do mercador).
+- **Glitterons (fatia 8).** O glitteron domado só junta pilhas que cabem inteiras no bolso e não pega nada a 4 blocos
+  de um jogador. O gordo é montado por qualquer um, sem sela (a textura é a com sela, a padrão do original), e abre os
+  54 espaços com o jogador agachado. O bolso dos dois cai na morte, menos o que tem Maldição do Desaparecimento.
 
 ## Inventário
 
@@ -259,7 +285,7 @@ Todos: máquina de estados própria (vagar, rugido "aggro", perseguir), só mira
 | creepling | CreeplingEntity (+ CreeplingTamedEntity) | domar com vela, seguir/sentar, curar com farinha de osso; só o domado brilha; sons de creeper (feito na fatia 7) | G |
 | halloweed | HalloweedEntity | Resistência II permanente, tirada por golpe de enxada; sons de creeper; imune a cacto (feito na fatia 3) | M |
 
-### Goblins Tyranny (NeoForge 1.21.1, GeckoLib; `PathfinderMob`) — 15
+### Goblins Tyranny (NeoForge 1.21.1, GeckoLib; `PathfinderMob`) — 15 (feitos na fatia 8)
 
 Todos: `GoblinCombatGoal` com papéis, facção (só miram jogador, avisam aliados), casa e sono à noite. Spawn: só no
 acampamento, menos o goblin das cavernas e o andarilho.
@@ -276,7 +302,7 @@ acampamento, menos o goblin das cavernas e o andarilho.
 | goblin_shaman | ShamanGoblinEntity | fogo e veneno em área, cura aliados | G |
 | goblin_blacksmith | BlacksmithGoblinEntity | corpo a corpo; forja fica fora | P |
 | goblin_engineer | EngineerGoblinEntity | bombas comum, de fogo e de gás | G |
-| goblin_engineeress | EngineeressGoblinEntity | invoca até 2 grobôs (recarga 160 t); modelo `goblin_engineer_2`; hoje o engenheiro usa os sons dela, como saiu do port.js | M |
+| goblin_engineeress | EngineeressGoblinEntity | invoca até 2 grobôs (recarga 160 t); modelo `goblin_engineer_2` | M |
 | goblin_wanderer | WandererGoblinEntity | troca moeda por prêmio | P |
 | grobot | GrobotEntity | fusível e explosão, vive ~10 s; invocado pela engenheira ou pela maça goblin | M |
 | glitteron | GlitteronEntity | domar, sentar, inventário 2 + armadura | G |
@@ -349,7 +375,7 @@ Hoje os modelos mostram sela, rédea e baús sempre (os ossos precisam ligar e d
 - `MobAttributesGameTest`: todo goal tem o atributo que lê; todas as 83 pensam sem derrubar o servidor.
 - `CreatureDataGameTest`: tipo, ovo, saque, nomes e texturas de cada criatura; saque no formato do 26.4; todo spawn
   natural cai em algum bioma.
-- `CreatureBaseGameTest`: só as hostis agem como monstro.
+- `CreatureBaseGameTest`: só as hostis agem como monstro, menos os goblins.
 - `ShowcaseClientTest` (cliente): foto de cada criatura.
 - `AbilitiesGameTest`: imunidade a veneno dos orcs; rugido e golpe do grunt; flecha do batedor; poção do xamã;
   lacaios do lorde com recarga; lacaio que some em 12 s; lorde que nasce ancestral (uns 10%); Resistência do halloweed
@@ -386,5 +412,19 @@ Hoje os modelos mostram sela, rédea e baús sempre (os ossos precisam ligar e d
 - `PetsClientTest` (cliente): fotos dos fantasmas (sentado com tocha e cogumelo, desencantando, de abóbora, o
   fantasminha com muda e o enterrado), dos 5 kodamas (chocalho e troca), dos gnomos com o arqueiro mirando, de lado, e
   dos creeplings de dia e de noite (só o domado brilha).
+- `GoblinsGameTest`: goblin não fere goblin (golpe nem flecha) e larga o criativo; o grupo acorda contra quem fere;
+  o caçador atira; o cavaleiro golpeia 6; o escudo segura de frente, o machado o quebra e de costas passa; o xamã cura
+  8 e enfeitiça; o engenheiro joga bomba; a engenheira monta grobô e para em dois; o grobô explode colado no alvo e
+  perde vida andando; o goblin dorme em casa de noite e acorda de dia; o das cavernas foge; o andarilho troca a moeda
+  (com recarga) por prêmio 75 ticks depois; o ferreiro recusa; o glitteron domado com carne cura, senta e levanta,
+  junta o diamante do chão; bolso, sentar e casa gravados; o bolso do glitteron só deixa tirar o que ele juntou; o
+  gordo leva qualquer um, abre os 54 espaços e solta o bolso na morte.
+  Elas rodam em lotes próprios (ambientes `goblins`, `goblins_wake`, `goblins_night` e `goblins_items`) e, ao passar,
+  somem com tudo o que criaram: o servidor de provas não limpa a área entre lotes, e o engenheiro, o caçador, a
+  engenheira e o glitteron seguiriam agindo ao lado das provas seguintes.
+  Pelo mesmo motivo, `everyCreatureThinksWithoutCrashing` (as 83 juntas) roda no lote `every_creature`, a conta de
+  caranguejos do hermit king olha só a área da prova e a do XP do fantasma soma os orbes que se juntaram.
+- `GoblinsClientTest` (cliente): o sono e o escudo chegam ao cliente; fotos dos guerreiros, dos magos e engenhosos e
+  dos glitterons (sentado, com armadura e o gordo).
 
 Filtros: `./gradlew runGameTest -PtestesServidor=MobAttributes` e `./gradlew runClientGameTest -PtestesCliente=Showcase`.

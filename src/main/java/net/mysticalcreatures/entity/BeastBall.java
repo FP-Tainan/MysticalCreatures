@@ -14,6 +14,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.mysticalcreatures.Luminous;
@@ -33,7 +34,11 @@ public class BeastBall extends ThrowableBallProjectile {
         /** O feitiço roxo do feiticeiro (o desenho é provisório: no original é uma bola própria). */
         SPELL(Items.POPPED_CHORUS_FRUIT, 4, 1),
         /** O feitiço verde do feiticeiro da floresta. */
-        GREEN_SPELL(Items.SLIME_BALL, 8, 1);
+        GREEN_SPELL(Items.SLIME_BALL, 8, 1),
+        /** As bombas do engenheiro goblin (o desenho é provisório até os itens: dinamite, carga de fogo e olho fermentado). */
+        BOMB(Items.TNT, 0, 0),
+        FIRE_BOMB(Items.FIRE_CHARGE, 0, 0),
+        GAS_BOMB(Items.FERMENTED_SPIDER_EYE, 0, 0);
 
         final Item item;
         final int damage;
@@ -107,6 +112,60 @@ public class BeastBall extends ThrowableBallProjectile {
         }
     }
 
+    private boolean bomb() {
+        return this.type == Type.BOMB || this.type == Type.FIRE_BOMB || this.type == Type.GAS_BOMB;
+    }
+
+    /** O tiro de goblin atravessa goblins e disfarçados. */
+    @Override
+    protected boolean canHitEntity(net.minecraft.world.entity.Entity target) {
+        return super.canHitEntity(target) && GoblinFaction.canHarm(this, target);
+    }
+
+    @Override
+    protected void onHitBlock(net.minecraft.world.phys.BlockHitResult hitResult) {
+        super.onHitBlock(hitResult);
+        // no bloco, a explosão sai no canto dele, como no original
+        if (this.bomb() && this.level() instanceof ServerLevel level) this.explode(level, Vec3.atLowerCornerOf(hitResult.getBlockPos()));
+    }
+
+    /**
+     * A explosão das bombas, que não quebra nada nem fere goblin: a comum dá 6 de dano de explosão (sem autor, então
+     * sem empurrão) numa caixa de 8 blocos; a de fogo põe 5 segundos de fogo numa de 6; a de gás dá Cegueira II e
+     * Veneno II por 4 segundos numa de 8.
+     */
+    private void explode(ServerLevel level, Vec3 at) {
+        AABB box = new AABB(at, at);
+        switch (this.type) {
+            case BOMB -> {
+                level.sendParticles(ParticleTypes.EXPLOSION, at.x, at.y, at.z, 3, 1.0, 1.0, 1.0, 0.0);
+                level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, at.x, at.y, at.z, 1, 0.0, 0.0, 0.0, 0.0);
+                level.playSound(null, at.x, at.y, at.z, net.minecraft.sounds.SoundEvents.GENERIC_EXPLODE.value(), net.minecraft.sounds.SoundSource.NEUTRAL, 2.0F, 1.5F);
+                for (LivingEntity victim : level.getEntitiesOfClass(LivingEntity.class, box.inflate(4.0), victim -> GoblinFaction.canHarm(this, victim))) {
+                    victim.hurtServer(level, level.damageSources().explosion(null, null), 6.0F);
+                }
+            }
+            case FIRE_BOMB -> {
+                // no original, uma partícula própria em três rajadas
+                level.sendParticles(ParticleTypes.FLAME, at.x, at.y + 1.0, at.z, 75, 2.0, 1.0, 2.0, 0.0);
+                level.playSound(null, at.x, at.y, at.z, net.minecraft.sounds.SoundEvents.FIREWORK_ROCKET_BLAST, net.minecraft.sounds.SoundSource.NEUTRAL, 3.0F, 0.5F);
+                for (net.minecraft.world.entity.Entity victim : level.getEntities(this, box.inflate(3.0), victim -> GoblinFaction.canHarm(this, victim))) {
+                    victim.igniteForSeconds(5.0F);
+                }
+            }
+            case GAS_BOMB -> {
+                // no original, uma nuvem própria
+                level.sendParticles(new net.minecraft.core.particles.DustParticleOptions(0x7A9A3A, 2.0F), at.x, at.y + 4.0, at.z, 60, 2.0, 2.0, 2.0, 0.0);
+                level.playSound(null, at.x, at.y, at.z, net.minecraft.sounds.SoundEvents.FIRE_EXTINGUISH, net.minecraft.sounds.SoundSource.NEUTRAL, 3.0F, 0.5F);
+                for (LivingEntity victim : level.getEntitiesOfClass(LivingEntity.class, box.inflate(4.0), victim -> GoblinFaction.canHarm(this, victim))) {
+                    victim.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 80, 1, false, false), this.getEffectSource());
+                    victim.addEffect(new MobEffectInstance(MobEffects.POISON, 80, 1, false, false), this.getEffectSource());
+                }
+            }
+            default -> { }
+        }
+    }
+
     private boolean spell() {
         return this.type == Type.SPELL || this.type == Type.GREEN_SPELL;
     }
@@ -126,6 +185,10 @@ public class BeastBall extends ThrowableBallProjectile {
     protected void onHitEntity(EntityHitResult hitResult) {
         boolean blocking = hitResult.getEntity() instanceof LivingEntity living && living.isBlocking();
         super.onHitEntity(hitResult);
+        if (this.bomb() && this.level() instanceof ServerLevel level) {
+            this.explode(level, this.position());
+            return;
+        }
         if (!(this.level() instanceof ServerLevel level) || !(hitResult.getEntity() instanceof LivingEntity target)) return;
         if (this.spell()) {
             this.spellHit(level, target, blocking);

@@ -1,0 +1,28 @@
+{
+  "values": [
+    "minecraft:spyglass",
+    "minecraft:tnt",
+    "minecraft:skeleton_skull",
+    "minecraft:sea_lantern",
+    "minecraft:sniffer_egg",
+    "minecraft:bell",
+    "minecraft:raw_iron",
+    "minecraft:raw_copper",
+    "minecraft:redstone",
+    "minecraft:diamond",
+    "minecraft:prismarine_shard",
+    "minecraft:prismarine_crystals",
+    "minecraft:turtle_scute",
+    "minecraft:amethyst_shard",
+    "minecraft:compass",
+    "minecraft:bundle",
+    "minecraft:brush",
+    "minecraft:golden_apple",
+    "minecraft:slime_ball",
+    "minecraft:rabbit_foot",
+    "minecraft:ender_pearl",
+    "minecraft:experience_bottle",
+    "minecraft:torchflower_seeds",
+    "minecraft:pitcher_pod"
+  ]
+}

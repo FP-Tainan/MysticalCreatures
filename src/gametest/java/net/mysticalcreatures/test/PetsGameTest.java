@@ -57,6 +57,13 @@ public class PetsGameTest {
         return player;
     }
 
+    /** O XP do orbe: orbes de mesmo valor que se encostam viram um só, com a quantidade gravada nele. */
+    private static int xpOf(GameTestHelper helper, ExperienceOrb orb) {
+        TagValueOutput output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, helper.getLevel().registryAccess());
+        orb.saveWithoutId(output);
+        return orb.getValue() * output.buildResult().getIntOr("Count", 1);
+    }
+
     /** O espaço desta prova, com folga de um bloco e meio (as provas vizinhas também soltam mudas e itens). */
     private static AABB area(GameTestHelper helper) {
         return new AABB(Vec3.atCenterOf(helper.absolutePos(BlockPos.ZERO)), Vec3.atCenterOf(helper.absolutePos(new BlockPos(6, 5, 6)))).inflate(1.5);
@@ -190,7 +197,7 @@ public class PetsGameTest {
             ItemEnchantments left = dropped.getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY);
             helper.assertTrue(left.size() == 1, "devia sobrar um encantamento: " + left);
             helper.assertTrue(dropped.getOrDefault(DataComponents.REPAIR_COST, 0) == 1, "o custo de reparo não subiu");
-            int xp = helper.getLevel().getEntitiesOfClass(ExperienceOrb.class, area(helper), e -> true).stream().mapToInt(ExperienceOrb::getValue).sum();
+            int xp = helper.getLevel().getEntitiesOfClass(ExperienceOrb.class, area(helper), e -> true).stream().mapToInt(orb -> xpOf(helper, orb)).sum();
             helper.assertTrue(xp == expected, "XP " + xp + " em vez de " + expected);
             helper.assertTrue(ghost.getMainHandItem().isEmpty(), "a mão não esvaziou");
         });
@@ -206,7 +213,7 @@ public class PetsGameTest {
         ghost.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.TOTEM_OF_UNDYING));
         long chunk = ghost.chunkPosition().pack();
         helper.runAfterDelay(2, () -> {
-            helper.assertTrue(helper.getLevel().getForceLoadedChunks().contains(chunk), "o domado não mantém o chunk");
+            helper.assertTrue(Pets.holdsChunk(helper.getLevel(), chunk), "o domado não mantém o chunk");
             player.setHealth(2.0F);
             helper.assertTrue(Pets.saveWithGhostTotem(player), "o totem não salvou");
             helper.assertTrue(player.getHealth() == 1.0F && player.hasEffect(MobEffects.REGENERATION) && player.hasEffect(MobEffects.ABSORPTION)
@@ -214,7 +221,9 @@ public class PetsGameTest {
             helper.assertTrue(ghost.getMainHandItem().isEmpty(), "o totem não foi gasto");
             helper.assertFalse(Pets.saveWithGhostTotem(player), "salvou duas vezes com um totem");
             ghost.discard();
-            helper.assertFalse(helper.getLevel().getForceLoadedChunks().contains(chunk), "o chunk ficou preso depois que o fantasma sumiu");
+            helper.assertFalse(Pets.holdsChunk(helper.getLevel(), chunk), "o chunk ficou preso depois que o fantasma sumiu");
+            // o chunk da prova é forçado pelo servidor de provas: o fantasma não pode desfazer isso ao sumir
+            helper.assertTrue(helper.getLevel().getForceLoadedChunks().contains(chunk), "o fantasma desfez o chunk forçado da prova");
             helper.succeed();
         });
     }

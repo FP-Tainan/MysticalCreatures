@@ -9,6 +9,7 @@
       "net.mysticalcreatures.test.AbilitiesGameTest",
       "net.mysticalcreatures.test.CreatureBaseGameTest",
       "net.mysticalcreatures.test.CreatureDataGameTest",
+      "net.mysticalcreatures.test.GoblinsGameTest",
       "net.mysticalcreatures.test.LegendaryGameTest",
       "net.mysticalcreatures.test.LuminousGameTest",
       "net.mysticalcreatures.test.LuminousBossesGameTest",
@@ -17,6 +18,7 @@
     ],
     "fabric-client-gametest": [
       "net.mysticalcreatures.test.ActionsClientTest",
+      "net.mysticalcreatures.test.GoblinsClientTest",
       "net.mysticalcreatures.test.LegendaryClientTest",
       "net.mysticalcreatures.test.LuminousClientTest",
       "net.mysticalcreatures.test.LuminousBossesClientTest",

@@ -51,5 +51,11 @@ public final class MysticalCreaturesClient implements ClientModInitializer {
         registrar.layer(JsonModels.location(PurseRenderer.MODEL), () -> JsonModels.layer(PurseRenderer.MODEL));
         EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, net.mysticalcreatures.Legendary.WISP_PURSE, PurseRenderer::new);
         EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, net.mysticalcreatures.Luminous.BEAST_BALL, net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
+        // o bolso dos glitterons
+        // um objeto por menu: o registro não aceita o mesmo valor duas vezes
+        net.minecraft.client.gui.screens.MenuScreens.ScreenConstructor<net.mysticalcreatures.entity.PackMenu, PackScreen> glitteron = (menu, inventory, title) -> new PackScreen(menu, inventory, title);
+        net.minecraft.client.gui.screens.MenuScreens.ScreenConstructor<net.mysticalcreatures.entity.PackMenu, PackScreen> chubby = (menu, inventory, title) -> new PackScreen(menu, inventory, title);
+        net.minecraft.core.Registry.register(BuiltInClientRegistries.MENU_SCREEN, net.minecraft.core.registries.BuiltInRegistries.MENU.getKey(net.mysticalcreatures.entity.PackMenu.GLITTERON), glitteron);
+        net.minecraft.core.Registry.register(BuiltInClientRegistries.MENU_SCREEN, net.minecraft.core.registries.BuiltInRegistries.MENU.getKey(net.mysticalcreatures.entity.PackMenu.CHUBBY), chubby);
     }
 }

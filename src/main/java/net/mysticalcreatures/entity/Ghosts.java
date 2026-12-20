@@ -5,12 +5,15 @@ import java.util.EnumSet;
 import java.util.List;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.TicketType;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.EnchantmentTags;
@@ -45,6 +48,7 @@ import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.TicketStorage;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.PathType;
@@ -196,6 +200,24 @@ final class Ghosts {
     }
 
     /**
+     * O ticket do fantasma domado: carrega o chunk como o forçado do jogo (e também fica gravado), mas é só dos fantasmas.
+     * Soltá-lo não desfaz o chunk forçado por mais ninguém, como o {@code /forceload} ou o das provas, o que o
+     * {@code setChunkForced} fazia: o chunk forçado é um só por chunk, sem dono.
+     */
+    public static final TicketType CHUNK_TICKET = Registry.register(BuiltInRegistries.TICKET_TYPE, MysticalCreatures.id("tamed_ghost"),
+            new TicketType(TicketType.NO_TIMEOUT, TicketType.FLAG_PERSIST | TicketType.FLAG_LOADING | TicketType.FLAG_SIMULATION | TicketType.FLAG_KEEP_DIMENSION_ACTIVE));
+
+    /** Registra o ticket na inicialização, antes de os registros fecharem. */
+    static void register() {
+    }
+
+    /** O chunk tem o ticket dos fantasmas? */
+    public static boolean holdsChunk(ServerLevel level, long chunk) {
+        TicketStorage tickets = level.getDataStorage().get(TicketStorage.TYPE);
+        return tickets != null && tickets.getTickets(chunk).stream().anyMatch(ticket -> ticket.getType() == CHUNK_TICKET);
+    }
+
+    /**
      * O domado mantém o chunk onde está carregado, para o totem dele salvar o dono de longe. Ao contrário do original, o
      * chunk é solto quando ele muda de chunk, morre ou some (o original o deixava carregado para sempre).
      */
@@ -203,21 +225,26 @@ final class Ghosts {
         Pets.State state = mob.petState();
         ChunkPos chunk = mob.chunkPosition();
         long key = chunk.pack();
-        if (state.forcedChunk == key && level.getForceLoadedChunks().contains(key)) return;
-        if (state.forcedChunk != Long.MIN_VALUE && state.forcedChunk != key) {
-            ChunkPos old = ChunkPos.unpack(state.forcedChunk);
-            level.setChunkForced(old.x(), old.z(), false);
-        }
-        level.setChunkForced(chunk.x(), chunk.z(), true);
+        if (state.forcedChunk == key && holdsChunk(level, key)) return;
+        if (state.forcedChunk != Long.MIN_VALUE && state.forcedChunk != key) letGo(mob, level, state.forcedChunk);
+        level.getChunkSource().addTicketWithRadius(CHUNK_TICKET, chunk, 2);
         state.forcedChunk = key;
     }
 
     static void release(Creature mob, ServerLevel level, Entity.RemovalReason reason) {
         Pets.State state = mob.petState();
         if (state.forcedChunk == Long.MIN_VALUE || !(reason.shouldDestroy() || reason == Entity.RemovalReason.CHANGED_DIMENSION)) return;
-        ChunkPos old = ChunkPos.unpack(state.forcedChunk);
-        level.setChunkForced(old.x(), old.z(), false);
+        letGo(mob, level, state.forcedChunk);
         state.forcedChunk = Long.MIN_VALUE;
+    }
+
+    /** Solta o ticket do chunk, a não ser que outro fantasma domado ainda dependa dele (o ticket é um só por chunk). */
+    private static void letGo(Creature mob, ServerLevel level, long key) {
+        ChunkPos chunk = ChunkPos.unpack(key);
+        AABB area = new AABB(chunk.getMinBlockX(), level.getMinY(), chunk.getMinBlockZ(), chunk.getMaxBlockX() + 1, level.getMaxY() + 1, chunk.getMaxBlockZ() + 1);
+        boolean shared = !level.getEntitiesOfClass(Creature.class, area,
+                other -> other != mob && other.isAlive() && other.kind().pet == Kind.Pet.GHOST && other.petState().forcedChunk == key).isEmpty();
+        if (!shared) level.getChunkSource().removeTicketWithRadius(CHUNK_TICKET, chunk, 2);
     }
 
     /**

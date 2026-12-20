@@ -66,6 +66,16 @@ public final class Pets {
         }
     }
 
+    /** O que os bichos de estimação registram na inicialização: o ticket de chunk dos fantasmas. */
+    public static void register() {
+        Ghosts.register();
+    }
+
+    /** O chunk tem o ticket que o fantasma domado põe para ficar carregado? */
+    public static boolean holdsChunk(net.minecraft.server.level.ServerLevel level, long chunk) {
+        return Ghosts.holdsChunk(level, chunk);
+    }
+
     static void registerGoals(Creature mob, GoalSelector goals, GoalSelector targets) {
         switch (mob.kind().pet) {
             case CREEPLING -> creeplingGoals(mob, goals, targets);

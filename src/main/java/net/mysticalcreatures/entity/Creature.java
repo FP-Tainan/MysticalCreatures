@@ -79,7 +79,9 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
         /** A pancada lenta, o esconderijo e a volta do hermit king, o feitiço e o capuz do feiticeiro. */
         SLAM("slam"), HIDE("hide"), REVEAL("reveal"), CAST("cast"), HOOD("hood"),
         /** O chocalho e a troca do kodama, o enterrar do fantasminha, o desencantar e a tocha do fantasma. */
-        RATTLE("rattle"), RATTLE2("rattle2"), BARTER("barter"), BURY("bury"), UNENCHANT("unenchant"), PLACE("place");
+        RATTLE("rattle"), RATTLE2("rattle2"), BARTER("barter"), BURY("bury"), UNENCHANT("unenchant"), PLACE("place"),
+        /** A invocação da engenheira, os feitiços e a cura do xamã, o escudo dos guardas e a moeda do andarilho. */
+        TURRET("turret"), FIRE("fire"), POISON("poison"), HEAL("heal"), BLOCK("block"), GOLD("gold");
 
         public final String role;
 
@@ -112,6 +114,7 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
     private final @Nullable Beast beast;
     /** O que os bichos de estimação guardam (troca do kodama, desencantar do fantasma...). */
     private final Pets.State petState = new Pets.State();
+    private final Goblins.State goblinState = new Goblins.State();
 
     public Creature(EntityType<? extends Creature> type, Level level) {
         super(type, level);
@@ -137,6 +140,10 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
 
     Pets.State petState() {
         return this.petState;
+    }
+
+    public Goblins.State goblinState() {
+        return this.goblinState;
     }
 
     /** Põe o item no lugar com saque garantido na morte e deixa a criatura ficar (o que o bicho segura não se perde). */
@@ -222,6 +229,10 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
     protected net.minecraft.world.InteractionResult mobInteract(Player player, net.minecraft.world.InteractionHand hand) {
         if (kind().brain == Kind.Brain.PET) {
             net.minecraft.world.InteractionResult result = Pets.interact(this, player, hand);
+            if (result != null) return result;
+        }
+        if (kind().brain == Kind.Brain.GOBLIN) {
+            net.minecraft.world.InteractionResult result = Goblins.interact(this, player, hand);
             if (result != null) return result;
         }
         return super.mobInteract(player, hand);
@@ -356,7 +367,9 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
                 .add(Attributes.FLYING_SPEED, kind.speed)
                 .add(Attributes.ARMOR, kind.armor)
                 .add(Attributes.KNOCKBACK_RESISTANCE, Math.clamp(kind.knockbackResistance, 0.0, 1.0))
-                .add(Attributes.STEP_HEIGHT, kind.height > 2.0F ? 1.0 : 0.6);
+                .add(Attributes.STEP_HEIGHT, kind.height > 2.0F ? 1.0 : 0.6)
+                // o alcance da isca (o glitteron atrás da carne, o andarilho atrás da moeda)
+                .add(Attributes.TEMPT_RANGE, 10.0);
     }
 
     @Override
@@ -418,6 +431,10 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
             }
             case PET -> {
                 Pets.registerGoals(this, this.goalSelector, this.targetSelector);
+                return;
+            }
+            case GOBLIN -> {
+                Goblins.registerGoals(this, this.goalSelector, this.targetSelector);
                 return;
             }
             default -> { }
@@ -557,8 +574,10 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
             return;
         }
         this.deathTime++;
-        if (this.deathTime >= ticks && !this.level().isClientSide() && !this.isRemoved()) {
-            this.level().broadcastEntityEvent(this, (byte) 60);
+        if (this.deathTime >= ticks && this.level() instanceof ServerLevel level && !this.isRemoved()) {
+            // os goblins somem sem o "puf" do jogo
+            if (kind().brain == Kind.Brain.GOBLIN) Goblins.vanish(this, level);
+            else level.broadcastEntityEvent(this, (byte) 60);
             this.remove(RemovalReason.KILLED);
         }
     }
@@ -620,6 +639,7 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
         if (this.lifeLeft >= 0) output.putInt("LifeLeft", this.lifeLeft);
         if (this.beast != null) this.beast.save(output);
         if (kind().pet != Kind.Pet.NONE) Pets.save(this, output);
+        if (kind().brain == Kind.Brain.GOBLIN) Goblins.save(this, output);
         if (this.summonCooldown > 0) output.putInt("SummonCooldown", this.summonCooldown);
         if (this.home != null) {
             output.putDouble("HomeX", this.home.x);
@@ -641,6 +661,7 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
         this.summonCooldown = input.getIntOr("SummonCooldown", 0);
         if (this.beast != null) this.beast.load(input);
         if (kind().pet != Kind.Pet.NONE) Pets.load(this, input);
+        if (kind().brain == Kind.Brain.GOBLIN) Goblins.load(this, input);
         double homeY = input.getDoubleOr("HomeY", Double.NaN);
         if (!Double.isNaN(homeY)) this.home = new Vec3(input.getDoubleOr("HomeX", 0.0), homeY, input.getDoubleOr("HomeZ", 0.0));
     }
@@ -650,6 +671,7 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
         Kind kind = kind();
         this.setVariant(kind.pickVariant(this.random));
         if (kind.pet != Kind.Pet.NONE) Pets.finalizeSpawn(this, level);
+        if (kind.brain == Kind.Brain.GOBLIN) Goblins.finalizeSpawn(this, level);
         if (kind.lifetime > 0) this.lifeLeft = kind.lifetime;
         // Resistência II por 10 horas, sem partículas; um golpe de enxada tira
         if (kind.hoeBreaksResistance) this.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 720000, 1, false, false));
@@ -710,7 +732,8 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
     protected void playStepSound(BlockPos pos, net.minecraft.world.level.block.state.BlockState state) {
         Kind kind = kind();
         SoundEvent step = MysticalCreatures.sound(kind, "step");
-        if (step != null) this.playSound(step, 1.0F, 1.0F);
+        // os passos do goblin das cavernas são baixinhos
+        if (step != null) this.playSound(step, kind.goblin == Kind.Goblin.CAVE ? 0.15F : 1.0F, 1.0F);
         else if (kind.stepSound != null) this.playSound(kind.stepSound, 0.15F, 1.0F);
         // a Sombra voa em silêncio
         else if (kind.beast != Kind.Beast.SHADOW) super.playStepSound(pos, state);
@@ -728,15 +751,20 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
         super.remove(reason);
     }
 
-    /** O fogo-fátuo não empurra nem é empurrado. */
+    /** O fogo-fátuo, o fantasminha e o grobô não empurram nem são empurrados. */
     @Override
     public boolean isPushable() {
-        return kind().brain != Kind.Brain.WISP && kind().pet != Kind.Pet.SMALL_GHOST && super.isPushable();
+        return this.pushes() && super.isPushable();
     }
 
     @Override
     protected void pushEntities() {
-        if (kind().brain != Kind.Brain.WISP && kind().pet != Kind.Pet.SMALL_GHOST) super.pushEntities();
+        if (this.pushes()) super.pushEntities();
+    }
+
+    private boolean pushes() {
+        Kind kind = kind();
+        return kind.brain != Kind.Brain.WISP && kind.pet != Kind.Pet.SMALL_GHOST && kind.goblin != Kind.Goblin.GROBOT;
     }
 
     /** O kodama só pega ametista do chão, e só quando está livre. */
@@ -791,6 +819,8 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
     @Override
     public void setTarget(@Nullable LivingEntity target) {
         LivingEntity before = this.getTarget();
+        // o goblin larga o alvo que não vale (outro goblin, disfarçado, criativo)
+        if (target != null && kind().brain == Kind.Brain.GOBLIN && GoblinFaction.isGoblin(this) && !GoblinFaction.validTarget(target)) target = null;
         super.setTarget(target);
         Kind kind = kind();
         if (kind.summons != null && this.summonCooldown <= 0 && this.getTarget() != before && this.level() instanceof ServerLevel level) {
@@ -812,6 +842,7 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
             if (source.is(type)) return false;
         }
         if (kind.pet != Kind.Pet.NONE) Pets.beforeHurt(this, level, source);
+        if (kind.brain == Kind.Brain.GOBLIN && !Goblins.beforeHurt(this, level, source)) return false;
         if (kind.hoeBreaksResistance && source.getEntity() instanceof LivingEntity attacker && attacker.getMainHandItem().is(ItemTags.HOES)
                 && this.hasEffect(MobEffects.RESISTANCE)) {
             this.removeEffect(MobEffects.RESISTANCE);
@@ -897,7 +928,8 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
     /** Só os hostis impedem o jogador de dormir; um kodama por perto não. */
     @Override
     public boolean isPreventingPlayerRest(ServerLevel level, Player player) {
-        return kind().temper == Kind.Temper.HOSTILE && !this.isTame();
+        // os goblins do original não eram monstros: não impedem o sono
+        return kind().temper == Kind.Temper.HOSTILE && kind().brain != Kind.Brain.GOBLIN && !this.isTame();
     }
 
     /** Monstros e bichos de ambiente somem longe do jogador; os outros ficam, como animais. */
@@ -938,7 +970,8 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
 
     @Override
     public net.minecraft.sounds.SoundSource getSoundSource() {
-        return kind().temper == Kind.Temper.HOSTILE && !this.isTame() ? net.minecraft.sounds.SoundSource.HOSTILE : net.minecraft.sounds.SoundSource.NEUTRAL;
+        // os goblins do original não eram monstros: falam no canal neutro
+        return kind().temper == Kind.Temper.HOSTILE && kind().brain != Kind.Brain.GOBLIN && !this.isTame() ? net.minecraft.sounds.SoundSource.HOSTILE : net.minecraft.sounds.SoundSource.NEUTRAL;
     }
 
     // ---------------------------------------------------------------- ataque
@@ -958,6 +991,7 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
     @Override
     public void handleEntityEvent(byte event) {
         if (event == 4) this.attackAnimTicks = ATTACK_ANIM_TICKS;
+        else if ((event == 6 || event == 7) && kind().brain == Kind.Brain.GOBLIN) Goblins.tameParticles(this, event == 7);
         else super.handleEntityEvent(event);
     }
 
@@ -969,6 +1003,7 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
             this.tickAbilities(level);
             if (this.beast != null) this.beast.tick(level);
             if (kind().pet != Kind.Pet.NONE && !this.isNoAi()) Pets.tick(this, level);
+            if (kind().brain == Kind.Brain.GOBLIN && !this.isNoAi()) Goblins.tick(this, level);
         }
         if (kind().pet != Kind.Pet.NONE && this.level().isClientSide()) Pets.clientTick(this);
         if (this.beast != null && this.level().isClientSide()) this.beast.clientTick(this.level());
@@ -976,6 +1011,50 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
                 && level.canSeeSky(this.blockPosition()) && this.getRemainingFireTicks() <= 0) {
             this.igniteForSeconds(8.0F);
         }
+    }
+
+    /** Tocar num goblin acorda o grupo. */
+    @Override
+    public void playerTouch(Player player) {
+        super.playerTouch(player);
+        if (kind().brain == Kind.Brain.GOBLIN) Goblins.playerTouch(this, player);
+    }
+
+    /** O bolso dos glitterons cai na morte. */
+    @Override
+    protected void dropEquipment(ServerLevel level) {
+        super.dropEquipment(level);
+        if (kind().brain == Kind.Brain.GOBLIN) Goblins.dropInventory(this, level);
+    }
+
+    // ---------------------------------------------------------------- montaria (o glitteron gordo)
+
+    @Override
+    public @Nullable LivingEntity getControllingPassenger() {
+        if (kind().goblin == Kind.Goblin.CHUBBY && this.getFirstPassenger() instanceof Player player) return player;
+        return super.getControllingPassenger();
+    }
+
+    /** Vira na hora para onde o jogador olha. */
+    @Override
+    protected void tickRidden(Player controller, Vec3 riddenInput) {
+        super.tickRidden(controller, riddenInput);
+        if (kind().goblin != Kind.Goblin.CHUBBY) return;
+        this.setRot(controller.getYRot(), controller.getXRot() * 0.5F);
+        this.yRotO = this.yBodyRot = this.yHeadRot = this.getYRot();
+    }
+
+    /** Frente, ré e lado na mesma velocidade, sem pulo. */
+    @Override
+    protected Vec3 getRiddenInput(Player controller, Vec3 selfInput) {
+        if (kind().goblin != Kind.Goblin.CHUBBY) return super.getRiddenInput(controller, selfInput);
+        return new Vec3(controller.xxa, 0.0, controller.zza);
+    }
+
+    @Override
+    protected float getRiddenSpeed(Player controller) {
+        if (kind().goblin != Kind.Goblin.CHUBBY) return super.getRiddenSpeed(controller);
+        return (float) this.getAttributeValue(Attributes.MOVEMENT_SPEED);
     }
 
     /** Avanço da animação de ataque, de 0 a 1; -1 quando não está atacando. */
@@ -989,6 +1068,7 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
     @Override
     protected @Nullable SoundEvent getAmbientSound() {
         Kind kind = kind();
+        if (kind.brain == Kind.Brain.GOBLIN) return Goblins.ambient(this);
         if (kind.ambientSound != null || kind.silentAmbient) return kind.ambientSound;
         return MysticalCreatures.sound(kind, "ambient");
     }

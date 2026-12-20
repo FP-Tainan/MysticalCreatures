@@ -41,6 +41,11 @@ public final class MysticalCreatures implements ModInitializer {
         return SOUNDS.get(kind.id + "." + type);
     }
 
+    /** Um som do mod pelo nome do evento, como "goblins.warrior_attack". */
+    public static @Nullable SoundEvent sound(String event) {
+        return SOUNDS.get(event);
+    }
+
     public static Identifier id(String path) {
         return Identifier.fromNamespaceAndPath(MODID, path);
     }
@@ -57,6 +62,8 @@ public final class MysticalCreatures implements ModInitializer {
         Kinds.bootstrap();
         Legendary.register();
         Luminous.register();
+        net.mysticalcreatures.entity.Pets.register();
+        net.mysticalcreatures.entity.Goblins.register();
         // o totem na mão de um fantasma salva o dono da morte, antes do totem do próprio jogador
         net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.ALLOW_DEATH.register((entity, source, amount) ->
                 !(entity instanceof net.minecraft.server.level.ServerPlayer player) || !net.mysticalcreatures.entity.Pets.saveWithGhostTotem(player));
@@ -71,7 +78,8 @@ public final class MysticalCreatures implements ModInitializer {
                     .clientTrackingRange(10);
             if (kind.fireImmune) builder = builder.fireImmune();
             // no 26.4 quem tira o monstro do pacífico é o tipo, não a classe
-            if (kind.temper == Kind.Temper.HOSTILE) builder = builder.notInPeaceful();
+            // os goblins, como no original, ficam (o combate é que para)
+            if (kind.temper == Kind.Temper.HOSTILE && kind.brain != Kind.Brain.GOBLIN) builder = builder.notInPeaceful();
             EntityType<Creature> type = Registry.register(BuiltInRegistries.ENTITY_TYPE, key, builder.build(key));
             kind.bind(type);
             FabricDefaultAttributeRegistry.register(type, Creature.attributes(kind).build());

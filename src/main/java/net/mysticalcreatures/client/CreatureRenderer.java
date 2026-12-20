@@ -123,6 +123,12 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
         state.aquatic = this.swims;
         state.running = entity.isAggressive();
         state.sitting = entity.isInSittingPose();
+        // no original o goblin dorme, e o glitteron senta, agachado
+        state.sleeping = false;
+        if (entity.kind().brain == net.mysticalcreatures.Kind.Brain.GOBLIN && entity.isShiftKeyDown()) {
+            if (entity.kind().goblin == net.mysticalcreatures.Kind.Goblin.GLITTERON) state.sitting = true;
+            else state.sleeping = true;
+        }
         net.minecraft.world.item.ItemStack held = entity.getMainHandItem();
         state.holding = !held.isEmpty();
         state.aiming = entity.isAggressive() && this.modelFor(state.variant) instanceof JsonModel aim && aim.bowBone();
@@ -146,6 +152,8 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
             state.deathSeconds = state.deathTime / 20.0F;
             state.deathTime = 0.0F;
         }
+        // o grobô e os glitterons morrem de pé
+        if (entity.kind().upright) state.deathTime = 0.0F;
     }
 
     /** Troca o modelo pelo da variante antes de desenhar: o desenho do jogo e as camadas usam o modelo do renderizador. */

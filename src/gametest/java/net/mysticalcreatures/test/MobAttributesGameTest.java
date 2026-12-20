@@ -82,7 +82,11 @@ public class MobAttributesGameTest {
      * Todos os bichos do mod, com IA ligada, pensando por dois segundos: a meta que lê um atributo que falta, ou que
      * quebra de outro jeito ao pensar, derruba a prova aqui e não no mundo do jogador.
      */
-    @GameTest(maxTicks = 80)
+    /**
+     * Num lote só dela: as 83 juntas brigam (os goblins acordam o grupo, o engenheiro joga bomba) e, ao lado de outra
+     * prova, feririam o aldeão dela ou entrariam nas contagens.
+     */
+    @GameTest(environment = "mysticalcreatures:every_creature", maxTicks = 80)
     public void everyCreatureThinksWithoutCrashing(GameTestHelper helper) {
         List<Creature> todos = new ArrayList<>();
         int i = 0;

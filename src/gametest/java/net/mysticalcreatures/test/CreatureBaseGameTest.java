@@ -13,7 +13,7 @@ import net.mysticalcreatures.entity.Creature;
 
 /**
  * Todas as criaturas são da mesma classe-mãe, {@code Monster}, mas só as hostis podem agir como monstro: sumir no
- * pacífico e impedir o sono. Sumir longe do jogador é de quem nasce na cota de monstros ou de ambiente. Um kodama ou uma ave mensageira se portam como animais.
+ * pacífico e impedir o sono. Os goblins, que no original não eram monstros, também não. Sumir longe do jogador é de quem nasce na cota de monstros ou de ambiente. Um kodama ou uma ave mensageira se portam como animais.
  */
 public class CreatureBaseGameTest {
     @GameTest
@@ -21,7 +21,7 @@ public class CreatureBaseGameTest {
         ServerPlayer jogador = (ServerPlayer) helper.makeMockServerPlayer(GameType.SURVIVAL);
         List<String> erros = new ArrayList<>();
         for (Kind kind : Kind.all()) {
-            boolean hostil = kind.temper == Kind.Temper.HOSTILE;
+            boolean hostil = kind.temper == Kind.Temper.HOSTILE && kind.brain != Kind.Brain.GOBLIN;
             if (kind.type().isAllowedInPeaceful() == hostil) erros.add(kind.id + (hostil ? " fica no pacífico" : " some no pacífico"));
             Creature bicho = helper.spawnWithNoFreeWill(kind.type(), new BlockPos(1, 2, 1));
             if (bicho.isPreventingPlayerRest(helper.getLevel(), jogador) != hostil) erros.add(kind.id + (hostil ? " deixa dormir" : " impede o sono"));

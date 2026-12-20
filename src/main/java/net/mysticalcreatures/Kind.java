@@ -233,7 +233,23 @@ public final class Kind {
      * tempo do Legendary Creatures (que o cão soma à investida e à mordida de raiz), a fuga dos fogos-fátuos e as feras do
      * Luminous Beasts (golpe em área com atraso e fases por vida).
      */
-    public enum Brain { GENERIC, MCREATOR, ORC, LEGENDARY, HOUND, WISP, LUMINOUS, PET }
+    public enum Brain { GENERIC, MCREATOR, ORC, LEGENDARY, HOUND, WISP, LUMINOUS, PET, GOBLIN }
+
+    /**
+     * Os goblins do Goblins Tyranny, pela classe do original. {@code fights} diz quem atende ao alerta de combate.
+     */
+    public enum Goblin {
+        NONE(false), HUNTER(true), HUNTSMAN(true), GOBS(true), CAVE(false), KNIGHT(true), CHAMPION(true), LEADER(true), SHAMAN(true),
+        BLACKSMITH(false), ENGINEER(true), ENGINEERESS(true), WANDERER(false), GROBOT(false), GLITTERON(false), CHUBBY(false);
+
+        public final boolean fights;
+
+        Goblin(boolean fights) {
+            this.fights = fights;
+        }
+    }
+
+    public Goblin goblin = Goblin.NONE;
 
     /** Bichos de estimação: o que cada um faz além de seguir o dono e sentar. */
     public enum Pet { NONE, CREEPLING, GHOST, SMALL_GHOST, KODAMA, WARRIOR_GNOME, ARCHER_GNOME, HEALING_GNOME }
@@ -435,6 +451,8 @@ public final class Kind {
     public @Nullable Area area;
     /** Ticks que a morte segura a animação antes de a fera sumir; 0 = a queda do jogo. */
     public int deathTicks;
+    /** Morre de pé: o corpo não tomba enquanto a morte é segurada. */
+    public boolean upright;
     /** Variante (textura) que a fera mostra morta, como a fornalha apagada; -1 = a mesma. */
     public int deathSkin = -1;
     /** Som dos passos do jogo (volume 0,15, como no original). */
@@ -495,6 +513,19 @@ public final class Kind {
 
     Kind death(int ticks) {
         this.deathTicks = ticks;
+        return this;
+    }
+
+    /** Morre de pé, sem tombar (o grobô e os glitterons do original). */
+    Kind upright() {
+        this.upright = true;
+        return this;
+    }
+
+    /** Ferido e morte do jogo, sem calar o som de ambiente próprio. */
+    Kind cries(@Nullable SoundEvent hurt, @Nullable SoundEvent death) {
+        this.hurtSound = hurt;
+        this.deathSound = death;
         return this;
     }
 
@@ -627,6 +658,13 @@ public final class Kind {
     Kind glowsTame(String... variants) {
         this.glowsTame = true;
         return this.glows(variants);
+    }
+
+    /** Goblin do Goblins Tyranny: as metas, o combate e o resto de {@code goblin}. */
+    Kind goblin(Goblin goblin) {
+        this.brain = Brain.GOBLIN;
+        this.goblin = goblin;
+        return this;
     }
 
     /** Bicho de estimação: domável, com as metas e a interação de {@code pet}. */

@@ -54,8 +54,9 @@ public class LuminousBossesGameTest {
         return entity.getHealth() < entity.getMaxHealth();
     }
 
+    /** Conta só na área da prova (as vizinhas ficam a 5 blocos e também criam caranguejos e lacaios). */
     private static int count(GameTestHelper helper, EntityType<?> type) {
-        AABB area = new AABB(helper.absolutePos(BlockPos.ZERO)).inflate(16.0);
+        AABB area = helper.getBounds().inflate(4.0);
         return helper.getLevel().getEntities(type, area, e -> e.isAlive()).size();
     }
 

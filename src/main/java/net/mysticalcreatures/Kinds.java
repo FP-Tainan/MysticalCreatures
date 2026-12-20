@@ -25,7 +25,7 @@ import net.mysticalcreatures.entity.BeastBall;
  * ele gravaria por cima um GeneratedKinds.java com os números estimados pelo tamanho do modelo.
  */
 final class Kinds {
-    static final List<String> SOUND_EVENTS = List.of("goblin.ambient", "goblin.hurt", "goblin.death", "goblin_raider.ambient", "goblin_raider.hurt", "goblin_raider.death", "goblin_runt.ambient", "goblin_runt.hurt", "goblin_runt.death", "cave_goblin.hurt", "cave_goblin.death", "goblin_knight.ambient", "goblin_knight.hurt", "goblin_knight.death", "goblin_champion.ambient", "goblin_champion.hurt", "goblin_champion.death", "goblin_leader.ambient", "goblin_leader.hurt", "goblin_leader.death", "goblin_shaman.ambient", "goblin_shaman.hurt", "goblin_shaman.death", "goblin_blacksmith.ambient", "goblin_blacksmith.hurt", "goblin_blacksmith.death", "goblin_engineer.ambient", "goblin_engineer.hurt", "goblin_engineer.death", "goblin_engineeress.ambient", "goblin_engineeress.hurt", "goblin_engineeress.death", "goblin_wanderer.ambient", "goblin_wanderer.hurt", "goblin_wanderer.death", "grobot.ambient", "grobot.hurt", "grobot.death", "glitteron.ambient", "glitteron.death", "chubby_glitteron.ambient", "chubby_glitteron.death", "corpse_eater.ambient", "corpse_eater.hurt", "corpse_eater.death", "forest_mojo.ambient", "forest_mojo.hurt", "forest_mojo.death", "desert_mojo.ambient", "desert_mojo.hurt", "desert_mojo.death", "hound.ambient", "hound.hurt", "hound.death", "corpse_eater.spawn", "corpse_eater.attack", "corpse_eater.attack_hit", "corpse_eater.step", "forest_mojo.spawn", "forest_mojo.attack_hit", "forest_mojo.step", "desert_mojo.spawn", "desert_mojo.attack_hit", "desert_mojo.step", "hound.attack_hit", "hound.root", "hound.step", "wisp.ambient", "wisp.death", "nether_wisp.ambient", "nether_wisp.death", "ender_wisp.ambient", "ender_wisp.death", "ghost.ambient", "ghost.hurt", "ghost.death", "small_ghost.ambient", "small_ghost.hurt", "small_ghost.death", "kodama.ambient", "kodama.rattle", "griffon.ambient", "griffon.hurt", "griffon.death", "dragon.ambient", "dragon.hurt", "dragon.death", "firebird.ambient", "firebird.hurt", "firebird.death", "courier_bird.ambient", "courier_bird.hurt", "courier_bird.death", "nether_bat.ambient", "nether_bat.hurt", "nether_bat.death", "giant_moth.ambient", "giant_moth.hurt", "giant_moth.death", "colelytra.ambient", "colelytra.hurt", "colelytra.death", "nightmare.ambient", "nightmare.hurt", "nightmare.death", "dire_wolf.ambient", "dire_wolf.hurt", "dire_wolf.death", "acencia.ambient", "acencia.hurt", "acencia.death", "riding_lizard.ambient", "riding_lizard.hurt", "riding_lizard.death", "ground_lizard.ambient", "ground_lizard.hurt", "ground_lizard.death", "nudibranch.ambient", "nudibranch.hurt", "nudibranch.death", "archelon.ambient", "archelon.hurt", "archelon.death", "the_furnace.hurt", "the_furnace.step", "the_furnace.slam", "soul_furnace.hurt", "soul_furnace.step", "soul_furnace.slam");
+    static final List<String> SOUND_EVENTS = List.of("goblin.ambient", "goblin.sleep", "goblin.hurt", "goblin.death", "goblin_raider.ambient", "goblin_raider.sleep", "goblin_raider.hurt", "goblin_raider.death", "goblin_engineer.ambient", "goblin_engineer.sleep", "goblin_engineer.hurt", "goblin_engineer.death", "goblin_runt.ambient", "goblin_runt.sleep", "goblin_runt.hurt", "goblin_runt.death", "cave_goblin.hurt", "cave_goblin.death", "cave_goblin.step", "goblin_knight.ambient", "goblin_knight.sleep", "goblin_knight.hurt", "goblin_knight.death", "goblin_champion.ambient", "goblin_champion.sleep", "goblin_champion.hurt", "goblin_champion.death", "goblin_leader.ambient", "goblin_leader.sleep", "goblin_leader.hurt", "goblin_leader.death", "goblin_shaman.ambient", "goblin_shaman.hurt", "goblin_shaman.death", "goblin_blacksmith.hurt", "goblin_blacksmith.death", "goblin_engineeress.ambient", "goblin_engineeress.hurt", "goblin_engineeress.death", "glitteron.ambient", "glitteron.death", "chubby_glitteron.ambient", "goblins.crafting", "goblins.warrior_attack", "goblins.shaman_heal", "goblins.shaman_fire_charge", "goblins.shaman_fire_spell", "goblins.shaman_poison", "goblins.blacksmith_no", "corpse_eater.ambient", "corpse_eater.hurt", "corpse_eater.death", "forest_mojo.ambient", "forest_mojo.hurt", "forest_mojo.death", "desert_mojo.ambient", "desert_mojo.hurt", "desert_mojo.death", "hound.ambient", "hound.hurt", "hound.death", "corpse_eater.spawn", "corpse_eater.attack", "corpse_eater.attack_hit", "corpse_eater.step", "forest_mojo.spawn", "forest_mojo.attack_hit", "forest_mojo.step", "desert_mojo.spawn", "desert_mojo.attack_hit", "desert_mojo.step", "hound.attack_hit", "hound.root", "hound.step", "wisp.ambient", "wisp.death", "nether_wisp.ambient", "nether_wisp.death", "ender_wisp.ambient", "ender_wisp.death", "ghost.ambient", "ghost.hurt", "ghost.death", "small_ghost.ambient", "small_ghost.hurt", "small_ghost.death", "kodama.ambient", "kodama.rattle", "griffon.ambient", "griffon.hurt", "griffon.death", "dragon.ambient", "dragon.hurt", "dragon.death", "firebird.ambient", "firebird.hurt", "firebird.death", "courier_bird.ambient", "courier_bird.hurt", "courier_bird.death", "nether_bat.ambient", "nether_bat.hurt", "nether_bat.death", "giant_moth.ambient", "giant_moth.hurt", "giant_moth.death", "colelytra.ambient", "colelytra.hurt", "colelytra.death", "nightmare.ambient", "nightmare.hurt", "nightmare.death", "dire_wolf.ambient", "dire_wolf.hurt", "dire_wolf.death", "acencia.ambient", "acencia.hurt", "acencia.death", "riding_lizard.ambient", "riding_lizard.hurt", "riding_lizard.death", "ground_lizard.ambient", "ground_lizard.hurt", "ground_lizard.death", "nudibranch.ambient", "nudibranch.hurt", "nudibranch.death", "archelon.ambient", "archelon.hurt", "archelon.death", "the_furnace.hurt", "the_furnace.step", "the_furnace.slam", "soul_furnace.hurt", "soul_furnace.step", "soul_furnace.slam");
 
     private Kinds() {}
 
@@ -224,38 +224,58 @@ final class Kinds {
                 .tags(BiomeTags.IS_OVERWORLD).except(ConventionalBiomeTags.IS_DESERT, BiomeTags.IS_BADLANDS).minY(61).minTemperature(0).knockback(1).xp(8)
                 .mcreator(2.6).sounds(null, SoundEvents.CREEPER_HURT, SoundEvents.CREEPER_DEATH).immune(DamageTypes.CACTUS).hoeBreaksResistance();
 
-        // ---- Goblins Tyranny: 14 das 16 só nascem no acampamento goblin. Até ele existir, os combatentes comuns nascem
-        // no escuro nos biomas dele; chefes, ferreiro e glitterons ficam só no ovo. Arqueiros, xamã e engenheiro atacam à
-        // distância; até lá, o golpe genérico usa o dano do projétil (2).
-        new Kind("goblin", 0.6, 1.7, 20, 2, 0.3, HOSTILE, List.of(MEADOW), 6, 1, 2, "goblin")
-                .tags(ConventionalBiomeTags.IS_PLAINS, ConventionalBiomeTags.IS_SNOWY_PLAINS, ConventionalBiomeTags.IS_SAVANNA).knockback(1).follow(32).xp(0);
-        new Kind("goblin_raider", 0.6, 1.7, 25, 2, 0.3, HOSTILE, List.of(MEADOW), 4, 1, 2, "goblin_raider")
-                .tags(ConventionalBiomeTags.IS_PLAINS, ConventionalBiomeTags.IS_SNOWY_PLAINS, ConventionalBiomeTags.IS_SAVANNA).knockback(1).follow(32).xp(0);
+        // ---- Goblins Tyranny: 13 das 15 só nascem no acampamento goblin. Até ele existir, os combatentes comuns nascem
+        // no escuro nos biomas dele; chefes, ferreiro e glitterons ficam só no ovo. Como no original (PathfinderMob),
+        // ficam no pacífico, não impedem o sono, não somem longe e morrem em 1 segundo, com fumaça e sem o "puf".
+        new Kind("goblin", 0.6, 1.7, 20, 0, 0.3, HOSTILE, List.of(MEADOW), 6, 1, 2, "goblin")
+                .tags(ConventionalBiomeTags.IS_PLAINS, ConventionalBiomeTags.IS_SNOWY_PLAINS, ConventionalBiomeTags.IS_SAVANNA).knockback(1).follow(32).xp(0)
+                .goblin(Kind.Goblin.HUNTER).persistent().death(20);
+        new Kind("goblin_raider", 0.6, 1.7, 25, 0, 0.3, HOSTILE, List.of(MEADOW), 4, 1, 2, "goblin_raider")
+                .tags(ConventionalBiomeTags.IS_PLAINS, ConventionalBiomeTags.IS_SNOWY_PLAINS, ConventionalBiomeTags.IS_SAVANNA).knockback(1).follow(32).xp(0)
+                .goblin(Kind.Goblin.HUNTSMAN).persistent().death(20);
         // os gobs do original: uma criatura, três variantes com modelo e textura próprios
         new Kind("goblin_runt", 0.9, 1.0, 9, 3, 0.2, HOSTILE, List.of(MEADOW), 12, 2, 3, "goblin_runt_1", "goblin_runt_2", "goblin_runt_3")
-                .tags(ConventionalBiomeTags.IS_PLAINS, ConventionalBiomeTags.IS_SNOWY_PLAINS, ConventionalBiomeTags.IS_SAVANNA).follow(32).xp(0);
-        // ambiente como o morcego, em caverna abaixo de Y 50; nunca ataca; o saque é o minério da textura
+                .tags(ConventionalBiomeTags.IS_PLAINS, ConventionalBiomeTags.IS_SNOWY_PLAINS, ConventionalBiomeTags.IS_SAVANNA).follow(32).xp(3)
+                .goblin(Kind.Goblin.GOBS).persistent().death(20);
+        // ambiente como o morcego, em caverna abaixo de Y 50; nunca ataca, só foge; o saque é o minério da textura
         new Kind("cave_goblin", 0.6, 1.2, 10, 0, 0.3, PASSIVE, Kind.NONE, 4, 1, 1, "cave_goblin_1", "cave_goblin_2", "cave_goblin_3", "cave_goblin_4")
-                .tags(BiomeTags.IS_OVERWORLD).group(MobCategory.AMBIENT).rule(CAVE).maxY(49).lootByVariant().xp(0);
+                .tags(BiomeTags.IS_OVERWORLD).group(MobCategory.AMBIENT).rule(CAVE).maxY(49).lootByVariant().follow(16).xp(0)
+                .goblin(Kind.Goblin.CAVE).death(20);
         new Kind("goblin_knight", 1.0, 2.1, 60, 6, 0.3, HOSTILE, List.of(MEADOW), 2, 1, 1, "goblin_knight")
-                .tags(ConventionalBiomeTags.IS_PLAINS, ConventionalBiomeTags.IS_SNOWY_PLAINS, ConventionalBiomeTags.IS_SAVANNA).knockback(1).follow(24).xp(0);
-        new Kind("goblin_champion", 1.0, 2.1, 100, 6, 0.3, HOSTILE, Kind.NONE, 0, 1, 1, "goblin_champion").knockback(1).follow(24).xp(0);
-        new Kind("goblin_leader", 1.0, 2.1, 80, 6, 0.3, HOSTILE, Kind.NONE, 0, 1, 1, "goblin_leader").knockback(1).follow(24).xp(0);
-        new Kind("goblin_shaman", 0.7, 1.7, 30, 2, 0.2, HOSTILE, List.of(MEADOW), 1, 1, 1, "goblin_shaman")
-                .tags(ConventionalBiomeTags.IS_PLAINS, ConventionalBiomeTags.IS_SNOWY_PLAINS, ConventionalBiomeTags.IS_SAVANNA).knockback(1).follow(24).xp(0).glows("goblin_shaman");
-        new Kind("goblin_blacksmith", 1.0, 2.1, 10, 3, 0.3, NEUTRAL, Kind.NONE, 0, 1, 1, "goblin_blacksmith").knockback(1).xp(0);
-        new Kind("goblin_engineer", 0.5, 1.4, 15, 2, 0.2, HOSTILE, List.of(MEADOW), 1, 1, 1, "goblin_engineer")
-                .tags(ConventionalBiomeTags.IS_PLAINS, ConventionalBiomeTags.IS_SNOWY_PLAINS, ConventionalBiomeTags.IS_SAVANNA).knockback(1).follow(32).xp(0);
-        // no original não bate (dano 0): invoca até 2 grobôs; até a fatia dos goblins, só persegue
+                .tags(ConventionalBiomeTags.IS_PLAINS, ConventionalBiomeTags.IS_SNOWY_PLAINS, ConventionalBiomeTags.IS_SAVANNA).knockback(1).follow(24).xp(5)
+                .goblin(Kind.Goblin.KNIGHT).persistent().death(20);
+        new Kind("goblin_champion", 1.0, 2.1, 100, 6, 0.3, HOSTILE, Kind.NONE, 0, 1, 1, "goblin_champion").knockback(1).follow(24).xp(5)
+                .goblin(Kind.Goblin.CHAMPION).persistent().death(20);
+        new Kind("goblin_leader", 1.0, 2.1, 80, 6, 0.3, HOSTILE, Kind.NONE, 0, 1, 1, "goblin_leader").knockback(1).follow(24).xp(5)
+                .goblin(Kind.Goblin.LEADER).persistent().death(20);
+        // morre com o som do jogo e, 1 segundo depois, some na fumaça com o som próprio
+        new Kind("goblin_shaman", 0.7, 1.7, 30, 0, 0.2, HOSTILE, List.of(MEADOW), 1, 1, 1, "goblin_shaman")
+                .tags(ConventionalBiomeTags.IS_PLAINS, ConventionalBiomeTags.IS_SNOWY_PLAINS, ConventionalBiomeTags.IS_SAVANNA).knockback(1).follow(24).xp(4).glows("goblin_shaman")
+                .goblin(Kind.Goblin.SHAMAN).persistent().death(20).cries(null, SoundEvents.GENERIC_DEATH);
+        new Kind("goblin_blacksmith", 1.0, 2.1, 10, 3, 0.3, NEUTRAL, Kind.NONE, 0, 1, 1, "goblin_blacksmith").knockback(1).follow(16).xp(0)
+                .goblin(Kind.Goblin.BLACKSMITH).persistent().death(20);
+        new Kind("goblin_engineer", 0.5, 1.4, 15, 0, 0.2, HOSTILE, List.of(MEADOW), 1, 1, 1, "goblin_engineer")
+                .tags(ConventionalBiomeTags.IS_PLAINS, ConventionalBiomeTags.IS_SNOWY_PLAINS, ConventionalBiomeTags.IS_SAVANNA).knockback(1).follow(32).xp(0)
+                .goblin(Kind.Goblin.ENGINEER).persistent().death(20);
+        // não bate (dano 0): invoca até 2 grobôs
         new Kind("goblin_engineeress", 0.5, 1.4, 15, 0, 0.2, HOSTILE, List.of(MEADOW), 1, 1, 1, "goblin_engineeress")
-                .tags(ConventionalBiomeTags.IS_PLAINS, ConventionalBiomeTags.IS_SNOWY_PLAINS, ConventionalBiomeTags.IS_SAVANNA).knockback(1).follow(32).xp(0);
+                .tags(ConventionalBiomeTags.IS_PLAINS, ConventionalBiomeTags.IS_SNOWY_PLAINS, ConventionalBiomeTags.IS_SAVANNA).knockback(1).follow(32).xp(0)
+                .goblin(Kind.Goblin.ENGINEERESS).persistent().death(20);
         new Kind("goblin_wanderer", 0.8, 1.5, 20, 0, 0.3, PASSIVE, Kind.NONE, 1, 1, 1, "goblin_wanderer")
-                .tags(BiomeTags.IS_OVERWORLD).knockback(0.2).xp(0).glows("goblin_wanderer");
-        // só invocado (pela engenheira ou pela maça goblin)
-        new Kind("grobot", 0.5, 0.8, 1, 0, 0.2, HOSTILE, Kind.NONE, 0, 1, 1, "grobot").knockback(1).follow(32).xp(0);
-        new Kind("glitteron", 0.7, 0.3, 10, 0, 0.3, PASSIVE, Kind.NONE, 0, 1, 1, "glitteron").knockback(1).follow(32).xp(0).glows("glitteron");
+                .tags(BiomeTags.IS_OVERWORLD).knockback(0.2).follow(16).xp(0).glows("goblin_wanderer")
+                .goblin(Kind.Goblin.WANDERER).death(40);
+        // só invocado (pela engenheira ou pela maça goblin); vive 10 segundos
+        new Kind("grobot", 0.5, 0.8, 1, 0, 0.2, HOSTILE, Kind.NONE, 0, 1, 1, "grobot").knockback(1).follow(32).xp(0)
+                .goblin(Kind.Goblin.GROBOT).persistent().death(40).upright()
+                .immune(DamageTypes.CACTUS, DamageTypes.DROWN, DamageTypes.EXPLOSION, DamageTypes.DRAGON_BREATH, DamageTypes.WITHER, DamageTypes.WITHER_SKULL);
+        // a segunda textura é a da armadura, que só aparece no glitteron domado com ela
+        new Kind("glitteron", 0.7, 0.3, 10, 0, 0.3, PASSIVE, Kind.NONE, 0, 1, 1, "glitteron", "glitteron_armored").weights(1, 0)
+                .knockback(1).follow(32).xp(0).glows("glitteron", "glitteron_armored")
+                .goblin(Kind.Goblin.GLITTERON).persistent().death(20).upright().immune(DamageTypes.FALL, DamageTypes.CACTUS);
         new Kind("chubby_glitteron", 1.5, 1.3, 50, 0, 0.15, PASSIVE, Kind.NONE, 0, 1, 1, "chubby_glitteron")
-                .armor(5).knockback(0.1).follow(32).xp(0).glows("chubby_glitteron");
+                .armor(5).knockback(0.1).follow(32).xp(0).glows("chubby_glitteron")
+                .goblin(Kind.Goblin.CHUBBY).persistent().death(20).upright().immune(DamageTypes.FALL)
+                .cries(SoundEvents.RAVAGER_HURT, SoundEvents.RAVAGER_DEATH).step(SoundEvents.RAVAGER_STEP);
 
         // ---- Legendary Creatures: os hostis nascem na superfície com qualquer luz (teto de 3 por região, no lugar da
         // categoria própria de 5 do original); todos ignoram queda, afogamento, cacto, sufocamento, estalactite, bigorna
