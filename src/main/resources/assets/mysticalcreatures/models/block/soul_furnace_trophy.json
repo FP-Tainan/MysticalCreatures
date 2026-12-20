@@ -1,0 +1,8 @@
+{
+  "parent": "mysticalcreatures:block/trophy/soulfurnacetrophy",
+  "textures": {
+    "all": "mysticalcreatures:block/trophy/soulfurnacetrophy",
+    "particle": "mysticalcreatures:block/trophy/brownbricktexture",
+    "1": "mysticalcreatures:block/trophy/soulfurnacetrophy"
+  }
+}

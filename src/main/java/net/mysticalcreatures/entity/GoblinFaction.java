@@ -22,7 +22,7 @@ import org.jspecify.annotations.Nullable;
 /**
  * A facção dos goblins (o {@code GoblinAi} do original): quem é goblin, quem eles podem mirar (só jogadores e quem os
  * feriu, nunca aldeões, golens nem animais), o alerta aos aliados, a mira com previsão de movimento e o arremesso em
- * arco. O disfarce do original (as orelhas falsas e o efeito) vem com os itens; até lá a etiqueta fica vazia.
+ * arco. Disfarçado é quem usa as orelhas falsas na cabeça ou tem o efeito de disfarce.
  */
 public final class GoblinFaction {
     /** Os goblins do mod; além deles, o goblin das cavernas, o andarilho e o grobô sem dono. */
@@ -42,7 +42,7 @@ public final class GoblinFaction {
     }
 
     public static boolean isDisguised(LivingEntity entity) {
-        return entity.getItemBySlot(EquipmentSlot.HEAD).is(DISGUISE);
+        return entity.getItemBySlot(EquipmentSlot.HEAD).is(DISGUISE) || net.mysticalcreatures.item.GoblinItems.DISGUISE != null && entity.hasEffect(net.mysticalcreatures.item.GoblinItems.DISGUISE);
     }
 
     /** Goblin não fere goblin nem disfarçado, nem com projétil. */

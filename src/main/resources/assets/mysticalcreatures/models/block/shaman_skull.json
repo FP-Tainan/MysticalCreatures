@@ -1,0 +1,7 @@
+{
+  "parent": "mysticalcreatures:block/goblin/shamanskull",
+  "textures": {
+    "0": "mysticalcreatures:block/goblin/shamanskull",
+    "particle": "mysticalcreatures:block/goblin/shamanskull"
+  }
+}

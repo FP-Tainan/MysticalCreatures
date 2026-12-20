@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "mysticalcreatures:gilded_ent_trophy",
+    "mysticalcreatures:mummy_trophy",
+    "mysticalcreatures:red_mummy_trophy",
+    "mysticalcreatures:furnace_trophy",
+    "mysticalcreatures:soul_furnace_trophy",
+    "mysticalcreatures:horseless_headsman_trophy",
+    "mysticalcreatures:executioner_trophy",
+    "mysticalcreatures:basalt_executioner_trophy"
+  ]
+}

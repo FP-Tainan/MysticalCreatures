@@ -47,6 +47,20 @@ public final class MysticalCreaturesClient implements ClientModInitializer {
     public void onInitializeClient() {
         Registrar registrar = new Registrar();
         GeneratedModels.register(registrar);
+        // os capacetes de modelo próprio do Luminous Beasts: a abóbora (cubo 10³) e o capuz do executor (dois cubos)
+        ModelArmorRenderer.register("pumpkin_helmet", "pumpkin_helmet", head -> head.addOrReplaceChild("pumpkin",
+                net.minecraft.client.model.geom.builders.CubeListBuilder.create().texOffs(0, 0).addBox(-5.0F, -10.0F, -5.0F, 10.0F, 10.0F, 10.0F,
+                        new net.minecraft.client.model.geom.builders.CubeDeformation(0.5F)), net.minecraft.client.model.geom.PartPose.ZERO),
+                net.mysticalcreatures.item.LuminousItems.PUMPKIN_HELMET);
+        ModelArmorRenderer.register("executioner_cowl", "executioner_cowl", head -> head.addOrReplaceChild("cowl",
+                net.minecraft.client.model.geom.builders.CubeListBuilder.create().texOffs(0, 0).addBox(-4.0F, -8.0F, -4.0F, 8.0F, 8.0F, 8.0F)
+                        .texOffs(32, 0).addBox(-4.0F, -8.0F, -4.0F, 8.0F, 11.0F, 8.0F, new net.minecraft.client.model.geom.builders.CubeDeformation(0.5F)),
+                net.minecraft.client.model.geom.PartPose.ZERO), net.mysticalcreatures.item.LuminousItems.EXECUTIONER_COWL);
+        // as armaduras GeckoLib dos goblins: as tangas (o mesmo modelo nas três cores) e as orelhas falsas
+        ModelArmorRenderer.registerGeo("armor_loincloth", "purple_loincloth", net.minecraft.world.entity.EquipmentSlot.CHEST, net.mysticalcreatures.item.GoblinItems.PURPLE_LOINCLOTH);
+        ModelArmorRenderer.registerGeo("armor_loincloth", "blue_loincloth", net.minecraft.world.entity.EquipmentSlot.CHEST, net.mysticalcreatures.item.GoblinItems.BLUE_LOINCLOTH);
+        ModelArmorRenderer.registerGeo("armor_loincloth", "red_loincloth", net.minecraft.world.entity.EquipmentSlot.CHEST, net.mysticalcreatures.item.GoblinItems.RED_LOINCLOTH);
+        ModelArmorRenderer.registerGeo("armor_fake_ears", "fake_goblin_ears", net.minecraft.world.entity.EquipmentSlot.HEAD, net.mysticalcreatures.item.GoblinItems.FAKE_GOBLIN_EARS);
         // a bolsa do fogo-fátuo não é uma criatura: tem desenho próprio
         registrar.layer(JsonModels.location(PurseRenderer.MODEL), () -> JsonModels.layer(PurseRenderer.MODEL));
         EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, net.mysticalcreatures.Legendary.WISP_PURSE, PurseRenderer::new);

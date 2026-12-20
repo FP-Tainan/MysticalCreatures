@@ -1,0 +1,7 @@
+{
+  "parent": "mysticalcreatures:block/goblin/coins1",
+  "textures": {
+    "0": "mysticalcreatures:block/goblin/coins",
+    "particle": "mysticalcreatures:block/goblin/coins"
+  }
+}

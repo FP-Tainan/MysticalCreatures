@@ -1,7 +1,7 @@
 # Pares para tools/ConverteSaque.java: <id no porte> = <tabela do mod original>.
 # Só entram as criaturas cujo saque original é vanilla (ou vanilla + item de mod, que sai com "-").
 # As que soltam só itens do mod original (troféus, discos e itens do Luminous Beasts; couros, tangas, armas e
-# carne dos goblins) ficam com a tabela provisória até a fatia de itens (ver docs/PORTE.md).
+# carne dos goblins) entraram na fatia de itens, com as trocas no fim deste arquivo.
 # As que não têm saque no original (montarias, fantasmas, gnomos, invocados) têm tabela vazia, escrita à mão.
 
 # The Orcs
@@ -18,7 +18,7 @@ demon = C:/Users/taina/Downloads/Base Extras/Mobs/realmrpg_imps_and_demons_0.9.1
 demon_lord = C:/Users/taina/Downloads/Base Extras/Mobs/realmrpg_imps_and_demons_0.9.1_forge_1.20.1/data/realmrpg_demons/loot_tables/entities/demon_lord.json
 ancient_demon_lord = C:/Users/taina/Downloads/Base Extras/Mobs/realmrpg_imps_and_demons_0.9.1_forge_1.20.1/data/realmrpg_demons/loot_tables/entities/ancient_demon_lord.json
 
-# Creep & Crop (o creeping_sprout vem com a fatia de itens)
+# Creep & Crop (o broto entrou na fatia de itens)
 creepling = C:/Users/taina/Downloads/Base Extras/Mobs/realmrpg_creep_and_crop_1.0.2_forge_1.20.1/data/realmrpg_creep/loot_tables/entities/creepling.json
 halloweed = C:/Users/taina/Downloads/Base Extras/Mobs/realmrpg_creep_and_crop_1.0.2_forge_1.20.1/data/realmrpg_creep/loot_tables/entities/halloweed.json
 
@@ -39,4 +39,100 @@ cave_goblin_4 = C:/Users/taina/Downloads/Base Extras/Mobs/goblins_tyranny-neofor
 
 # Itens que mudaram de nome ou que são do mod original
 item minecraft:chain = minecraft:iron_chain
-item realmrpg_creep:creeping_sprout = -
+item realmrpg_creep:creeping_sprout = mysticalcreatures:creeping_sprout
+
+# Luminous Beasts (fatia 10): troféu ou disco + item-assinatura. Os 7 discos de músicas de fãs saíram (sem licença):
+# viram entrada vazia, e o troféu continua com a chance de antes. O gilded_ent solta o troféu sempre (tabela à mão).
+yeti = C:/Users/taina/Downloads/Base Extras/Mobs/Luminous Beasts V1.2.8 - NeoForge 1.21.1/data/luminous_beasts/loot_table/entities/yeti.json
+arid_yeti = C:/Users/taina/Downloads/Base Extras/Mobs/Luminous Beasts V1.2.8 - NeoForge 1.21.1/data/luminous_beasts/loot_table/entities/arid_yeti.json
+tree_ent = C:/Users/taina/Downloads/Base Extras/Mobs/Luminous Beasts V1.2.8 - NeoForge 1.21.1/data/luminous_beasts/loot_table/entities/tree_ent.json
+cherry_tree_ent = C:/Users/taina/Downloads/Base Extras/Mobs/Luminous Beasts V1.2.8 - NeoForge 1.21.1/data/luminous_beasts/loot_table/entities/cherry_tree_ent.json
+mummy = C:/Users/taina/Downloads/Base Extras/Mobs/Luminous Beasts V1.2.8 - NeoForge 1.21.1/data/luminous_beasts/loot_table/entities/mummy.json
+red_mummy = C:/Users/taina/Downloads/Base Extras/Mobs/Luminous Beasts V1.2.8 - NeoForge 1.21.1/data/luminous_beasts/loot_table/entities/red_mummy.json
+bone_stalker = C:/Users/taina/Downloads/Base Extras/Mobs/Luminous Beasts V1.2.8 - NeoForge 1.21.1/data/luminous_beasts/loot_table/entities/bone_stalker.json
+bogged_bone_stalker = C:/Users/taina/Downloads/Base Extras/Mobs/Luminous Beasts V1.2.8 - NeoForge 1.21.1/data/luminous_beasts/loot_table/entities/bogged_bone_stalker.json
+the_furnace = C:/Users/taina/Downloads/Base Extras/Mobs/Luminous Beasts V1.2.8 - NeoForge 1.21.1/data/luminous_beasts/loot_table/entities/the_furnace.json
+soul_furnace = C:/Users/taina/Downloads/Base Extras/Mobs/Luminous Beasts V1.2.8 - NeoForge 1.21.1/data/luminous_beasts/loot_table/entities/soul_furnace.json
+horseless_headsman = C:/Users/taina/Downloads/Base Extras/Mobs/Luminous Beasts V1.2.8 - NeoForge 1.21.1/data/luminous_beasts/loot_table/entities/horseless_headsman.json
+golden_hermit_king = C:/Users/taina/Downloads/Base Extras/Mobs/Luminous Beasts V1.2.8 - NeoForge 1.21.1/data/luminous_beasts/loot_table/entities/golden_hermit_king.json
+hermit_king = C:/Users/taina/Downloads/Base Extras/Mobs/Luminous Beasts V1.2.8 - NeoForge 1.21.1/data/luminous_beasts/loot_table/entities/hermit_king.json
+piglin_executioner = C:/Users/taina/Downloads/Base Extras/Mobs/Luminous Beasts V1.2.8 - NeoForge 1.21.1/data/luminous_beasts/loot_table/entities/piglin_executioner.json
+basalt_executioner = C:/Users/taina/Downloads/Base Extras/Mobs/Luminous Beasts V1.2.8 - NeoForge 1.21.1/data/luminous_beasts/loot_table/entities/basalt_executioner.json
+vile_gator = C:/Users/taina/Downloads/Base Extras/Mobs/Luminous Beasts V1.2.8 - NeoForge 1.21.1/data/luminous_beasts/loot_table/entities/vile_gator.json
+frigid_gator = C:/Users/taina/Downloads/Base Extras/Mobs/Luminous Beasts V1.2.8 - NeoForge 1.21.1/data/luminous_beasts/loot_table/entities/frigid_gator.json
+witch_doctor = C:/Users/taina/Downloads/Base Extras/Mobs/Luminous Beasts V1.2.8 - NeoForge 1.21.1/data/luminous_beasts/loot_table/entities/witch_doctor.json
+woodland_witch_doctor = C:/Users/taina/Downloads/Base Extras/Mobs/Luminous Beasts V1.2.8 - NeoForge 1.21.1/data/luminous_beasts/loot_table/entities/woodland_witch_doctor.json
+scarecrow = C:/Users/taina/Downloads/Base Extras/Mobs/Luminous Beasts V1.2.8 - NeoForge 1.21.1/data/luminous_beasts/loot_table/entities/the_scarecrow.json
+item luminous_beasts:yeti_trophy = mysticalcreatures:yeti_trophy
+item luminous_beasts:arid_yeti_trophy = mysticalcreatures:arid_yeti_trophy
+item luminous_beasts:tree_ent_trophy = mysticalcreatures:tree_ent_trophy
+item luminous_beasts:cherry_tree_ent_trophy = mysticalcreatures:cherry_tree_ent_trophy
+item luminous_beasts:gilded_ent_trophy = mysticalcreatures:gilded_ent_trophy
+item luminous_beasts:mummy_trophy = mysticalcreatures:mummy_trophy
+item luminous_beasts:red_mummy_trophy = mysticalcreatures:red_mummy_trophy
+item luminous_beasts:bone_stalker_trophy = mysticalcreatures:bone_stalker_trophy
+item luminous_beasts:bogged_bone_stalker_trophy = mysticalcreatures:bogged_bone_stalker_trophy
+item luminous_beasts:furnace_trophy = mysticalcreatures:furnace_trophy
+item luminous_beasts:soul_furnace_trophy = mysticalcreatures:soul_furnace_trophy
+item luminous_beasts:horseless_headsman_trophy = mysticalcreatures:horseless_headsman_trophy
+item luminous_beasts:scarecrow_trophy = mysticalcreatures:scarecrow_trophy
+item luminous_beasts:hermit_king_trophy = mysticalcreatures:hermit_king_trophy
+item luminous_beasts:golden_hermit_king_trophy = mysticalcreatures:golden_hermit_king_trophy
+item luminous_beasts:executioner_trophy = mysticalcreatures:executioner_trophy
+item luminous_beasts:basalt_executioner_trophy = mysticalcreatures:basalt_executioner_trophy
+item luminous_beasts:vile_gator_trophy = mysticalcreatures:vile_gator_trophy
+item luminous_beasts:frigid_gator_trophy = mysticalcreatures:frigid_gator_trophy
+item luminous_beasts:witch_doctor_trophy = mysticalcreatures:witch_doctor_trophy
+item luminous_beasts:woodland_witch_doctor_trophy = mysticalcreatures:woodland_witch_doctor_trophy
+item luminous_beasts:music_disc_os_piano = mysticalcreatures:music_disc_os_piano
+item luminous_beasts:music_disc_aerie = mysticalcreatures:music_disc_aerie
+item luminous_beasts:music_disc_firebugs = mysticalcreatures:music_disc_firebugs
+item luminous_beasts:music_disc_blizzard = vazio
+item luminous_beasts:music_disc_medieval_sands = vazio
+item luminous_beasts:music_disc_fizz = vazio
+item luminous_beasts:music_disc_a_day_in_the_nether = vazio
+item luminous_beasts:music_disc_creaking_woods = vazio
+item luminous_beasts:music_disc_amethyst = vazio
+item luminous_beasts:music_disc_ritual = vazio
+item luminous_beasts:yeti_horn = mysticalcreatures:yeti_horn
+item luminous_beasts:tree_ent_root = mysticalcreatures:tree_ent_root
+item luminous_beasts:bone_rattle = mysticalcreatures:bone_rattle
+item luminous_beasts:molten_coal = mysticalcreatures:molten_coal
+item luminous_beasts:gator_tooth = mysticalcreatures:gator_tooth
+item luminous_beasts:jungle_pendant = mysticalcreatures:jungle_pendant
+item luminous_beasts:mummy_wraps_helmet = mysticalcreatures:mummy_wraps
+item luminous_beasts:pumpkin_helmet_helmet = mysticalcreatures:pumpkin_helmet
+item luminous_beasts:shellmet_helmet = mysticalcreatures:shellmet
+item luminous_beasts:executioner_cowl_helmet = mysticalcreatures:executioner_cowl
+
+# Goblins Tyranny (fatia 10): couros, tangas (pela variante do goblinzinho), armas, bombas, sucata e carne.
+# O ar do original vira entrada vazia. O crânio do xamã e a moeda do andarilho saem pelo código e pela etiqueta.
+goblin = C:/Users/taina/Downloads/Base Extras/Mobs/goblins_tyranny-neoforge-1.21.1-1.2.5/data/goblins_tyranny/loot_table/entities/goblin_hunter.json
+goblin_raider = C:/Users/taina/Downloads/Base Extras/Mobs/goblins_tyranny-neoforge-1.21.1-1.2.5/data/goblins_tyranny/loot_table/entities/goblin_huntsman.json
+goblin_runt_1 = C:/Users/taina/Downloads/Base Extras/Mobs/goblins_tyranny-neoforge-1.21.1-1.2.5/data/goblins_tyranny/loot_table/entities/mini_goblin_1.json
+goblin_runt_2 = C:/Users/taina/Downloads/Base Extras/Mobs/goblins_tyranny-neoforge-1.21.1-1.2.5/data/goblins_tyranny/loot_table/entities/mini_goblin_2.json
+goblin_runt_3 = C:/Users/taina/Downloads/Base Extras/Mobs/goblins_tyranny-neoforge-1.21.1-1.2.5/data/goblins_tyranny/loot_table/entities/mini_goblin_3.json
+goblin_knight = C:/Users/taina/Downloads/Base Extras/Mobs/goblins_tyranny-neoforge-1.21.1-1.2.5/data/goblins_tyranny/loot_table/entities/knight_goblin.json
+goblin_champion = C:/Users/taina/Downloads/Base Extras/Mobs/goblins_tyranny-neoforge-1.21.1-1.2.5/data/goblins_tyranny/loot_table/entities/champion_goblin.json
+goblin_leader = C:/Users/taina/Downloads/Base Extras/Mobs/goblins_tyranny-neoforge-1.21.1-1.2.5/data/goblins_tyranny/loot_table/entities/leader_goblin.json
+goblin_engineer = C:/Users/taina/Downloads/Base Extras/Mobs/goblins_tyranny-neoforge-1.21.1-1.2.5/data/goblins_tyranny/loot_table/entities/engineer_goblin.json
+goblin_engineeress = C:/Users/taina/Downloads/Base Extras/Mobs/goblins_tyranny-neoforge-1.21.1-1.2.5/data/goblins_tyranny/loot_table/entities/engineeress_goblin.json
+item minecraft:air = vazio
+item goblins_tyranny:goat_hide = mysticalcreatures:goat_hide
+item goblins_tyranny:cow_hide = mysticalcreatures:cow_hide
+item goblins_tyranny:wolf_hide = mysticalcreatures:wolf_hide
+item goblins_tyranny:bear_hide = mysticalcreatures:bear_hide
+item goblins_tyranny:goblin_sword = mysticalcreatures:goblin_sword
+item goblins_tyranny:goblin_axe = mysticalcreatures:goblin_axe
+item goblins_tyranny:goblin_spear = mysticalcreatures:goblin_spear
+item goblins_tyranny:goblin_shield = mysticalcreatures:goblin_shield
+item goblins_tyranny:bomb = mysticalcreatures:bomb
+item goblins_tyranny:fire_bomb = mysticalcreatures:fire_bomb
+item goblins_tyranny:bomb_bag = mysticalcreatures:bomb_bag
+item goblins_tyranny:engineer_scrap = mysticalcreatures:engineer_scrap
+item goblins_tyranny:purple_loincloth_chestplate = mysticalcreatures:purple_loincloth
+item goblins_tyranny:blue_loincloth_chestplate = mysticalcreatures:blue_loincloth
+item goblins_tyranny:red_loincloth_chestplate = mysticalcreatures:red_loincloth
+item goblins_tyranny:goblin_mace = mysticalcreatures:goblin_hammer
+item goblins_tyranny:gaz_bomb = mysticalcreatures:gas_bomb
+item goblins_tyranny:goblins_meat = mysticalcreatures:goblin_meat

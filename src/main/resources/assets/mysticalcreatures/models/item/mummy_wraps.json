@@ -1,0 +1,7 @@
+{
+  "parent": "mysticalcreatures:item/custom/mummy_wraps",
+  "textures": {
+    "2": "mysticalcreatures:item/mummy_wraps_3d",
+    "particle": "mysticalcreatures:item/mummy_wraps_3d"
+  }
+}

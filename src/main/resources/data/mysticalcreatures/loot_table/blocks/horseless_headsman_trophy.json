@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "mysticalcreatures:horseless_headsman_trophy"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "mysticalcreatures:blocks/horseless_headsman_trophy"
+}

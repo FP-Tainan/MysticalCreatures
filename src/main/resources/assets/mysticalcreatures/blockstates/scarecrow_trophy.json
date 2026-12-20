@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mysticalcreatures:block/scarecrow_trophy"
+    },
+    "facing=east": {
+      "model": "mysticalcreatures:block/scarecrow_trophy",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "mysticalcreatures:block/scarecrow_trophy",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "mysticalcreatures:block/scarecrow_trophy",
+      "y": 270
+    }
+  }
+}

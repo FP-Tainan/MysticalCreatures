@@ -1,0 +1,8 @@
+{
+  "parent": "mysticalcreatures:block/trophy/scarecrowtrophy",
+  "textures": {
+    "all": "mysticalcreatures:block/trophy/scarecrowtrophy",
+    "particle": "minecraft:block/hay_block_side",
+    "1": "mysticalcreatures:block/trophy/scarecrowtrophy"
+  }
+}

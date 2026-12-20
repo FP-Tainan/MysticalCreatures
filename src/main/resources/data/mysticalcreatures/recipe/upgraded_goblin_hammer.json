@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "mysticalcreatures:goblin_ingot",
+  "base": "mysticalcreatures:goblin_hammer",
+  "result": {
+    "id": "mysticalcreatures:upgraded_goblin_hammer"
+  },
+  "template": "minecraft:netherite_upgrade_smithing_template"
+}

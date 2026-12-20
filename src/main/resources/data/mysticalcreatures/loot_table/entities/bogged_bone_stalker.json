@@ -2,60 +2,44 @@
   "type": "minecraft:entity",
   "pools": [
     {
+      "rolls": 1,
       "entries": [
         {
           "type": "minecraft:item",
+          "name": "mysticalcreatures:bogged_bone_stalker_trophy",
+          "weight": 1,
           "modifier": [
             {
               "type": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4,
-                "min": 1
+                "min": 1,
+                "max": 1
               }
-            },
-            {
-              "type": "minecraft:enchanted_count_increase",
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 1,
-                "min": 0
-              },
-              "enchantment": "minecraft:looting"
             }
-          ],
-          "name": "minecraft:bone"
+          ]
         }
-      ],
-      "rolls": 1
+      ]
     },
     {
+      "rolls": 1,
       "entries": [
         {
           "type": "minecraft:item",
+          "name": "mysticalcreatures:bone_rattle",
+          "weight": 1,
           "modifier": [
             {
               "type": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
-                "max": 1,
-                "min": 0
+                "min": 1,
+                "max": 1
               }
-            },
-            {
-              "type": "minecraft:enchanted_count_increase",
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 1,
-                "min": 0
-              },
-              "enchantment": "minecraft:looting"
             }
-          ],
-          "name": "minecraft:brown_mushroom"
+          ]
         }
-      ],
-      "rolls": 1
+      ]
     }
   ],
   "random_sequence": "mysticalcreatures:entities/bogged_bone_stalker"

@@ -99,6 +99,8 @@ public class MountCreature extends Creature implements PlayerRideableJumping, Ha
     private int airTicks;
     /** O primeiro clique agachado é carinho; o segundo, em menos de 10 ticks, abre o baú. */
     private int clickTimer;
+    /** Ticks até a firebird soltar a próxima pena. */
+    private int featherTimer;
     // o ciclo do original: anda 500 a 5500 ticks, senta 100 a 1100, dorme 100 a 1100 e acorda sentada
     private int walkCounter, sitCounter, sleepCounter, maxWalk, maxSit, maxSleep;
     private boolean wakeUp;
@@ -441,6 +443,16 @@ public class MountCreature extends Creature implements PlayerRideableJumping, Ha
             if (server) this.command(player);
             return InteractionResult.SUCCESS;
         }
+        // o cajado ligado a esta montaria dá as ordens do graveto; outro cajado (ou um sem ligação) passa a ser dela
+        if (stack.is(net.mysticalcreatures.item.ExtraItems.SUMMONING_STAFF)) {
+            boolean linked = net.mysticalcreatures.item.ExtraItems.linkedTo(stack, this);
+            if (linked && this.isFlying()) return null;
+            if (server) {
+                if (linked) this.command(player);
+                else net.mysticalcreatures.item.ExtraItems.link(stack, this, player);
+            }
+            return InteractionResult.SUCCESS;
+        }
         return null;
     }
 
@@ -464,6 +476,17 @@ public class MountCreature extends Creature implements PlayerRideableJumping, Ha
         this.setTarget(null);
         player.sendOverlayMessage(Component.translatable(sit ? "info.mysticalcreatures.mount_sit" : "info.mysticalcreatures.mount_wander"));
         if (!sit) this.setHome(this.position());
+    }
+
+    /**
+     * Chamada pelo cajado: tenta pular para perto do ponto (como o enderman, descendo até achar chão) e, dando certo ou
+     * não, levanta, acorda e pousa, como no original.
+     */
+    public void callTo(double x, double y, double z) {
+        if (this.randomTeleport(x, y, z, true, state -> false)) this.navigation.stop();
+        this.setInSittingPose(false);
+        this.setMountSleeping(false);
+        this.enterFlight(false);
     }
 
     private void standUp() {
@@ -777,6 +800,12 @@ public class MountCreature extends Creature implements PlayerRideableJumping, Ha
 
     // ---------------------------------------------------------------- tick
 
+    private void dropFeather(ServerLevel level) {
+        SoundEvent sound = net.mysticalcreatures.MysticalCreatures.sound("mounts.feather_drops");
+        if (sound != null) this.playSound(sound, 1.0F, (this.random.nextFloat() - this.random.nextFloat()) * 0.2F + 1.0F);
+        this.spawnAtLocation(level, net.mysticalcreatures.item.ExtraItems.feather(this.getVariant()));
+    }
+
     @Override
     public void aiStep() {
         super.aiStep();
@@ -786,6 +815,11 @@ public class MountCreature extends Creature implements PlayerRideableJumping, Ha
 
     private void serverTick(ServerLevel level) {
         if (this.clickTimer > 0) this.clickTimer--;
+        // a firebird deixa cair uma pena da sua cor a cada 5 a 10 minutos (o relógio recomeça ao carregar, como lá)
+        if (this.kind().id.equals("firebird") && --this.featherTimer <= 0) {
+            if (this.featherTimer > -1) this.dropFeather(level);
+            this.featherTimer = 6000 + this.random.nextInt(6000);
+        }
         if (this.inLove > 0) {
             this.inLove--;
             if (this.inLove % 10 == 0) level.broadcastEntityEvent(this, (byte) 18);

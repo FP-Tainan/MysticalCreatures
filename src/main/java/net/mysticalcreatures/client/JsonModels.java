@@ -77,6 +77,87 @@ public final class JsonModels {
         return scale == 1.0F ? layer : layer.apply(MeshTransformer.scaling(scale));
     }
 
+    /**
+     * Monta o modelo direto em peças (sem camada registrada), respeitando a UV por face dos cubos que a têm ("faces"):
+     * só as faces descritas aparecem, cada uma com a sua região da textura. Serve às armaduras GeckoLib (a tanga e as
+     * orelhas dos goblins), que desenham planos e abas com UV por face.
+     */
+    public static ModelPart bake(String name) {
+        JsonObject data = data(name);
+        int texW = data.get("texW").getAsInt(), texH = data.get("texH").getAsInt();
+        Map<String, List<ModelPart.Cube>> cubes = new LinkedHashMap<>();
+        Map<String, PartPose> poses = new HashMap<>();
+        Map<String, List<String>> children = new LinkedHashMap<>();
+        List<String> roots = new ArrayList<>();
+        for (JsonElement element : data.getAsJsonArray("parts")) {
+            JsonObject part = element.getAsJsonObject();
+            String partName = part.get("name").getAsString();
+            List<ModelPart.Cube> list = new ArrayList<>();
+            for (JsonElement cubeElement : part.getAsJsonArray("cubes")) list.add(cube(cubeElement.getAsJsonObject(), texW, texH));
+            float[] pos = floats(part, "pos"), rot = floats(part, "rot");
+            cubes.put(partName, list);
+            poses.put(partName, PartPose.offsetAndRotation(pos[0], pos[1], pos[2], rot[0], rot[1], rot[2]));
+            children.put(partName, new ArrayList<>());
+            if (part.has("parent")) children.get(part.get("parent").getAsString()).add(partName);
+            else roots.add(partName);
+        }
+        Map<String, ModelPart> top = new LinkedHashMap<>();
+        for (String root : roots) top.put(root, part(root, cubes, poses, children));
+        return new ModelPart(List.of(), top);
+    }
+
+    private static ModelPart part(String name, Map<String, List<ModelPart.Cube>> cubes, Map<String, PartPose> poses, Map<String, List<String>> children) {
+        Map<String, ModelPart> baked = new LinkedHashMap<>();
+        for (String child : children.get(name)) baked.put(child, part(child, cubes, poses, children));
+        ModelPart part = new ModelPart(cubes.get(name), baked);
+        part.setInitialPose(poses.get(name));
+        part.loadPose(poses.get(name));
+        return part;
+    }
+
+    /** As faces do Bedrock nas do jogo (o eixo X vira, e o "up" do Bedrock é a face de y mínimo, que o jogo chama de DOWN). */
+    private static net.minecraft.core.Direction side(String face) {
+        return switch (face) {
+            case "north" -> net.minecraft.core.Direction.NORTH;
+            case "south" -> net.minecraft.core.Direction.SOUTH;
+            case "east" -> net.minecraft.core.Direction.WEST;
+            case "west" -> net.minecraft.core.Direction.EAST;
+            case "up" -> net.minecraft.core.Direction.DOWN;
+            default -> net.minecraft.core.Direction.UP;
+        };
+    }
+
+    private static ModelPart.Cube cube(JsonObject cube, int texW, int texH) {
+        float[] uv = floats(cube, "uv"), from = floats(cube, "from"), size = floats(cube, "size");
+        float grow = cube.get("inflate").getAsFloat();
+        boolean mirror = cube.get("mirror").getAsBoolean();
+        JsonObject faces = cube.has("faces") ? cube.getAsJsonObject("faces") : null;
+        java.util.Set<net.minecraft.core.Direction> sides = java.util.EnumSet.allOf(net.minecraft.core.Direction.class);
+        Map<net.minecraft.core.Direction, float[]> regions = new java.util.EnumMap<>(net.minecraft.core.Direction.class);
+        if (faces != null) {
+            sides = java.util.EnumSet.noneOf(net.minecraft.core.Direction.class);
+            for (Map.Entry<String, JsonElement> face : faces.entrySet()) {
+                JsonArray r = face.getValue().getAsJsonArray();
+                net.minecraft.core.Direction side = side(face.getKey());
+                sides.add(side);
+                regions.put(side, new float[] {r.get(0).getAsFloat(), r.get(1).getAsFloat(), r.get(2).getAsFloat(), r.get(3).getAsFloat()});
+            }
+        }
+        ModelPart.Cube baked = new ModelPart.Cube((int) uv[0], (int) uv[1], from[0], from[1], from[2], size[0], size[1], size[2], grow, grow, grow, mirror, texW, texH, sides);
+        if (faces == null || mirror) return baked;
+        // a ordem das faces no cubo do jogo; cada uma ganha a sua região (u, v, largura, altura; negativa = espelhada)
+        net.minecraft.core.Direction[] order = {net.minecraft.core.Direction.DOWN, net.minecraft.core.Direction.UP, net.minecraft.core.Direction.WEST,
+                net.minecraft.core.Direction.NORTH, net.minecraft.core.Direction.EAST, net.minecraft.core.Direction.SOUTH};
+        int index = 0;
+        for (net.minecraft.core.Direction side : order) {
+            if (!sides.contains(side)) continue;
+            float[] r = regions.get(side);
+            ModelPart.Polygon old = baked.polygons[index];
+            baked.polygons[index++] = new ModelPart.Polygon(old.vertices().clone(), r[0], r[1], r[0] + r[2], r[1] + r[3], texW, texH, false, side);
+        }
+        return baked;
+    }
+
     static @Nullable String head(String name) {
         JsonObject data = data(name);
         return data.has("head") ? data.get("head").getAsString() : null;

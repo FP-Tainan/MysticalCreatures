@@ -24,7 +24,9 @@ import java.util.Map;
  * {@code item <id original> = <id no 26.4>} para trocar itens que mudaram de nome ou que são de outro mod.
  * Linhas começadas por {@code #} são comentário. Item que não é do {@code minecraft:} e não tem troca derruba a
  * conversão, para nada sair apontando para um mod que não existe. Troca por {@code -} tira a entrada (item do mod original
- * que ainda não existe aqui); pool que fica sem entrada sai junto.
+ * que ainda não existe aqui); pool que fica sem entrada sai junto. Troca por {@code vazio} põe uma entrada vazia com
+ * o mesmo peso (o item saiu, mas a chance das outras entradas da pool continua a mesma); pool que só fica com
+ * entradas vazias por causa dessa troca também sai.
  *
  * <p>No 26.4 a condição é {@code "condition"} (uma só; várias vão num {@code minecraft:all_of}) e as funções vão em
  * {@code "modifier"}. As chaves antigas {@code "conditions"}/{@code "functions"} são ignoradas em silêncio pelo jogo,
@@ -54,7 +56,10 @@ public class ConverteSaque {
             JsonArray pools = new JsonArray();
             if (original.has("pools")) for (JsonElement pool : original.getAsJsonArray("pools")) {
                 JsonObject convertida = converte(pool, id).getAsJsonObject();
-                if (!convertida.getAsJsonArray("entries").isEmpty()) pools.add(convertida);
+                JsonArray entradas = convertida.getAsJsonArray("entries");
+                boolean trocouPorVazio = false;
+                for (JsonElement e : pool.getAsJsonObject().getAsJsonArray("entries")) trocouPorVazio |= e.isJsonObject() && vazia(e.getAsJsonObject());
+                if (!entradas.isEmpty() && !(trocouPorVazio && sóVazias(entradas))) pools.add(convertida);
             }
             nova.add("pools", pools);
             if (original.has("functions")) nova.add("modifier", funções(original.getAsJsonArray("functions"), id));
@@ -73,6 +78,11 @@ public class ConverteSaque {
         }
         if (!elemento.isJsonObject()) return número(elemento);
         JsonObject velho = elemento.getAsJsonObject(), novo = new JsonObject();
+        if (vazia(velho)) {
+            novo.addProperty("type", "minecraft:empty");
+            if (velho.has("weight")) novo.add("weight", número(velho.get("weight")));
+            return novo;
+        }
         for (Map.Entry<String, JsonElement> campo : velho.entrySet()) {
             String chave = campo.getKey();
             JsonElement valor = campo.getValue();
@@ -166,6 +176,19 @@ public class ConverteSaque {
             }
         }
         return nova;
+    }
+
+    /** Entrada de item cujo nome tem troca por {@code vazio}. */
+    private static boolean vazia(JsonObject o) {
+        if (!o.has("name") || !o.has("type") || !o.get("type").getAsString().endsWith("item")) return false;
+        String nome = o.get("name").getAsString();
+        if (!nome.contains(":")) nome = "minecraft:" + nome;
+        return "vazio".equals(ITENS.get(nome));
+    }
+
+    private static boolean sóVazias(JsonArray entradas) {
+        for (JsonElement e : entradas) if (!"minecraft:empty".equals(e.getAsJsonObject().get("type").getAsString())) return false;
+        return true;
     }
 
     /** Entrada de item cujo nome tem troca por {@code -}. */

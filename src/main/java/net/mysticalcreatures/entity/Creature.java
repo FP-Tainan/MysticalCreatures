@@ -208,6 +208,11 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
         this.entityData.set(OWNER, java.util.Optional.ofNullable(owner));
     }
 
+    /** Some sozinha daqui a tantos ticks (a Sombra do chocalho de osso, 300 s). */
+    public void setLifeLeft(int ticks) {
+        this.lifeLeft = ticks;
+    }
+
     public boolean isTame() {
         return this.entityData.get(OWNER).isPresent();
     }
@@ -457,13 +462,30 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
         if (kind.temper == Kind.Temper.HOSTILE) this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
     }
 
+    /** O tiro da Sombra, só na selvagem ou só na domada (cada uma com o seu intervalo). */
+    private net.minecraft.world.entity.ai.goal.RangedAttackGoal shadowShot(Kind kind, boolean tame, int interval) {
+        return new net.minecraft.world.entity.ai.goal.RangedAttackGoal(this, kind.chaseSpeed, interval, 35.0F) {
+            @Override
+            public boolean canUse() {
+                return Creature.this.isTame() == tame && super.canUse();
+            }
+
+            @Override
+            public boolean canContinueToUse() {
+                return Creature.this.isTame() == tame && super.canContinueToUse();
+            }
+        };
+    }
+
     /**
      * O molde das feras do Luminous: boiar, golpe (ou tiro, na Sombra), passeio fora das fases, olhar em volta, revide
      * (o yeti, o ent dourado e os crocodilos chamam os iguais) e caça ao jogador mesmo sem vê-lo.
      */
     private void registerBeastGoals(Kind kind) {
         if (kind.beast == Kind.Beast.SHADOW) {
-            // a Sombra voa a esmo num cubo de 16 blocos e atira a cada 3 segundos em quem estiver a até 35
+            // a Sombra voa a esmo num cubo de 16 blocos e atira a cada 3 segundos em quem estiver a até 35; a domada (a do
+            // chocalho de osso) segue o dono e atira a cada 2 segundos em quem ele ataca ou em quem o ataca, sem Escuridão
+            this.goalSelector.addGoal(0, new PetGoals.Follow(this, 3.0, 20.0F, 4.0F));
             this.goalSelector.addGoal(1, new RandomStrollGoal(this, 1.0, 20) {
                 @Override
                 protected @Nullable Vec3 getPosition() {
@@ -472,10 +494,18 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
                             Creature.this.getZ() + (random.nextFloat() * 2.0F - 1.0F) * 16.0F);
                 }
             });
-            this.goalSelector.addGoal(1, new net.minecraft.world.entity.ai.goal.RangedAttackGoal(this, kind.chaseSpeed, 60, 35.0F));
+            this.goalSelector.addGoal(1, this.shadowShot(kind, false, 60));
+            this.goalSelector.addGoal(1, this.shadowShot(kind, true, 40));
             this.goalSelector.addGoal(4, new RandomLookAroundGoal(this));
             this.goalSelector.addGoal(5, new FloatGoal(this));
-            this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, false, false));
+            this.targetSelector.addGoal(1, new PetGoals.OwnerHurtBy(this));
+            this.targetSelector.addGoal(2, new PetGoals.OwnerHurt(this));
+            this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, false, false) {
+                @Override
+                public boolean canUse() {
+                    return !Creature.this.isTame() && super.canUse();
+                }
+            });
             this.targetSelector.addGoal(3, new HurtByTargetGoal(this));
             return;
         }

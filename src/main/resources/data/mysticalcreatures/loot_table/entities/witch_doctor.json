@@ -2,88 +2,69 @@
   "type": "minecraft:entity",
   "pools": [
     {
+      "rolls": 1,
       "entries": [
         {
           "type": "minecraft:item",
+          "name": "mysticalcreatures:witch_doctor_trophy",
+          "weight": 1,
           "modifier": [
             {
               "type": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
-                "max": 2,
-                "min": 0
+                "min": 1,
+                "max": 1
               }
-            },
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "mysticalcreatures:music_disc_firebugs",
+          "weight": 1,
+          "modifier": [
             {
-              "type": "minecraft:enchanted_count_increase",
+              "type": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
-                "max": 1,
-                "min": 0
-              },
-              "enchantment": "minecraft:looting"
+                "min": 1,
+                "max": 1
+              }
             }
-          ],
-          "name": "minecraft:bone"
+          ]
         }
-      ],
-      "rolls": 1
+      ]
     },
     {
+      "rolls": 1,
       "entries": [
         {
           "type": "minecraft:item",
+          "name": "mysticalcreatures:jungle_pendant",
+          "weight": 1,
           "modifier": [
             {
               "type": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
-                "max": 2,
-                "min": 0
+                "min": 1,
+                "max": 1
               }
-            },
-            {
-              "type": "minecraft:enchanted_count_increase",
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 1,
-                "min": 0
-              },
-              "enchantment": "minecraft:looting"
             }
           ],
-          "name": "minecraft:glowstone_dust"
-        }
-      ],
-      "rolls": 1
-    },
-    {
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "modifier": [
-            {
-              "type": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 2,
-                "min": 0
-              }
-            },
-            {
-              "type": "minecraft:enchanted_count_increase",
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 1,
-                "min": 0
-              },
-              "enchantment": "minecraft:looting"
+          "condition": {
+            "type": "minecraft:random_chance_with_enchanted_bonus",
+            "enchantment": "minecraft:looting",
+            "unenchanted_chance": 0.4,
+            "enchanted_chance": {
+              "type": "minecraft:linear",
+              "base": 0.5,
+              "per_level_above_first": 0.075
             }
-          ],
-          "name": "minecraft:redstone"
+          }
         }
-      ],
-      "rolls": 1
+      ]
     }
   ],
   "random_sequence": "mysticalcreatures:entities/witch_doctor"

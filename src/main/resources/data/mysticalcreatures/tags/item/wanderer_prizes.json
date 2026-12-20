@@ -23,6 +23,11 @@
     "minecraft:ender_pearl",
     "minecraft:experience_bottle",
     "minecraft:torchflower_seeds",
-    "minecraft:pitcher_pod"
+    "minecraft:pitcher_pod",
+    "mysticalcreatures:engineer_scrap",
+    "mysticalcreatures:goat_hide",
+    "mysticalcreatures:cow_hide",
+    "mysticalcreatures:wolf_hide",
+    "mysticalcreatures:bear_hide"
   ]
 }

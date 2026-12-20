@@ -31,11 +31,13 @@ public class BeastBall extends ThrowableBallProjectile {
         DIRT(Items.DIRT, 10, 1),
         HAUNT(Items.WITHER_SKELETON_SKULL, 6, 0),
         BOGGED_HAUNT(Items.WITHER_SKELETON_SKULL, 6, 0),
+        /** A da Sombra domada: dano 4 a velocidade 2, sem efeito. */
+        TAMED_HAUNT(Items.WITHER_SKELETON_SKULL, 8, 0),
         /** O feitiço roxo do feiticeiro (o desenho é provisório: no original é uma bola própria). */
         SPELL(Items.POPPED_CHORUS_FRUIT, 4, 1),
         /** O feitiço verde do feiticeiro da floresta. */
         GREEN_SPELL(Items.SLIME_BALL, 8, 1),
-        /** As bombas do engenheiro goblin (o desenho é provisório até os itens: dinamite, carga de fogo e olho fermentado). */
+        /** As bombas do engenheiro goblin (e as do jogador), desenhadas como os itens de bomba. */
         BOMB(Items.TNT, 0, 0),
         FIRE_BOMB(Items.FIRE_CHARGE, 0, 0),
         GAS_BOMB(Items.FERMENTED_SPIDER_EYE, 0, 0);
@@ -59,7 +61,8 @@ public class BeastBall extends ThrowableBallProjectile {
 
     /** Sai dos olhos de quem atira, um pouco abaixo, como as flechas do original. */
     public BeastBall(Level level, LivingEntity owner, Type type) {
-        super(Luminous.BEAST_BALL, owner, level, new ItemStack(type.item));
+        // a bola de terra do yeti do deserto e as bombas têm desenho próprio (o item)
+        super(Luminous.BEAST_BALL, owner, level, new ItemStack(java.util.Objects.requireNonNullElse(net.mysticalcreatures.item.GoblinItems.ballItem(type), type.item)));
         this.type = type;
     }
 
@@ -93,7 +96,7 @@ public class BeastBall extends ThrowableBallProjectile {
                     level.sendParticles(ParticleTypes.SNOWFLAKE, this.getX(), this.getY(), this.getZ(), 12, 0.3, 0.3, 0.3, 0.1);
                 }
                 case DIRT -> level.sendParticles(ParticleTypes.SPORE_BLOSSOM_AIR, this.getX(), this.getY(), this.getZ(), 8, 0.3, 0.3, 0.3, 0.1);
-                case HAUNT -> level.sendParticles(ParticleTypes.SMOKE, this.getX(), this.getY(), this.getZ(), 25, 0.3, 0.3, 0.3, 0.0);
+                case HAUNT, TAMED_HAUNT -> level.sendParticles(ParticleTypes.SMOKE, this.getX(), this.getY(), this.getZ(), 25, 0.3, 0.3, 0.3, 0.0);
                 case BOGGED_HAUNT -> {
                     level.sendParticles(ParticleTypes.SMOKE, this.getX(), this.getY(), this.getZ(), 25, 0.3, 0.3, 0.3, 0.0);
                     level.sendParticles(ParticleTypes.SPORE_BLOSSOM_AIR, this.getX(), this.getY(), this.getZ(), 12, 0.3, 0.3, 0.3, 0.0);

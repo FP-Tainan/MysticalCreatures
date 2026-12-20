@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "mysticalcreatures:firebird_feather_4"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "mysticalcreatures:blocks/firebird_feather_4"
+}

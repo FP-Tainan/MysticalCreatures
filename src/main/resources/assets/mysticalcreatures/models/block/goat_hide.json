@@ -1,0 +1,7 @@
+{
+  "parent": "mysticalcreatures:block/goblin/goathide",
+  "textures": {
+    "0": "mysticalcreatures:block/goblin/goathide",
+    "particle": "mysticalcreatures:block/goblin/goathide"
+  }
+}

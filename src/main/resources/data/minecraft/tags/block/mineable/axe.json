@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "mysticalcreatures:yeti_trophy",
+    "mysticalcreatures:arid_yeti_trophy",
+    "mysticalcreatures:tree_ent_trophy",
+    "mysticalcreatures:cherry_tree_ent_trophy",
+    "mysticalcreatures:bone_stalker_trophy",
+    "mysticalcreatures:hermit_king_trophy",
+    "mysticalcreatures:golden_hermit_king_trophy",
+    "mysticalcreatures:vile_gator_trophy",
+    "mysticalcreatures:witch_doctor_trophy",
+    "mysticalcreatures:woodland_witch_doctor_trophy"
+  ]
+}

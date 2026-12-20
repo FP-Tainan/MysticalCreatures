@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "a": "minecraft:string",
+    "b": "minecraft:paper",
+    "c": "minecraft:green_dye"
+  },
+  "pattern": [
+    " a ",
+    "bcb"
+  ],
+  "result": {
+    "id": "mysticalcreatures:fake_goblin_ears"
+  }
+}

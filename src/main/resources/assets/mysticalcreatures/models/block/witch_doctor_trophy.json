@@ -1,0 +1,8 @@
+{
+  "parent": "mysticalcreatures:block/trophy/witchdoctortrophy",
+  "textures": {
+    "all": "mysticalcreatures:block/trophy/witchdoctortrophy",
+    "particle": "minecraft:block/jungle_planks",
+    "1": "mysticalcreatures:block/trophy/witchdoctortrophy"
+  }
+}

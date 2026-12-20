@@ -1,0 +1,8 @@
+{
+  "parent": "mysticalcreatures:block/trophy/piglinexecutionertrophy",
+  "textures": {
+    "all": "mysticalcreatures:block/trophy/executionertrophy",
+    "particle": "minecraft:block/nether_bricks",
+    "1": "mysticalcreatures:block/trophy/executionertrophy"
+  }
+}

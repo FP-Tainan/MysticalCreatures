@@ -1,0 +1,8 @@
+{
+  "parent": "mysticalcreatures:block/trophy/goldhermitkingtrophy",
+  "textures": {
+    "all": "mysticalcreatures:block/trophy/goldencrabtrophy",
+    "particle": "mysticalcreatures:block/trophy/palmplanks",
+    "1": "mysticalcreatures:block/trophy/goldencrabtrophy"
+  }
+}

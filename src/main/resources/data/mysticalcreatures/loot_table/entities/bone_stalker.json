@@ -2,32 +2,58 @@
   "type": "minecraft:entity",
   "pools": [
     {
+      "rolls": 1,
       "entries": [
         {
+          "type": "minecraft:empty",
+          "weight": 1
+        },
+        {
           "type": "minecraft:item",
+          "name": "mysticalcreatures:bone_stalker_trophy",
+          "weight": 1,
           "modifier": [
             {
               "type": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4,
-                "min": 1
+                "min": 1,
+                "max": 1
               }
-            },
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "mysticalcreatures:bone_rattle",
+          "weight": 1,
+          "modifier": [
             {
-              "type": "minecraft:enchanted_count_increase",
+              "type": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
-                "max": 1,
-                "min": 0
-              },
-              "enchantment": "minecraft:looting"
+                "min": 1,
+                "max": 1
+              }
             }
           ],
-          "name": "minecraft:bone"
+          "condition": {
+            "type": "minecraft:random_chance_with_enchanted_bonus",
+            "enchantment": "minecraft:looting",
+            "unenchanted_chance": 0.4,
+            "enchanted_chance": {
+              "type": "minecraft:linear",
+              "base": 0.5,
+              "per_level_above_first": 0.075
+            }
+          }
         }
-      ],
-      "rolls": 1
+      ]
     }
   ],
   "random_sequence": "mysticalcreatures:entities/bone_stalker"

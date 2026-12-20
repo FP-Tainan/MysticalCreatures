@@ -1,0 +1,8 @@
+{
+  "parent": "mysticalcreatures:block/trophy/furnacetrophy",
+  "textures": {
+    "all": "mysticalcreatures:block/trophy/furnacetrophy",
+    "particle": "mysticalcreatures:block/trophy/heavynetherbricks",
+    "2": "mysticalcreatures:block/trophy/furnacetrophy"
+  }
+}

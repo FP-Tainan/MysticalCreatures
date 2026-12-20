@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "mysticalcreatures:bear_hide"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "mysticalcreatures:blocks/bear_hide"
+}

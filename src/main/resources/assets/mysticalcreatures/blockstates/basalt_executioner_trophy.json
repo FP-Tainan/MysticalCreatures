@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mysticalcreatures:block/basalt_executioner_trophy"
+    },
+    "facing=east": {
+      "model": "mysticalcreatures:block/basalt_executioner_trophy",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "mysticalcreatures:block/basalt_executioner_trophy",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "mysticalcreatures:block/basalt_executioner_trophy",
+      "y": 270
+    }
+  }
+}

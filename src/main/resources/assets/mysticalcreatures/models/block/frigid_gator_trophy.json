@@ -1,0 +1,8 @@
+{
+  "parent": "mysticalcreatures:block/trophy/frozencroctrophy",
+  "textures": {
+    "all": "mysticalcreatures:block/trophy/frozencroctrophy",
+    "particle": "minecraft:block/packed_ice",
+    "0": "mysticalcreatures:block/trophy/frozencroctrophy"
+  }
+}

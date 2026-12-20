@@ -1,0 +1,57 @@
+{
+  "variants": {
+    "face=floor,facing=north": {
+      "model": "mysticalcreatures:block/cow_hide"
+    },
+    "face=floor,facing=east": {
+      "model": "mysticalcreatures:block/cow_hide",
+      "y": 90
+    },
+    "face=floor,facing=south": {
+      "model": "mysticalcreatures:block/cow_hide",
+      "y": 180
+    },
+    "face=floor,facing=west": {
+      "model": "mysticalcreatures:block/cow_hide",
+      "y": 270
+    },
+    "face=wall,facing=north": {
+      "model": "mysticalcreatures:block/cow_hide",
+      "x": 90
+    },
+    "face=wall,facing=east": {
+      "model": "mysticalcreatures:block/cow_hide",
+      "x": 90,
+      "y": 90
+    },
+    "face=wall,facing=south": {
+      "model": "mysticalcreatures:block/cow_hide",
+      "x": 90,
+      "y": 180
+    },
+    "face=wall,facing=west": {
+      "model": "mysticalcreatures:block/cow_hide",
+      "x": 90,
+      "y": 270
+    },
+    "face=ceiling,facing=north": {
+      "model": "mysticalcreatures:block/cow_hide",
+      "x": 180,
+      "y": 180
+    },
+    "face=ceiling,facing=east": {
+      "model": "mysticalcreatures:block/cow_hide",
+      "x": 180,
+      "y": 270
+    },
+    "face=ceiling,facing=south": {
+      "model": "mysticalcreatures:block/cow_hide",
+      "x": 180
+    },
+    "face=ceiling,facing=west": {
+      "model": "mysticalcreatures:block/cow_hide",
+      "x": 180,
+      "y": 90
+    }
+  }
+}

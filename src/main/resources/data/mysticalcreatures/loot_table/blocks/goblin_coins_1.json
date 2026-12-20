@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "mysticalcreatures:goblin_coin"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "mysticalcreatures:blocks/goblin_coins_1"
+}

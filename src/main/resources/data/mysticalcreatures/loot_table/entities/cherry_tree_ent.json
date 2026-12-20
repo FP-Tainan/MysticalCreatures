@@ -2,88 +2,64 @@
   "type": "minecraft:entity",
   "pools": [
     {
+      "rolls": 1,
       "entries": [
         {
           "type": "minecraft:item",
+          "name": "mysticalcreatures:cherry_tree_ent_trophy",
+          "weight": 1,
           "modifier": [
             {
               "type": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4,
-                "min": 1
+                "min": 1,
+                "max": 1
               }
-            },
-            {
-              "type": "minecraft:enchanted_count_increase",
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 1,
-                "min": 0
-              },
-              "enchantment": "minecraft:looting"
             }
-          ],
-          "name": "minecraft:oak_log"
+          ]
         }
-      ],
-      "rolls": 1
+      ]
     },
     {
+      "rolls": 1,
       "entries": [
         {
           "type": "minecraft:item",
+          "name": "mysticalcreatures:music_disc_os_piano",
+          "weight": 1,
           "modifier": [
             {
               "type": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4,
-                "min": 0
+                "min": 1,
+                "max": 1
               }
-            },
-            {
-              "type": "minecraft:enchanted_count_increase",
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 1,
-                "min": 0
-              },
-              "enchantment": "minecraft:looting"
             }
-          ],
-          "name": "minecraft:stick"
+          ]
         }
-      ],
-      "rolls": 1
+      ]
     },
     {
+      "rolls": 1,
       "entries": [
         {
           "type": "minecraft:item",
+          "name": "mysticalcreatures:tree_ent_root",
+          "weight": 1,
           "modifier": [
             {
               "type": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
-                "max": 2,
-                "min": 0
+                "min": 1,
+                "max": 1
               }
-            },
-            {
-              "type": "minecraft:enchanted_count_increase",
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 1,
-                "min": 0
-              },
-              "enchantment": "minecraft:looting"
             }
-          ],
-          "name": "minecraft:oak_sapling"
+          ]
         }
-      ],
-      "rolls": 1
+      ]
     }
   ],
   "random_sequence": "mysticalcreatures:entities/cherry_tree_ent"

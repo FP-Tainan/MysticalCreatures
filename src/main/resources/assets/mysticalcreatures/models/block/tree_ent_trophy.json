@@ -1,0 +1,8 @@
+{
+  "parent": "mysticalcreatures:block/trophy/enttrophy",
+  "textures": {
+    "all": "mysticalcreatures:block/trophy/enttrophy",
+    "particle": "minecraft:block/oak_planks",
+    "0": "mysticalcreatures:block/trophy/enttrophy"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "mysticalcreatures:block/trophy/rareexecutionertrophy",
+  "textures": {
+    "all": "mysticalcreatures:block/trophy/rareexecutionertrophy",
+    "particle": "minecraft:block/smooth_basalt",
+    "2": "mysticalcreatures:block/trophy/rareexecutionertrophy"
+  }
+}

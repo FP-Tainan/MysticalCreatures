@@ -10,9 +10,9 @@ Os levantamentos completos de cada mod (com bytecode lido por `javap`, nada exec
 
 ## Onde estamos
 
-**94% (490 de 520 pontos)** da lista de 83 criaturas, depois da fatia 9.
+**98% (507 de 519 pontos)** da lista de 83 criaturas, depois da fatia 10.
 
-**Na conta geral, 24% (490 de 2042).** O pente fino de 20/12/2026 (`docs/PENTE-FINO.md`) leu os 44 mods da pasta
+**Na conta geral, 25% (507 de 2041).** O pente fino de 20/12/2026 (`docs/PENTE-FINO.md`) leu os 44 mods da pasta
 Mobs e achou 254 criaturas míticas fora da lista: 13 nos 9 mods já portados e 241 em 20 mods novos (Ice and Fire,
 Mowzie's Mobs, Mo'Creatures, Fangs n' Claws, Alex's Mobs, Primitive Mobs e outros). As fatias abaixo cobrem a lista
 de 83; as dos mods novos entram no plano depois da fatia 11.
@@ -24,7 +24,8 @@ dos orcs, dos demônios e do halloweed (38 pontos), a fatia 4, o das 7 do Legend
 fatia 5, a base do Luminous Beasts e as 13 feras de corpo a corpo dele (50 pontos), a fatia 6, as outras 15 feras
 dele, com invocação e projétil (50 pontos), e a fatia 7, a base de domar com os fantasmas, o kodama, os gnomos e o
 creepling (35 pontos), a fatia 8, a base dos goblins e os 15 goblins e glitterons (63 pontos), e a fatia 9, a base
-de montaria e as 14 montarias do Mythic Mounts (66 pontos).
+de montaria e as 14 montarias do Mythic Mounts (66 pontos), e a fatia 10, os itens que vêm junto (17 pontos). Na
+fatia 10, os discos com músicas de outros autores saíram da conta, que caiu de 520 para 519.
 
 ### A conta
 
@@ -44,13 +45,13 @@ Somam-se as peças que vêm junto:
 | base do Luminous Beasts (ataque em área com atraso, fases por vida, morte segurada) | 4 |
 | base dos goblins (facção, alerta, casa e sono, escudo) | 3 |
 | base de domar (fantasmas, gnomos, creepling, glitteron) | 3 |
-| itens do Luminous Beasts: troféus (3), 10 discos (2), 10 itens-assinatura (5) | 10 |
+| itens do Luminous Beasts: troféus (3), 4 discos (1; os de outros autores saíram), 10 itens-assinatura (5) | 9 |
 | itens dos goblins (couros, tangas, armas, bombas, carne, moeda, maça) | 5 |
 | creeping_sprout | 1 |
 | cajado de invocação e penas brilhantes das montarias | 2 |
 | acampamento orc, acampamento goblin, estátua dos gnomos (4 cada) | 12 |
 
-Total: 83 (base) + 83 (dados) + 304 (comportamento) + 20 (bases) + 18 (itens) + 12 (estruturas) = **520**.
+Total: 83 (base) + 83 (dados) + 304 (comportamento) + 20 (bases) + 17 (itens) + 12 (estruturas) = **519**.
 
 O comportamento soma 152 unidades (P = 1, M = 2, G = 3) × 2 = 304.
 
@@ -63,7 +64,8 @@ goblins = 3 e o comportamento dos 15: xamã, engenheiro, glitteron e o gordo (G)
 campeão, líder, engenheira e grobô (M), raider, nanico, ferreiro e andarilho (P) = 60. Na fatia 9, a base de
 montaria = 10 e o comportamento das 14: dragão, colelytra e pesadelo (G), grifo, pássaro de fogo, morcego do Nether,
 mariposa, acencia, geckotoa, nudibrânquia e archelon (M), pássaro mensageiro, lobo terrível e lagarto de montaria (P)
-= 56. Total 490.
+= 56. Na fatia 10, os itens: os do Luminous Beasts = 9, os dos goblins = 5, o broto = 1, o cajado e as penas = 2;
+total 17. Total 507.
 
 Se uma peça sair (por exemplo, se a licença não deixar portar os discos), ela sai da conta e a porcentagem sobe.
 
@@ -80,8 +82,8 @@ Se uma peça sair (por exemplo, se a licença não deixar portar os discos), ela
 | 7 | **Base de domar**: fantasmas, kodama, gnomos, creepling (selvagem e domado) | 3 + 32 | feita |
 | 8 | **Goblins**: facção, arqueiros, escudo, xamã, engenheiro, engenheira e grobô, glitterons | 3 + 60 | feita |
 | 9 | **Montarias**: base de montaria + as 14 | 10 + 56 | feita |
-| 10 | **Itens que vêm junto**: troféus, itens-assinatura, itens dos goblins, creeping_sprout, cajado e penas; os discos só depois de conferir a licença das músicas | 18 | próxima |
-| 11 | **Estruturas**: acampamento orc, acampamento goblin e estátua dos gnomos; aí sai o spawn provisório | 12 |  |
+| 10 | **Itens que vêm junto**: troféus, 4 discos, itens-assinatura, itens dos goblins, creeping_sprout, cajado e penas | 17 | feita |
+$1próxima |
 
 O creepling vai inteiro na fatia 7, porque o que falta nele é quase todo a parte domada.
 
@@ -92,14 +94,15 @@ O creepling vai inteiro na fatia 7, porque o que falta nele é quase todo a part
 2. **Goblins pequenos**: goblin_runt fica, com as 3 texturas e os 3 modelos do `gobs` original. goblin_brat e
    goblin_whelp saíram.
 3. **Itens dos mods originais**: portar todos. Os discos só depois de conferir a licença das músicas; se ela não
-   deixar, eles saem da conta. Até a fatia 10, as 29 criaturas que só soltam esses itens ficam com o saque provisório.
+   deixar, eles saem da conta. Na fatia 10 entraram os 4 discos com faixas do próprio jogo (Aerie, Firebugs, Left to
+   Bloom e O's Piano), que tocam o arquivo do jogo; os 7 com músicas de outros autores saíram, e o saque deles ficou vazio.
 4. **Estruturas**: portar as três. Quando cada uma existir, o spawn provisório de quem nasce nela sai.
 5. **Entram na lista**: a engenheira goblin (invoca os grobôs), a Sombra e a Sombra do pântano (invocadas pelos bone
    stalkers) e o Cherry Tree Ent como criatura própria. Ficam de fora: o drone curandeiro, o bardo, o taverneiro, o
    mercador, os gobs bêbados e a isca dos goblins. A Sombra domada do original (invocada pelo item bone_rattle) vira a
    mesma Sombra com dono, na fatia de itens.
 
-## O que as fatias 1 a 9 decidiram (pode ser revisto)
+## O que as fatias 1 a 10 decidiram (pode ser revisto)
 
 - **Spawn provisório.** Orcs e goblins combatentes nascem no escuro nos biomas do acampamento; gnomos, perto de
   aldeão. Chefes do acampamento (orc_warlord, goblin_champion, goblin_leader), ferreiro e glitterons ficam só no ovo
@@ -153,9 +156,9 @@ O creepling vai inteiro na fatia 7, porque o que falta nele é quase todo a part
 - **Fôlego do yeti (fatia 5).** Começa quando a vida cai à metade (o original espera o golpe seguinte). As bolas viraram
   um projétil arremessável (`beast_ball`) com a queda de flecha e o dano já multiplicado pela velocidade (6, 10 e 6, nas
   bolas de neve, de terra e assombrada); o segundo dano de 2 das bolas do yeti, que a invulnerabilidade do primeiro
-  anulava, ficou de fora. A bola de terra usa o bloco de terra como desenho até o item `dirt_ball` chegar (fatia 10).
+  anulava, ficou de fora. A bola de terra é desenhada como o item `dirt_ball`, que não aparece na aba criativa, como no original.
 - **Ent dourado (fatia 5).** O ouro sai pela vida depois do golpe (o original olha a de antes, um golpe atrasado). O
-  brilho dourado, uma partícula própria, ficou de fora; o troféu espera a fatia 10.
+  brilho dourado, uma partícula própria, ficou de fora. O troféu cai sempre (fatia 10).
 - **Stalker e crocodilo (fatia 5).** A Escuridão do stalker pega em todos os atingidos, mas o sumiço (50%) e o salto
   para trás (25%) saem uma vez por golpe, e o veneno ou a lentidão (70%) e o pulo (60%) do crocodilo, só no alvo do
   golpe; o original rola cada um por atingido. As Sombras invocadas não somem longe do jogador, como no original.
@@ -169,7 +172,7 @@ O creepling vai inteiro na fatia 7, porque o que falta nele é quase todo a part
   `spared_by_executioner_axe` dizem quem fica de fora do golpe em área (a família da fera, e os piglins para os
   executores), no lugar das listas fixas do original.
 - **Feitiços (fatia 6).** Os dois feitiços do feiticeiro são a `beast_ball` com um item do jogo como desenho (fruta do
-  coro estourada e bola de slime) até os itens próprios chegarem (fatia 10). O feiticeiro é imune a dano mágico
+  coro estourada e bola de slime); o original tem uma bola desenhada à parte, sem item, que ficou de fora. O feiticeiro é imune a dano mágico
   direto e indireto (veneno, poções arremessadas e nuvens), como no original.
 - **Fornalha (fatia 6).** O original acende e apaga a fornalha no mesmo instante ao nascer; aqui ela só não queima.
   Apagada na morte, ela continua com o brilho, como no original, que desenha sempre o mesmo `furnaceglow`.
@@ -206,11 +209,10 @@ O creepling vai inteiro na fatia 7, porque o que falta nele é quase todo a part
 - **Dormir e sentar (fatia 8).** Como no original, o goblin dorme e o glitteron senta agachado; o desenho troca a pose.
   De noite, sem alvo, cada um volta para onde nasceu e dorme; quem apanha ou é tocado acorda o grupo (o ferreiro não
   acorda ninguém ao ser tocado).
-- **Itens provisórios (fatia 8).** Até a fatia 10: a carne de goblin é a carne podre, a moeda é a pepita de ouro, a
-  armadura do glitteron e o disfarce ficam com a etiqueta vazia, e as bombas são a `beast_ball` desenhada como
-  dinamite, carga de fogo e olho de aranha fermentado. O andarilho solta a moeda e sorteia o prêmio da etiqueta
-  `wanderer_prizes`, com os itens do jogo da lista do original. O crânio do xamã e o resto do saque vêm com os itens; a
-  troca do ferreiro com quem está disfarçado também (hoje ele sempre recusa). A forja dele fica de fora.
+- **Itens dos goblins (fatias 8 e 10).** A carne, a moeda, a armadura do glitteron e as orelhas entraram nas
+  etiquetas que a fatia 8 deixou vazias, e as bombas do engenheiro têm o desenho dos itens de bomba. O andarilho solta a
+  moeda e sorteia o prêmio da etiqueta `wanderer_prizes` (os itens do jogo da lista do original, a sucata de engenheiro
+  e os 4 couros). O xamã deixa o crânio ao sumir.
 - **Efeitos (fatia 8).** As bombas e os feitiços não quebram nada. A bomba comum não empurra (o dano vem sem autor,
   como no original). As partículas próprias da bomba de fogo e da nuvem de gás viraram chamas e pó verde do jogo. Os
   goblins somem em fumaça sem o estalo do jogo; o xamã, numa coluna de fumaça com som próprio; o grobô e os glitterons
@@ -238,9 +240,30 @@ O creepling vai inteiro na fatia 7, porque o que falta nele é quase todo a part
 - **Rotina (fatia 9).** Como no original: anda de 25 s a 4 min e meio, senta, dorme (curando 0,5 de vida a cada meio
   segundo) e acorda sentada; água, lava ou um alvo a levantam. O graveto do dono alterna seguir, sentar e vagar; o de
   outro jogador só senta e levanta.
-- **O que ficou de fora ou diferente (fatia 9).** A pena brilhante da firebird entra com o item, na fatia 10. A
+- **O que ficou de fora ou diferente (fatia 9).** A
   colelytra reconhece os ingredientes de corante do jogo por uma lista fixa (o original lia as receitas). As armaduras
   de cobre e de netherite usam a textura "outra" do original. Os sons saem a 25%, o volume padrão do original.
+- **Troféus e discos (fatia 10).** Os 21 troféus só ficam numa parede e caem quando ela some, como no original. O
+  ent dourado solta o troféu sempre. Dos 14 discos do Luminous Beasts, entraram os 4 com músicas do próprio jogo
+  (Aerie, Firebugs, Left to Bloom e O's Piano), tocando o arquivo do jogo; Left to Bloom é de uma criatura fora da
+  lista e fica só no criativo. Os 7 com músicas de outros autores que caíam das nossas feras saíram, e o saque deles
+  ficou vazio; os outros 3 são de criaturas fora da lista.
+- **Itens-assinatura (fatia 10).** Os 10 itens têm o nome dourado e a descrição do original. As faixas de múmia
+  tiram Veneno e Fraqueza de verdade (o original só dizia que tirava). O capacete de abóbora vale o dia inteiro de lua
+  cheia, como no original. O chocalho funciona como um totem na mão e a Sombra que ele chama é a mesma Sombra do porte,
+  com dono e vida de 300 s. Os itens-assinatura não têm conserto nem o upgrade de sucata do original. Quatro nomes de
+  item mudaram para tirar o `_helmet` repetido: `mummy_wraps`, `pumpkin_helmet`, `shellmet` e `executioner_cowl`.
+- **Itens dos goblins (fatia 10).** O machado e a lança são espadas para o jogo (o original também). O martelo
+  melhorado minera como ferro. As moedas viram pilhas de 1 a 6 no chão, que precisam de chão firme (o original deixava
+  pendurar). Os couros e o crânio seguem a regra do botão do jogo para onde podem ficar. As tangas e as orelhas são
+  desenhadas em 3D sobre o jogador, como no original. O efeito de disfarce está registrado e as orelhas o dão na
+  cabeça. A bomba do jogador pode ferir quem jogou. O ferreiro forja o lingote no clique de quem está disfarçado, com 1
+  barra de ouro, 1 sucata de netherita e 1 sucata de engenheiro (o original abria uma tela com um botão). A isca e a
+  receita da bomba ficaram de fora.
+- **Broto, cajado e penas (fatia 10).** O broto é comida, vai para a composteira (60%), vira corante verde no forno e
+  4 dele viram cipó. O cajado se liga à montaria domada que se clica, chama-a para 1 bloco ao lado (carregada e na mesma
+  dimensão; o original não olha o dono) e, na montaria ligada, dá as ordens do graveto. A firebird solta uma pena da
+  sua cor a cada 5 a 10 minutos; as 4 penas brilham com luz 15 e soltam faíscas.
 
 ## Inventário
 
@@ -250,7 +273,7 @@ dos dados, que as fatias 1 e 2 já trouxeram para todas.
 ### Luminous Beasts (NeoForge 1.21.1, MCreator + GeckoLib; todas `Monster`) — 28 (13 feitas na fatia 5, 15 na 6)
 
 Todas: ataque especial em área com atraso (18 delas), fases por vida, morte com animação segurada, textura de brilho
-(`*glow.png`), que o porte usa nas feras da fatia 6. Saque: troféu ou disco + item-assinatura 40% (à espera dos itens). Spawn de noite,
+(`*glow.png`), que o porte usa nas feras da fatia 6. Saque: troféu ou disco + item-assinatura 40% (fatia 10). Spawn de noite,
 peso 1 a 3, grupo 1.
 
 | criatura | original | fazer | tam. |
@@ -324,7 +347,7 @@ acampamento, menos o goblin das cavernas e o andarilho.
 |---|---|---|---|
 | goblin | GoblinHunterEntity | arqueiro (arco com Impacto I, flecha 2) | M |
 | goblin_raider | GoblinHuntsmanEntity | igual ao goblin | P |
-| goblin_runt | GobsEntity (3 variantes, cada uma com modelo e textura) | golpe "bonk", corre quando tem alvo; saque por textura (tangas) vem com os itens | P |
+| goblin_runt | GobsEntity (3 variantes, cada uma com modelo e textura) | golpe "bonk", corre quando tem alvo; saque por textura (tangas, fatia 10) | P |
 | cave_goblin | CaveGoblinEntity | foge de tudo; saque por textura (feito) | M |
 | goblin_knight | KnightGoblinEntity | corpo a corpo + escudo | M |
 | goblin_champion | ChampionGoblinEntity | corpo a corpo + escudo | M |

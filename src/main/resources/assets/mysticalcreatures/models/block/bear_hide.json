@@ -1,0 +1,7 @@
+{
+  "parent": "mysticalcreatures:block/goblin/bearhide",
+  "textures": {
+    "0": "mysticalcreatures:block/goblin/bearhide",
+    "particle": "mysticalcreatures:block/goblin/bearhide"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "comparator_output": 0,
+  "description": {
+    "translate": "jukebox_song.mysticalcreatures.os_piano"
+  },
+  "length_in_seconds": 275.2,
+  "sound_event": {
+    "sound_id": "mysticalcreatures:music_disc.os_piano"
+  }
+}

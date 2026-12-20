@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "a": "minecraft:netherite_ingot",
+    "b": "mysticalcreatures:engineer_scrap"
+  },
+  "pattern": [
+    " a ",
+    "bbb"
+  ],
+  "result": {
+    "id": "mysticalcreatures:glitteron_armor"
+  }
+}

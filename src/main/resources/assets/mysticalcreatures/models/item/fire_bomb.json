@@ -1,0 +1,7 @@
+{
+  "parent": "mysticalcreatures:item/custom/firebomb",
+  "textures": {
+    "0": "mysticalcreatures:block/goblin/firebomb",
+    "particle": "mysticalcreatures:block/goblin/firebomb"
+  }
+}

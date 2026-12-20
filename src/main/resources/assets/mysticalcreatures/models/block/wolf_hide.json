@@ -1,0 +1,7 @@
+{
+  "parent": "mysticalcreatures:block/goblin/wolfhide",
+  "textures": {
+    "0": "mysticalcreatures:block/goblin/wolfhide",
+    "particle": "mysticalcreatures:block/goblin/wolfhide"
+  }
+}

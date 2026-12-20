@@ -1,0 +1,7 @@
+{
+  "parent": "mysticalcreatures:item/custom/goblinsword",
+  "textures": {
+    "0": "mysticalcreatures:block/goblin/goblinsword",
+    "particle": "mysticalcreatures:block/goblin/goblinsword"
+  }
+}

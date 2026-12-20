@@ -489,7 +489,8 @@ public final class Beast {
     private void breathShot(ServerLevel level) {
         LivingEntity target = this.mob.getTarget();
         if (target == null || !this.mob.isAlive() || this.kind.ball == null) return;
-        BeastBall ball = new BeastBall(level, this.mob, this.kind.ball);
+        // a Sombra domada atira a bola sem Escuridão
+        BeastBall ball = new BeastBall(level, this.mob, this.kind.beast == Kind.Beast.SHADOW && this.mob.isTame() ? BeastBall.Type.TAMED_HAUNT : this.kind.ball);
         Vec3 aim = new Vec3(target.getX(), target.getY() + 1.0, target.getZ()).subtract(ball.position());
         this.mob.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, new Vec3(target.getX(), target.getY() + 1.0, target.getZ()));
         ball.shoot(aim.x, aim.y, aim.z, 2.0F, 0.0F);

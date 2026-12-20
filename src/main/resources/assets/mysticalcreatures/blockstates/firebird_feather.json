@@ -1,0 +1,31 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "mysticalcreatures:block/firebird_feather",
+      "x": 180
+    },
+    "facing=east": {
+      "model": "mysticalcreatures:block/firebird_feather",
+      "x": 0,
+      "y": 90
+    },
+    "facing=north": {
+      "model": "mysticalcreatures:block/firebird_feather",
+      "x": 0,
+      "y": 0
+    },
+    "facing=south": {
+      "model": "mysticalcreatures:block/firebird_feather",
+      "x": 0,
+      "y": 180
+    },
+    "facing=up": {
+      "model": "mysticalcreatures:block/firebird_feather"
+    },
+    "facing=west": {
+      "model": "mysticalcreatures:block/firebird_feather",
+      "x": 0,
+      "y": 270
+    }
+  }
+}

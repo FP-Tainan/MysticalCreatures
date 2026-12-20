@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "mysticalcreatures:woodland_witch_doctor_trophy"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "mysticalcreatures:blocks/woodland_witch_doctor_trophy"
+}

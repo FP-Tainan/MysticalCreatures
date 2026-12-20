@@ -1,0 +1,8 @@
+{
+  "parent": "mysticalcreatures:block/trophy/horselessheadsmantrophy",
+  "textures": {
+    "all": "mysticalcreatures:block/trophy/horselessheadsmantrophy",
+    "particle": "mysticalcreatures:block/trophy/moonstone",
+    "0": "mysticalcreatures:block/trophy/horselessheadsmantrophy"
+  }
+}

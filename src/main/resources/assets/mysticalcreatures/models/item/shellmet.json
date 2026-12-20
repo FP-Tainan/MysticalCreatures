@@ -1,0 +1,7 @@
+{
+  "parent": "mysticalcreatures:item/custom/shellmet",
+  "textures": {
+    "0": "mysticalcreatures:item/shellmet_3d",
+    "particle": "mysticalcreatures:item/shellmet_3d"
+  }
+}

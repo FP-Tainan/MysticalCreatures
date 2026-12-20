@@ -1,5 +1,15 @@
 {
   "type": "minecraft:entity",
-  "pools": [],
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "mysticalcreatures:gilded_ent_trophy"
+        }
+      ]
+    }
+  ],
   "random_sequence": "mysticalcreatures:entities/gilded_ent"
 }

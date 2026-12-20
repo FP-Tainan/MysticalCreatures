@@ -1,0 +1,8 @@
+{
+  "parent": "mysticalcreatures:block/trophy/rareenttrophy",
+  "textures": {
+    "all": "mysticalcreatures:block/trophy/rarenttrophy",
+    "particle": "minecraft:block/cherry_planks",
+    "1": "mysticalcreatures:block/trophy/rarenttrophy"
+  }
+}

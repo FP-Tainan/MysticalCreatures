@@ -1,0 +1,7 @@
+{
+  "parent": "mysticalcreatures:item/custom/goblinhammer",
+  "textures": {
+    "0": "mysticalcreatures:block/goblin/goblinhammer",
+    "particle": "mysticalcreatures:block/goblin/goblinhammer"
+  }
+}

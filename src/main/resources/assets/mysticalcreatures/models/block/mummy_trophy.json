@@ -1,0 +1,8 @@
+{
+  "parent": "mysticalcreatures:block/trophy/mummytrophy",
+  "textures": {
+    "all": "mysticalcreatures:block/trophy/mummytrophy",
+    "particle": "mysticalcreatures:block/trophy/chis",
+    "1": "mysticalcreatures:block/trophy/mummytrophy"
+  }
+}

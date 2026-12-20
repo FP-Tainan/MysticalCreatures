@@ -111,6 +111,32 @@
     ],
     "subtitle": "subtitles.mysticalcreatures.fire"
   },
+  "entity.mounts.staff_links": {
+    "sounds": [
+      "minecraft:entity/endereye/dead1",
+      "minecraft:entity/endereye/dead2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.staff_links"
+  },
+  "entity.mounts.staff_teleports": {
+    "sounds": [
+      "minecraft:entity/endereye/dead1",
+      "minecraft:entity/endereye/dead2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.staff_teleports"
+  },
+  "entity.mounts.staff_fails": {
+    "sounds": [
+      "minecraft:note/cow_bell"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.staff_fails"
+  },
+  "entity.mounts.feather_drops": {
+    "sounds": [
+      "minecraft:mob/chicken/plop"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.feather_drops"
+  },
   "entity.goblin.ambient": {
     "sounds": [
       "mysticalcreatures:gob/goblin_idle_1",
@@ -1177,5 +1203,37 @@
       "mysticalcreatures:lum/furnace_ground_pound_2"
     ],
     "subtitle": "subtitles.mysticalcreatures.slam"
+  },
+  "music_disc.aerie": {
+    "sounds": [
+      {
+        "name": "minecraft:music/game/swamp/aerie",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.firebugs": {
+    "sounds": [
+      {
+        "name": "minecraft:music/game/swamp/firebugs",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.os_piano": {
+    "sounds": [
+      {
+        "name": "minecraft:music/game/os_piano",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.left_to_bloom": {
+    "sounds": [
+      {
+        "name": "minecraft:music/game/left_to_bloom",
+        "stream": true
+      }
+    ]
   }
 }

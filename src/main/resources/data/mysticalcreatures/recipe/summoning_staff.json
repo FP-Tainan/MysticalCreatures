@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "minecraft:bell",
+    "F": "minecraft:feather",
+    "N": "minecraft:name_tag",
+    "P": "minecraft:ender_pearl",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "FFP",
+    " SN",
+    "S B"
+  ],
+  "result": {
+    "id": "mysticalcreatures:summoning_staff"
+  }
+}

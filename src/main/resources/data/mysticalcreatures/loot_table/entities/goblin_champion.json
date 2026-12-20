@@ -2,60 +2,67 @@
   "type": "minecraft:entity",
   "pools": [
     {
+      "rolls": 1,
       "entries": [
         {
           "type": "minecraft:item",
+          "name": "mysticalcreatures:goblin_shield",
+          "weight": 1,
           "modifier": [
             {
               "type": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
-                "max": 3,
-                "min": 1
+                "min": 1,
+                "max": 1
               }
-            },
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "mysticalcreatures:goblin_axe",
+          "weight": 1,
+          "modifier": [
             {
-              "type": "minecraft:enchanted_count_increase",
+              "type": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
-                "max": 1,
-                "min": 0
-              },
-              "enchantment": "minecraft:looting"
+                "min": 1,
+                "max": 1
+              }
             }
-          ],
-          "name": "minecraft:iron_ingot"
+          ]
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 8
         }
-      ],
-      "rolls": 1
+      ]
     },
     {
+      "rolls": 1,
       "entries": [
         {
           "type": "minecraft:item",
+          "name": "mysticalcreatures:goblin_meat",
+          "weight": 1,
           "modifier": [
             {
               "type": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
-                "max": 2,
-                "min": 0
+                "min": 1,
+                "max": 1
               }
-            },
-            {
-              "type": "minecraft:enchanted_count_increase",
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 1,
-                "min": 0
-              },
-              "enchantment": "minecraft:looting"
             }
-          ],
-          "name": "minecraft:gold_ingot"
+          ]
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 3
         }
-      ],
-      "rolls": 1
+      ]
     }
   ],
   "random_sequence": "mysticalcreatures:entities/goblin_champion"

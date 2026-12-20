@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "mysticalcreatures:goblin_sword",
+    "mysticalcreatures:goblin_axe",
+    "mysticalcreatures:goblin_spear"
+  ]
+}

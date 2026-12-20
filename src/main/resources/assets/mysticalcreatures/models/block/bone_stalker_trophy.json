@@ -1,0 +1,8 @@
+{
+  "parent": "mysticalcreatures:block/trophy/bonestalkertrophy",
+  "textures": {
+    "all": "mysticalcreatures:block/trophy/bonestalkertrophy",
+    "particle": "minecraft:block/dark_oak_planks",
+    "1": "mysticalcreatures:block/trophy/bonestalkertrophy"
+  }
+}

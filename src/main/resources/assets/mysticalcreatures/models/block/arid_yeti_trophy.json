@@ -1,0 +1,8 @@
+{
+  "parent": "mysticalcreatures:block/trophy/aridyetitrophy",
+  "textures": {
+    "all": "mysticalcreatures:block/trophy/rareyetitrophy",
+    "particle": "minecraft:block/acacia_planks",
+    "3": "mysticalcreatures:block/trophy/rareyetitrophy"
+  }
+}

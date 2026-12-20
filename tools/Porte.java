@@ -182,6 +182,16 @@ public class Porte {
             cube.add("uv", uv);
             cube.addProperty("inflate", number(inflate));
             cube.addProperty("mirror", mirror);
+            // a UV por face vai junto ("faces": face -> [u, v, largura, altura]); quem quiser (as armaduras) refaz as faces com ela
+            if (rawUv != null && rawUv.isJsonObject()) {
+                JsonObject faces = new JsonObject();
+                for (Map.Entry<String, JsonElement> face : rawUv.getAsJsonObject().entrySet()) {
+                    JsonObject f = face.getValue().getAsJsonObject();
+                    double[] at0 = vec(f.get("uv")), size0 = vec(f.get("uv_size"));
+                    faces.add(face.getKey(), array(at0[0], at0[1], size0[0], size0[1]));
+                }
+                cube.add("faces", faces);
+            }
             cube.add("from", array(-(o[0] + s[0]) + at[0], at[1] - (o[1] + s[1]), o[2] - at[2]));
             cube.add("size", array(s[0], s[1], s[2]));
             if (rotated) {

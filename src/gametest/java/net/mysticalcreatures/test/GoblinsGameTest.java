@@ -327,7 +327,7 @@ public class GoblinsGameTest {
         floor(helper);
         Creature wanderer = still(helper, "goblin_wanderer", 3.5, 3.5);
         Player player = player(helper, GameType.SURVIVAL, 1.5, 1.5);
-        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.GOLD_NUGGET, 2));
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(net.mysticalcreatures.item.GoblinItems.GOBLIN_COIN, 2));
         InteractionResult result = wanderer.interact(player, InteractionHand.MAIN_HAND, Vec3.ZERO);
         helper.assertTrue(result.consumesAction(), "a troca não aceitou a moeda");
         helper.assertTrue(player.getMainHandItem().getCount() == 1, "a moeda não foi gasta");
@@ -356,7 +356,7 @@ public class GoblinsGameTest {
         floor(helper);
         Creature glitteron = still(helper, "glitteron", 3.5, 3.5);
         Player player = player(helper, GameType.SURVIVAL, 1.5, 1.5);
-        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.ROTTEN_FLESH, 64));
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(net.mysticalcreatures.item.GoblinItems.GOBLIN_MEAT, 64));
         int tries = 0;
         while (!glitteron.isTame() && tries < 60) {
             glitteron.interact(player, InteractionHand.MAIN_HAND, Vec3.ZERO);

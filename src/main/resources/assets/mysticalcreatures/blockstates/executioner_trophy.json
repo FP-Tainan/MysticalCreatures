@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mysticalcreatures:block/executioner_trophy"
+    },
+    "facing=east": {
+      "model": "mysticalcreatures:block/executioner_trophy",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "mysticalcreatures:block/executioner_trophy",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "mysticalcreatures:block/executioner_trophy",
+      "y": 270
+    }
+  }
+}

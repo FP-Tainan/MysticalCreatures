@@ -1,0 +1,8 @@
+{
+  "parent": "mysticalcreatures:block/trophy/croctrophy",
+  "textures": {
+    "all": "mysticalcreatures:block/trophy/croctrophy",
+    "particle": "minecraft:block/mangrove_log",
+    "1": "mysticalcreatures:block/trophy/croctrophy"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mysticalcreatures:block/tree_ent_trophy"
+    },
+    "facing=east": {
+      "model": "mysticalcreatures:block/tree_ent_trophy",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "mysticalcreatures:block/tree_ent_trophy",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "mysticalcreatures:block/tree_ent_trophy",
+      "y": 270
+    }
+  }
+}

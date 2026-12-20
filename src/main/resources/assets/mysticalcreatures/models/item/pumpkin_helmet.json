@@ -1,0 +1,7 @@
+{
+  "parent": "mysticalcreatures:item/custom/pumpkin_helmet",
+  "textures": {
+    "0": "mysticalcreatures:item/pumpkin_helmet_3d",
+    "particle": "mysticalcreatures:item/pumpkin_helmet_3d"
+  }
+}

@@ -514,14 +514,41 @@ public final class Goblins {
         }
     }
 
-    /** O ferreiro só trata com goblins: sem disfarce, recusa com a mensagem e o resmungo, que todos por perto ouvem. */
+    /**
+     * O ferreiro só trata com goblins: sem disfarce, recusa com a mensagem e o resmungo, que todos por perto ouvem. Com
+     * disfarce, forja um lingote goblin com 1 barra de ouro, 1 sucata de netherita e 1 sucata de engenheiro do inventário
+     * (o original abria uma tela com um botão; aqui o clique é o botão).
+     */
     private static InteractionResult refuse(Creature mob, Player player) {
-        if (mob.level() instanceof ServerLevel level && !GoblinFaction.isDisguised(player)) {
+        if (mob.level() instanceof ServerLevel level && GoblinFaction.isDisguised(player)) {
+            forge(mob, level, player);
+            return InteractionResult.SUCCESS;
+        }
+        if (mob.level() instanceof ServerLevel level) {
             player.sendOverlayMessage(Component.translatable("entity.mysticalcreatures.goblin_blacksmith.refuse"));
             SoundEvent no = MysticalCreatures.sound("goblins.blacksmith_no");
             if (no != null) level.playSound(null, mob.getX(), mob.getY(), mob.getZ(), no, SoundSource.HOSTILE, 1.0F, 1.0F);
         }
         return InteractionResult.SUCCESS;
+    }
+
+    private static void forge(Creature mob, ServerLevel level, Player player) {
+        net.minecraft.world.entity.player.Inventory inventory = player.getInventory();
+        net.minecraft.world.item.Item[] cost = {net.minecraft.world.item.Items.GOLD_INGOT, net.minecraft.world.item.Items.NETHERITE_SCRAP,
+                net.mysticalcreatures.item.GoblinItems.ENGINEER_SCRAP};
+        if (!player.hasInfiniteMaterials()) {
+            for (net.minecraft.world.item.Item item : cost) {
+                if (inventory.countItem(item) < 1) {
+                    player.sendOverlayMessage(Component.translatable("entity.mysticalcreatures.goblin_blacksmith.not_enough"));
+                    return;
+                }
+            }
+            for (net.minecraft.world.item.Item item : cost) inventory.clearOrCountMatchingItems(stack -> stack.is(item), false, 1, player.inventoryMenu.getCraftSlots());
+        }
+        inventory.placeItemBackInInventory(new net.minecraft.world.item.ItemStack(net.mysticalcreatures.item.GoblinItems.GOBLIN_INGOT),
+                net.minecraft.util.Prediction.SERVER_ONLY);
+        SoundEvent sound = MysticalCreatures.sound("goblins.crafting");
+        if (sound != null) level.playSound(null, mob.getX(), mob.getY(), mob.getZ(), sound, SoundSource.NEUTRAL, 1.0F, 1.0F);
     }
 
     /**
@@ -638,7 +665,7 @@ public final class Goblins {
 
     /**
      * O fim da morte segurada, sem o "puf" do jogo: fumaça nos pés na maioria; nada no das cavernas, no andarilho e no
-     * gordo; o xamã some numa coluna de fumaça com o som próprio (o crânio dele vem com os itens).
+     * gordo; o xamã some numa coluna de fumaça com o som próprio e deixa o crânio.
      */
     static void vanish(Creature mob, ServerLevel level) {
         switch (mob.kind().goblin) {
@@ -648,6 +675,7 @@ public final class Goblins {
                 if (sound != null) level.playSound(null, mob.getX(), mob.getY(), mob.getZ(), sound, SoundSource.HOSTILE, 1.0F, 1.0F);
                 level.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, mob.getX(), mob.getY() + 1.5, mob.getZ(), 15, 0.1, 0.3, 0.1, 0.02);
                 level.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, mob.getX(), mob.getY() + 0.5, mob.getZ(), 15, 0.1, 0.3, 0.1, 0.02);
+                net.mysticalcreatures.item.GoblinItems.dropShamanSkull(level, mob);
             }
             default -> level.sendParticles(ParticleTypes.SMOKE, mob.getX(), mob.getY(), mob.getZ(), 10, 0.5, 0.5, 0.5, 0.01);
         }
