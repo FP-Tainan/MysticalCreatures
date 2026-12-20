@@ -28,6 +28,8 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 import net.minecraft.world.phys.Vec3;
 import net.mysticalcreatures.Kind;
 import net.mysticalcreatures.block.GnomeStatueBlock;
+import net.mysticalcreatures.block.LizardBannerBlock;
+import net.mysticalcreatures.block.LizardBannerBlockEntity;
 import net.mysticalcreatures.block.ModBlocks;
 import net.mysticalcreatures.entity.Creature;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -189,6 +191,105 @@ public class StructuresGameTest {
         helper.assertTrue(steep.findGenerationPoint(context(level, chunk)).isEmpty(), "o acampamento ignorou o degrau do chão");
         helper.succeed();
     }
+    private static final String LIZARD_CAMP = "mysticalcreatures:lizard_camp/build";
+
+    /** As torres do acampamento dos lagartos (tral): 4 estandartes virados para fora, 4 baús e os 6 lagartos fixos. */
+    @GameTest(environment = STRUCTURES, structure = LIZARD_CAMP)
+    public void lizardCampHasItsLizards(GameTestHelper helper) {
+        int[][] banners = {{5, 7, 12}, {15, 7, 22}, {25, 15, 10}, {5, 16, 23}};
+        net.minecraft.core.Direction[] facings = {net.minecraft.core.Direction.EAST, net.minecraft.core.Direction.NORTH, net.minecraft.core.Direction.WEST,
+                net.minecraft.core.Direction.SOUTH};
+        for (int i = 0; i < banners.length; i++) {
+            BlockPos pos = new BlockPos(banners[i][0], banners[i][1], banners[i][2]);
+            BlockState state = helper.getBlockState(pos);
+            helper.assertTrue(state.is(ModBlocks.LIZARD_BANNER) && state.getValue(LizardBannerBlock.FACING) == facings[i],
+                    "em " + pos.toShortString() + " devia haver um estandarte virado para " + facings[i] + ", e há " + state);
+            helper.getBlockEntity(pos, LizardBannerBlockEntity.class);
+        }
+        for (int[] chest : new int[][] {{7, 0, 13}, {16, 0, 21}, {24, 8, 9}, {6, 9, 24}}) {
+            RandomizableContainerBlockEntity box = helper.getBlockEntity(new BlockPos(chest[0], chest[1], chest[2]), RandomizableContainerBlockEntity.class);
+            String got = box.getLootTable() == null ? "nenhuma" : box.getLootTable().identifier().toString();
+            helper.assertTrue(got.equals("mysticalcreatures:chests/lizard_camp"), "o baú em " + chest[0] + "," + chest[1] + "," + chest[2] + " tem a tabela " + got);
+        }
+        int lizards = 0, warriors = 0, engineers = 0, women = 0;
+        for (Entity entity : helper.getLevel().getEntitiesOfClass(Entity.class, helper.getBounds())) {
+            if (!(entity instanceof Creature creature)) continue;
+            switch (creature.kind().id) {
+                case "lizard" -> lizards++;
+                case "lizard_warrior" -> {
+                    warriors++;
+                    helper.assertTrue(creature.getItemBySlot(EquipmentSlot.SADDLE).is(ModBlocks.LIZARD_BANNER.asItem()), "o porta-estandarte veio sem o estandarte nas costas");
+                }
+                case "lizard_engineer" -> engineers++;
+                case "lizard_woman" -> women++;
+                default -> { }
+            }
+            helper.assertTrue(creature.isPersistenceRequired(), "um " + creature.kind().id + " do acampamento pode sumir");
+        }
+        helper.assertTrue(lizards == 2 && warriors == 1 && engineers == 2 && women == 1,
+                "o acampamento tem " + lizards + " lagartos, " + warriors + " guerreiros, " + engineers + " engenheiros e " + women + " mulheres-lagarto");
+        for (Entity entity : helper.getLevel().getEntitiesOfClass(Entity.class, helper.getBounds().inflate(2.0))) entity.discard();
+        helper.succeed();
+    }
+
+    /** O acampamento sai no pântano e no mangue: o chão (que acompanha o terreno) puxa as torres pelo encaixe. */
+    @GameTest(environment = STRUCTURES)
+    public void lizardCampGrowsFromItsGround(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        Structure camp = level.registryAccess().lookupOrThrow(Registries.STRUCTURE).getValue(MysticalCreatures.id("lizard_camp"));
+        helper.assertTrue(camp != null, "a estrutura lizard_camp não carregou");
+        StructureSet set = level.registryAccess().lookupOrThrow(Registries.STRUCTURE_SET).getValue(MysticalCreatures.id("lizard_camp"));
+        helper.assertTrue(set != null && set.placement() instanceof RandomSpreadStructurePlacement spread && spread.spacing() == 40 && spread.separation() == 20,
+                "o espaçamento do acampamento dos lagartos mudou");
+        var biomes = level.registryAccess().lookupOrThrow(Registries.BIOME);
+        helper.assertTrue(camp.biomes().contains(biomes.getOrThrow(net.minecraft.world.level.biome.Biomes.SWAMP))
+                && camp.biomes().contains(biomes.getOrThrow(net.minecraft.world.level.biome.Biomes.MANGROVE_SWAMP))
+                && !camp.biomes().contains(biomes.getOrThrow(net.minecraft.world.level.biome.Biomes.PLAINS)), "o acampamento dos lagartos saiu dos pântanos");
+
+        ChunkPos chunk = ChunkPos.containing(helper.absolutePos(BlockPos.ZERO));
+        Optional<Structure.GenerationStub> stub = camp.findValidGenerationPoint(context(level, chunk));
+        helper.assertTrue(stub.isPresent(), "o acampamento dos lagartos não nasceu");
+        List<String> pieces = stub.get().getPiecesBuilder().build().pieces().stream()
+                .map(piece -> ((net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece) piece).getElement().toString()).toList();
+        helper.assertTrue(pieces.size() == 2 && pieces.get(0).contains("mysticalcreatures:lizard_camp/ground") && pieces.get(1).contains("mysticalcreatures:lizard_camp/build"),
+                "as peças do acampamento dos lagartos são " + pieces);
+        helper.succeed();
+    }
+
+    /** O estandarte: o bloco solta a si mesmo, e o porta-estandarte morto por jogador sempre o solta. */
+    @GameTest(environment = STRUCTURES)
+    public void bannerBearerDropsItsBanner(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        for (int x = 0; x <= 6; x++) for (int z = 0; z <= 6; z++) helper.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
+        BlockPos at = helper.absolutePos(new BlockPos(1, 2, 1));
+        level.setBlock(at, ModBlocks.LIZARD_BANNER.defaultBlockState(), 3);
+        helper.assertTrue(level.getBlockEntity(at) instanceof LizardBannerBlockEntity, "o estandarte ficou sem a block entity que o desenha");
+        level.destroyBlock(at, true);
+        helper.assertTrue(banners(helper) == 1, "o estandarte quebrado não se soltou");
+        for (Entity entity : level.getEntitiesOfClass(Entity.class, helper.getBounds().inflate(2.0))) entity.discard();
+
+        Creature bearer = (Creature) helper.spawnWithNoFreeWill(Kind.byId("lizard_warrior").type(), new Vec3(4.5, 2, 4.5));
+        bearer.setItemSlot(EquipmentSlot.SADDLE, new ItemStack(ModBlocks.LIZARD_BANNER));
+        ServerPlayer player = helper.makeMockServerPlayerInLevel();
+        try {
+            bearer.hurtServer(level, level.damageSources().playerAttack(player), 10000.0F);
+            helper.assertTrue(bearer.isDeadOrDying(), "o porta-estandarte não morreu");
+            helper.assertTrue(banners(helper) == 1, "o porta-estandarte morreu sem soltar o estandarte");
+        } finally {
+            level.getServer().getPlayerList().remove(player);
+        }
+        for (Entity entity : level.getEntitiesOfClass(Entity.class, helper.getBounds().inflate(2.0), entity -> !(entity instanceof Player))) entity.discard();
+        helper.succeed();
+    }
+
+    private static int banners(GameTestHelper helper) {
+        int count = 0;
+        for (net.minecraft.world.entity.item.ItemEntity item : helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, helper.getBounds().inflate(2.0))) {
+            if (item.getItem().is(ModBlocks.LIZARD_BANNER.asItem())) count += item.getItem().getCount();
+        }
+        return count;
+    }
+
     private static final String FARM = "minecraft:village/plains/houses/plains_small_farm_1";
 
     /**

@@ -280,13 +280,14 @@ final class Kinds {
                 .cries(SoundEvents.RAVAGER_HURT, SoundEvents.RAVAGER_DEATH).step(SoundEvents.RAVAGER_STEP);
 
         // ---- tral (só os homens-lagarto): no original nascem no acampamento deles (num bioma do próprio tral), nas ondas
-        // do cerco e nos raids. Até o acampamento existir, o comum, o guerreiro e o engenheiro nascem no escuro em pântano
-        // e mangue, e o bruto, raro, no mesmo lugar; a mulher-lagarto fica só no ovo. São monstros, como no original.
-        new Kind("lizard", 0.9, 3.0, 85, 9, 0.3, HOSTILE, List.of(SWAMP, MANGROVE_SWAMP), 6, 1, 3, "lizard")
+        // do cerco e nos raids. Aqui o comum, o guerreiro, o engenheiro e a mulher-lagarto vêm do acampamento (estrutura
+        // lizard_camp, no pântano e no mangue); o bruto, que vinha com o cerco, nasce raro no escuro nesses biomas. São
+        // monstros, como no original.
+        new Kind("lizard", 0.9, 3.0, 85, 9, 0.3, HOSTILE, Kind.NONE, 0, 1, 1, "lizard")
                 .armor(2).punch(0.7).follow(32).xp(8).lizard(Kind.Lizard.LIZARD);
-        new Kind("lizard_warrior", 0.9, 3.0, 105, 13, 0.32, HOSTILE, List.of(SWAMP, MANGROVE_SWAMP), 3, 1, 2, "lizard_warrior_1", "lizard_warrior_2")
+        new Kind("lizard_warrior", 0.9, 3.0, 105, 13, 0.32, HOSTILE, Kind.NONE, 0, 1, 1, "lizard_warrior_1", "lizard_warrior_2")
                 .armor(5).knockback(0.05).punch(0.9).follow(32).xp(12).lizard(Kind.Lizard.WARRIOR);
-        new Kind("lizard_engineer", 0.9, 3.0, 90, 8, 0.34, HOSTILE, List.of(SWAMP, MANGROVE_SWAMP), 3, 1, 2, "lizard_engineer_1", "lizard_engineer_2")
+        new Kind("lizard_engineer", 0.9, 3.0, 90, 8, 0.34, HOSTILE, Kind.NONE, 0, 1, 1, "lizard_engineer_1", "lizard_engineer_2")
                 .armor(6).punch(0.6).follow(32).xp(12).lizard(Kind.Lizard.ENGINEER);
         new Kind("lizard_brute", 2.2, 5.0, 300, 10, 0.17, HOSTILE, List.of(SWAMP, MANGROVE_SWAMP), 1, 1, 1, "lizard_brute_1", "lizard_brute_2")
                 .armor(10).knockback(1).punch(2).follow(48).xp(50).reach(4.7).death(76).lizard(Kind.Lizard.BRUTE);

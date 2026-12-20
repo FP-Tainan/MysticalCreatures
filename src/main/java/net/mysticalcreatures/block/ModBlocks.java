@@ -38,6 +38,9 @@ public final class ModBlocks {
     /** A estátua de cada gnomo, pelo id dele. */
     public static final Map<String, Block> GNOME_STATUES = new LinkedHashMap<>();
     public static BlockEntityType<GnomeStatueBlockEntity> GNOME_STATUE;
+    /** O estandarte dos homens-lagarto, das torres do acampamento e das costas do porta-estandarte. */
+    public static Block LIZARD_BANNER;
+    public static BlockEntityType<LizardBannerBlockEntity> LIZARD_BANNER_ENTITY;
 
     private ModBlocks() {}
 
@@ -72,6 +75,14 @@ public final class ModBlocks {
         }
         GNOME_STATUE = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, MysticalCreatures.id("gnome_statue"),
                 new BlockEntityType<>(GnomeStatueBlockEntity::new, Set.copyOf(GNOME_STATUES.values())));
+
+        // estandarte dos homens-lagarto: madeira, dureza 1, empilha 16, sem receita, como no tral
+        LIZARD_BANNER = registerWithItem("lizard_banner", LizardBannerBlock::new,
+                BlockBehaviour.Properties.of().strength(1.0F).sound(BlockSoundSets.WOOD).noOcclusion().ignitedByLava(),
+                new Item.Properties().stacksTo(16).rarity(net.minecraft.world.item.Rarity.UNCOMMON).component(DataComponents.LORE, new ItemLore(List.of(
+                        Component.translatable("tooltip.mysticalcreatures.lizard_banner").withStyle(ChatFormatting.GRAY)))));
+        LIZARD_BANNER_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, MysticalCreatures.id("lizard_banner"),
+                new BlockEntityType<>(LizardBannerBlockEntity::new, Set.of(LIZARD_BANNER)));
     }
 
     private static void trophy(String creature, String id, ResourceKey<BlockSoundSet> sound, boolean wooden, int light) {

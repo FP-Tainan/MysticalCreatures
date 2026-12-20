@@ -344,5 +344,7 @@
   "tooltip.mysticalcreatures.elven_bow": "Fires instantly. Overheats after 10 shots in a row.",
   "block.mysticalcreatures.warrior_gnome_statue": "Warrior Gnome Statue",
   "block.mysticalcreatures.archer_gnome_statue": "Archer Gnome Statue",
-  "block.mysticalcreatures.healing_gnome_statue": "Healing Gnome Statue"
+  "block.mysticalcreatures.healing_gnome_statue": "Healing Gnome Statue",
+  "block.mysticalcreatures.lizard_banner": "Lizard Banner",
+  "tooltip.mysticalcreatures.lizard_banner": "War banner of the lizard host. Torn from the back of a fallen standard-bearer."
 }

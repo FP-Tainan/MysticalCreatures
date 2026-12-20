@@ -39,6 +39,7 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
         if (!kind.glowing.isEmpty()) this.addLayer(new GlowLayer(this));
         this.addLayer(new ItemLayer(this));
         if (kind.mount != null) this.addLayer(new MountLayer(this));
+        if (kind.lizard != Kind.Lizard.NONE) this.addLayer(new BannerLayer(this, context));
     }
 
     /** O modelo que a variante usa. */
@@ -167,6 +168,8 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
         state.armorTexture = null;
         state.overlays.clear();
         if (entity instanceof net.mysticalcreatures.entity.MountCreature mount) this.extractMount(mount, state);
+        state.banner = entity.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.SADDLE).is(net.mysticalcreatures.block.ModBlocks.LIZARD_BANNER.asItem());
+        state.bannerScale = entity.kind().height / 3.0F;
     }
 
     /** Os pedaços de montaria: arreios, baú, armadura, sono, as cores da colelytra, o fogo do pesadelo e o brilho. */
@@ -205,6 +208,32 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
     }
 
     private static final String[] NIGHTMARE_FRAMES = {"", "_frame1b", "_frame2", "_frame2b", "_frame3", "_frame3b", "_frame4", "_frame4b"};
+
+    /**
+     * O estandarte nas costas do porta-estandarte, como a camada do LizardWarriorRenderer do tral: preso ao corpo todo, sem
+     * seguir os ossos. O original foi feito para o lagarto de 3 blocos; no bruto ele cresce junto.
+     */
+    static final class BannerLayer extends net.minecraft.client.renderer.entity.layers.RenderLayer<CreatureRenderState, EntityModel<CreatureRenderState>> {
+        private final LizardBannerModel model;
+
+        BannerLayer(net.minecraft.client.renderer.entity.RenderLayerParent<CreatureRenderState, EntityModel<CreatureRenderState>> parent, EntityRendererProvider.Context context) {
+            super(parent);
+            this.model = new LizardBannerModel(context.bakeLayer(LizardBannerModel.BACK));
+        }
+
+        @Override
+        public void submit(PoseStack poseStack, SubmitNodeCollector collector, int light, CreatureRenderState state, float yRot, float xRot) {
+            if (!state.banner) return;
+            poseStack.pushPose();
+            // o modelo mede a partir dos pés (24 px abaixo da origem do modelo); a escala parte dali
+            poseStack.translate(0.0F, 1.5F, 0.0F);
+            poseStack.scale(state.bannerScale, state.bannerScale, state.bannerScale);
+            poseStack.translate(0.0F, -1.5F, 0.0F);
+            collector.submitModel(this.model, net.minecraft.util.Unit.INSTANCE, poseStack, this.model.renderType(LizardBannerModel.TEXTURE), light,
+                    net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, state.outlineColor);
+            poseStack.popPose();
+        }
+    }
 
     /** As camadas da colelytra e a armadura de cavalo, desenhadas no mesmo modelo por cima do corpo, como no original. */
     static final class MountLayer extends net.minecraft.client.renderer.entity.layers.RenderLayer<CreatureRenderState, EntityModel<CreatureRenderState>> {

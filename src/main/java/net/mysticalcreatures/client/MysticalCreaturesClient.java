@@ -47,6 +47,12 @@ public final class MysticalCreaturesClient implements ClientModInitializer {
     public void onInitializeClient() {
         Registrar registrar = new Registrar();
         GeneratedModels.register(registrar);
+        // o estandarte dos homens-lagarto: de pé no bloco e inclinado nas costas do porta-estandarte
+        ModelLayerRegistry.registerModelLayer(LizardBannerModel.STAND, LizardBannerModel::stand);
+        ModelLayerRegistry.registerModelLayer(LizardBannerModel.BACK, LizardBannerModel::back);
+        net.minecraft.core.Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER,
+                net.minecraft.core.registries.BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(net.mysticalcreatures.block.ModBlocks.LIZARD_BANNER_ENTITY),
+                (net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider<net.mysticalcreatures.block.LizardBannerBlockEntity, LizardBannerRenderer.State>) LizardBannerRenderer::new);
         // os capacetes de modelo próprio do Luminous Beasts: a abóbora (cubo 10³) e o capuz do executor (dois cubos)
         ModelArmorRenderer.register("pumpkin_helmet", "pumpkin_helmet", head -> head.addOrReplaceChild("pumpkin",
                 net.minecraft.client.model.geom.builders.CubeListBuilder.create().texOffs(0, 0).addBox(-5.0F, -10.0F, -5.0F, 10.0F, 10.0F, 10.0F,

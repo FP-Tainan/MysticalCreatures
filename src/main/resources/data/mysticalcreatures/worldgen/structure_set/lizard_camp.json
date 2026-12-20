@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "mysticalcreatures:lizard_camp",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 266204055,
+    "spacing": 40,
+    "separation": 20
+  }
+}

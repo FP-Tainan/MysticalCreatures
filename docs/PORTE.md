@@ -11,10 +11,10 @@ O resumo que importa está aqui.
 
 ## Onde estamos
 
-**99% (552 de 560 pontos)** da lista de 89 criaturas, com metade da fatia 11 (o acampamento orc e a estátua dos
-gnomos).
+**99% (556 de 560 pontos)** da lista de 89 criaturas, com três das quatro estruturas da fatia 11 (o acampamento orc, a
+estátua dos gnomos e o acampamento dos homens-lagarto).
 
-**Na conta geral, 27% (552 de 2082).** O pente fino de 20/12/2026 (`docs/PENTE-FINO.md`) leu os 44 mods da pasta
+**Na conta geral, 27% (556 de 2082).** O pente fino de 20/12/2026 (`docs/PENTE-FINO.md`) leu os 44 mods da pasta
 Mobs e achou 254 criaturas míticas fora da lista: 13 nos 9 mods já portados e 241 em 20 mods novos (Ice and Fire,
 Mowzie's Mobs, Mo'Creatures, Fangs n' Claws, Alex's Mobs, Primitive Mobs e outros). As fatias abaixo cobrem a lista
 de 89; as dos mods novos entram no plano depois da fatia 11.
@@ -78,7 +78,8 @@ mariposa, acencia, geckotoa, nudibrânquia e archelon (M), pássaro mensageiro, 
 = 56. Na fatia 10, os itens: os do Luminous Beasts = 9, os dos goblins = 5, o broto = 1, o cajado e as penas = 2;
 total 17. Nos extras, as 6 bases e os 6 dados = 12, o comportamento do bruto (G), do engenheiro, da
 mulher-lagarto e do elfo (M), do homem-lagarto comum e do guerreiro (P) = 22, e os itens (escamas, cabeça e espada = 2,
-Arco Élfico = 1) = 3; total 37. Na fatia 11, o acampamento orc e a estátua dos gnomos = 8. Total 552.
+Arco Élfico = 1) = 3; total 37. Na fatia 11, o acampamento orc, a estátua dos gnomos e o acampamento dos
+homens-lagarto = 12. Total 556.
 
 Se uma peça sair (por exemplo, se a licença não deixar portar os discos), ela sai da conta e a porcentagem sobe.
 
@@ -97,7 +98,7 @@ Se uma peça sair (por exemplo, se a licença não deixar portar os discos), ela
 | 9 | **Montarias**: base de montaria + as 14 | 10 + 56 | feita |
 | 10 | **Itens que vêm junto**: troféus, 4 discos, itens-assinatura, itens dos goblins, creeping_sprout, cajado e penas | 17 | feita |
 | 10b | **Extras**: os 5 homens-lagarto do tral (disfarce, mulher-lagarto que cura, choca e vende a espada, escopeta e pá do engenheiro, os quatro golpes, a cauda e o elmo do bruto) e o elfo da floresta (arqueiro, bando que marcha, trocas, Arco Élfico), com os itens deles | 12 + 22 + 3 | feita |
-| 11 | **Estruturas**: acampamento orc, acampamento goblin, estátua dos gnomos e acampamento dos homens-lagarto (com o estandarte e o porta-estandarte); aí sai o spawn provisório | 16 | em andamento: acampamento orc e estátua dos gnomos feitos (8) |
+| 11 | **Estruturas**: acampamento orc, acampamento goblin, estátua dos gnomos e acampamento dos homens-lagarto (com o estandarte e o porta-estandarte); aí sai o spawn provisório | 16 | em andamento: acampamento orc, estátua dos gnomos e acampamento dos homens-lagarto feitos (12) |
 
 O creepling vai inteiro na fatia 7, porque o que falta nele é quase todo a parte domada.
 
@@ -289,9 +290,8 @@ Homens-lagarto (tral):
 - **Moeda.** A moeda zlatnik do tral virou pepita de ouro: 1 a 3 (45%) no comum, no guerreiro e no engenheiro, 3 a 7
   (55%) na mulher-lagarto, 20 a 25 no bruto, e 40 pela espada. A maça do bogatyr sai da queda do bruto; o resto fica (8
   escamas, 2 blocos de diamante a 48%, 2 maçãs douradas encantadas a 35%).
-- **Spawn provisório.** O comum, o guerreiro e o engenheiro nascem no escuro em pântano e mangue; o bruto, raro, no
-  mesmo lugar (no original ele vinha com o cerco); a mulher-lagarto só pelo ovo. Tudo isso sai quando o acampamento
-  existir (fatia 11), com o estandarte, a camada nas costas e o porta-estandarte.
+- **Onde nascem.** O comum, o guerreiro, o engenheiro e a mulher-lagarto vêm do acampamento (fatia 11), com o
+  porta-estandarte. O bruto, que no original vinha com o cerco, segue nascendo raro no escuro em pântano e mangue.
 - **Disfarce.** Com a cabeça de lagarto o jogador passa por amigo de todos menos do bruto; bater direto em um lagarto
   acaba com o disfarce por 60 s, para todos.
 - **Mulher-lagarto.** Continua monstro (como no original), mas não luta: foge de quem não está disfarçado, dá
@@ -354,6 +354,21 @@ Estátua dos gnomos (Gnyfty Gnomes):
   não eram monstros nem nos domados, como o golem de ferro.
 - **Sem saque e sem receita**, como no original: quebrada, a estátua some. O gnomo não nasce solto no mundo; os ovos
   continuam.
+
+Acampamento dos homens-lagarto (tral):
+
+- **O molde é o do original**: o chão, que acompanha o terreno, e as torres, presas a ele pelo encaixe, com os nossos
+  ids. Ficam para sempre os 6 lagartos (o porta-estandarte, 2 comuns, 2 engenheiros e a mulher-lagarto), com os 4
+  estandartes nas torres e os 4 baús.
+- **Onde nasce.** Pântano e mangue, a cada 40 chunks no máximo. No original ficava num bioma do próprio tral, que não
+  veio; como o pântano é raro, o espaçamento ficou menor que o de lá (70).
+- **Saque.** A tabela do original; o zlatnik virou pepita de ouro (1 a 3) e o ovo de dinossauro, ovo de tartaruga (1
+  a 2).
+- **O estandarte.** Bloco de 3 blocos de altura, desenhado como no original, que solta a si mesmo e não tem receita.
+  O porta-estandarte morto por jogador sempre o solta (o molde já gravava isso); vale também para o lagarto que o
+  ganhar por comando. Nas costas, o mastro vai inclinado, como no original; no bruto, ele cresce junto.
+- **Spawn.** O comum, o guerreiro e o engenheiro não nascem mais soltos. O bruto continua raro no escuro em pântano e
+  mangue, porque o cerco, de onde ele vinha, não veio.
 
 ## Inventário
 
@@ -488,7 +503,7 @@ Todos: disfarce com a cabeça de lagarto, revide que avisa os da mesma espécie,
 | criatura | original | fazer | tam. |
 |---|---|---|---|
 | lizard | Lizard | corpo a corpo (feito) | P |
-| lizard_warrior | LizardWarrior | corpo a corpo, duas pinturas; o porta-estandarte vem com o acampamento | P |
+| lizard_warrior | LizardWarrior | corpo a corpo, duas pinturas; o porta-estandarte vem com o acampamento (feito) | P |
 | lizard_engineer | LizardEngineer | escopeta (projétil com clarão), coronhada de perto, cava até o alvo (feito) | M |
 | lizard_brute | LizardBrute | golpe de maça, pisão, esmagada e giro; cauda; elmo que cai na metade da vida; ignora o disfarce (feito) | G |
 | lizard_woman | LizardWoman | foge, cura, choca, vende a espada (feito) | M |
@@ -619,8 +634,12 @@ com a textura do original. Sem saque (o original só soltava o que ela levava).
   tesouro com a picareta Fortuna III, os blocos convertidos e os 6 orcs fixos com o aldeão na jaula; ele só nasce no
   chão plano na faixa de altura e não nasce com degrau. A fazenda da aldeia, posta em dois pedaços, fica com uma
   estátua só; a estátua acorda o gnomo domado, que dorme e volta igual (nome, vida e dono); as estátuas fazem o trigo
-  crescer, dão Força e acertam o zumbi sem tocar no gnomo domado. Rodam no lote `structures`.
-- `StructuresClientTest` (cliente): fotos das três estátuas no trigo e do acampamento orc inteiro, com os 6 orcs.
+  crescer, dão Força e acertam o zumbi sem tocar no gnomo domado. O acampamento dos lagartos tem os 4 estandartes
+  virados para fora, os 4 baús com a tabela dele e os 6 lagartos fixos (o porta-estandarte com o estandarte nas
+  costas); a estrutura só aceita pântano e mangue e puxa as torres pelo encaixe; o estandarte quebrado se solta, e o
+  porta-estandarte morto por jogador o solta. Rodam no lote `structures`.
+- `StructuresClientTest` (cliente): fotos das três estátuas no trigo, do acampamento orc inteiro, com os 6 orcs, das
+  torres dos lagartos, com os 6 lagartos, e do estandarte de perto, no bloco e nas costas do porta-estandarte.
 - `MountsClientTest` (cliente): arreios e baús chegam ao cliente; fotos das pequenas e médias com as quatro armaduras
   (a de couro tingida), das grandes (colelytra em camadas, o fogo do pesadelo, a archelon de armadura, a geckotoa com os
   dois baús), sentada e dormindo, e do menu com o bicho no quadro.

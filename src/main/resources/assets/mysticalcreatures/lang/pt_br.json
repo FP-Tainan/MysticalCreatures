@@ -344,5 +344,7 @@
   "tooltip.mysticalcreatures.elven_bow": "Dispara na hora. Superaquece depois de 10 tiros seguidos.",
   "block.mysticalcreatures.warrior_gnome_statue": "Estátua de gnomo guerreiro",
   "block.mysticalcreatures.archer_gnome_statue": "Estátua de gnomo arqueiro",
-  "block.mysticalcreatures.healing_gnome_statue": "Estátua de gnomo curandeiro"
+  "block.mysticalcreatures.healing_gnome_statue": "Estátua de gnomo curandeiro",
+  "block.mysticalcreatures.lizard_banner": "Estandarte dos lagartos",
+  "tooltip.mysticalcreatures.lizard_banner": "Estandarte de guerra da horda dos lagartos. Arrancado das costas de um porta-estandarte caído."
 }

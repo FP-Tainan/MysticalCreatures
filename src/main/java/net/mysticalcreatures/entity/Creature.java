@@ -373,6 +373,15 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
         super.die(source);
     }
 
+    /** O porta-estandarte morto por jogador sempre solta o estandarte, como o do molde do tral (que grava a chance 1); vale também para o que o ganha por comando. */
+    @Override
+    protected void dropCustomDeathLoot(ServerLevel level, DamageSource source, boolean killedByPlayer) {
+        if (this.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.SADDLE).is(net.mysticalcreatures.block.ModBlocks.LIZARD_BANNER.asItem())) {
+            this.setDropChance(net.minecraft.world.entity.EquipmentSlot.SADDLE, 1.0F);
+        }
+        super.dropCustomDeathLoot(level, source, killedByPlayer);
+    }
+
     public Kind kind() {
         return Kind.of(this.getType());
     }

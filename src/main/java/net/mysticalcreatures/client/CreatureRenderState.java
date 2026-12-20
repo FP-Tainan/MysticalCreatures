@@ -36,4 +36,7 @@ public class CreatureRenderState extends LivingEntityRenderState {
     public int armorTint = -1;
     /** Camadas por cima da textura (os desenhos da colelytra), na ordem. */
     public final java.util.List<Identifier> overlays = new java.util.ArrayList<>();
+    /** O estandarte dos homens-lagarto nas costas (no espaço da sela); a escala acompanha a altura do bicho. */
+    public boolean banner;
+    public float bannerScale = 1.0F;
 }
