@@ -16,4 +16,6 @@ public class CreatureRenderState extends LivingEntityRenderState {
     /** Papel da animação da ação em curso (rugido, tiro...) e há quantos segundos ela começou; vazio = nenhuma. */
     public String actionRole = "";
     public float actionSeconds;
+    /** Segundos desde a morte, nas feras que seguram a animação de morte; 0 = viva ou a queda do jogo. */
+    public float deathSeconds;
 }

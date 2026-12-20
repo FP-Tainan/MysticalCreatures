@@ -12,10 +12,12 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Blocks;
+import net.mysticalcreatures.entity.BeastBall;
 
 /**
  * As 83 criaturas. Saiu do tools/port.js, mas desde a fatia 1 do porte é mantida à mão: vida, dano, velocidade, caixa,
@@ -37,30 +39,52 @@ final class Kinds {
 
     static void bootstrap() {
         // ---- Luminous Beasts: todas Monster no original, nascem de noite (ou no Nether), peso 1 a 3, grupo 1
-        new Kind("yeti", 1.2, 2.5, 190, 12, 0.22, HOSTILE, List.of(SNOWY_SLOPES, SNOWY_PLAINS, SNOWY_TAIGA, FROZEN_PEAKS, ICE_SPIKES), 3, 1, 1, "yeti")
-                .armor(5).knockback(1).follow(32).xp(0).rule(NIGHT);
-        new Kind("arid_yeti", 1.2, 2.7, 240, 15, 0.22, HOSTILE, List.of(SAVANNA, SAVANNA_PLATEAU, WINDSWEPT_SAVANNA), 1, 1, 1, "arid_yeti")
-                .armor(5).knockback(1).follow(32).xp(0).rule(NIGHT);
+        new Kind("yeti", 1.2, 2.5, 190, 12, 0.22, HOSTILE, List.of(SNOWY_SLOPES, SNOWY_PLAINS, SNOWY_TAIGA, FROZEN_PEAKS, ICE_SPIKES), 3, 1, 1, "yeti", "yeti_breath")
+                .armor(5).knockback(1).follow(32).xp(0).rule(NIGHT)
+                .beast(Kind.Beast.YETI, 1.3, 2.5).area(17, 4.0, 100, "yeti_damage", "attack2", "attack3").death(40).phases(95).ball(BeastBall.Type.SNOW).weights(1, 0)
+                .sounds(SoundEvents.RAVAGER_AMBIENT, SoundEvents.RAVAGER_HURT, SoundEvents.RAVAGER_DEATH).step(SoundEvents.RAVAGER_STEP);
+        new Kind("arid_yeti", 1.2, 2.7, 240, 15, 0.22, HOSTILE, List.of(SAVANNA, SAVANNA_PLATEAU, WINDSWEPT_SAVANNA), 1, 1, 1, "arid_yeti", "arid_yeti_breath")
+                .armor(5).knockback(1).follow(32).xp(0).rule(NIGHT)
+                .beast(Kind.Beast.YETI, 1.3, 2.5).area(17, 4.0, 100, "yeti_damage", "attack2", "attack3").death(40).phases(120).ball(BeastBall.Type.DIRT).weights(1, 0)
+                .sounds(SoundEvents.RAVAGER_AMBIENT, SoundEvents.RAVAGER_HURT, SoundEvents.RAVAGER_DEATH).step(SoundEvents.RAVAGER_STEP);
         new Kind("tree_ent", 1.2, 3.5, 180, 12, 0.22, HOSTILE, List.of(FOREST), 2, 1, 1, "tree_ent")
-                .armor(4).knockback(1).follow(32).xp(0).rule(NIGHT);
+                .armor(4).knockback(1).follow(32).xp(0).rule(NIGHT)
+                .beast(Kind.Beast.PLAIN, 1.3, 2.5).area(17, 4.0, 100, "tree_ent_damage", "attack2", "attack3").death(35)
+                .sounds(SoundEvents.RAVAGER_AMBIENT, SoundEvents.RAVAGER_HURT, SoundEvents.RAVAGER_DEATH).step(SoundEvents.RAVAGER_STEP);
         // a variante rara do ent, no bosque de cerejeiras, a qualquer hora, desde que na sombra
         new Kind("cherry_tree_ent", 1.2, 3.5, 240, 15, 0.22, HOSTILE, List.of(CHERRY_GROVE), 1, 1, 1, "cherry_tree_ent")
-                .armor(4).knockback(1).follow(32).xp(0).rule(SHADE);
+                .armor(4).knockback(1).follow(32).xp(0).rule(SHADE)
+                .beast(Kind.Beast.PLAIN, 1.3, 2.0).area(17, 4.0, 100, "tree_ent_damage", "attack2", "attack3").death(35)
+                .sounds(SoundEvents.RAVAGER_AMBIENT, SoundEvents.RAVAGER_HURT, SoundEvents.RAVAGER_DEATH).step(SoundEvents.RAVAGER_STEP);
         new Kind("gilded_ent", 1.2, 3.5, 150, 9, 0.24, HOSTILE, Kind.NONE, 0, 1, 1, "gilded_ent")
-                .armor(5).knockback(1).xp(0);
-        new Kind("mummy", 0.6, 2.2, 170, 12, 0.25, HOSTILE, List.of(DESERT), 3, 1, 1, "mummy_1", "mummy_2", "mummy_3")
-                .armor(5).knockback(1).xp(0).rule(NIGHT);
+                .armor(5).knockback(1).xp(0)
+                .beast(Kind.Beast.GILDED, 1.2, 2.0).area(13, 2.0, 0, "tree_ent_damage", "attack2", "attack3").death(35)
+                .sounds(SoundEvents.RAVAGER_AMBIENT, SoundEvents.RAVAGER_HURT, SoundEvents.RAVAGER_DEATH).step(SoundEvents.RAVAGER_STEP);
+        new Kind("mummy", 0.6, 2.2, 170, 12, 0.25, HOSTILE, List.of(DESERT), 3, 1, 1, "mummy_1", "mummy_2", "mummy_3", "mummy_4")
+                .armor(5).knockback(1).xp(0).rule(NIGHT)
+                .beast(Kind.Beast.MUMMY, 1.1, 1.5).death(70).phases(75, 45).curse(140, 6, 10).weights(0, 1, 0, 0)
+                .sounds(SoundEvents.HUSK_AMBIENT, SoundEvents.HUSK_HURT, SoundEvents.HUSK_DEATH).step(SoundEvents.HUSK_STEP);
         new Kind("red_mummy", 0.6, 2.2, 225, 14, 0.25, HOSTILE, List.of(BADLANDS, ERODED_BADLANDS), 1, 1, 1, "red_mummy_1", "red_mummy_2", "red_mummy_3", "red_mummy_4")
-                .armor(5).knockback(1).xp(0).rule(NIGHT);
+                .armor(5).knockback(1).xp(0).rule(NIGHT)
+                .beast(Kind.Beast.MUMMY, 1.1, 1.5).death(70).phases(150, 75).curse(180, 7, 15).weights(0, 1, 0, 0)
+                .sounds(SoundEvents.HUSK_AMBIENT, SoundEvents.HUSK_HURT, SoundEvents.HUSK_DEATH).step(SoundEvents.HUSK_STEP);
         new Kind("bone_stalker", 1.8, 2.0, 190, 9, 0.24, HOSTILE, List.of(DARK_FOREST), 3, 1, 1, "bone_stalker")
-                .armor(5).knockback(1).xp(0).rule(NIGHT);
+                .armor(5).knockback(1).xp(0).rule(NIGHT)
+                .beast(Kind.Beast.STALKER, 1.3, 2.5).area(4, 4.0, 50, "stalker_damage", "attack").death(40).hitEffect(MobEffects.DARKNESS, 100, 1.0F)
+                .phases(128, 64).minion("shadow").sounds(SoundEvents.WITHER_SKELETON_AMBIENT, SoundEvents.WITHER_SKELETON_HURT, SoundEvents.WITHER_SKELETON_DEATH).step(SoundEvents.WITHER_SKELETON_STEP);
         new Kind("bogged_bone_stalker", 1.6, 2.0, 225, 11, 0.24, HOSTILE, List.of(SWAMP), 1, 1, 1, "bogged_bone_stalker")
-                .armor(5).knockback(1).xp(0).rule(NIGHT);
-        // as Sombras só nascem invocadas pelos bone stalkers; até a fatia deles, só pelo ovo
+                .armor(5).knockback(1).xp(0).rule(NIGHT)
+                .beast(Kind.Beast.STALKER, 1.3, 2.5).area(4, 4.0, 50, "stalker_damage", "attack").death(40).hitEffect(MobEffects.DARKNESS, 120, 1.0F)
+                .phases(150, 75).minion("bogged_shadow").sounds(SoundEvents.WITHER_SKELETON_AMBIENT, SoundEvents.WITHER_SKELETON_HURT, SoundEvents.WITHER_SKELETON_DEATH).step(SoundEvents.WITHER_SKELETON_STEP);
+        // as Sombras só nascem invocadas pelos bone stalkers (ou pelo ovo)
         new Kind("shadow", 1.4, 1.4, 20, 9, 0.32, HOSTILE, Kind.NONE, 0, 1, 1, "shadow")
-                .armor(5).knockback(1).follow(32).xp(0).flies();
+                .armor(5).knockback(1).follow(32).xp(0).flies()
+                .beast(Kind.Beast.SHADOW, 1.25, 0).death(10).ball(BeastBall.Type.HAUNT)
+                .sounds(SoundEvents.WITHER_SKELETON_AMBIENT, SoundEvents.WITHER_SKELETON_HURT, SoundEvents.WITHER_SKELETON_DEATH);
         new Kind("bogged_shadow", 1.4, 1.4, 35, 9, 0.32, HOSTILE, Kind.NONE, 0, 1, 1, "bogged_shadow")
-                .armor(5).knockback(1).follow(32).xp(0).flies();
+                .armor(5).knockback(1).follow(32).xp(0).flies()
+                .beast(Kind.Beast.SHADOW, 1.25, 0).death(10).ball(BeastBall.Type.BOGGED_HAUNT)
+                .sounds(SoundEvents.WITHER_SKELETON_AMBIENT, SoundEvents.WITHER_SKELETON_HURT, SoundEvents.WITHER_SKELETON_DEATH);
         new Kind("ember", 0.7, 0.7, 13, 3, 0.28, HOSTILE, Kind.NONE, 0, 1, 1, "ember").xp(5).fireImmune();
         new Kind("soul_ember", 0.7, 0.7, 20, 3, 0.28, HOSTILE, Kind.NONE, 0, 1, 1, "soul_ember").xp(5).fireImmune();
         new Kind("the_furnace", 2.7, 5.0, 300, 16, 0.24, HOSTILE, List.of(NETHER_WASTES), 1, 1, 1, "the_furnace")
@@ -83,9 +107,13 @@ final class Kinds {
                 .knockback(0.7).xp(25).rule(NIGHT).moon(1).fireImmune();
         new Kind("scarecrow_minion", 0.6, 2.2, 20, 7, 0.27, HOSTILE, Kind.NONE, 0, 1, 1, "scarecrow_minion").follow(32).xp(5);
         new Kind("vile_gator", 1.5, 1.2, 190, 10, 0.22, HOSTILE, List.of(SWAMP, MANGROVE_SWAMP), 3, 1, 1, "vile_gator")
-                .armor(7).knockback(1).follow(32).xp(0).rule(NIGHT);
+                .armor(7).knockback(1).follow(32).xp(0).rule(NIGHT)
+                .beast(Kind.Beast.GATOR, 1.2, 3.0).area(3, 2.0, 100, "vile_gator_damage", "attack").death(30).hitEffect(MobEffects.POISON, 80, 0.7F)
+                .immune(DamageTypes.DROWN).sounds(null, SoundEvents.GENERIC_HURT, SoundEvents.GENERIC_DEATH);
         new Kind("frigid_gator", 1.5, 1.2, 225, 12, 0.2, HOSTILE, List.of(ICE_SPIKES, FROZEN_OCEAN, DEEP_FROZEN_OCEAN), 1, 1, 1, "frigid_gator")
-                .armor(7).knockback(1).follow(32).xp(0).rule(NIGHT);
+                .armor(7).knockback(1).follow(32).xp(0).rule(NIGHT)
+                .beast(Kind.Beast.GATOR, 1.2, 3.0).area(3, 2.0, 100, "vile_gator_damage", "attack").death(30).hitEffect(MobEffects.SLOWNESS, 100, 0.7F)
+                .immune(DamageTypes.DROWN).sounds(null, SoundEvents.GENERIC_HURT, SoundEvents.GENERIC_DEATH);
         // feiticeiros atacam com feitiço; até lá, o golpe genérico usa o dano do atributo (3)
         new Kind("witch_doctor", 0.9, 2.0, 190, 3, 0.23, HOSTILE, List.of(SPARSE_JUNGLE), 3, 1, 1, "witch_doctor")
                 .knockback(0.5).follow(64).xp(0).rule(NIGHT);

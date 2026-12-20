@@ -6,11 +6,13 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.biome.Biome;
@@ -227,15 +229,11 @@ public final class Kind {
     // ---------------------------------------------------------------- comportamento do original
 
     /**
-     * Quem decide o que a criatura faz. GENERIC: a IA comum do porte. MCREATOR: o molde dos mods feitos no MCreator
-     * (golpe, revide, passeio, olhar em volta e caça ao jogador mesmo sem vê-lo). ORC: a máquina de estados do The Orcs
-     * (passeio em volta de casa, rugido, perseguição e golpe ou tiro).
-     */
-    /**
      * Quem decide o que a criatura faz: a IA genérica, o molde do MCreator, a máquina de estados dos orcs, o golpe com
-     * tempo do Legendary Creatures (que o cão soma à investida e à mordida de raiz) e a fuga dos fogos-fátuos.
+     * tempo do Legendary Creatures (que o cão soma à investida e à mordida de raiz), a fuga dos fogos-fátuos e as feras do
+     * Luminous Beasts (golpe em área com atraso e fases por vida).
      */
-    public enum Brain { GENERIC, MCREATOR, ORC, LEGENDARY, HOUND, WISP }
+    public enum Brain { GENERIC, MCREATOR, ORC, LEGENDARY, HOUND, WISP, LUMINOUS }
 
     /**
      * Golpe com tempo do Legendary Creatures: duração da animação, tick em que o dano sai, recarga depois dela, velocidade
@@ -386,6 +384,93 @@ public final class Kind {
     Kind trail(ParticleOptions particle, int every) {
         this.trail = particle;
         this.trailEvery = every;
+        return this;
+    }
+
+    // ---------------------------------------------------------------- Luminous Beasts
+
+    /**
+     * Ataque em área do Luminous Beasts: o dano sai tantos ticks depois do começo da animação em todo ser vivo a até
+     * {@code radius} blocos; o escudo levantado segura, mas perde durabilidade e fica tantos ticks sem uso. O dano é do
+     * tipo próprio da fera e as animações de {@code roles} são sorteadas a cada golpe.
+     */
+    public record Area(int delay, double radius, int shieldTicks, String damage, List<String> roles) {}
+
+    /** Quem tem algo além do ataque em área: o combo e o fôlego do yeti, o ouro do ent dourado, as maldições da múmia... */
+    public enum Beast { PLAIN, YETI, GILDED, MUMMY, STALKER, GATOR, SHADOW }
+
+    public Beast beast = Beast.PLAIN;
+    /** Velocidade da perseguição do golpe (a do MeleeAttackGoal do original). */
+    public double chaseSpeed = 1.0;
+    public @Nullable Area area;
+    /** Ticks que a morte segura a animação antes de a fera sumir; 0 = a queda do jogo. */
+    public int deathTicks;
+    /** Som dos passos do jogo (volume 0,15, como no original). */
+    public @Nullable SoundEvent stepSound;
+    /** Efeito no alvo do golpe e a chance dele (o veneno do crocodilo, a Escuridão do stalker). */
+    public @Nullable Holder<MobEffect> hitEffect;
+    public int hitEffectTicks;
+    public float hitEffectChance;
+    /** Vida em que cada fase começa: o fôlego do yeti, as trocas de maldição da múmia, as Sombras do stalker. */
+    public float[] phases = {};
+    /** Bola da fase de fôlego do yeti e do tiro da Sombra. */
+    public net.mysticalcreatures.entity.BeastBall.@Nullable Type ball;
+    /** Maldição da múmia: ticks dos efeitos, segundos de fogo e a cura no golpe. */
+    public int curseTicks, curseFire;
+    public float curseHeal;
+    /** Quem o stalker invoca, dois a cada fase. */
+    public @Nullable String minion;
+
+    /** Fera do Luminous Beasts: perseguição com esta velocidade e golpe a até tantos blocos, medidos entre os pés. */
+    Kind beast(Beast beast, double chaseSpeed, double reach) {
+        this.brain = Brain.LUMINOUS;
+        this.beast = beast;
+        this.chaseSpeed = chaseSpeed;
+        this.meleeReach = reach;
+        return this;
+    }
+
+    Kind area(int delay, double radius, int shieldTicks, String damage, String... roles) {
+        this.area = new Area(delay, radius, shieldTicks, damage, List.of(roles));
+        return this;
+    }
+
+    Kind death(int ticks) {
+        this.deathTicks = ticks;
+        return this;
+    }
+
+    Kind step(SoundEvent sound) {
+        this.stepSound = sound;
+        return this;
+    }
+
+    Kind hitEffect(Holder<MobEffect> effect, int ticks, float chance) {
+        this.hitEffect = effect;
+        this.hitEffectTicks = ticks;
+        this.hitEffectChance = chance;
+        return this;
+    }
+
+    Kind phases(float... health) {
+        this.phases = health;
+        return this;
+    }
+
+    Kind ball(net.mysticalcreatures.entity.BeastBall.Type ball) {
+        this.ball = ball;
+        return this;
+    }
+
+    Kind curse(int ticks, int fireSeconds, float heal) {
+        this.curseTicks = ticks;
+        this.curseFire = fireSeconds;
+        this.curseHeal = heal;
+        return this;
+    }
+
+    Kind minion(String id) {
+        this.minion = id;
         return this;
     }
 

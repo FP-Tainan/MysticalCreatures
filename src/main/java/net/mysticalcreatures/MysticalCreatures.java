@@ -56,6 +56,7 @@ public final class MysticalCreatures implements ModInitializer {
     public void onInitialize() {
         Kinds.bootstrap();
         Legendary.register();
+        Luminous.register();
         for (String event : Kinds.SOUND_EVENTS) {
             Identifier soundId = id("entity." + event);
             SOUNDS.put(event, Registry.register(BuiltInRegistries.SOUND_EVENT, soundId, SoundEvent.createVariableRangeEvent(soundId)));

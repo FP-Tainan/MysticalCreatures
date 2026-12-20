@@ -9,6 +9,7 @@ final class GeneratedModels {
         r.layer(JsonModels.location("lb_treeent"), () -> JsonModels.layer("lb_treeent"));
         r.layer(JsonModels.location("lb_mummy"), () -> JsonModels.layer("lb_mummy"));
         r.layer(JsonModels.location("lb_bonestalker"), () -> JsonModels.layer("lb_bonestalker"));
+        r.layer(JsonModels.location("lb_rarebonestalker"), () -> JsonModels.layer("lb_rarebonestalker"));
         r.layer(JsonModels.location("lb_stalker"), () -> JsonModels.layer("lb_stalker"));
         r.layer(JsonModels.location("lb_ember"), () -> JsonModels.layer("lb_ember"));
         r.layer(JsonModels.location("lb_furnace"), () -> JsonModels.layer("lb_furnace"));
@@ -86,7 +87,7 @@ final class GeneratedModels {
         r.kind("mummy", 0.42F, JsonModels.location("lb_mummy"), root -> new JsonModel(root, "lb_mummy"));
         r.kind("red_mummy", 0.42F, JsonModels.location("lb_mummy"), root -> new JsonModel(root, "lb_mummy"));
         r.kind("bone_stalker", 1.32F, JsonModels.location("lb_bonestalker"), root -> new JsonModel(root, "lb_bonestalker"));
-        r.kind("bogged_bone_stalker", 1.32F, JsonModels.location("lb_bonestalker"), root -> new JsonModel(root, "lb_bonestalker"));
+        r.kind("bogged_bone_stalker", 1.32F, JsonModels.location("lb_rarebonestalker"), root -> new JsonModel(root, "lb_rarebonestalker"));
         r.kind("shadow", 0.0F, JsonModels.location("lb_stalker"), root -> new JsonModel(root, "lb_stalker"));
         r.kind("bogged_shadow", 0.0F, JsonModels.location("lb_stalker"), root -> new JsonModel(root, "lb_stalker"));
         r.kind("ember", 0.30F, JsonModels.location("lb_ember"), root -> new JsonModel(root, "lb_ember"));

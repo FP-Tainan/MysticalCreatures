@@ -50,5 +50,6 @@ public final class MysticalCreaturesClient implements ClientModInitializer {
         // a bolsa do fogo-fátuo não é uma criatura: tem desenho próprio
         registrar.layer(JsonModels.location(PurseRenderer.MODEL), () -> JsonModels.layer(PurseRenderer.MODEL));
         EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, net.mysticalcreatures.Legendary.WISP_PURSE, PurseRenderer::new);
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, net.mysticalcreatures.Luminous.BEAST_BALL, net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
     }
 }

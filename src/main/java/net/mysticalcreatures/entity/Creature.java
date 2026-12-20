@@ -49,8 +49,10 @@ import net.mysticalcreatures.MysticalCreatures;
 import org.jspecify.annotations.Nullable;
 
 /** Entidade única de todas as criaturas: o que muda de uma para outra vem do {@link Kind} ligado ao tipo. */
-public class Creature extends Monster {
+public class Creature extends Monster implements net.minecraft.world.entity.monster.RangedAttackMob {
     private static final EntityDataAccessor<Integer> VARIANT = SynchedEntityData.defineId(Creature.class, EntityDataSerializers.INT);
+    /** Textura que tapa a da variante por um tempo (a cara de fôlego do yeti); -1 = a da variante. */
+    private static final EntityDataAccessor<Integer> SKIN = SynchedEntityData.defineId(Creature.class, EntityDataSerializers.INT);
     /** Ação em curso nos 4 bits de baixo; o resto conta as trocas, para o cliente ver de novo a mesma ação. */
     private static final EntityDataAccessor<Integer> ACTION = SynchedEntityData.defineId(Creature.class, EntityDataSerializers.INT);
     private static final int ATTACK_ANIM_TICKS = 12;
@@ -66,12 +68,20 @@ public class Creature extends Monster {
         /** O fim da investida do cão. */
         CHARGE("charge"),
         /** A mordida longa do cão, que prende. */
-        ROOT("root");
+        ROOT("root"),
+        /** Os golpes em área sorteados do Luminous Beasts e a troca de maldição da múmia. */
+        ATTACK2("attack2"), ATTACK3("attack3"), CHANGE("change");
 
         public final String role;
 
         Action(String role) {
             this.role = role;
+        }
+
+        /** A ação que toca esta animação; ATTACK se nenhuma. */
+        public static Action byRole(String role) {
+            for (Action action : values()) if (action.role.equals(role)) return action;
+            return ATTACK;
         }
     }
 
@@ -87,6 +97,8 @@ public class Creature extends Monster {
     private @Nullable Vec3 home;
     /** Ticks que faltam do nascimento saindo da terra; 0 = não está nascendo. */
     private int birthLeft;
+    /** As feras do Luminous Beasts; null nas outras. Nasce depois das metas, que a leem só quando rodam. */
+    private final @Nullable Beast beast;
 
     public Creature(EntityType<? extends Creature> type, Level level) {
         super(type, level);
@@ -104,6 +116,9 @@ public class Creature extends Monster {
         }
         // o fogo-fátuo flutua sempre, mesmo parado
         if (kind.brain == Kind.Brain.WISP) this.setNoGravity(true);
+        // a Sombra também, como no original
+        if (kind.beast == Kind.Beast.SHADOW) this.setNoGravity(true);
+        this.beast = kind.brain == Kind.Brain.LUMINOUS ? new Beast(this) : null;
     }
 
     @Override
@@ -215,6 +230,10 @@ public class Creature extends Monster {
                 this.goalSelector.addGoal(5, new WispGoals.Wander(this));
                 return;
             }
+            case LUMINOUS -> {
+                this.registerBeastGoals(kind);
+                return;
+            }
             default -> { }
         }
         if (kind.move != Kind.Move.SWIM) this.goalSelector.addGoal(0, new FloatGoal(this));
@@ -230,10 +249,86 @@ public class Creature extends Monster {
         if (kind.temper == Kind.Temper.HOSTILE) this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
     }
 
+    /**
+     * O molde das feras do Luminous: boiar, golpe (ou tiro, na Sombra), passeio fora das fases, olhar em volta, revide
+     * (o yeti, o ent dourado e os crocodilos chamam os iguais) e caça ao jogador mesmo sem vê-lo.
+     */
+    private void registerBeastGoals(Kind kind) {
+        if (kind.beast == Kind.Beast.SHADOW) {
+            // a Sombra voa a esmo num cubo de 16 blocos e atira a cada 3 segundos em quem estiver a até 35
+            this.goalSelector.addGoal(1, new RandomStrollGoal(this, 1.0, 20) {
+                @Override
+                protected @Nullable Vec3 getPosition() {
+                    RandomSource random = Creature.this.getRandom();
+                    return new Vec3(Creature.this.getX() + (random.nextFloat() * 2.0F - 1.0F) * 16.0F, Creature.this.getY() + (random.nextFloat() * 2.0F - 1.0F) * 16.0F,
+                            Creature.this.getZ() + (random.nextFloat() * 2.0F - 1.0F) * 16.0F);
+                }
+            });
+            this.goalSelector.addGoal(1, new net.minecraft.world.entity.ai.goal.RangedAttackGoal(this, kind.chaseSpeed, 60, 35.0F));
+            this.goalSelector.addGoal(4, new RandomLookAroundGoal(this));
+            this.goalSelector.addGoal(5, new FloatGoal(this));
+            this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, false, false));
+            this.targetSelector.addGoal(3, new HurtByTargetGoal(this));
+            return;
+        }
+        this.goalSelector.addGoal(1, new FloatGoal(this));
+        this.goalSelector.addGoal(4, new BeastStrikeGoal(this, kind));
+        this.goalSelector.addGoal(5, new RandomStrollGoal(this, 0.8) {
+            @Override
+            public boolean canUse() {
+                return (Creature.this.beast == null || !Creature.this.beast.busy()) && super.canUse();
+            }
+        });
+        this.goalSelector.addGoal(6, new RandomLookAroundGoal(this));
+        HurtByTargetGoal revenge = new HurtByTargetGoal(this);
+        if (kind.beast == Kind.Beast.YETI || kind.beast == Kind.Beast.GILDED || kind.beast == Kind.Beast.GATOR) revenge.setAlertOthers();
+        this.targetSelector.addGoal(2, revenge);
+        this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Player.class, false, false));
+    }
+
+    /** O golpe da fera do Luminous, que a meta de perseguição pede quando o alvo está ao alcance. */
+    void beastAttack(ServerLevel level, LivingEntity target) {
+        if (this.beast != null) this.beast.attack(level, target);
+    }
+
+    /** O comportamento de fera do Luminous Beasts; null nas outras criaturas. */
+    public @Nullable Beast beast() {
+        return this.beast;
+    }
+
+    @Override
+    public void performRangedAttack(LivingEntity target, float power) {
+        if (this.beast != null && this.level() instanceof ServerLevel level) this.beast.shoot(level, target);
+    }
+
+    public int getSkin() {
+        return this.entityData.get(SKIN);
+    }
+
+    public void setSkin(int skin) {
+        this.entityData.set(SKIN, skin);
+    }
+
+    /** A morte das feras segura a animação dela por tantos ticks antes de sumir; nas outras, a queda do jogo. */
+    @Override
+    protected void tickDeath() {
+        int ticks = kind().deathTicks;
+        if (ticks <= 0) {
+            super.tickDeath();
+            return;
+        }
+        this.deathTime++;
+        if (this.deathTime >= ticks && !this.level().isClientSide() && !this.isRemoved()) {
+            this.level().broadcastEntityEvent(this, (byte) 60);
+            this.remove(RemovalReason.KILLED);
+        }
+    }
+
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         builder.define(VARIANT, 0);
+        builder.define(SKIN, -1);
         builder.define(ACTION, 0);
     }
 
@@ -279,6 +374,7 @@ public class Creature extends Monster {
         super.addAdditionalSaveData(output);
         output.putInt("Variant", this.getVariant());
         if (this.lifeLeft >= 0) output.putInt("LifeLeft", this.lifeLeft);
+        if (this.beast != null) this.beast.save(output);
         if (this.summonCooldown > 0) output.putInt("SummonCooldown", this.summonCooldown);
         if (this.home != null) {
             output.putDouble("HomeX", this.home.x);
@@ -293,6 +389,7 @@ public class Creature extends Monster {
         this.setVariant(input.getIntOr("Variant", 0));
         this.lifeLeft = input.getIntOr("LifeLeft", -1);
         this.summonCooldown = input.getIntOr("SummonCooldown", 0);
+        if (this.beast != null) this.beast.load(input);
         double homeY = input.getDoubleOr("HomeY", Double.NaN);
         if (!Double.isNaN(homeY)) this.home = new Vec3(input.getDoubleOr("HomeX", 0.0), homeY, input.getDoubleOr("HomeZ", 0.0));
     }
@@ -359,9 +456,12 @@ public class Creature extends Monster {
 
     @Override
     protected void playStepSound(BlockPos pos, net.minecraft.world.level.block.state.BlockState state) {
-        SoundEvent step = MysticalCreatures.sound(kind(), "step");
+        Kind kind = kind();
+        SoundEvent step = MysticalCreatures.sound(kind, "step");
         if (step != null) this.playSound(step, 1.0F, 1.0F);
-        else super.playStepSound(pos, state);
+        else if (kind.stepSound != null) this.playSound(kind.stepSound, 0.15F, 1.0F);
+        // a Sombra voa em silêncio
+        else if (kind.beast != Kind.Beast.SHADOW) super.playStepSound(pos, state);
     }
 
     /** Ao sumir morto: o devorador espalha Doom Fire e o fogo-fátuo deixa a bolsa de XP. */
@@ -439,7 +539,9 @@ public class Creature extends Monster {
             level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.HOSTILE, 1.0F, 1.0F);
             level.sendParticles(ParticleTypes.COMPOSTER, this.getX(), this.getY() + 0.6, this.getZ(), 20, 0.3, 0.3, 0.3, 0.0);
         }
-        return super.hurtServer(level, source, damage);
+        boolean hurt = super.hurtServer(level, source, damage);
+        if (hurt && this.beast != null) this.beast.afterHurt(level);
+        return hurt;
     }
 
     /** O molde do MCreator acerta a uma distância fixa, medida entre os pés, e não pela caixa. */
@@ -520,6 +622,8 @@ public class Creature extends Monster {
     /** Monstros e bichos de ambiente somem longe do jogador; os outros ficam, como animais. */
     @Override
     public boolean removeWhenFarAway(double distSqr) {
+        // a Sombra invocada fica, como no original
+        if (kind().beast == Kind.Beast.SHADOW) return false;
         return kind().category() != net.minecraft.world.entity.MobCategory.CREATURE && super.removeWhenFarAway(distSqr);
     }
 
@@ -565,7 +669,9 @@ public class Creature extends Monster {
             this.attackAnimTicks = ATTACK_ANIM_TICKS;
             level.broadcastEntityEvent(this, (byte) 4);
         }
-        return super.doHurtTarget(level, target);
+        boolean hit = super.doHurtTarget(level, target);
+        if (hit && this.beast != null) this.beast.onMeleeHit(level, target);
+        return hit;
     }
 
     @Override
@@ -578,7 +684,10 @@ public class Creature extends Monster {
     public void aiStep() {
         super.aiStep();
         if (this.attackAnimTicks > 0) this.attackAnimTicks--;
-        if (this.level() instanceof ServerLevel level && !this.isRemoved()) this.tickAbilities(level);
+        if (this.level() instanceof ServerLevel level && !this.isRemoved()) {
+            this.tickAbilities(level);
+            if (this.beast != null) this.beast.tick(level);
+        }
         if (kind().burnsInSun && !this.isNoAi() && this.level() instanceof ServerLevel level && level.isBrightOutside() && !this.isInWaterOrRain()
                 && level.canSeeSky(this.blockPosition()) && this.getRemainingFireTicks() <= 0) {
             this.igniteForSeconds(8.0F);

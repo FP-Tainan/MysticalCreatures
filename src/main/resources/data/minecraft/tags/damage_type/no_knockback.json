@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "mysticalcreatures:yeti_damage",
+    "mysticalcreatures:tree_ent_damage",
+    "mysticalcreatures:stalker_damage",
+    "mysticalcreatures:vile_gator_damage"
+  ]
+}

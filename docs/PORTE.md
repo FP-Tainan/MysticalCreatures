@@ -10,12 +10,13 @@ Os levantamentos completos de cada mod (com bytecode lido por `javap`, nada exec
 
 ## Onde estamos
 
-**43% (226 de 520 pontos)**, depois da fatia 4.
+**53% (276 de 520 pontos)**, depois da fatia 5.
 
 A fatia 1 levou o mod de 16% para 32% (166 de 516). As suas decisões de 19/12/2026 mudaram a lista: o kodama e os
 goblins pequenos voltaram a ser uma criatura cada, como no original, e entraram 4 criaturas novas. Isso baixou o mod
 para 30% (154 de 520), e a fatia 2 refez base e dados dessas 6, voltando a 32%. A fatia 3 trouxe o comportamento
-dos orcs, dos demônios e do halloweed (38 pontos), e a fatia 4, o das 7 do Legendary Creatures (22 pontos).
+dos orcs, dos demônios e do halloweed (38 pontos), a fatia 4, o das 7 do Legendary Creatures (22 pontos), e a
+fatia 5, a base do Luminous Beasts e as 13 feras de corpo a corpo dele (50 pontos).
 
 ### A conta
 
@@ -59,8 +60,8 @@ Se uma peça sair (por exemplo, se a licença não deixar portar os discos), ela
 | 2 | **Lista nova**: kodama com as 5 variantes e goblin_runt com as 3 (modelo próprio por variante no desenho); saem mossy_kodama, elder_kodama, goblin_brat e goblin_whelp; entram engenheira goblin, Sombra, Sombra do pântano e Cherry Tree Ent (modelo, texturas, ovo, nomes e dados lidos do jar); conversor de modelo em Java, porque o `port.js` precisa de Node | 12 | feita |
 | 3 | **Demônios, Creep & Crop e Orcs**: sons do original, imunidades, rugido dos orcs, flecha do ranger, poção do xamã, lacaio temporário, invocação do lorde e o lorde ancestral de 10%, resistência do halloweed (o creepling vai inteiro para a fatia 7) | 38 | feita |
 | 4 | **Legendary Creatures**: spawn por evento (devorador e mojos), investida e mordida de raiz do hound, fuga e bolsa de XP dos fogos-fátuos, Doom Fire | 22 | feita |
-| 5 | **Base do Luminous Beasts + feras de corpo a corpo**: yeti, ents (com o Cherry), múmias, crocodilos, bone stalkers e as Sombras | 4 + 46 | próxima |
-| 6 | **Feras com invocação e projétil**: fornalhas e embers, executores, headsman e espantalho com lacaios, hermit kings e caranguejos, feiticeiros | 50 |  |
+| 5 | **Base do Luminous Beasts + feras de corpo a corpo**: yeti, ents (com o Cherry), múmias, crocodilos, bone stalkers e as Sombras | 4 + 46 | feita |
+| 6 | **Feras com invocação e projétil**: fornalhas e embers, executores, headsman e espantalho com lacaios, hermit kings e caranguejos, feiticeiros | 50 | próxima |
 | 7 | **Base de domar**: fantasmas, kodama, gnomos, creepling (selvagem e domado) | 3 + 32 |  |
 | 8 | **Goblins**: facção, arqueiros, escudo, xamã, engenheiro, engenheira e grobô, glitterons | 3 + 60 |  |
 | 9 | **Montarias**: base de montaria + as 14 | 10 + 56 |  |
@@ -83,14 +84,15 @@ O creepling vai inteiro na fatia 7, porque o que falta nele é quase todo a part
    mercador, os gobs bêbados e a isca dos goblins. A Sombra domada do original (invocada pelo item bone_rattle) vira a
    mesma Sombra com dono, na fatia de itens.
 
-## O que as fatias 1 a 4 decidiram (pode ser revisto)
+## O que as fatias 1 a 5 decidiram (pode ser revisto)
 
 - **Spawn provisório.** Orcs e goblins combatentes nascem no escuro nos biomas do acampamento; gnomos, perto de
   aldeão. Chefes do acampamento (orc_warlord, goblin_champion, goblin_leader), ferreiro e glitterons ficam só no ovo
   até a estrutura existir, porque no original há um por acampamento. Tudo isso sai na fatia 11.
 - **Sem spawn natural, como no original:** gilded_ent, ember, soul_ember, sand_crab, pumpkin_minion, scarecrow_minion,
   demon_minion, ancient_demon_lord, corpse_eater, orc_warlord, grobot, shadow, bogged_shadow. Até a fatia do
-  comportamento delas (invocação, evento), aparecem só pelo ovo. O devorador já nasce por evento (fatia 4).
+  comportamento delas (invocação, evento), aparecem só pelo ovo. O devorador já nasce por evento (fatia 4) e as
+  Sombras, invocadas pelos bone stalkers (fatia 5).
 - **Teto por região.** O Legendary tem uma categoria de spawn própria (até 5) e as montarias, um teto global. Aqui
   viram um teto por criatura num raio de 128 blocos (`Kind.cap`), e os pesos altos do original (50, 100) viram pesos
   menores, porque vinham junto de chance e frequência por chunk.
@@ -126,13 +128,31 @@ O creepling vai inteiro na fatia 7, porque o que falta nele é quase todo a part
 - **Partículas próprias (fatia 4).** A areia do mojo do deserto virou a poeira de areia do jogo, e o espirro de carne do
   devorador, pedaços de bloco de verruga do Nether; o rastro do fogo-fátuo ficou de fora (o brilho já o marca). A
   poeira da investida é a nuvem do jogo, e o passo dela usa o som de passo do próprio cão.
+- **Golpe em área (fatia 5).** O dano sai sem fonte direta, como no original, e por isso o escudo não o segura pela
+  frente: só a checagem própria do golpe (escudo levantado, perde a durabilidade do dano e fica sem uso). Os tipos de
+  dano novos não crescem com a dificuldade nem empurram (`scaling` never e a etiqueta `no_knockback`), como no original,
+  que não dava autor ao dano; aqui a fera conta como autora, para o revide e a mensagem de morte. A trava de 30 ticks
+  depois de cada golpe para a fera com um modificador de velocidade (o original usa um modificador ou Lentidão X).
+- **Múmias (fatia 5).** Nascem sempre verdes (veneno), como no original. A textura de cura (`mummy2`, a rosa na
+  vermelha) entrou como quarta variante, que só a troca alcança. Cada troca sorteia outra maldição, nunca a mesma.
+- **Fôlego do yeti (fatia 5).** Começa quando a vida cai à metade (o original espera o golpe seguinte). As bolas viraram
+  um projétil arremessável (`beast_ball`) com a queda de flecha e o dano já multiplicado pela velocidade (6, 10 e 6, nas
+  bolas de neve, de terra e assombrada); o segundo dano de 2 das bolas do yeti, que a invulnerabilidade do primeiro
+  anulava, ficou de fora. A bola de terra usa o bloco de terra como desenho até o item `dirt_ball` chegar (fatia 10).
+- **Ent dourado (fatia 5).** O ouro sai pela vida depois do golpe (o original olha a de antes, um golpe atrasado). O
+  brilho dourado, uma partícula própria, ficou de fora; o troféu espera a fatia 10.
+- **Stalker e crocodilo (fatia 5).** A Escuridão do stalker pega em todos os atingidos, mas o sumiço (50%) e o salto
+  para trás (25%) saem uma vez por golpe, e o veneno ou a lentidão (70%) e o pulo (60%) do crocodilo, só no alvo do
+  golpe; o original rola cada um por atingido. As Sombras invocadas não somem longe do jogador, como no original.
+- **Fora da fatia 5.** O ent quebrar folhas vem desligado na configuração do original e ficou de fora; a textura
+  animada da Sombra segue só com o primeiro quadro.
 
 ## Inventário
 
 Legenda do tamanho do comportamento: **P** pequeno, **M** médio, **G** grande (ver a conta). "Fazer" é o que falta além
 dos dados, que as fatias 1 e 2 já trouxeram para todas.
 
-### Luminous Beasts (NeoForge 1.21.1, MCreator + GeckoLib; todas `Monster`) — 28
+### Luminous Beasts (NeoForge 1.21.1, MCreator + GeckoLib; todas `Monster`) — 28 (13 feitas na fatia 5)
 
 Todas: ataque especial em área com atraso (18 delas), fases por vida, morte com animação segurada, textura de brilho
 (`*glow.png`) que o porte não usa. Saque: troféu ou disco + item-assinatura 40% (à espera dos itens). Spawn de noite,
@@ -303,6 +323,13 @@ Hoje os modelos mostram sela, rédea e baús sempre (os ossos precisam ligar e d
   e levanta o jogador; as três bolsas guardam 30, 80 e 240 de XP e o soltam.
 - `LegendaryClientTest` (cliente): nascimento, golpes, investida e mordida de raiz chegam ao cliente; fotos das poses,
   do Doom Fire e das bolsas de dia e de noite; o fogo-fátuo foge de um jogador no modo sobrevivência.
+- `LuminousGameTest`: o golpe do ent acerta todos a até 4 blocos 17 ticks depois e para o ent; o escudo segura e perde
+  12 de durabilidade; três golpes leves e a pancada do yeti, que joga longe; o fôlego com 3 bolas de neve e a cara que
+  volta; as bolas congelam e escurecem; as maldições e a troca da múmia (cura 20); as 4 Sombras do stalker; a
+  Escuridão e o tempo do golpe do stalker; a mordida rápida do crocodilo; o ouro do ent dourado; a morte segurada; o
+  tiro da Sombra.
+- `LuminousClientTest` (cliente): golpes sorteados, pancada, troca, golpes do stalker, do crocodilo e da Sombra chegam
+  ao cliente; fotos das poses, da cara de fôlego, das quatro maldições, da morte em pé e das bolas.
 - `VariantModelsClientTest` (cliente): kodama e gobs desenhados com o modelo de cada variante; fotos das variantes e
   das criaturas novas da fatia 2.
 

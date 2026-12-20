@@ -1,0 +1,6 @@
+{
+  "effects": "poking",
+  "exhaustion": 0.1,
+  "message_id": "mysticalcreatures.vile_gator_damage",
+  "scaling": "never"
+}

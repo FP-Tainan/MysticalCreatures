@@ -73,9 +73,20 @@ public class JsonModel extends EntityModel<CreatureRenderState> {
         }
     }
 
+    /** O modelo tem esta animação ("death", "change"...). */
+    public boolean hasAnimation(String role) {
+        return this.animations.containsKey(role);
+    }
+
     @Override
     public void setupAnim(CreatureRenderState state) {
         super.setupAnim(state);
+        // morrendo: só a animação de morte, que segura o último quadro
+        KeyframeAnimation death = state.deathSeconds > 0.0F ? this.animations.get("death") : null;
+        if (death != null) {
+            death.apply((long) (state.deathSeconds * 1000.0F), 1.0F);
+            return;
+        }
         // ação com animação própria (rugido, tiro, arremesso, golpe dos orcs): toca só ela, pelo tempo dela, como o
         // controlador único do original, que troca uma animação pela outra
         KeyframeAnimation action = state.actionRole.isEmpty() ? null : this.animations.get(state.actionRole);

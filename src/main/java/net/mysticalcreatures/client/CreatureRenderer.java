@@ -57,14 +57,22 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
     public void extractRenderState(Creature entity, CreatureRenderState state, float partialTick) {
         super.extractRenderState(entity, state, partialTick);
         state.variant = Math.floorMod(entity.getVariant(), this.textures.length);
-        state.texture = this.textures[state.variant];
-        state.glow = this.glows[state.variant];
+        // a cara de fôlego do yeti tapa a da variante por um tempo
+        int skin = entity.getSkin() >= 0 ? Math.floorMod(entity.getSkin(), this.textures.length) : state.variant;
+        state.texture = this.textures[skin];
+        state.glow = this.glows[skin];
         state.flying = entity.isFlying();
         state.aquatic = this.swims;
         state.running = entity.isAggressive();
         state.attackProgress = entity.attackProgress(partialTick);
         state.actionRole = entity.action().role;
         state.actionSeconds = entity.actionSeconds(partialTick);
+        // a fera que tem animação de morte toca ela no lugar da queda de lado do jogo
+        state.deathSeconds = 0.0F;
+        if (state.deathTime > 0.0F && entity.kind().deathTicks > 0 && this.modelFor(state.variant) instanceof JsonModel json && json.hasAnimation("death")) {
+            state.deathSeconds = state.deathTime / 20.0F;
+            state.deathTime = 0.0F;
+        }
     }
 
     /** Troca o modelo pelo da variante antes de desenhar: o desenho do jogo e as camadas usam o modelo do renderizador. */
