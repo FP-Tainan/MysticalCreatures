@@ -13,9 +13,12 @@ executado), e separou as criaturas míticas das reais.
 - **Mo'Creatures e Fangs n' Claws (escolha sua, 20/12/2026).** O Fangs n' Claws refez vários monstros do Mo'Creatures.
   Do lobisomem, do esqueleto de prata e do escorpião fica a versão do Mo'Creatures (o escorpião dele já tem os tipos
   do deserto, do gelo e do Nether, então os três do Fangs n' Claws saem junto). O fantasma do Fangs n' Claws sai. Os
-  ogros, o golem grande e o cavalo hostil do Mo'Creatures entram, e os do Fangs n' Claws ficam com nome novo: ogre vira
+  ogros e o golem grande do Mo'Creatures entram, e os do Fangs n' Claws ficam com nome novo: ogre vira
   hobgoblin, cave_ogre vira ciclope das cavernas (cave_cyclops), hell_ogre vira hobgoblin infernal (hell_hobgoblin) e
   golem vira golem de terra (dirt_golem).
+- **Cavalos ficam de fora (escolha sua, 20/12/2026):** o jogo já tem cavalos. Saem o cavalo hostil do Mo'Creatures e o
+  cavalo do pesadelo e o cavalo-morcego do Fangs n' Claws. O cavalo do pavor do Ice and Fire vem junto do cavaleiro
+  dele, que o monta.
 - **A mesma criatura em dois mods vira uma só.** O Luminous Overworld traz as mesmas feras do Luminous Beasts: elas ficam como estão, e só entra o que é dele.
 - **Criaturas parecidas de autores diferentes continuam separadas**, porque o comportamento muda: os fantasmas do
   Ghosts e do Ice and Fire; os goblins do Goblins Tyranny, do Fangs n' Claws e do Primitive Mobs;
@@ -27,9 +30,9 @@ executado), e separou as criaturas míticas das reais.
 | | criaturas | mods |
 |---|---|---|
 | já no mod | 83 | 9 |
-| que ficaram de fora nesses 9 mods | 43 | (Luminous Beasts e Overworld, Goblins Tyranny, Legendary Creatures) |
-| de mods novos | 215 | 20 |
-| **total de míticas** | **341** | **29** |
+| que ficaram de fora nesses 9 mods | 13 | (Luminous Beasts, Goblins Tyranny, Legendary Creatures) |
+| de mods novos | 241 | 20 |
+| **total de míticas** | **337** | **29** |
 
 Ficaram sem nenhuma mítica (só bichos reais, para o Wild Animals): Ecologics, Naturalist, Better Animals Plus,
 Critters and Companions, Cube Animals, Faunify, Fowl Play, Oceanic Realms, Recrafted Creatures, Spawn, Vanimals,
@@ -46,17 +49,17 @@ Enderman Overhaul 3 e aranhas do Spider Overhaul 2.
 | parte | pontos |
 |---|---|
 | plano de hoje (83 criaturas, bases, itens e estruturas escolhidos) | 520 |
-| 258 criaturas novas | 1512 |
+| 254 criaturas novas | 1490 |
 | bases novas | 32 |
-| **total** | **2064** |
+| **total** | **2042** |
 
-**Pronto: 424 de 2064 pontos = 21%.** (Antes do pente fino, eram 82% de uma lista curta.)
+**Pronto: 424 de 2042 pontos = 21%.** (Antes do pente fino, eram 82% de uma lista curta.)
 
 ### O grupo em dúvida
 
 São 44 variantes de monstros do próprio jogo: os 15 zumbis e esqueletos de bioma do Luminous Overworld, os 21
 endermen do Enderman Overhaul, as 7 aranhas do Spider Overhaul e a do Realistic Spider. São monstros de fantasia, e o
-catálogo antigo da pasta já os punha no Mystical Creatures, então estão na conta. Sem elas, o total cai para 1841
+catálogo antigo da pasta já os punha no Mystical Creatures, então estão na conta. Sem elas, o total cai para 1819
 pontos e o pronto vira **23%**.
 
 ### O que não está na conta
@@ -64,8 +67,8 @@ pontos e o pronto vira **23%**.
 - **Itens e estruturas dos mods novos.** Só o Ice and Fire tem centenas de itens (armaduras de dragão, aço de dragão)
   e várias estruturas (ninhos, covis, templo da górgona, colmeias dos myrmex). A decisão de 19/12 ("portar tudo")
   valeu para os 9 mods de antes; para os novos, fica para decidir mod a mod.
-- **Os cavalos míticos do Mo'Creatures** (unicórnio, pégaso e os outros): são raças do cavalo selvagem dele, que vai
-  para o Wild Animals junto com o cavalo.
+- **Os cavalos míticos do Mo'Creatures** (unicórnio, pégaso e os outros): são raças do cavalo dele, e cavalos ficam
+  de fora.
 - **Partes, projéteis e filhotes** que o original registra como entidade à parte (cauda do verme, ovo, filhote da
   foliaath): entram junto da criatura dona deles.
 
@@ -122,7 +125,7 @@ As 83 de hoje continuam em `lista-criaturas.md`. Abaixo, só as que entram agora
 |---|---|---|---|
 | scarecrow | Scarecrow | M | espantalho do Legendary (outro, não o do Luminous) |
 
-### Ice and Fire: 32 criaturas, 214 pontos
+### Ice and Fire: 31 criaturas, 210 pontos
 
 | id original | nome | tam. | nota |
 |---|---|---|---|
@@ -152,8 +155,7 @@ As 83 de hoje continuam em `lista-criaturas.md`. Abaixo, só as que entram agora
 | myrmex_worker | Myrmex Worker | M |  |
 | dread_queen | Dread Queen | G | chefe |
 | dread_lich | Dread Lich | M |  |
-| dread_knight | Dread Knight | M |  |
-| dread_horse | Dread Knight Horse | P |  |
+| dread_knight | Dread Knight | M | monta o cavalo do pavor, que vem junto |
 | dread_beast | Dread Beast | M |  |
 | dread_ghoul | Dread Ghoul | M |  |
 | dread_scuttler | Dread Scuttler | M |  |
@@ -177,7 +179,7 @@ As 83 de hoje continuam em `lista-criaturas.md`. Abaixo, só as que entram agora
 | umvuthana_crane | Umvuthana Crane | M |  |
 | elokosa_howler | Elokosa Howler | M | com o seguidor |
 
-### Mo'Creatures: 15 criaturas, 94 pontos
+### Mo'Creatures: 14 criaturas, 88 pontos
 
 | id original | nome | tam. | nota |
 |---|---|---|---|
@@ -195,9 +197,8 @@ As 83 de hoje continuam em `lista-criaturas.md`. Abaixo, só as que entram agora
 | greenogre | Ogre | M |  |
 | caveogre | Cave Ogre | M |  |
 | fireogre | Fire Ogre | M |  |
-| horsemob | Horse Mob | M | cavalos hostis (pesadelo, morcego e outros) |
 
-### Fangs n' Claws: 17 criaturas, 104 pontos
+### Fangs n' Claws: 15 criaturas, 92 pontos
 
 | id original | nome | tam. | nota |
 |---|---|---|---|
@@ -205,8 +206,6 @@ As 83 de hoje continuam em `lista-criaturas.md`. Abaixo, só as que entram agora
 | cave_cyclops | Ciclope das cavernas (Cave Cyclops) | M | o cave_ogre, renomeado |
 | hell_hobgoblin | Hobgoblin infernal (Hell Hobgoblin) | M | o hell_ogre, renomeado |
 | dirt_golem | Golem de terra (Dirt Golem) | G | o golem, renomeado |
-| nightmare_horse | Nightmare Horse | M |  |
-| horse_bat | Horse Bat | M |  |
 | evil_bat | Evil Bat | P |  |
 | owlbear | Owlbear | M | com o filhote |
 | purple_worm | Purple Worm | G |  |

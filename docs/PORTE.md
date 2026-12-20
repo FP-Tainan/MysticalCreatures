@@ -12,8 +12,8 @@ Os levantamentos completos de cada mod (com bytecode lido por `javap`, nada exec
 
 **82% (424 de 520 pontos)** da lista de 83 criaturas, depois da fatia 8.
 
-**Na conta geral, 21% (424 de 2064).** O pente fino de 20/12/2026 (`docs/PENTE-FINO.md`) leu os 44 mods da pasta
-Mobs e achou 258 criaturas míticas fora da lista: 13 nos 9 mods já portados e 245 em 20 mods novos (Ice and Fire,
+**Na conta geral, 21% (424 de 2042).** O pente fino de 20/12/2026 (`docs/PENTE-FINO.md`) leu os 44 mods da pasta
+Mobs e achou 254 criaturas míticas fora da lista: 13 nos 9 mods já portados e 241 em 20 mods novos (Ice and Fire,
 Mowzie's Mobs, Mo'Creatures, Fangs n' Claws, Alex's Mobs, Primitive Mobs e outros). As fatias abaixo cobrem a lista
 de 83; as dos mods novos entram no plano depois da fatia 11.
 
