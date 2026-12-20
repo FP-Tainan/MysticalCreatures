@@ -63,8 +63,8 @@ criaturas, 41 pontos), e não para as 254 de fora. Era 507 de 2041 (25%) depois 
 
 São 44 variantes de monstros do próprio jogo: os 15 zumbis e esqueletos de bioma do Luminous Overworld, os 21
 endermen do Enderman Overhaul, as 7 aranhas do Spider Overhaul e a do Realistic Spider. São monstros de fantasia, e o
-catálogo antigo da pasta já os punha no Mystical Creatures, então estão na conta. Sem elas, o total cai para 1818
-pontos e o pronto vira **28%**.
+catálogo antigo da pasta já os punha no Mystical Creatures, então estão na conta. Sem elas, o total cai para 1859
+pontos e o pronto vira **30%** (560 de 1859).
 
 ### O que não está na conta
 
