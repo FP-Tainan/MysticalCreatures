@@ -49,12 +49,17 @@ import net.mysticalcreatures.MysticalCreatures;
 import org.jspecify.annotations.Nullable;
 
 /** Entidade única de todas as criaturas: o que muda de uma para outra vem do {@link Kind} ligado ao tipo. */
-public class Creature extends Monster implements net.minecraft.world.entity.monster.RangedAttackMob {
+public class Creature extends Monster implements net.minecraft.world.entity.monster.RangedAttackMob, net.minecraft.world.entity.OwnableEntity {
     private static final EntityDataAccessor<Integer> VARIANT = SynchedEntityData.defineId(Creature.class, EntityDataSerializers.INT);
     /** Textura que tapa a da variante por um tempo (a cara de fôlego do yeti); -1 = a da variante. */
     private static final EntityDataAccessor<Integer> SKIN = SynchedEntityData.defineId(Creature.class, EntityDataSerializers.INT);
     /** Ação em curso nos 6 bits de baixo; o resto conta as trocas, para o cliente ver de novo a mesma ação. */
     private static final EntityDataAccessor<Integer> ACTION = SynchedEntityData.defineId(Creature.class, EntityDataSerializers.INT);
+    /** O dono de quem foi domada; vazio = selvagem. */
+    private static final EntityDataAccessor<java.util.Optional<net.minecraft.world.entity.EntityReference<LivingEntity>>> OWNER =
+            SynchedEntityData.defineId(Creature.class, EntityDataSerializers.OPTIONAL_LIVING_ENTITY_REFERENCE);
+    /** Bit 1: sentada; os bits de cima guardam o modo do domado (o que cada criatura quiser). */
+    private static final EntityDataAccessor<Byte> PET = SynchedEntityData.defineId(Creature.class, EntityDataSerializers.BYTE);
     private static final int ATTACK_ANIM_TICKS = 12;
 
     /**
@@ -72,7 +77,9 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
         /** Os golpes em área sorteados do Luminous Beasts e a troca de maldição da múmia. */
         ATTACK2("attack2"), ATTACK3("attack3"), CHANGE("change"),
         /** A pancada lenta, o esconderijo e a volta do hermit king, o feitiço e o capuz do feiticeiro. */
-        SLAM("slam"), HIDE("hide"), REVEAL("reveal"), CAST("cast"), HOOD("hood");
+        SLAM("slam"), HIDE("hide"), REVEAL("reveal"), CAST("cast"), HOOD("hood"),
+        /** O chocalho e a troca do kodama, o enterrar do fantasminha, o desencantar e a tocha do fantasma. */
+        RATTLE("rattle"), RATTLE2("rattle2"), BARTER("barter"), BURY("bury"), UNENCHANT("unenchant"), PLACE("place");
 
         public final String role;
 
@@ -88,6 +95,8 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
     }
 
     private int attackAnimTicks;
+    /** O dono mandou sentar (o que se grava; a pose sentada vem da meta). */
+    private boolean orderedToSit;
     /** Tick (no relógio da própria criatura) em que a ação atual começou. */
     private int actionStart;
     /** Ticks até sumir (o lacaio dos lordes); -1 = não some. */
@@ -101,6 +110,8 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
     private int birthLeft;
     /** As feras do Luminous Beasts; null nas outras. Nasce depois das metas, que a leem só quando rodam. */
     private final @Nullable Beast beast;
+    /** O que os bichos de estimação guardam (troca do kodama, desencantar do fantasma...). */
+    private final Pets.State petState = new Pets.State();
 
     public Creature(EntityType<? extends Creature> type, Level level) {
         super(type, level);
@@ -121,6 +132,17 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
         // a Sombra também, como no original
         if (kind.beast == Kind.Beast.SHADOW) this.setNoGravity(true);
         this.beast = kind.brain == Kind.Brain.LUMINOUS ? new Beast(this) : null;
+        if (kind.pet != Kind.Pet.NONE) Pets.init(this);
+    }
+
+    Pets.State petState() {
+        return this.petState;
+    }
+
+    /** Põe o item no lugar com saque garantido na morte e deixa a criatura ficar (o que o bicho segura não se perde). */
+    public void holdItem(net.minecraft.world.entity.EquipmentSlot slot, net.minecraft.world.item.ItemStack stack) {
+        this.setItemSlotAndDropWhenKilled(slot, stack);
+        this.setPersistenceRequired();
     }
 
     @Override
@@ -161,6 +183,164 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
     /** Voando de verdade: criatura de voo, fora do chão e da água (a parada de vitrine aparece pousada). */
     public boolean isFlying() {
         return kind().move == Kind.Move.FLY && !this.onGround() && !this.isInWater() && !this.isNoAi();
+    }
+
+    // ---------------------------------------------------------------- dono (a base de domar)
+
+    @Override
+    public net.minecraft.world.entity.@Nullable EntityReference<LivingEntity> getOwnerReference() {
+        return this.entityData.get(OWNER).orElse(null);
+    }
+
+    public void setOwner(@Nullable LivingEntity owner) {
+        this.entityData.set(OWNER, java.util.Optional.ofNullable(owner).map(net.minecraft.world.entity.EntityReference::of));
+    }
+
+    public boolean isTame() {
+        return this.entityData.get(OWNER).isPresent();
+    }
+
+    /** Domada: passa a ser do jogador, não some mais e esquece o alvo. */
+    public void tame(Player player) {
+        this.setOwner(player);
+        this.setPersistenceRequired();
+        this.setTarget(null);
+        this.navigation.stop();
+        this.afterTamed();
+    }
+
+    /** Domada (ou carregada domada): o bicho troca as metas de selvagem pelas de estimação e passa a dar o XP de animal. */
+    private void afterTamed() {
+        if (kind().brain != Kind.Brain.PET) return;
+        this.xpReward = 1 + this.random.nextInt(3);
+        this.goalSelector.removeAllGoals(goal -> true);
+        this.targetSelector.removeAllGoals(goal -> true);
+        this.registerGoals();
+    }
+
+    @Override
+    protected net.minecraft.world.InteractionResult mobInteract(Player player, net.minecraft.world.InteractionHand hand) {
+        if (kind().brain == Kind.Brain.PET) {
+            net.minecraft.world.InteractionResult result = Pets.interact(this, player, hand);
+            if (result != null) return result;
+        }
+        return super.mobInteract(player, hand);
+    }
+
+    @Override
+    public void checkDespawn() {
+        // o bicho domado fica, até no modo pacífico
+        if (!this.isTame()) super.checkDespawn();
+    }
+
+    public boolean isOwnedBy(LivingEntity entity) {
+        return entity == this.getOwner();
+    }
+
+    public boolean isOrderedToSit() {
+        return this.orderedToSit;
+    }
+
+    public void setOrderedToSit(boolean sit) {
+        this.orderedToSit = sit;
+    }
+
+    public boolean isInSittingPose() {
+        return (this.entityData.get(PET) & 1) != 0;
+    }
+
+    public void setInSittingPose(boolean sitting) {
+        int flags = this.entityData.get(PET);
+        this.entityData.set(PET, (byte) (sitting ? flags | 1 : flags & ~1));
+    }
+
+    /** O modo do domado (seguir, ficar, vagar...), que o cliente também vê. */
+    public int petMode() {
+        return (this.entityData.get(PET) & 0xFF) >> 1;
+    }
+
+    public void setPetMode(int mode) {
+        this.entityData.set(PET, (byte) (mode << 1 | this.entityData.get(PET) & 1));
+    }
+
+    /** Se segue o dono agora (cada criatura pode ter modos em que não segue). */
+    public boolean followsOwner() {
+        return Pets.followsOwner(this);
+    }
+
+    public boolean unableToMoveToOwner() {
+        LivingEntity owner = this.getOwner();
+        return this.orderedToSit || this.isPassenger() || this.mayBeLeashed() || owner != null && owner.isSpectator();
+    }
+
+    /** Longe do dono (12 blocos; o fantasma 10, os gnomos 15), no mesmo mundo, ela se teleporta para perto dele. */
+    public boolean shouldTryTeleportToOwner() {
+        LivingEntity owner = this.getOwner();
+        double distance = Pets.teleportDistance(this);
+        return owner != null && this.distanceToSqr(owner) >= distance * distance && owner.level().dimension().equals(this.level().dimension());
+    }
+
+    public void tryToTeleportToOwner() {
+        LivingEntity owner = this.getOwner();
+        if (owner == null) return;
+        BlockPos target = owner.blockPosition();
+        for (int attempt = 0; attempt < 10; attempt++) {
+            int dx = this.random.nextIntBetweenInclusive(-3, 3);
+            int dz = this.random.nextIntBetweenInclusive(-3, 3);
+            if (Math.abs(dx) < 2 && Math.abs(dz) < 2) continue;
+            BlockPos pos = target.offset(dx, this.random.nextIntBetweenInclusive(-1, 1), dz);
+            if (this.canTeleportTo(pos)) {
+                this.snapTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, this.getYRot(), this.getXRot());
+                this.navigation.stop();
+                return;
+            }
+        }
+    }
+
+    private boolean canTeleportTo(BlockPos pos) {
+        if (net.minecraft.world.level.pathfinder.WalkNodeEvaluator.getPathTypeStatic(this, pos) != net.minecraft.world.level.pathfinder.PathType.WALKABLE) return false;
+        if (this.level().getBlockState(pos.below()).getBlock() instanceof net.minecraft.world.level.block.LeavesBlock) return false;
+        return this.level().noCollision(this, this.getBoundingBox().move(pos.subtract(this.blockPosition())));
+    }
+
+    /** O bicho domado não ataca o dono, os outros bichos do mesmo dono nem jogador que o dono não pode ferir. */
+    public boolean wantsToAttack(LivingEntity target, LivingEntity owner) {
+        if (target instanceof Creature other && other.isTame() && other.getOwner() == owner) return false;
+        if (target instanceof net.minecraft.world.entity.TamableAnimal pet && pet.isTame() && pet.getOwner() == owner) return false;
+        return !(target instanceof Player victim && owner instanceof Player player && !player.canHarmPlayer(victim));
+    }
+
+    @Override
+    public boolean canAttack(LivingEntity target) {
+        return !this.isOwnedBy(target) && super.canAttack(target);
+    }
+
+    @Override
+    public net.minecraft.world.scores.@Nullable PlayerTeam getTeam() {
+        net.minecraft.world.scores.PlayerTeam own = super.getTeam();
+        if (own != null || !this.isTame()) return own;
+        LivingEntity owner = this.getRootOwner();
+        return owner != null ? owner.getTeam() : null;
+    }
+
+    @Override
+    protected boolean considersEntityAsAlly(Entity other) {
+        if (this.isTame()) {
+            LivingEntity owner = this.getRootOwner();
+            if (other == owner) return true;
+            if (owner != null) return owner.isAlliedTo(other);
+        }
+        return super.considersEntityAsAlly(other);
+    }
+
+    @Override
+    public void die(DamageSource source) {
+        // o dono fica sabendo da morte, como nos bichos do jogo
+        if (this.level() instanceof ServerLevel level && level.getGameRules().get(net.minecraft.world.level.gamerules.GameRules.SHOW_DEATH_MESSAGES)
+                && this.getOwner() instanceof net.minecraft.server.level.ServerPlayer player) {
+            player.sendSystemMessage(this.getCombatTracker().getDeathMessage());
+        }
+        super.die(source);
     }
 
     public Kind kind() {
@@ -234,6 +414,10 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
             }
             case LUMINOUS -> {
                 this.registerBeastGoals(kind);
+                return;
+            }
+            case PET -> {
+                Pets.registerGoals(this, this.goalSelector, this.targetSelector);
                 return;
             }
             default -> { }
@@ -385,6 +569,8 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
         builder.define(VARIANT, 0);
         builder.define(SKIN, -1);
         builder.define(ACTION, 0);
+        builder.define(OWNER, java.util.Optional.empty());
+        builder.define(PET, (byte) 0);
     }
 
     public Action action() {
@@ -428,8 +614,12 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
     protected void addAdditionalSaveData(ValueOutput output) {
         super.addAdditionalSaveData(output);
         output.putInt("Variant", this.getVariant());
+        net.minecraft.world.entity.EntityReference.store(this.getOwnerReference(), output, "Owner");
+        if (this.orderedToSit) output.putBoolean("Sitting", true);
+        if (this.petMode() != 0) output.putInt("PetMode", this.petMode());
         if (this.lifeLeft >= 0) output.putInt("LifeLeft", this.lifeLeft);
         if (this.beast != null) this.beast.save(output);
+        if (kind().pet != Kind.Pet.NONE) Pets.save(this, output);
         if (this.summonCooldown > 0) output.putInt("SummonCooldown", this.summonCooldown);
         if (this.home != null) {
             output.putDouble("HomeX", this.home.x);
@@ -442,9 +632,15 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
     protected void readAdditionalSaveData(ValueInput input) {
         super.readAdditionalSaveData(input);
         this.setVariant(input.getIntOr("Variant", 0));
+        this.entityData.set(OWNER, java.util.Optional.ofNullable(net.minecraft.world.entity.EntityReference.readWithOldOwnerConversion(input, "Owner", this.level())));
+        this.orderedToSit = input.getBooleanOr("Sitting", false);
+        this.setInSittingPose(this.orderedToSit);
+        this.setPetMode(input.getIntOr("PetMode", 0));
+        if (this.isTame()) this.afterTamed();
         this.lifeLeft = input.getIntOr("LifeLeft", -1);
         this.summonCooldown = input.getIntOr("SummonCooldown", 0);
         if (this.beast != null) this.beast.load(input);
+        if (kind().pet != Kind.Pet.NONE) Pets.load(this, input);
         double homeY = input.getDoubleOr("HomeY", Double.NaN);
         if (!Double.isNaN(homeY)) this.home = new Vec3(input.getDoubleOr("HomeX", 0.0), homeY, input.getDoubleOr("HomeZ", 0.0));
     }
@@ -453,6 +649,7 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, EntitySpawnReason reason, @Nullable SpawnGroupData spawnData) {
         Kind kind = kind();
         this.setVariant(kind.pickVariant(this.random));
+        if (kind.pet != Kind.Pet.NONE) Pets.finalizeSpawn(this, level);
         if (kind.lifetime > 0) this.lifeLeft = kind.lifetime;
         // Resistência II por 10 horas, sem partículas; um golpe de enxada tira
         if (kind.hoeBreaksResistance) this.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 720000, 1, false, false));
@@ -522,6 +719,7 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
     /** Ao sumir morto: o devorador espalha Doom Fire e o fogo-fátuo deixa a bolsa de XP. */
     @Override
     public void remove(RemovalReason reason) {
+        if (kind().pet != Kind.Pet.NONE && this.level() instanceof ServerLevel level) Pets.onRemove(this, level, reason);
         if (!this.isRemoved() && this.isDeadOrDying() && this.level() instanceof ServerLevel level) {
             Kind kind = kind();
             if (kind.doomFire) net.mysticalcreatures.Legendary.spreadDoomFire(level, this);
@@ -533,12 +731,35 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
     /** O fogo-fátuo não empurra nem é empurrado. */
     @Override
     public boolean isPushable() {
-        return kind().brain != Kind.Brain.WISP && super.isPushable();
+        return kind().brain != Kind.Brain.WISP && kind().pet != Kind.Pet.SMALL_GHOST && super.isPushable();
     }
 
     @Override
     protected void pushEntities() {
-        if (kind().brain != Kind.Brain.WISP) super.pushEntities();
+        if (kind().brain != Kind.Brain.WISP && kind().pet != Kind.Pet.SMALL_GHOST) super.pushEntities();
+    }
+
+    /** O kodama só pega ametista do chão, e só quando está livre. */
+    @Override
+    public boolean wantsToPickUp(ServerLevel level, net.minecraft.world.item.ItemStack stack) {
+        return kind().pet == Kind.Pet.KODAMA ? Pets.wantsToPickUp(this, stack) : super.wantsToPickUp(level, stack);
+    }
+
+    @Override
+    protected void pickUpItem(ServerLevel level, net.minecraft.world.entity.item.ItemEntity entity) {
+        if (kind().pet == Kind.Pet.KODAMA) Pets.pickUp(this, level, entity);
+        else super.pickUpItem(level, entity);
+    }
+
+    /** O kodama pega do chão pelo jeito do jogo, que põe o item na mão com saque garantido. */
+    void pickUpLikeMob(ServerLevel level, net.minecraft.world.entity.item.ItemEntity entity) {
+        super.pickUpItem(level, entity);
+    }
+
+    /** Os gnomos falam com a voz do aldeão uma oitava acima. */
+    @Override
+    public float getVoicePitch() {
+        return super.getVoicePitch() * kind().voicePitch;
     }
 
     @Override
@@ -590,6 +811,7 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
         for (ResourceKey<net.minecraft.world.damagesource.DamageType> type : kind.immuneTo) {
             if (source.is(type)) return false;
         }
+        if (kind.pet != Kind.Pet.NONE) Pets.beforeHurt(this, level, source);
         if (kind.hoeBreaksResistance && source.getEntity() instanceof LivingEntity attacker && attacker.getMainHandItem().is(ItemTags.HOES)
                 && this.hasEffect(MobEffects.RESISTANCE)) {
             this.removeEffect(MobEffects.RESISTANCE);
@@ -605,7 +827,8 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
     @Override
     public boolean isWithinMeleeAttackRange(LivingEntity target) {
         double reach = kind().meleeReach;
-        if (reach <= 0.0) return super.isWithinMeleeAttackRange(target);
+        // o creepling domado bate com o alcance do jogo, como os bichos domáveis do original
+        if (reach <= 0.0 || this.isTame()) return super.isWithinMeleeAttackRange(target);
         return this.distanceToSqr(target.getX(), target.getY(), target.getZ()) <= reach * reach;
     }
 
@@ -659,7 +882,8 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
             case GROUND -> ground;
             case SURFACE -> ground && (anyLight || level.canSeeSky(pos));
             case OPEN -> ground && (anyLight || level.getRawBrightness(pos, 0) > 8);
-            case NIGHT -> ground && (anyLight || level.getLevel().isDarkOutside()
+            // o kodama povoa as florestas na geração do mundo, a qualquer hora
+            case NIGHT -> ground && (anyLight || kind.atGeneration && reason == EntitySpawnReason.CHUNK_GENERATION || level.getLevel().isDarkOutside()
                     && level.getBrightness(LightLayer.SKY, pos) > 0 && level.getBrightness(LightLayer.BLOCK, pos) == 0);
             case CAVE -> ground && (anyLight || !level.canSeeSky(pos) && level.getRawBrightness(pos, 0) < 8);
             case VILLAGE -> ground && (!natural || !level.getEntitiesOfClass(Villager.class, new AABB(pos).inflate(64.0)).isEmpty());
@@ -673,7 +897,7 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
     /** Só os hostis impedem o jogador de dormir; um kodama por perto não. */
     @Override
     public boolean isPreventingPlayerRest(ServerLevel level, Player player) {
-        return kind().temper == Kind.Temper.HOSTILE;
+        return kind().temper == Kind.Temper.HOSTILE && !this.isTame();
     }
 
     /** Monstros e bichos de ambiente somem longe do jogador; os outros ficam, como animais. */
@@ -714,7 +938,7 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
 
     @Override
     public net.minecraft.sounds.SoundSource getSoundSource() {
-        return kind().temper == Kind.Temper.HOSTILE ? net.minecraft.sounds.SoundSource.HOSTILE : net.minecraft.sounds.SoundSource.NEUTRAL;
+        return kind().temper == Kind.Temper.HOSTILE && !this.isTame() ? net.minecraft.sounds.SoundSource.HOSTILE : net.minecraft.sounds.SoundSource.NEUTRAL;
     }
 
     // ---------------------------------------------------------------- ataque
@@ -744,7 +968,9 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
         if (this.level() instanceof ServerLevel level && !this.isRemoved()) {
             this.tickAbilities(level);
             if (this.beast != null) this.beast.tick(level);
+            if (kind().pet != Kind.Pet.NONE && !this.isNoAi()) Pets.tick(this, level);
         }
+        if (kind().pet != Kind.Pet.NONE && this.level().isClientSide()) Pets.clientTick(this);
         if (this.beast != null && this.level().isClientSide()) this.beast.clientTick(this.level());
         if (kind().burnsInSun && !this.isNoAi() && this.level() instanceof ServerLevel level && level.isBrightOutside() && !this.isInWaterOrRain()
                 && level.canSeeSky(this.blockPosition()) && this.getRemainingFireTicks() <= 0) {

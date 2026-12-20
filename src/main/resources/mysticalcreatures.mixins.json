@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "package": "net.mysticalcreatures.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "IronGolemMixin",
+    "SnowGolemMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

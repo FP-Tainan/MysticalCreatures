@@ -58,7 +58,6 @@ final class GeneratedModels {
         r.layer(JsonModels.location("leg_hound"), () -> JsonModels.layer("leg_hound"));
         r.layer(JsonModels.location("leg_wisp"), () -> JsonModels.layer("leg_wisp"));
         r.layer(JsonModels.location("gho_ghost"), () -> JsonModels.layer("gho_ghost"));
-        r.layer(JsonModels.location("gho_small_ghost"), () -> JsonModels.layer("gho_small_ghost"));
         r.layer(JsonModels.location("gho_kodama_0"), () -> JsonModels.layer("gho_kodama_0"));
         r.layer(JsonModels.location("gho_kodama_2"), () -> JsonModels.layer("gho_kodama_2"));
         r.layer(JsonModels.location("gho_kodama_4"), () -> JsonModels.layer("gho_kodama_4"));
@@ -143,7 +142,8 @@ final class GeneratedModels {
         r.kind("nether_wisp", 0.54F, JsonModels.location("leg_wisp"), root -> new JsonModel(root, "leg_wisp"));
         r.kind("ender_wisp", 0.54F, JsonModels.location("leg_wisp"), root -> new JsonModel(root, "leg_wisp"));
         r.kind("ghost", 0.24F, JsonModels.location("gho_ghost"), root -> new JsonModel(root, "gho_ghost"));
-        r.kind("small_ghost", 0.24F, JsonModels.location("gho_small_ghost"), root -> new JsonModel(root, "gho_small_ghost"));
+        // a variante com planta mostra a planta na cabeça
+        r.kind("small_ghost", 0.24F, "gho_small_ghost", "gho_small_ghost_plant");
         r.kind("kodama", 0.24F, "gho_kodama_0", "gho_kodama_0", "gho_kodama_2", "gho_kodama_3", "gho_kodama_4");
         r.kind("warrior_gnome", 0.48F, JsonModels.location("gno_warrior_gnome"), root -> new JsonModel(root, "gno_warrior_gnome"));
         r.kind("archer_gnome", 0.36F, JsonModels.location("gno_archer_gnome"), root -> new JsonModel(root, "gno_archer_gnome"));

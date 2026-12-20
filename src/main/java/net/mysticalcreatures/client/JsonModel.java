@@ -23,6 +23,13 @@ public class JsonModel extends EntityModel<CreatureRenderState> {
     private final List<ModelPart> tails = new ArrayList<>();
     // modelos com dois pares de asas: um aberto (só em voo) e um fechado (no chão)
     private final List<ModelPart> openWings = new ArrayList<>(), closedWings = new ArrayList<>();
+    // onde o item da mão e o da cabeça são desenhados: as partes do tronco até o osso, de fora para dentro
+    private final List<ModelPart> itemPath, hatPath;
+    private final boolean bowBone;
+    // os cogumelos da cabeça do fantasma, que só aparecem com o cogumelo posto
+    private final @Nullable ModelPart mushroomRed, mushroomBrown;
+    // os braços dos gnomos, que miram e golpeiam sem animação (no original, tudo no código)
+    private final @Nullable ModelPart rightArm, leftArm;
 
     private record Limb(ModelPart part, float phase) {}
 
@@ -44,6 +51,18 @@ public class JsonModel extends EntityModel<CreatureRenderState> {
             }
         }
         this.head = found;
+        Map<String, String> parents = JsonModels.partTree(name);
+        Map<String, ModelPart> parts = new HashMap<>();
+        for (ModelPart part : root.getAllParts()) {
+            for (String partName : parents.keySet()) if (part.hasChild(partName)) parts.put(partName, part.getChild(partName));
+        }
+        this.bowBone = !parts.containsKey("item") && parts.containsKey("bow");
+        this.itemPath = path(parts, parents, this.bowBone ? "bow" : "item");
+        this.hatPath = path(parts, parents, "glow_1");
+        this.mushroomRed = parts.get("mushroom_red");
+        this.mushroomBrown = parts.get("mushroom_brown");
+        this.rightArm = parts.get("right_arm");
+        this.leftArm = parts.get("left_arm");
         this.procedural = !this.animations.containsKey("idle") && !this.animations.containsKey("walk") && !this.animations.containsKey("swim");
         if (this.procedural) {
             Map<String, ModelPart> byName = new HashMap<>();
@@ -73,6 +92,27 @@ public class JsonModel extends EntityModel<CreatureRenderState> {
         }
     }
 
+    private static List<ModelPart> path(Map<String, ModelPart> parts, Map<String, String> parents, String bone) {
+        List<ModelPart> path = new ArrayList<>();
+        for (String at = bone; at != null && parts.containsKey(at); at = parents.get(at)) path.addFirst(parts.get(at));
+        return path;
+    }
+
+    /** As partes até o osso do item da mão; vazio = o modelo não segura nada. */
+    public List<ModelPart> itemPath() {
+        return this.itemPath;
+    }
+
+    /** O osso da mão é o do arco (o gnomo arqueiro): o item vai como na mão direita, não solto. */
+    public boolean bowBone() {
+        return this.bowBone;
+    }
+
+    /** As partes até o osso da cabeça onde vai o chapéu (o fantasma); vazio = nenhum. */
+    public List<ModelPart> hatPath() {
+        return this.hatPath;
+    }
+
     /** O modelo tem esta animação ("death", "change"...). */
     public boolean hasAnimation(String role) {
         return this.animations.containsKey(role);
@@ -81,6 +121,8 @@ public class JsonModel extends EntityModel<CreatureRenderState> {
     @Override
     public void setupAnim(CreatureRenderState state) {
         super.setupAnim(state);
+        if (this.mushroomRed != null) this.mushroomRed.visible = state.mushroom == 1;
+        if (this.mushroomBrown != null) this.mushroomBrown.visible = state.mushroom == 2;
         // morrendo: só a animação de morte, que segura o último quadro
         KeyframeAnimation death = state.deathSeconds > 0.0F ? this.animations.get("death") : null;
         if (death != null) {
@@ -96,12 +138,15 @@ public class JsonModel extends EntityModel<CreatureRenderState> {
         }
         boolean moving = state.walkAnimationSpeed > 0.05F;
         String role;
-        if (state.sleeping && this.animations.containsKey("sleep")) role = "sleep";
+        if (state.sitting && this.animations.containsKey("sit")) role = "sit";
+        else if (state.sleeping && this.animations.containsKey("sleep")) role = "sleep";
         else if (state.flying && this.animations.containsKey("fly")) role = "fly";
         else if (state.aquatic || state.isInWater) role = moving && this.animations.containsKey("swim") ? "swim" : "idle";
         else if (moving) role = state.running && this.animations.containsKey("run") ? "run" : this.animations.containsKey("walk") ? "walk" : "swim";
         else role = "idle";
 
+        // segurando item, os braços trocam de pose (o controlador dos braços do fantasma)
+        if (state.holding && this.animations.containsKey(role + "_hold")) role += "_hold";
         KeyframeAnimation animation = this.animations.get(role);
         if (animation == null) animation = this.animations.get("idle");
         if (animation != null) animation.apply((long) (state.ageInTicks * 50.0F), 1.0F);
@@ -117,6 +162,15 @@ public class JsonModel extends EntityModel<CreatureRenderState> {
             for (ModelPart wing : this.closedWings) wing.visible = !state.flying;
             for (Limb wing : this.wings) {
                 if (state.flying) wing.part().zRot += wing.phase() * (float) Math.cos(state.ageInTicks * 1.2F) * 0.7F;
+            }
+            // gnomos: mirando, os dois braços à frente; o golpe joga o braço da espada para trás e volta
+            if (this.rightArm != null && this.leftArm != null) {
+                if (state.aiming) {
+                    this.rightArm.xRot = -1.5F;
+                    this.leftArm.xRot = -1.5F;
+                } else if (state.attackProgress >= 0.0F && !this.animations.containsKey("attack")) {
+                    this.rightArm.xRot = (float) Math.sin(state.attackProgress * Math.PI) * 2.2F;
+                }
             }
             for (ModelPart tail : this.tails) {
                 tail.yRot += (float) Math.cos(state.ageInTicks * 0.12F) * 0.08F;

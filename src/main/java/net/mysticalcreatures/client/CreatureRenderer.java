@@ -19,6 +19,10 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
     /** Um modelo por variante; quando a criatura tem um só, a lista tem um. */
     private final List<EntityModel<CreatureRenderState>> models;
     private final boolean swims;
+    private final float alpha;
+    // o item que aparece na mão vazia; a pilha nasce no primeiro desenho (os componentes dos itens ainda não existem aqui)
+    private final net.minecraft.world.item.@org.jspecify.annotations.Nullable Item shownItem;
+    private net.minecraft.world.item.ItemStack shownStack = net.minecraft.world.item.ItemStack.EMPTY;
 
     public CreatureRenderer(EntityRendererProvider.Context context, Kind kind, List<EntityModel<CreatureRenderState>> models, float shadow) {
         super(context, models.getFirst(), shadow);
@@ -26,7 +30,10 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
         this.textures = kind.variants.stream().map(name -> MysticalCreatures.id("textures/entity/" + name + ".png")).toArray(Identifier[]::new);
         this.glows = kind.variants.stream().map(name -> kind.glowing.contains(name) ? MysticalCreatures.id("textures/entity/" + name + "_glow.png") : null).toArray(Identifier[]::new);
         this.swims = kind.move == Kind.Move.SWIM;
+        this.alpha = kind.alpha;
+        this.shownItem = kind.shownItem;
         if (!kind.glowing.isEmpty()) this.addLayer(new GlowLayer(this));
+        this.addLayer(new ItemLayer(this));
     }
 
     /** O modelo que a variante usa. */
@@ -48,6 +55,56 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
         }
     }
 
+    /**
+     * O item da mão no osso {@code item}, solto e a 60% (o fantasma, o fantasminha e o kodama), ou como na mão direita no
+     * osso {@code bow} (o arco do gnomo arqueiro); o da cabeça no osso {@code glow_1}, como no original.
+     */
+    static final class ItemLayer extends net.minecraft.client.renderer.entity.layers.RenderLayer<CreatureRenderState, EntityModel<CreatureRenderState>> {
+        ItemLayer(net.minecraft.client.renderer.entity.RenderLayerParent<CreatureRenderState, EntityModel<CreatureRenderState>> parent) {
+            super(parent);
+        }
+
+        @Override
+        public void submit(PoseStack poseStack, SubmitNodeCollector collector, int light, CreatureRenderState state, float yRot, float xRot) {
+            if (!(this.getParentModel() instanceof JsonModel model)) return;
+            if (!state.heldItem.isEmpty() && !model.itemPath().isEmpty()) {
+                poseStack.pushPose();
+                at(model, model.itemPath(), poseStack);
+                // de volta ao espaço do GeckoLib (o conversor vira o modelo 180 graus em Z); o arco vai sem giro extra, como lá
+                poseStack.rotateDegrees(com.mojang.math.Axis.ZP, 180.0F);
+                if (!model.bowBone()) poseStack.scale(0.6F, 0.6F, 0.6F);
+                state.heldItem.submit(poseStack, collector, light, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, state.outlineColor);
+                poseStack.popPose();
+            }
+            if (!state.hatItem.isEmpty() && !model.hatPath().isEmpty()) {
+                poseStack.pushPose();
+                at(model, model.hatPath(), poseStack);
+                poseStack.rotateDegrees(com.mojang.math.Axis.ZP, 180.0F);
+                poseStack.translate(0.0F, 0.5F, 0.0F);
+                poseStack.scale(0.5125F, 0.5125F, 0.5125F);
+                state.hatItem.submit(poseStack, collector, light, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, state.outlineColor);
+                poseStack.popPose();
+            }
+        }
+
+        private static void at(JsonModel model, List<net.minecraft.client.model.geom.ModelPart> path, PoseStack poseStack) {
+            model.root().translateAndRotate(poseStack);
+            for (net.minecraft.client.model.geom.ModelPart part : path) part.translateAndRotate(poseStack);
+        }
+    }
+
+    /** O corpo translúcido dos fantasmas. */
+    @Override
+    protected int getModelTint(CreatureRenderState state) {
+        return this.alpha < 1.0F ? net.minecraft.util.ARGB.white(this.alpha) : -1;
+    }
+
+    @Override
+    protected net.minecraft.client.renderer.rendertype.@org.jspecify.annotations.Nullable RenderType getRenderType(CreatureRenderState state, boolean bodyVisible, boolean forceTransparent, boolean glowing) {
+        if (this.alpha < 1.0F && bodyVisible) return net.minecraft.client.renderer.rendertype.RenderTypes.entityTranslucent(this.getTextureLocation(state));
+        return super.getRenderType(state, bodyVisible, forceTransparent, glowing);
+    }
+
     @Override
     public CreatureRenderState createRenderState() {
         return new CreatureRenderState();
@@ -60,10 +117,26 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
         // a cara de fôlego do yeti tapa a da variante por um tempo
         int skin = entity.getSkin() >= 0 ? Math.floorMod(entity.getSkin(), this.textures.length) : state.variant;
         state.texture = this.textures[skin];
-        state.glow = this.glows[skin];
+        // o creepling só brilha domado
+        state.glow = entity.kind().glowsTame && !entity.isTame() ? null : this.glows[skin];
         state.flying = entity.isFlying();
         state.aquatic = this.swims;
         state.running = entity.isAggressive();
+        state.sitting = entity.isInSittingPose();
+        net.minecraft.world.item.ItemStack held = entity.getMainHandItem();
+        state.holding = !held.isEmpty();
+        state.aiming = entity.isAggressive() && this.modelFor(state.variant) instanceof JsonModel aim && aim.bowBone();
+        if (held.isEmpty() && this.shownItem != null) {
+            if (this.shownStack.isEmpty()) this.shownStack = new net.minecraft.world.item.ItemStack(this.shownItem);
+            held = this.shownStack;
+        }
+        boolean bow = this.modelFor(state.variant) instanceof JsonModel json && json.bowBone();
+        this.itemModelResolver.updateForLiving(state.heldItem, held, bow ? net.minecraft.world.item.ItemDisplayContext.THIRD_PERSON_RIGHT_HAND
+                : net.minecraft.world.item.ItemDisplayContext.GROUND, entity);
+        net.minecraft.world.item.ItemStack hat = entity.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD);
+        state.mushroom = hat.is(net.minecraft.world.item.Items.RED_MUSHROOM) ? 1 : hat.is(net.minecraft.world.item.Items.BROWN_MUSHROOM) ? 2 : 0;
+        if (state.mushroom == 0) this.itemModelResolver.updateForLiving(state.hatItem, hat, net.minecraft.world.item.ItemDisplayContext.HEAD, entity);
+        else state.hatItem.clear();
         state.attackProgress = entity.attackProgress(partialTick);
         state.actionRole = entity.action().role;
         state.actionSeconds = entity.actionSeconds(partialTick);

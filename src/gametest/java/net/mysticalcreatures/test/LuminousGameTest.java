@@ -138,7 +138,8 @@ public class LuminousGameTest {
         helper.onEachTick(() -> {
             if (yeti.getSkin() == 1) breathFace[0] = true;
             for (BeastBall ball : helper.getLevel().getEntitiesOfClass(BeastBall.class, new AABB(helper.absolutePos(BlockPos.ZERO)).inflate(16.0))) {
-                if (ball.type() == BeastBall.Type.SNOW) balls.add(ball.getUUID());
+                // só as desse yeti: outra prova perto também atira bola de neve
+                if (ball.type() == BeastBall.Type.SNOW && ball.getOwner() == yeti) balls.add(ball.getUUID());
             }
         });
         helper.succeedWhen(() -> {

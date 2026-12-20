@@ -25,7 +25,7 @@ import net.mysticalcreatures.entity.BeastBall;
  * ele gravaria por cima um GeneratedKinds.java com os números estimados pelo tamanho do modelo.
  */
 final class Kinds {
-    static final List<String> SOUND_EVENTS = List.of("goblin.ambient", "goblin.hurt", "goblin.death", "goblin_raider.ambient", "goblin_raider.hurt", "goblin_raider.death", "goblin_runt.ambient", "goblin_runt.hurt", "goblin_runt.death", "cave_goblin.hurt", "cave_goblin.death", "goblin_knight.ambient", "goblin_knight.hurt", "goblin_knight.death", "goblin_champion.ambient", "goblin_champion.hurt", "goblin_champion.death", "goblin_leader.ambient", "goblin_leader.hurt", "goblin_leader.death", "goblin_shaman.ambient", "goblin_shaman.hurt", "goblin_shaman.death", "goblin_blacksmith.ambient", "goblin_blacksmith.hurt", "goblin_blacksmith.death", "goblin_engineer.ambient", "goblin_engineer.hurt", "goblin_engineer.death", "goblin_engineeress.ambient", "goblin_engineeress.hurt", "goblin_engineeress.death", "goblin_wanderer.ambient", "goblin_wanderer.hurt", "goblin_wanderer.death", "grobot.ambient", "grobot.hurt", "grobot.death", "glitteron.ambient", "glitteron.death", "chubby_glitteron.ambient", "chubby_glitteron.death", "corpse_eater.ambient", "corpse_eater.hurt", "corpse_eater.death", "forest_mojo.ambient", "forest_mojo.hurt", "forest_mojo.death", "desert_mojo.ambient", "desert_mojo.hurt", "desert_mojo.death", "hound.ambient", "hound.hurt", "hound.death", "corpse_eater.spawn", "corpse_eater.attack", "corpse_eater.attack_hit", "corpse_eater.step", "forest_mojo.spawn", "forest_mojo.attack_hit", "forest_mojo.step", "desert_mojo.spawn", "desert_mojo.attack_hit", "desert_mojo.step", "hound.attack_hit", "hound.root", "hound.step", "wisp.ambient", "wisp.death", "nether_wisp.ambient", "nether_wisp.death", "ender_wisp.ambient", "ender_wisp.death", "ghost.ambient", "ghost.hurt", "ghost.death", "small_ghost.ambient", "small_ghost.hurt", "small_ghost.death", "kodama.ambient", "griffon.ambient", "griffon.hurt", "griffon.death", "dragon.ambient", "dragon.hurt", "dragon.death", "firebird.ambient", "firebird.hurt", "firebird.death", "courier_bird.ambient", "courier_bird.hurt", "courier_bird.death", "nether_bat.ambient", "nether_bat.hurt", "nether_bat.death", "giant_moth.ambient", "giant_moth.hurt", "giant_moth.death", "colelytra.ambient", "colelytra.hurt", "colelytra.death", "nightmare.ambient", "nightmare.hurt", "nightmare.death", "dire_wolf.ambient", "dire_wolf.hurt", "dire_wolf.death", "acencia.ambient", "acencia.hurt", "acencia.death", "riding_lizard.ambient", "riding_lizard.hurt", "riding_lizard.death", "ground_lizard.ambient", "ground_lizard.hurt", "ground_lizard.death", "nudibranch.ambient", "nudibranch.hurt", "nudibranch.death", "archelon.ambient", "archelon.hurt", "archelon.death", "the_furnace.hurt", "the_furnace.step", "the_furnace.slam", "soul_furnace.hurt", "soul_furnace.step", "soul_furnace.slam");
+    static final List<String> SOUND_EVENTS = List.of("goblin.ambient", "goblin.hurt", "goblin.death", "goblin_raider.ambient", "goblin_raider.hurt", "goblin_raider.death", "goblin_runt.ambient", "goblin_runt.hurt", "goblin_runt.death", "cave_goblin.hurt", "cave_goblin.death", "goblin_knight.ambient", "goblin_knight.hurt", "goblin_knight.death", "goblin_champion.ambient", "goblin_champion.hurt", "goblin_champion.death", "goblin_leader.ambient", "goblin_leader.hurt", "goblin_leader.death", "goblin_shaman.ambient", "goblin_shaman.hurt", "goblin_shaman.death", "goblin_blacksmith.ambient", "goblin_blacksmith.hurt", "goblin_blacksmith.death", "goblin_engineer.ambient", "goblin_engineer.hurt", "goblin_engineer.death", "goblin_engineeress.ambient", "goblin_engineeress.hurt", "goblin_engineeress.death", "goblin_wanderer.ambient", "goblin_wanderer.hurt", "goblin_wanderer.death", "grobot.ambient", "grobot.hurt", "grobot.death", "glitteron.ambient", "glitteron.death", "chubby_glitteron.ambient", "chubby_glitteron.death", "corpse_eater.ambient", "corpse_eater.hurt", "corpse_eater.death", "forest_mojo.ambient", "forest_mojo.hurt", "forest_mojo.death", "desert_mojo.ambient", "desert_mojo.hurt", "desert_mojo.death", "hound.ambient", "hound.hurt", "hound.death", "corpse_eater.spawn", "corpse_eater.attack", "corpse_eater.attack_hit", "corpse_eater.step", "forest_mojo.spawn", "forest_mojo.attack_hit", "forest_mojo.step", "desert_mojo.spawn", "desert_mojo.attack_hit", "desert_mojo.step", "hound.attack_hit", "hound.root", "hound.step", "wisp.ambient", "wisp.death", "nether_wisp.ambient", "nether_wisp.death", "ender_wisp.ambient", "ender_wisp.death", "ghost.ambient", "ghost.hurt", "ghost.death", "small_ghost.ambient", "small_ghost.hurt", "small_ghost.death", "kodama.ambient", "kodama.rattle", "griffon.ambient", "griffon.hurt", "griffon.death", "dragon.ambient", "dragon.hurt", "dragon.death", "firebird.ambient", "firebird.hurt", "firebird.death", "courier_bird.ambient", "courier_bird.hurt", "courier_bird.death", "nether_bat.ambient", "nether_bat.hurt", "nether_bat.death", "giant_moth.ambient", "giant_moth.hurt", "giant_moth.death", "colelytra.ambient", "colelytra.hurt", "colelytra.death", "nightmare.ambient", "nightmare.hurt", "nightmare.death", "dire_wolf.ambient", "dire_wolf.hurt", "dire_wolf.death", "acencia.ambient", "acencia.hurt", "acencia.death", "riding_lizard.ambient", "riding_lizard.hurt", "riding_lizard.death", "ground_lizard.ambient", "ground_lizard.hurt", "ground_lizard.death", "nudibranch.ambient", "nudibranch.hurt", "nudibranch.death", "archelon.ambient", "archelon.hurt", "archelon.death", "the_furnace.hurt", "the_furnace.step", "the_furnace.slam", "soul_furnace.hurt", "soul_furnace.step", "soul_furnace.slam");
 
     private Kinds() {}
 
@@ -218,7 +218,8 @@ final class Kinds {
 
         // ---- Creep & Crop: superfície acima de Y 60, fora de deserto, badlands e frio; imunes a cacto, sons do creeper
         new Kind("creepling", 0.7, 0.9, 15, 5, 0.28, HOSTILE, Kind.NONE, 18, 1, 3, "creepling")
-                .tags(BiomeTags.IS_OVERWORLD).except(ConventionalBiomeTags.IS_DESERT, BiomeTags.IS_BADLANDS).minY(61).minTemperature(0).xp(5);
+                .tags(BiomeTags.IS_OVERWORLD).except(ConventionalBiomeTags.IS_DESERT, BiomeTags.IS_BADLANDS).minY(61).minTemperature(0).xp(5)
+                .pet(Kind.Pet.CREEPLING).reach(2.0).sounds(null, SoundEvents.CREEPER_HURT, SoundEvents.CREEPER_DEATH).immune(DamageTypes.CACTUS).glowsTame("creepling");
         new Kind("halloweed", 0.9, 1.9, 30, 7, 0.27, HOSTILE, Kind.NONE, 12, 1, 3, "halloweed")
                 .tags(BiomeTags.IS_OVERWORLD).except(ConventionalBiomeTags.IS_DESERT, BiomeTags.IS_BADLANDS).minY(61).minTemperature(0).knockback(1).xp(8)
                 .mcreator(2.6).sounds(null, SoundEvents.CREEPER_HURT, SoundEvents.CREEPER_DEATH).immune(DamageTypes.CACTUS).hoeBreaksResistance();
@@ -287,18 +288,25 @@ final class Kinds {
 
         // ---- Ghosts: nenhum ataca; fantasma e kodama só de noite
         new Kind("ghost", 0.6, 0.6, 20, 0, 0.3, PASSIVE, Kind.NONE, 5, 1, 2, "ghost")
-                .tags(BiomeTags.IS_FOREST).rule(NIGHT).flies().fireImmune().glows("ghost");
-        new Kind("small_ghost", 0.4, 0.4, 10, 0, 0.3, PASSIVE, List.of(FLOWER_FOREST), 4, 1, 2, "small_ghost")
-                .tags(BiomeTags.IS_FOREST, ConventionalBiomeTags.IS_SWAMP).rule(GROUND).flies().fireImmune().glows("small_ghost");
-        // 5 variantes com modelo e textura próprios; quem nasce sorteia entre a 2 e a 5 (a 1 só aparece sem sorteio)
+                .tags(BiomeTags.IS_FOREST).rule(NIGHT).flies().fireImmune().glows("ghost")
+                .pet(Kind.Pet.GHOST).immune(DamageTypes.IN_WALL).translucent(0.65F);
+        // metade nasce com a planta na cabeça (só ela se enterra à noite)
+        new Kind("small_ghost", 0.4, 0.4, 10, 0, 0.3, PASSIVE, List.of(FLOWER_FOREST), 4, 1, 2, "small_ghost", "small_ghost_plant")
+                .tags(BiomeTags.IS_FOREST, ConventionalBiomeTags.IS_SWAMP).rule(GROUND).flies().fireImmune().glows("small_ghost", "small_ghost_plant")
+                .pet(Kind.Pet.SMALL_GHOST).immune(DamageTypes.IN_WALL).translucent(0.65F);
+        // 5 variantes com modelo e textura próprios; quem nasce tira entre a 2 e a 5 pela posição e a semente do mundo (a 1
+        // só aparece sem sorteio); povoa as florestas na geração do mundo e depois só nasce de noite
         new Kind("kodama", 0.4, 0.8, 6, 0, 0.24, PASSIVE, List.of(OLD_GROWTH_SPRUCE_TAIGA), 25, 1, 3, "kodama_1", "kodama_2", "kodama_3", "kodama_4", "kodama_5")
-                .weights(0, 1, 1, 1, 1).tags(BiomeTags.IS_FOREST).rule(NIGHT);
+                .weights(0, 1, 1, 1, 1).tags(BiomeTags.IS_FOREST).rule(NIGHT).atGeneration().pet(Kind.Pet.KODAMA);
 
         // ---- Gnyfty Gnomes: no original vêm da estátua nas fazendas da vila; até ela existir, nascem perto de aldeão.
-        // O arqueiro atira flechas (dano 2 no golpe genérico até lá).
-        new Kind("warrior_gnome", 0.6, 1.4, 30, 5, 0.28, NEUTRAL, Kind.NONE, 3, 1, 1, "warrior_gnome").tags(BiomeTags.IS_OVERWORLD).follow(24).rule(VILLAGE);
-        new Kind("archer_gnome", 0.6, 1.4, 18, 2, 0.26, NEUTRAL, Kind.NONE, 3, 1, 1, "archer_gnome").tags(BiomeTags.IS_OVERWORLD).follow(24).rule(VILLAGE);
-        new Kind("healing_gnome", 0.6, 1.4, 24, 0, 0.24, PASSIVE, Kind.NONE, 2, 1, 1, "healing_gnome").tags(BiomeTags.IS_OVERWORLD).rule(VILLAGE);
+        // Falam com a voz do aldeão uma oitava acima e afundam na água.
+        new Kind("warrior_gnome", 0.6, 1.4, 30, 5, 0.28, NEUTRAL, Kind.NONE, 3, 1, 1, "warrior_gnome").tags(BiomeTags.IS_OVERWORLD).follow(24).rule(VILLAGE)
+                .pet(Kind.Pet.WARRIOR_GNOME).voice(2.0F).sounds(SoundEvents.VILLAGER_AMBIENT, SoundEvents.VILLAGER_HURT, SoundEvents.VILLAGER_DEATH);
+        new Kind("archer_gnome", 0.6, 1.4, 18, 0, 0.26, NEUTRAL, Kind.NONE, 3, 1, 1, "archer_gnome").tags(BiomeTags.IS_OVERWORLD).follow(24).rule(VILLAGE)
+                .pet(Kind.Pet.ARCHER_GNOME).shows(net.minecraft.world.item.Items.BOW).voice(2.0F).sounds(SoundEvents.VILLAGER_AMBIENT, SoundEvents.VILLAGER_HURT, SoundEvents.VILLAGER_DEATH);
+        new Kind("healing_gnome", 0.6, 1.4, 24, 0, 0.24, PASSIVE, Kind.NONE, 2, 1, 1, "healing_gnome").tags(BiomeTags.IS_OVERWORLD).follow(24).rule(VILLAGE)
+                .pet(Kind.Pet.HEALING_GNOME).voice(2.0F).sounds(SoundEvents.VILLAGER_AMBIENT, SoundEvents.VILLAGER_HURT, SoundEvents.VILLAGER_DEATH);
 
         // ---- Mythic Mounts: montarias (cavalo no original), sem saque. Velocidade ~0,28 (o original sorteia 0,23 a 0,34).
         // Os pesos altos do original vinham com chance, frequência por chunk e teto global; aqui viram peso menor + teto.
@@ -335,5 +343,10 @@ final class Kinds {
                 .knockback(1).swims();
         new Kind("archelon", 3.9375, 3.4375, 60, 6, 0.28, NEUTRAL, List.of(DEEP_LUKEWARM_OCEAN), 1, 1, 1, "archelon_1", "archelon_2", "archelon_3", "archelon_4")
                 .weights(14, 4, 1, 1).knockback(1).chance(0.1F).cap(2).swims();
+
+        // os monstros do original, que os golens caçam
+        for (Kind kind : Kind.all()) {
+            kind.enemy = kind.brain == Kind.Brain.LUMINOUS || kind.brain == Kind.Brain.MCREATOR || kind.id.equals("creepling");
+        }
     }
 }

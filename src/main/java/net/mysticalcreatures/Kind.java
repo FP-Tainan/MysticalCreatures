@@ -233,7 +233,22 @@ public final class Kind {
      * tempo do Legendary Creatures (que o cão soma à investida e à mordida de raiz), a fuga dos fogos-fátuos e as feras do
      * Luminous Beasts (golpe em área com atraso e fases por vida).
      */
-    public enum Brain { GENERIC, MCREATOR, ORC, LEGENDARY, HOUND, WISP, LUMINOUS }
+    public enum Brain { GENERIC, MCREATOR, ORC, LEGENDARY, HOUND, WISP, LUMINOUS, PET }
+
+    /** Bichos de estimação: o que cada um faz além de seguir o dono e sentar. */
+    public enum Pet { NONE, CREEPLING, GHOST, SMALL_GHOST, KODAMA, WARRIOR_GNOME, ARCHER_GNOME, HEALING_GNOME }
+
+    public Pet pet = Pet.NONE;
+    /** Nasce também na geração do mundo, a qualquer hora (o kodama povoa as florestas assim). */
+    public boolean atGeneration;
+    /** Tom da voz em relação ao do jogo (os gnomos falam com a voz do aldeão uma oitava acima). */
+    public float voicePitch = 1.0F;
+    /** Só brilha domada (o creepling). */
+    public boolean glowsTame;
+    /** Opacidade do corpo (os fantasmas são translúcidos); 1 = opaco. */
+    public float alpha = 1.0F;
+    /** Item que aparece na mão quando ela está vazia (o arco do gnomo arqueiro, que no original é só desenho). */
+    public net.minecraft.world.item.@Nullable Item shownItem;
 
     /**
      * Golpe com tempo do Legendary Creatures: duração da animação, tick em que o dano sai, recarga depois dela, velocidade
@@ -445,6 +460,11 @@ public final class Kind {
     public int hideTicks;
     /** Não some longe do jogador (as Sombras e os embers invocados, o lacaio espantalho). */
     public boolean persistent;
+    /**
+     * No original é um monstro do jogo (as feras do Luminous, os demônios e o Creep & Crop): os golens o caçam. As outras
+     * (orcs, goblins, Legendary, fantasmas, gnomos e montarias) não eram, e os golens as deixam em paz.
+     */
+    public boolean enemy;
 
     /** Fera do Luminous Beasts: perseguição com esta velocidade e golpe a até tantos blocos, medidos entre os pés. */
     Kind beast(Beast beast, double chaseSpeed, double reach) {
@@ -590,6 +610,45 @@ public final class Kind {
 
     Kind glows(String... variants) {
         this.glowing = List.of(variants);
+        return this;
+    }
+
+    /** Brilha só depois de domada. */
+    Kind translucent(float alpha) {
+        this.alpha = alpha;
+        return this;
+    }
+
+    Kind shows(net.minecraft.world.item.Item item) {
+        this.shownItem = item;
+        return this;
+    }
+
+    Kind glowsTame(String... variants) {
+        this.glowsTame = true;
+        return this.glows(variants);
+    }
+
+    /** Bicho de estimação: domável, com as metas e a interação de {@code pet}. */
+    Kind pet(Pet pet) {
+        this.brain = Brain.PET;
+        this.pet = pet;
+        return this;
+    }
+
+    Kind atGeneration() {
+        this.atGeneration = true;
+        return this;
+    }
+
+    Kind voice(float pitch) {
+        this.voicePitch = pitch;
+        return this;
+    }
+
+    /** Golpe a até tantos blocos, medidos entre os pés (o molde do MCreator), sem trocar o cérebro. */
+    Kind reach(double reach) {
+        this.meleeReach = reach;
         return this;
     }
 

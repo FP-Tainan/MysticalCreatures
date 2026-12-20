@@ -25,6 +25,10 @@ import javax.imageio.ImageIO;
  *
  * <pre>
  * java -cp &lt;gson.jar&gt; tools/Porte.java modelo &lt;geo.json&gt; &lt;animation.json ou -&gt; &lt;saída.json&gt; [escala] [papel=animação ...]
+ *
+ * Num papel, {@code a+b} junta duas animações que tocam ao mesmo tempo em ossos diferentes (o corpo e os braços do
+ * fantasma, que o original toca em dois controladores). {@code sem=a+b} tira os cubos dessas partes (o fantasminha sem a
+ * planta na cabeça), deixando as partes para as animações.
  * java -cp &lt;gson.jar&gt; tools/Porte.java ovo &lt;textura.png&gt; &lt;saída.png&gt;
  * java -cp &lt;gson.jar&gt; tools/Porte.java quadro &lt;textura animada.png&gt; &lt;saída.png&gt;   (só o primeiro quadro)
  * </pre>
@@ -60,12 +64,20 @@ public class Porte {
     private static void modelo(String[] args) throws IOException {
         double scale = args.length > 4 && !args[4].contains("=") ? Double.parseDouble(args[4]) : 1.0;
         Map<String, List<String>> roles = new LinkedHashMap<>(ROLES);
+        List<String> without = new ArrayList<>();
         for (int i = 4; i < args.length; i++) {
             if (!args[i].contains("=")) continue;
             String[] kv = args[i].split("=", 2);
+            if (kv[0].equals("sem")) {
+                without.addAll(List.of(kv[1].split("\\+")));
+                continue;
+            }
             roles.put(kv[0], List.of(kv[1].split(",")));
         }
         JsonObject model = convertGeo(Path.of(args[1]), scale);
+        for (var part : model.getAsJsonArray("parts")) {
+            if (without.contains(part.getAsJsonObject().get("name").getAsString())) part.getAsJsonObject().add("cubes", new com.google.gson.JsonArray());
+        }
         if (!args[2].equals("-") && Files.exists(Path.of(args[2]))) {
             JsonObject animations = read(Path.of(args[2])).getAsJsonObject("animations");
             List<String> names = new ArrayList<>();
@@ -73,6 +85,11 @@ public class Porte {
             for (Map.Entry<String, List<String>> role : roles.entrySet()) {
                 String found = null;
                 for (String option : role.getValue()) {
+                    if (option.contains("+")) {
+                        boolean all = true;
+                        for (String piece : option.split("\\+")) all &= names.contains(piece);
+                        if (all) found = option;
+                    }
                     for (String n : names) if (found == null && n.toLowerCase().equals(option)) found = n;
                     if (found != null) break;
                 }
@@ -190,6 +207,24 @@ public class Porte {
     }
 
     private static void convertAnim(JsonObject all, JsonObject model, String role, String shortName) {
+        if (shortName.contains("+")) {
+            JsonObject merged = null;
+            for (String piece : shortName.split("\\+")) {
+                convertAnim(all, model, role, piece);
+                JsonObject anim = model.getAsJsonObject("anims").getAsJsonObject(role);
+                if (anim == null) continue;
+                if (merged == null) {
+                    merged = anim;
+                    continue;
+                }
+                for (Map.Entry<String, JsonElement> bone : anim.getAsJsonObject("bones").entrySet()) {
+                    if (!merged.getAsJsonObject("bones").has(bone.getKey())) merged.getAsJsonObject("bones").add(bone.getKey(), bone.getValue());
+                }
+                if (anim.get("length").getAsDouble() > merged.get("length").getAsDouble()) merged.add("length", anim.get("length"));
+            }
+            if (merged != null) model.getAsJsonObject("anims").add(role, merged);
+            return;
+        }
         JsonObject a = null;
         for (Map.Entry<String, JsonElement> e : all.entrySet()) if (shortName(e.getKey()).equals(shortName)) a = e.getValue().getAsJsonObject();
         if (a == null) return;

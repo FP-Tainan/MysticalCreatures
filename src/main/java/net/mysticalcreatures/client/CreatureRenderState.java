@@ -8,7 +8,16 @@ public class CreatureRenderState extends LivingEntityRenderState {
     public @Nullable Identifier texture;
     /** Textura que brilha no escuro, quando a variante tem. */
     public @Nullable Identifier glow;
-    public boolean sleeping, flying, aquatic, running;
+    public boolean sleeping, flying, aquatic, running, sitting;
+    /** Segura item na mão: troca a pose dos braços (os fantasmas). */
+    public boolean holding;
+    /** Mirando com o arco (o gnomo arqueiro com alvo): os dois braços à frente. */
+    public boolean aiming;
+    /** O item da mão e o da cabeça, desenhados nos ossos {@code item} (ou {@code bow}) e {@code glow_1}. */
+    public final net.minecraft.client.renderer.item.ItemStackRenderState heldItem = new net.minecraft.client.renderer.item.ItemStackRenderState(),
+            hatItem = new net.minecraft.client.renderer.item.ItemStackRenderState();
+    /** Cogumelo na cabeça do fantasma, que o modelo mostra com ossos próprios: 0 nenhum, 1 vermelho, 2 marrom. */
+    public int mushroom;
     /** Variante do indivíduo, que escolhe a textura e, quando há, o modelo. */
     public int variant;
     /** Avanço da animação de ataque, de 0 a 1; -1 quando não está atacando. */

@@ -530,6 +530,15 @@
     ],
     "subtitle": "subtitles.mysticalcreatures.death"
   },
+  "entity.kodama.rattle": {
+    "sounds": [
+      "mysticalcreatures:gho/kodama_rattle1",
+      "mysticalcreatures:gho/kodama_rattle2",
+      "mysticalcreatures:gho/kodama_rattle3",
+      "mysticalcreatures:gho/kodama_rattle4"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.kodama_rattle"
+  },
   "entity.kodama.ambient": {
     "sounds": [
       "mysticalcreatures:gho/kodama_ambient1",

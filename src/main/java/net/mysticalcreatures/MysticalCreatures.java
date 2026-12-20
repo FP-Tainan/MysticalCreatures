@@ -57,6 +57,9 @@ public final class MysticalCreatures implements ModInitializer {
         Kinds.bootstrap();
         Legendary.register();
         Luminous.register();
+        // o totem na mão de um fantasma salva o dono da morte, antes do totem do próprio jogador
+        net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.ALLOW_DEATH.register((entity, source, amount) ->
+                !(entity instanceof net.minecraft.server.level.ServerPlayer player) || !net.mysticalcreatures.entity.Pets.saveWithGhostTotem(player));
         for (String event : Kinds.SOUND_EVENTS) {
             Identifier soundId = id("entity." + event);
             SOUNDS.put(event, Registry.register(BuiltInRegistries.SOUND_EVENT, soundId, SoundEvent.createVariableRangeEvent(soundId)));

@@ -604,12 +604,6 @@
       ]
     }
   ],
-  "anims": {
-    "idle": {
-      "length": 1,
-      "loop": true,
-      "bones": {}
-    }
-  },
+  "anims": {},
   "head": "head"
 }

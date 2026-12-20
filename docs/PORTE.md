@@ -10,14 +10,15 @@ Os levantamentos completos de cada mod (com bytecode lido por `javap`, nada exec
 
 ## Onde estamos
 
-**63% (326 de 520 pontos)**, depois da fatia 6.
+**69% (361 de 520 pontos)**, depois da fatia 7.
 
 A fatia 1 levou o mod de 16% para 32% (166 de 516). As suas decisões de 19/12/2026 mudaram a lista: o kodama e os
 goblins pequenos voltaram a ser uma criatura cada, como no original, e entraram 4 criaturas novas. Isso baixou o mod
 para 30% (154 de 520), e a fatia 2 refez base e dados dessas 6, voltando a 32%. A fatia 3 trouxe o comportamento
 dos orcs, dos demônios e do halloweed (38 pontos), a fatia 4, o das 7 do Legendary Creatures (22 pontos), e a
-fatia 5, a base do Luminous Beasts e as 13 feras de corpo a corpo dele (50 pontos), e a fatia 6, as outras 15 feras
-dele, com invocação e projétil (50 pontos).
+fatia 5, a base do Luminous Beasts e as 13 feras de corpo a corpo dele (50 pontos), a fatia 6, as outras 15 feras
+dele, com invocação e projétil (50 pontos), e a fatia 7, a base de domar com os fantasmas, o kodama, os gnomos e o
+creepling (35 pontos).
 
 ### A conta
 
@@ -50,7 +51,8 @@ O comportamento soma 152 unidades (P = 1, M = 2, G = 3) × 2 = 304.
 Pronto hoje: as 83 bases e os 83 dados = 166, mais o comportamento das 12 criaturas da fatia 3 (4 orcs, 7 demônios e
 o halloweed) = 38, o das 7 da fatia 4 (devorador M, os dois mojos P, cão G, fogo-fátuo M, os outros dois P) = 22, a
 base do Luminous Beasts = 4 e o comportamento das 28 feras dele: 13 na fatia 5 = 46 e 15 na fatia 6 (fornalhas,
-headsman, hermit king, executor e feiticeiro G, os outros 10 P) = 50. Total 326.
+headsman, hermit king, executor e feiticeiro G, os outros 10 P) = 50. Na fatia 7, a base de domar = 3 e o
+comportamento de fantasma e creepling (G) e de fantasminha, kodama e os 3 gnomos (M) = 32. Total 361.
 
 Se uma peça sair (por exemplo, se a licença não deixar portar os discos), ela sai da conta e a porcentagem sobe.
 
@@ -64,8 +66,8 @@ Se uma peça sair (por exemplo, se a licença não deixar portar os discos), ela
 | 4 | **Legendary Creatures**: spawn por evento (devorador e mojos), investida e mordida de raiz do hound, fuga e bolsa de XP dos fogos-fátuos, Doom Fire | 22 | feita |
 | 5 | **Base do Luminous Beasts + feras de corpo a corpo**: yeti, ents (com o Cherry), múmias, crocodilos, bone stalkers e as Sombras | 4 + 46 | feita |
 | 6 | **Feras com invocação e projétil**: fornalhas e embers, executores, headsman e espantalho com lacaios, hermit kings e caranguejos, feiticeiros | 50 | feita |
-| 7 | **Base de domar**: fantasmas, kodama, gnomos, creepling (selvagem e domado) | 3 + 32 | próxima |
-| 8 | **Goblins**: facção, arqueiros, escudo, xamã, engenheiro, engenheira e grobô, glitterons | 3 + 60 |  |
+| 7 | **Base de domar**: fantasmas, kodama, gnomos, creepling (selvagem e domado) | 3 + 32 | feita |
+| 8 | **Goblins**: facção, arqueiros, escudo, xamã, engenheiro, engenheira e grobô, glitterons | 3 + 60 | próxima |
 | 9 | **Montarias**: base de montaria + as 14 | 10 + 56 |  |
 | 10 | **Itens que vêm junto**: troféus, itens-assinatura, itens dos goblins, creeping_sprout, cajado e penas; os discos só depois de conferir a licença das músicas | 18 |  |
 | 11 | **Estruturas**: acampamento orc, acampamento goblin e estátua dos gnomos; aí sai o spawn provisório | 12 |  |
@@ -86,7 +88,7 @@ O creepling vai inteiro na fatia 7, porque o que falta nele é quase todo a part
    mercador, os gobs bêbados e a isca dos goblins. A Sombra domada do original (invocada pelo item bone_rattle) vira a
    mesma Sombra com dono, na fatia de itens.
 
-## O que as fatias 1 a 6 decidiram (pode ser revisto)
+## O que as fatias 1 a 7 decidiram (pode ser revisto)
 
 - **Spawn provisório.** Orcs e goblins combatentes nascem no escuro nos biomas do acampamento; gnomos, perto de
   aldeão. Chefes do acampamento (orc_warlord, goblin_champion, goblin_leader), ferreiro e glitterons ficam só no ovo
@@ -166,6 +168,23 @@ O creepling vai inteiro na fatia 7, porque o que falta nele é quase todo a part
 - **Etiquetas do jogo (fatia 6).** Entraram as que o original estende e a fatia 5 deixou de fora: mortos-vivos (as
   Sombras e os lacaios), imunes a veneno e a regeneração, cura invertida e amigos do Wither (stalkers e múmias), e o
   yeti andando na neve fofa.
+- **Domar (fatia 7).** Domada ou não, a criatura é a mesma (o original troca o creepling por outra entidade). Dono,
+  sentar e modo ficam no próprio `Creature` e vão gravados; domados não somem nem no pacífico. O avanço de domar o
+  creepling fica para depois. Os golens de ferro e de neve poupam quem não era monstro no original (kodama, fantasmas,
+  gnomos) e os domados.
+- **Creepling (fatia 7).** O dono é quem usou a vela; domar enche a vida. Vela e farinha de osso não se gastam no
+  criativo. Só o dono manda sentar e seguir; qualquer um cura. A animação de ataque existe, mas o original nunca a toca,
+  e aqui também não. Ficam as pequenas diferenças que já vinham: a regra de luz do spawn e a sombra de 0,4 (0,6 lá).
+- **Fantasmas (fatia 7).** O chunk do fantasma fica carregado para o totem achá-lo, como no original, mas é solto
+  quando ele morre, some ou muda de dimensão (o original deixava preso). O totem procura o fantasma em todos os mundos,
+  sem a lista do original, que tinha um erro. O fantasminha ganhou a variante da planta, que se enterra de noite em
+  terra ou grama. Não vieram: a piscada do fantasma e o brilho pulsante do kodama. O capacete na cabeça do fantasma é
+  desenhado como item, e o voo usa o controle do jogo no lugar do `GhostMoveControl`.
+- **Kodama (fatia 7).** Nasce de noite, como no original, e também na geração do mundo a qualquer hora.
+- **Gnomos (fatia 7).** O original só tem a animação parada: pernas e braços são do desenho procedural, com os dois
+  braços à frente para mirar e o direito no golpe. Ficam sem dono até a estátua (fatia 11). O arqueiro não fere de
+  perto (só a flecha), o curandeiro segue a 24 blocos e nenhum revida sozinho nem nada (afundam), como no original.
+  Falam com a voz do aldeão uma oitava acima.
 
 ## Inventário
 
@@ -237,7 +256,7 @@ Todos: máquina de estados própria (vagar, rugido "aggro", perseguir), só mira
 
 | criatura | original | fazer | tam. |
 |---|---|---|---|
-| creepling | CreeplingEntity (+ CreeplingTamedEntity) | domar com vela, seguir/sentar, curar com farinha de osso; só o domado brilha; sons de creeper | G |
+| creepling | CreeplingEntity (+ CreeplingTamedEntity) | domar com vela, seguir/sentar, curar com farinha de osso; só o domado brilha; sons de creeper (feito na fatia 7) | G |
 | halloweed | HalloweedEntity | Resistência II permanente, tirada por golpe de enxada; sons de creeper; imune a cacto (feito na fatia 3) | M |
 
 ### Goblins Tyranny (NeoForge 1.21.1, GeckoLib; `PathfinderMob`) — 15
@@ -275,23 +294,23 @@ acampamento, menos o goblin das cavernas e o andarilho.
 | nether_wisp | NetherWispEntity | bolsa de 80 XP | P |
 | ender_wisp | EnderWispEntity | bolsa de 240 XP | P |
 
-### Ghosts (Fabric 1.21.1, GeckoLib; `TamableAnimal`) — 3
+### Ghosts (Fabric 1.21.1, GeckoLib; `TamableAnimal`) — 3 (feitas na fatia 7)
 
 | criatura | original | fazer | tam. |
 |---|---|---|---|
-| ghost | GhostEntity | domar com baga brilhante, modos, atravessa blocos, desencantar por XP, tochas, salva o dono com totem | G |
-| small_ghost | SmallGhostEntity | pega, arranca e planta mudas; foge | M |
-| kodama | KodamaEntity (5 variantes, cada uma com modelo e textura; a 1 só sem sorteio) | troca ametista por muda, chocalho no crepúsculo | M |
+| ghost | GhostEntity | domar com baga brilhante, modos, atravessa blocos, desencantar por XP, tochas, salva o dono com totem (feito) | G |
+| small_ghost | SmallGhostEntity | pega, arranca e planta mudas; foge; a variante da planta se enterra de noite (feito) | M |
+| kodama | KodamaEntity (5 variantes, cada uma com modelo e textura; a 1 só sem sorteio) | troca ametista por muda, chocalho no crepúsculo (feito) | M |
 
-### Gnyfty Gnomes (Fabric 1.21.1, GeckoLib + SmartBrainLib; `TamableAnimal`) — 3
+### Gnyfty Gnomes (Fabric 1.21.1, GeckoLib + SmartBrainLib; `TamableAnimal`) — 3 (feitos na fatia 7)
 
 Sem spawn natural nem ovo no original: vêm da estátua nas fazendas da vila. Só têm a animação `idle`.
 
 | criatura | original | fazer | tam. |
 |---|---|---|---|
-| warrior_gnome | WarriorGnomeEntity | defende o dono, ataca monstros | M |
-| archer_gnome | ArcherGnomeEntity | flecha | M |
-| healing_gnome | HealingGnomeEntity | joga poção de cura em jogador e aldeão | M |
+| warrior_gnome | WarriorGnomeEntity | defende o dono, ataca monstros (feito; o dono vem com a estátua) | M |
+| archer_gnome | ArcherGnomeEntity | flecha, recuando como o esqueleto (feito) | M |
+| healing_gnome | HealingGnomeEntity | joga poção de cura em jogador e aldeão; todos curam os domados perto (feito) | M |
 
 ### Mythic Mounts (Fabric 1.20.1, GeckoLib; cavalo vanilla) — 14
 
@@ -359,5 +378,13 @@ Hoje os modelos mostram sela, rédea e baús sempre (os ossos precisam ligar e d
   ao cliente; fotos das poses, da cara de fôlego, das quatro maldições, da morte em pé e das bolas.
 - `VariantModelsClientTest` (cliente): kodama e gobs desenhados com o modelo de cada variante; fotos das variantes e
   das criaturas novas da fatia 2.
+- `PetsGameTest`: o golem poupa o kodama e o creepling domado e caça o selvagem; domar o creepling com vela (vida cheia,
+  vela gasta, farinha de osso cura 3, sentar); dono e pose gravados; o fantasma domado com baga e os 3 modos; o
+  desencanto que tira um encanto e paga o XP; o totem do fantasma salva o dono e o chunk é solto; o fantasminha pega e
+  planta a muda e se enterra de noite; o kodama troca e pega ametista, e a variante vem do lugar onde nasce; o guerreiro ataca o
+  inimigo do dono; o arqueiro atira; o curandeiro joga a poção; o gnomo cura os domados.
+- `PetsClientTest` (cliente): fotos dos fantasmas (sentado com tocha e cogumelo, desencantando, de abóbora, o
+  fantasminha com muda e o enterrado), dos 5 kodamas (chocalho e troca), dos gnomos com o arqueiro mirando, de lado, e
+  dos creeplings de dia e de noite (só o domado brilha).
 
 Filtros: `./gradlew runGameTest -PtestesServidor=MobAttributes` e `./gradlew runClientGameTest -PtestesCliente=Showcase`.
