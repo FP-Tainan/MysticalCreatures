@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "mysticalcreatures:shadow",
+    "mysticalcreatures:bogged_shadow",
+    "mysticalcreatures:pumpkin_minion",
+    "mysticalcreatures:scarecrow_minion"
+  ]
+}

@@ -20,15 +20,20 @@ import net.mysticalcreatures.Luminous;
 
 /**
  * Os tiros das feras do Luminous Beasts: a bola de neve do yeti (congela e deixa lento), a de terra do yeti do deserto
- * (lentidão) e a bola assombrada das Sombras (Escuridão). No original são flechas a velocidade 2, que ferem o dano base
- * vezes a velocidade; aqui o dano já vem multiplicado.
+ * (lentidão), a bola assombrada das Sombras (Escuridão) e os feitiços dos feiticeiros, que deixam lento quem passa perto
+ * e envenenam. No original são flechas a velocidade 2, que ferem o dano base vezes a velocidade; aqui o dano já vem
+ * multiplicado.
  */
 public class BeastBall extends ThrowableBallProjectile {
     public enum Type {
         SNOW(Items.SNOWBALL, 6, 1),
         DIRT(Items.DIRT, 10, 1),
         HAUNT(Items.WITHER_SKELETON_SKULL, 6, 0),
-        BOGGED_HAUNT(Items.WITHER_SKELETON_SKULL, 6, 0);
+        BOGGED_HAUNT(Items.WITHER_SKELETON_SKULL, 6, 0),
+        /** O feitiço roxo do feiticeiro (o desenho é provisório: no original é uma bola própria). */
+        SPELL(Items.POPPED_CHORUS_FRUIT, 4, 1),
+        /** O feitiço verde do feiticeiro da floresta. */
+        GREEN_SPELL(Items.SLIME_BALL, 8, 1);
 
         final Item item;
         final int damage;
@@ -88,14 +93,44 @@ public class BeastBall extends ThrowableBallProjectile {
                     level.sendParticles(ParticleTypes.SMOKE, this.getX(), this.getY(), this.getZ(), 25, 0.3, 0.3, 0.3, 0.0);
                     level.sendParticles(ParticleTypes.SPORE_BLOSSOM_AIR, this.getX(), this.getY(), this.getZ(), 12, 0.3, 0.3, 0.3, 0.0);
                 }
+                case SPELL -> this.spellTick(level, ParticleTypes.WITCH, 1.0, 1, 60);
+                case GREEN_SPELL -> this.spellTick(level, ParticleTypes.HAPPY_VILLAGER, 1.5, 2, 80);
             }
         }
     }
 
+    /** O feitiço em voo: partículas e lentidão em todo jogador que passa perto. */
+    private void spellTick(ServerLevel level, net.minecraft.core.particles.ParticleOptions particle, double radius, int amplifier, int ticks) {
+        level.sendParticles(particle, this.getX(), this.getY(), this.getZ(), 8, 0.2, 0.2, 0.2, 0.0);
+        for (net.minecraft.world.entity.player.Player player : level.getEntitiesOfClass(net.minecraft.world.entity.player.Player.class, this.getBoundingBox().inflate(radius))) {
+            player.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, ticks, amplifier), this.getEffectSource());
+        }
+    }
+
+    private boolean spell() {
+        return this.type == Type.SPELL || this.type == Type.GREEN_SPELL;
+    }
+
+    /** O feitiço some onde bate, com o estalo e o pó colorido do original. */
+    @Override
+    protected void onHit(net.minecraft.world.phys.HitResult hitResult) {
+        if (this.spell() && this.level() instanceof ServerLevel level) {
+            int color = this.type == Type.SPELL ? 0xAB54AB : 0x00FF59;
+            level.sendParticles(new net.minecraft.core.particles.DustParticleOptions(color, 2.0F), this.getX(), this.getY() + 1.0, this.getZ(), 50, 0.5, 0.5, 0.5, 0.0);
+            level.playSound(null, this.getX(), this.getY(), this.getZ(), net.minecraft.sounds.SoundEvents.EVOKER_CAST_SPELL, net.minecraft.sounds.SoundSource.BLOCKS, 1.0F, 2.0F);
+        }
+        super.onHit(hitResult);
+    }
+
     @Override
     protected void onHitEntity(EntityHitResult hitResult) {
+        boolean blocking = hitResult.getEntity() instanceof LivingEntity living && living.isBlocking();
         super.onHitEntity(hitResult);
-        if (!(this.level() instanceof ServerLevel) || !(hitResult.getEntity() instanceof LivingEntity target)) return;
+        if (!(this.level() instanceof ServerLevel level) || !(hitResult.getEntity() instanceof LivingEntity target)) return;
+        if (this.spell()) {
+            this.spellHit(level, target, blocking);
+            return;
+        }
         switch (this.type) {
             case SNOW -> {
                 target.setTicksFrozen(target.getTicksFrozen() + 40);
@@ -104,8 +139,30 @@ public class BeastBall extends ThrowableBallProjectile {
             case DIRT -> target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 100, 1), this.getEffectSource());
             case HAUNT -> target.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 140, 0), this.getEffectSource());
             case BOGGED_HAUNT -> target.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 160, 0), this.getEffectSource());
+            default -> { }
         }
         // o empurrão de flecha com força 1: 0,6 na direção do voo, menos a resistência do alvo
+        if (this.type.knockback > 0) {
+            double resist = Math.max(0.0, 1.0 - target.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE));
+            Vec3 push = this.getDeltaMovement().multiply(1.0, 0.0, 1.0).normalize().scale(this.type.knockback * 0.6 * resist);
+            if (push.lengthSqr() > 0.0) target.push(push.x, 0.1, push.z);
+        }
+    }
+
+    /**
+     * O feitiço que acerta: quem segura o escudo perde 10 (o verde, 12) de durabilidade nele; os outros ficam
+     * envenenados por mais 3 segundos além do que já tinham.
+     */
+    private void spellHit(ServerLevel level, LivingEntity target, boolean blocking) {
+        if (blocking) {
+            net.minecraft.world.item.ItemStack shield = target.getUseItem();
+            if (!shield.isEmpty()) shield.hurtAndBreak(this.type == Type.SPELL ? 10 : 12, target, target.getUsedItemHand());
+            level.playSound(null, target.getX(), target.getY(), target.getZ(), net.minecraft.sounds.SoundEvents.SHIELD_BLOCK.value(), net.minecraft.sounds.SoundSource.PLAYERS, 1.0F, 1.0F);
+        } else {
+            MobEffectInstance poison = target.getEffect(MobEffects.POISON);
+            int left = poison == null ? 0 : poison.getDuration();
+            target.addEffect(new MobEffectInstance(MobEffects.POISON, left + 60, 0), this.getEffectSource());
+        }
         if (this.type.knockback > 0) {
             double resist = Math.max(0.0, 1.0 - target.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE));
             Vec3 push = this.getDeltaMovement().multiply(1.0, 0.0, 1.0).normalize().scale(this.type.knockback * 0.6 * resist);

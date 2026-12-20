@@ -4,6 +4,10 @@
     "mysticalcreatures:orc_grunt",
     "mysticalcreatures:orc_ranger",
     "mysticalcreatures:orc_shaman",
-    "mysticalcreatures:orc_warlord"
+    "mysticalcreatures:orc_warlord",
+    "mysticalcreatures:bone_stalker",
+    "mysticalcreatures:bogged_bone_stalker",
+    "mysticalcreatures:mummy",
+    "mysticalcreatures:red_mummy"
   ]
 }

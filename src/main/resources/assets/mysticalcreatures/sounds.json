@@ -959,5 +959,51 @@
       "mysticalcreatures:leg/hound_step6"
     ],
     "subtitle": "subtitles.mysticalcreatures.step"
+  },
+  "entity.the_furnace.hurt": {
+    "sounds": [
+      "mysticalcreatures:lum/furnace_hit_1",
+      "mysticalcreatures:lum/furnace_hit_3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.the_furnace.step": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:lum/furnace_step_1",
+        "volume": 0.15
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.step"
+  },
+  "entity.the_furnace.slam": {
+    "sounds": [
+      "mysticalcreatures:lum/furnace_ground_pound_1",
+      "mysticalcreatures:lum/furnace_ground_pound_2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.slam"
+  },
+  "entity.soul_furnace.hurt": {
+    "sounds": [
+      "mysticalcreatures:lum/furnace_hit_1",
+      "mysticalcreatures:lum/furnace_hit_3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.soul_furnace.step": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:lum/furnace_step_1",
+        "volume": 0.15
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.step"
+  },
+  "entity.soul_furnace.slam": {
+    "sounds": [
+      "mysticalcreatures:lum/furnace_ground_pound_1",
+      "mysticalcreatures:lum/furnace_ground_pound_2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.slam"
   }
 }

@@ -53,7 +53,7 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
     private static final EntityDataAccessor<Integer> VARIANT = SynchedEntityData.defineId(Creature.class, EntityDataSerializers.INT);
     /** Textura que tapa a da variante por um tempo (a cara de fôlego do yeti); -1 = a da variante. */
     private static final EntityDataAccessor<Integer> SKIN = SynchedEntityData.defineId(Creature.class, EntityDataSerializers.INT);
-    /** Ação em curso nos 4 bits de baixo; o resto conta as trocas, para o cliente ver de novo a mesma ação. */
+    /** Ação em curso nos 6 bits de baixo; o resto conta as trocas, para o cliente ver de novo a mesma ação. */
     private static final EntityDataAccessor<Integer> ACTION = SynchedEntityData.defineId(Creature.class, EntityDataSerializers.INT);
     private static final int ATTACK_ANIM_TICKS = 12;
 
@@ -70,7 +70,9 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
         /** A mordida longa do cão, que prende. */
         ROOT("root"),
         /** Os golpes em área sorteados do Luminous Beasts e a troca de maldição da múmia. */
-        ATTACK2("attack2"), ATTACK3("attack3"), CHANGE("change");
+        ATTACK2("attack2"), ATTACK3("attack3"), CHANGE("change"),
+        /** A pancada lenta, o esconderijo e a volta do hermit king, o feitiço e o capuz do feiticeiro. */
+        SLAM("slam"), HIDE("hide"), REVEAL("reveal"), CAST("cast"), HOOD("hood");
 
         public final String role;
 
@@ -271,6 +273,10 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
             this.targetSelector.addGoal(3, new HurtByTargetGoal(this));
             return;
         }
+        if (kind.beast == Kind.Beast.WITCH) {
+            this.registerWitchGoals(kind);
+            return;
+        }
         this.goalSelector.addGoal(1, new FloatGoal(this));
         this.goalSelector.addGoal(4, new BeastStrikeGoal(this, kind));
         this.goalSelector.addGoal(5, new RandomStrollGoal(this, 0.8) {
@@ -280,10 +286,58 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
             }
         });
         this.goalSelector.addGoal(6, new RandomLookAroundGoal(this));
-        HurtByTargetGoal revenge = new HurtByTargetGoal(this);
+        HurtByTargetGoal revenge = new HurtByTargetGoal(this) {
+            @Override
+            public boolean canUse() {
+                return !Creature.this.beastBlind() && super.canUse();
+            }
+        };
         if (kind.beast == Kind.Beast.YETI || kind.beast == Kind.Beast.GILDED || kind.beast == Kind.Beast.GATOR) revenge.setAlertOthers();
         this.targetSelector.addGoal(2, revenge);
-        this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Player.class, false, false));
+        this.targetSelector.addGoal(3, this.seekPlayers());
+    }
+
+    /**
+     * O feiticeiro não golpeia: atira o feitiço a cada 3 segundos (para de andar a até 20 blocos do alvo) e, invisível
+     * depois de chamar os lacaios, larga o alvo e foge do jogador.
+     */
+    private void registerWitchGoals(Kind kind) {
+        this.goalSelector.addGoal(1, new FloatGoal(this));
+        this.goalSelector.addGoal(1, new net.minecraft.world.entity.ai.goal.RangedAttackGoal(this, kind.chaseSpeed, 60, 20.0F));
+        this.goalSelector.addGoal(2, new net.minecraft.world.entity.ai.goal.AvoidEntityGoal<>(this, Player.class, 12.0F, 1.2, 1.8) {
+            @Override
+            public boolean canUse() {
+                return Creature.this.beast != null && Creature.this.beast.retreating() && super.canUse();
+            }
+        });
+        this.goalSelector.addGoal(5, new RandomStrollGoal(this, 1.0));
+        this.goalSelector.addGoal(6, new RandomLookAroundGoal(this));
+        this.targetSelector.addGoal(3, new HurtByTargetGoal(this) {
+            @Override
+            public boolean canUse() {
+                return !Creature.this.beastBlind() && super.canUse();
+            }
+        });
+        this.targetSelector.addGoal(4, this.seekPlayers());
+    }
+
+    /** Procura jogadores através das paredes, menos quando a fera está na concha ou fugindo. */
+    private NearestAttackableTargetGoal<Player> seekPlayers() {
+        return new NearestAttackableTargetGoal<>(this, Player.class, false, false) {
+            @Override
+            public boolean canUse() {
+                return !Creature.this.beastBlind() && super.canUse();
+            }
+
+            @Override
+            public boolean canContinueToUse() {
+                return !Creature.this.beastBlind() && super.canContinueToUse();
+            }
+        };
+    }
+
+    private boolean beastBlind() {
+        return this.beast != null && this.beast.blind();
     }
 
     /** O golpe da fera do Luminous, que a meta de perseguição pede quando o alvo está ao alcance. */
@@ -312,6 +366,7 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
     /** A morte das feras segura a animação dela por tantos ticks antes de sumir; nas outras, a queda do jogo. */
     @Override
     protected void tickDeath() {
+        if (this.beast != null && this.level() instanceof ServerLevel level) this.beast.deathTick(level, this.deathTime + 1);
         int ticks = kind().deathTicks;
         if (ticks <= 0) {
             super.tickDeath();
@@ -333,14 +388,14 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
     }
 
     public Action action() {
-        int index = this.entityData.get(ACTION) & 15;
+        int index = this.entityData.get(ACTION) & 63;
         return index < Action.values().length ? Action.values()[index] : Action.NONE;
     }
 
     /** Começa uma ação; repetir a mesma também recomeça a animação. */
     public void setAction(Action action) {
-        int count = (this.entityData.get(ACTION) >>> 4) + 1;
-        this.entityData.set(ACTION, (count & 0xFFFFFF) << 4 | action.ordinal());
+        int count = (this.entityData.get(ACTION) >>> 6) + 1;
+        this.entityData.set(ACTION, (count & 0xFFFFFF) << 6 | action.ordinal());
         this.actionStart = this.tickCount;
     }
 
@@ -530,6 +585,8 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
     @Override
     public boolean hurtServer(ServerLevel level, DamageSource source, float damage) {
         Kind kind = kind();
+        // a concha do hermit king segura tudo; a pancada lenta começa antes do dano, como no original
+        if (this.beast != null && !this.beast.beforeHurt(level, source)) return false;
         for (ResourceKey<net.minecraft.world.damagesource.DamageType> type : kind.immuneTo) {
             if (source.is(type)) return false;
         }
@@ -622,8 +679,8 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
     /** Monstros e bichos de ambiente somem longe do jogador; os outros ficam, como animais. */
     @Override
     public boolean removeWhenFarAway(double distSqr) {
-        // a Sombra invocada fica, como no original
-        if (kind().beast == Kind.Beast.SHADOW) return false;
+        // as Sombras e os embers invocados e o lacaio espantalho ficam, como no original
+        if (kind().persistent) return false;
         return kind().category() != net.minecraft.world.entity.MobCategory.CREATURE && super.removeWhenFarAway(distSqr);
     }
 
@@ -688,6 +745,7 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
             this.tickAbilities(level);
             if (this.beast != null) this.beast.tick(level);
         }
+        if (this.beast != null && this.level().isClientSide()) this.beast.clientTick(this.level());
         if (kind().burnsInSun && !this.isNoAi() && this.level() instanceof ServerLevel level && level.isBrightOutside() && !this.isInWaterOrRain()
                 && level.canSeeSky(this.blockPosition()) && this.getRemainingFireTicks() <= 0) {
             this.igniteForSeconds(8.0F);
@@ -712,9 +770,9 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
     @Override
     protected @Nullable SoundEvent getHurtSound(DamageSource source) {
         Kind kind = kind();
-        if (kind.hurtSound != null) return kind.hurtSound;
         SoundEvent own = MysticalCreatures.sound(kind, "hurt");
-        return own != null ? own : super.getHurtSound(source);
+        if (own != null) return own;
+        return kind.hurtSound != null ? kind.hurtSound : super.getHurtSound(source);
     }
 
     @Override

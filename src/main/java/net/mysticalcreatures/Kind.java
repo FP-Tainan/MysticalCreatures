@@ -392,34 +392,59 @@ public final class Kind {
     /**
      * Ataque em área do Luminous Beasts: o dano sai tantos ticks depois do começo da animação em todo ser vivo a até
      * {@code radius} blocos; o escudo levantado segura, mas perde durabilidade e fica tantos ticks sem uso. O dano é do
-     * tipo próprio da fera e as animações de {@code roles} são sorteadas a cada golpe.
+     * tipo próprio da fera e as animações de {@code roles} são sorteadas a cada golpe. A fera fica parada {@code lock}
+     * ticks depois de cada golpe, e quem está na etiqueta {@code spares} (a família da fera) não leva o golpe.
      */
-    public record Area(int delay, double radius, int shieldTicks, String damage, List<String> roles) {}
+    public record Area(int delay, double radius, int shieldTicks, String damage, List<String> roles, int lock, @Nullable String spares) {}
+
+    /** Quantos de quem uma fase invoca ({@code id} sem dois-pontos é uma criatura deste mod). */
+    public record Summon(String id, int count) {}
+
+    /** Uma fase por vida: começa quando a vida cai a {@code health} e invoca o que estiver em {@code summons}. */
+    public record Phase(float health, List<Summon> summons) {}
+
+    /**
+     * A pancada lenta do headsman, do espantalho e dos executores, uma vez quando a vida cai à metade: dano fixo, o
+     * desgaste fixo do escudo e os lacaios que vêm depois dela.
+     */
+    public record Slam(float damage, int wear, String minion, int count) {}
 
     /** Quem tem algo além do ataque em área: o combo e o fôlego do yeti, o ouro do ent dourado, as maldições da múmia... */
-    public enum Beast { PLAIN, YETI, GILDED, MUMMY, STALKER, GATOR, SHADOW }
+    public enum Beast { PLAIN, YETI, GILDED, MUMMY, STALKER, GATOR, SHADOW, FURNACE, HEADSMAN, EXECUTIONER, HERMIT, WITCH }
 
     public Beast beast = Beast.PLAIN;
     /** Velocidade da perseguição do golpe (a do MeleeAttackGoal do original). */
     public double chaseSpeed = 1.0;
+    /** Segue o alvo que some de vista (o segundo parâmetro do MeleeAttackGoal do original). */
+    public boolean chaseMemory = true;
     public @Nullable Area area;
     /** Ticks que a morte segura a animação antes de a fera sumir; 0 = a queda do jogo. */
     public int deathTicks;
+    /** Variante (textura) que a fera mostra morta, como a fornalha apagada; -1 = a mesma. */
+    public int deathSkin = -1;
     /** Som dos passos do jogo (volume 0,15, como no original). */
     public @Nullable SoundEvent stepSound;
     /** Efeito no alvo do golpe e a chance dele (o veneno do crocodilo, a Escuridão do stalker). */
     public @Nullable Holder<MobEffect> hitEffect;
     public int hitEffectTicks;
     public float hitEffectChance;
-    /** Vida em que cada fase começa: o fôlego do yeti, as trocas de maldição da múmia, as Sombras do stalker. */
-    public float[] phases = {};
-    /** Bola da fase de fôlego do yeti e do tiro da Sombra. */
+    /** Fogo no alvo do golpe normal: chance e segundos (os embers). */
+    public float hitFireChance;
+    public int hitFireSeconds;
+    /** Fases por vida: o fôlego do yeti, as trocas da múmia, as invocações do stalker, da fornalha e do feiticeiro. */
+    public List<Phase> phases = List.of();
+    /** Bola da fase de fôlego do yeti, do tiro da Sombra e do feitiço. */
     public net.mysticalcreatures.entity.BeastBall.@Nullable Type ball;
     /** Maldição da múmia: ticks dos efeitos, segundos de fogo e a cura no golpe. */
     public int curseTicks, curseFire;
     public float curseHeal;
-    /** Quem o stalker invoca, dois a cada fase. */
+    /** O lacaio que o headsman e o espantalho chamam de tempos em tempos depois da pancada lenta. */
     public @Nullable String minion;
+    public @Nullable Slam slam;
+    /** Quanto dura a fase escondida do hermit king, do começo até voltar a lutar. */
+    public int hideTicks;
+    /** Não some longe do jogador (as Sombras e os embers invocados, o lacaio espantalho). */
+    public boolean persistent;
 
     /** Fera do Luminous Beasts: perseguição com esta velocidade e golpe a até tantos blocos, medidos entre os pés. */
     Kind beast(Beast beast, double chaseSpeed, double reach) {
@@ -430,13 +455,31 @@ public final class Kind {
         return this;
     }
 
+    /** Larga o alvo que some de vista. */
+    Kind forgetful() {
+        this.chaseMemory = false;
+        return this;
+    }
+
     Kind area(int delay, double radius, int shieldTicks, String damage, String... roles) {
-        this.area = new Area(delay, radius, shieldTicks, damage, List.of(roles));
+        this.area = new Area(delay, radius, shieldTicks, damage, List.of(roles), 30, null);
+        return this;
+    }
+
+    /** Trava depois do golpe em área e a etiqueta de quem ele poupa. */
+    Kind lock(int ticks, @Nullable String spares) {
+        Area a = java.util.Objects.requireNonNull(this.area);
+        this.area = new Area(a.delay(), a.radius(), a.shieldTicks(), a.damage(), a.roles(), ticks, spares);
         return this;
     }
 
     Kind death(int ticks) {
         this.deathTicks = ticks;
+        return this;
+    }
+
+    Kind deathSkin(int skin) {
+        this.deathSkin = skin;
         return this;
     }
 
@@ -452,8 +495,34 @@ public final class Kind {
         return this;
     }
 
+    Kind hitFire(float chance, int seconds) {
+        this.hitFireChance = chance;
+        this.hitFireSeconds = seconds;
+        return this;
+    }
+
+    /** Fases sem invocação, pela vida em que começam. */
     Kind phases(float... health) {
-        this.phases = health;
+        List<Phase> list = new java.util.ArrayList<>(this.phases);
+        for (float h : health) list.add(new Phase(h, List.of()));
+        this.phases = List.copyOf(list);
+        return this;
+    }
+
+    /** Uma fase que invoca {@code count} de {@code id}. */
+    Kind phase(float health, String id, int count) {
+        return this.addPhase(new Phase(health, List.of(new Summon(id, count))));
+    }
+
+    /** Uma fase que invoca dois tipos (os zumbis e as aranhas do feiticeiro). */
+    Kind phase(float health, String id, int count, String id2, int count2) {
+        return this.addPhase(new Phase(health, List.of(new Summon(id, count), new Summon(id2, count2))));
+    }
+
+    private Kind addPhase(Phase phase) {
+        List<Phase> list = new java.util.ArrayList<>(this.phases);
+        list.add(phase);
+        this.phases = List.copyOf(list);
         return this;
     }
 
@@ -471,6 +540,21 @@ public final class Kind {
 
     Kind minion(String id) {
         this.minion = id;
+        return this;
+    }
+
+    Kind slam(float damage, int wear, String minion, int count) {
+        this.slam = new Slam(damage, wear, minion, count);
+        return this;
+    }
+
+    Kind hide(int ticks) {
+        this.hideTicks = ticks;
+        return this;
+    }
+
+    Kind persistent() {
+        this.persistent = true;
         return this;
     }
 

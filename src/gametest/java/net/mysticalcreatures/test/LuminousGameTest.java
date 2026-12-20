@@ -273,7 +273,7 @@ public class LuminousGameTest {
         ServerLevel level = helper.getLevel();
         Creature gilded = dummy(helper, Kind.byId("gilded_ent").type(), 3.5, 3.5);
         for (int i = 0; i < 3; i++) {
-            gilded.setInvulnerableTime(0);
+            gilded.damageCooldownTime = 0;
             gilded.hurtServer(level, level.damageSources().generic(), 30.0F);
         }
         helper.succeedWhen(() -> {

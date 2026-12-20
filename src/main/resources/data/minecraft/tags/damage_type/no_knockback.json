@@ -4,6 +4,9 @@
     "mysticalcreatures:yeti_damage",
     "mysticalcreatures:tree_ent_damage",
     "mysticalcreatures:stalker_damage",
-    "mysticalcreatures:vile_gator_damage"
+    "mysticalcreatures:vile_gator_damage",
+    "mysticalcreatures:furnace_damage",
+    "mysticalcreatures:executioner_damage",
+    "mysticalcreatures:hermit_king_damage"
   ]
 }

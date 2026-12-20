@@ -10,13 +10,14 @@ Os levantamentos completos de cada mod (com bytecode lido por `javap`, nada exec
 
 ## Onde estamos
 
-**53% (276 de 520 pontos)**, depois da fatia 5.
+**63% (326 de 520 pontos)**, depois da fatia 6.
 
 A fatia 1 levou o mod de 16% para 32% (166 de 516). As suas decisões de 19/12/2026 mudaram a lista: o kodama e os
 goblins pequenos voltaram a ser uma criatura cada, como no original, e entraram 4 criaturas novas. Isso baixou o mod
 para 30% (154 de 520), e a fatia 2 refez base e dados dessas 6, voltando a 32%. A fatia 3 trouxe o comportamento
 dos orcs, dos demônios e do halloweed (38 pontos), a fatia 4, o das 7 do Legendary Creatures (22 pontos), e a
-fatia 5, a base do Luminous Beasts e as 13 feras de corpo a corpo dele (50 pontos).
+fatia 5, a base do Luminous Beasts e as 13 feras de corpo a corpo dele (50 pontos), e a fatia 6, as outras 15 feras
+dele, com invocação e projétil (50 pontos).
 
 ### A conta
 
@@ -47,8 +48,9 @@ Total: 83 (base) + 83 (dados) + 304 (comportamento) + 20 (bases) + 18 (itens) + 
 O comportamento soma 152 unidades (P = 1, M = 2, G = 3) × 2 = 304.
 
 Pronto hoje: as 83 bases e os 83 dados = 166, mais o comportamento das 12 criaturas da fatia 3 (4 orcs, 7 demônios e
-o halloweed) = 38 e o das 7 da fatia 4 (devorador M, os dois mojos P, cão G, fogo-fátuo M, os outros dois P) = 22.
-Total 226.
+o halloweed) = 38, o das 7 da fatia 4 (devorador M, os dois mojos P, cão G, fogo-fátuo M, os outros dois P) = 22, a
+base do Luminous Beasts = 4 e o comportamento das 28 feras dele: 13 na fatia 5 = 46 e 15 na fatia 6 (fornalhas,
+headsman, hermit king, executor e feiticeiro G, os outros 10 P) = 50. Total 326.
 
 Se uma peça sair (por exemplo, se a licença não deixar portar os discos), ela sai da conta e a porcentagem sobe.
 
@@ -61,8 +63,8 @@ Se uma peça sair (por exemplo, se a licença não deixar portar os discos), ela
 | 3 | **Demônios, Creep & Crop e Orcs**: sons do original, imunidades, rugido dos orcs, flecha do ranger, poção do xamã, lacaio temporário, invocação do lorde e o lorde ancestral de 10%, resistência do halloweed (o creepling vai inteiro para a fatia 7) | 38 | feita |
 | 4 | **Legendary Creatures**: spawn por evento (devorador e mojos), investida e mordida de raiz do hound, fuga e bolsa de XP dos fogos-fátuos, Doom Fire | 22 | feita |
 | 5 | **Base do Luminous Beasts + feras de corpo a corpo**: yeti, ents (com o Cherry), múmias, crocodilos, bone stalkers e as Sombras | 4 + 46 | feita |
-| 6 | **Feras com invocação e projétil**: fornalhas e embers, executores, headsman e espantalho com lacaios, hermit kings e caranguejos, feiticeiros | 50 | próxima |
-| 7 | **Base de domar**: fantasmas, kodama, gnomos, creepling (selvagem e domado) | 3 + 32 |  |
+| 6 | **Feras com invocação e projétil**: fornalhas e embers, executores, headsman e espantalho com lacaios, hermit kings e caranguejos, feiticeiros | 50 | feita |
+| 7 | **Base de domar**: fantasmas, kodama, gnomos, creepling (selvagem e domado) | 3 + 32 | próxima |
 | 8 | **Goblins**: facção, arqueiros, escudo, xamã, engenheiro, engenheira e grobô, glitterons | 3 + 60 |  |
 | 9 | **Montarias**: base de montaria + as 14 | 10 + 56 |  |
 | 10 | **Itens que vêm junto**: troféus, itens-assinatura, itens dos goblins, creeping_sprout, cajado e penas; os discos só depois de conferir a licença das músicas | 18 |  |
@@ -84,7 +86,7 @@ O creepling vai inteiro na fatia 7, porque o que falta nele é quase todo a part
    mercador, os gobs bêbados e a isca dos goblins. A Sombra domada do original (invocada pelo item bone_rattle) vira a
    mesma Sombra com dono, na fatia de itens.
 
-## O que as fatias 1 a 5 decidiram (pode ser revisto)
+## O que as fatias 1 a 6 decidiram (pode ser revisto)
 
 - **Spawn provisório.** Orcs e goblins combatentes nascem no escuro nos biomas do acampamento; gnomos, perto de
   aldeão. Chefes do acampamento (orc_warlord, goblin_champion, goblin_leader), ferreiro e glitterons ficam só no ovo
@@ -146,16 +148,34 @@ O creepling vai inteiro na fatia 7, porque o que falta nele é quase todo a part
   golpe; o original rola cada um por atingido. As Sombras invocadas não somem longe do jogador, como no original.
 - **Fora da fatia 5.** O ent quebrar folhas vem desligado na configuração do original e ficou de fora; a textura
   animada da Sombra segue só com o primeiro quadro.
+- **Fases da fatia 6.** Como na fatia 5, as fases contam pela vida a cada tick (o original olha a vida de antes do
+  golpe, no dano), menos a concha do hermit king, que fecha no próprio golpe que leva a vida à metade e o anula. A
+  pancada lenta do headsman e dos executores sai no primeiro golpe com autor depois da metade, uma vez por vida, e
+  fica gravada. Lacaios com dois-pontos no nome (os piglins, os zumbis e as aranhas) são do jogo.
+- **Quem o golpe poupa (fatia 6).** As etiquetas próprias `spared_by_furnace_slam`, `spared_by_headsman_axe` e
+  `spared_by_executioner_axe` dizem quem fica de fora do golpe em área (a família da fera, e os piglins para os
+  executores), no lugar das listas fixas do original.
+- **Feitiços (fatia 6).** Os dois feitiços do feiticeiro são a `beast_ball` com um item do jogo como desenho (fruta do
+  coro estourada e bola de slime) até os itens próprios chegarem (fatia 10). O feiticeiro é imune a dano mágico
+  direto e indireto (veneno, poções arremessadas e nuvens), como no original.
+- **Fornalha (fatia 6).** O original acende e apaga a fornalha no mesmo instante ao nascer; aqui ela só não queima.
+  Apagada na morte, ela continua com o brilho, como no original, que desenha sempre o mesmo `furnaceglow`.
+- **Brilhos (fatia 6).** Só as feras da fatia 6 ganharam brilho; o das feras da fatia 5 espera conferir qual textura
+  de brilho vai em cada variante. As partículas da morte viraram o estalo do jogo, menos a fumaça e a lava da
+  fornalha e as chamas do ember, que saem como no original.
+- **Etiquetas do jogo (fatia 6).** Entraram as que o original estende e a fatia 5 deixou de fora: mortos-vivos (as
+  Sombras e os lacaios), imunes a veneno e a regeneração, cura invertida e amigos do Wither (stalkers e múmias), e o
+  yeti andando na neve fofa.
 
 ## Inventário
 
 Legenda do tamanho do comportamento: **P** pequeno, **M** médio, **G** grande (ver a conta). "Fazer" é o que falta além
 dos dados, que as fatias 1 e 2 já trouxeram para todas.
 
-### Luminous Beasts (NeoForge 1.21.1, MCreator + GeckoLib; todas `Monster`) — 28 (13 feitas na fatia 5)
+### Luminous Beasts (NeoForge 1.21.1, MCreator + GeckoLib; todas `Monster`) — 28 (13 feitas na fatia 5, 15 na 6)
 
 Todas: ataque especial em área com atraso (18 delas), fases por vida, morte com animação segurada, textura de brilho
-(`*glow.png`) que o porte não usa. Saque: troféu ou disco + item-assinatura 40% (à espera dos itens). Spawn de noite,
+(`*glow.png`), que o porte usa nas feras da fatia 6. Saque: troféu ou disco + item-assinatura 40% (à espera dos itens). Spawn de noite,
 peso 1 a 3, grupo 1.
 
 | criatura | original | fazer | tam. |
@@ -328,6 +348,13 @@ Hoje os modelos mostram sela, rédea e baús sempre (os ossos precisam ligar e d
   volta; as bolas congelam e escurecem; as maldições e a troca da múmia (cura 20); as 4 Sombras do stalker; a
   Escuridão e o tempo do golpe do stalker; a mordida rápida do crocodilo; o ouro do ent dourado; a morte segurada; o
   tiro da Sombra.
+- `LuminousBossesGameTest`: o pisão da fornalha 35 ticks depois, poupando o ember; a fornalha imune a flecha, com os
+  3 embers da primeira fase e apagada na morte segurada; o machado do headsman 25 ticks depois, poupando o lacaio; a
+  pancada lenta (16 de dano e o pulo, 4 lacaios e a regeneração); os 4 piglins do executor; a concha do hermit king
+  (o golpe que a fecha e os seguintes não passam, 2 caranguejos, saída a 310 ticks); o feitiço atirado e o veneno
+  somado; o capuz, os 3 zumbis e as 2 aranhas e a fuga invisível do feiticeiro; o fogo do ember; as etiquetas do jogo.
+- `LuminousBossesClientTest` (cliente): pisão, invocação, machado, pancada lenta, concha, volta, capuz e feitiço chegam
+  ao cliente; fotos das poses, dos brilhos de noite e de dia (a fornalha apagada também) e dos dois feitiços.
 - `LuminousClientTest` (cliente): golpes sorteados, pancada, troca, golpes do stalker, do crocodilo e da Sombra chegam
   ao cliente; fotos das poses, da cara de fôlego, das quatro maldições, da morte em pé e das bolas.
 - `VariantModelsClientTest` (cliente): kodama e gobs desenhados com o modelo de cada variante; fotos das variantes e

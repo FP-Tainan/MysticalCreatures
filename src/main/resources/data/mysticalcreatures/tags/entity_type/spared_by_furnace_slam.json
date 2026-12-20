@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "mysticalcreatures:the_furnace",
+    "mysticalcreatures:soul_furnace",
+    "mysticalcreatures:ember",
+    "mysticalcreatures:soul_ember"
+  ]
+}

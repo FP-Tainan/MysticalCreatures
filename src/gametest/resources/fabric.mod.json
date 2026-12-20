@@ -11,12 +11,14 @@
       "net.mysticalcreatures.test.CreatureDataGameTest",
       "net.mysticalcreatures.test.LegendaryGameTest",
       "net.mysticalcreatures.test.LuminousGameTest",
+      "net.mysticalcreatures.test.LuminousBossesGameTest",
       "net.mysticalcreatures.test.MobAttributesGameTest"
     ],
     "fabric-client-gametest": [
       "net.mysticalcreatures.test.ActionsClientTest",
       "net.mysticalcreatures.test.LegendaryClientTest",
       "net.mysticalcreatures.test.LuminousClientTest",
+      "net.mysticalcreatures.test.LuminousBossesClientTest",
       "net.mysticalcreatures.test.ShowcaseClientTest",
       "net.mysticalcreatures.test.VariantModelsClientTest"
     ]

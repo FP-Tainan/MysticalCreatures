@@ -1,0 +1,6 @@
+{
+  "effects": "poking",
+  "exhaustion": 0.1,
+  "message_id": "mysticalcreatures.hermit_king_damage",
+  "scaling": "never"
+}

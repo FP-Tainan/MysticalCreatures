@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "mysticalcreatures:horseless_headsman",
+    "mysticalcreatures:scarecrow",
+    "mysticalcreatures:pumpkin_minion",
+    "mysticalcreatures:scarecrow_minion"
+  ]
+}

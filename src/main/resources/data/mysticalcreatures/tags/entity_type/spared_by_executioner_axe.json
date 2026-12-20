@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "mysticalcreatures:piglin_executioner",
+    "mysticalcreatures:basalt_executioner",
+    "minecraft:piglin",
+    "minecraft:piglin_brute",
+    "minecraft:zombified_piglin"
+  ]
+}

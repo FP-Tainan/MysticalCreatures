@@ -25,9 +25,9 @@ public class CreatureBaseGameTest {
             if (kind.type().isAllowedInPeaceful() == hostil) erros.add(kind.id + (hostil ? " fica no pacífico" : " some no pacífico"));
             Creature bicho = helper.spawnWithNoFreeWill(kind.type(), new BlockPos(1, 2, 1));
             if (bicho.isPreventingPlayerRest(helper.getLevel(), jogador) != hostil) erros.add(kind.id + (hostil ? " deixa dormir" : " impede o sono"));
-            // some longe quem entra na cota de monstros ou de ambiente (o goblin das cavernas, como o morcego); a Sombra
-            // invocada pelo stalker fica, como no original
-            boolean some = kind.category() != MobCategory.CREATURE && kind.beast != Kind.Beast.SHADOW;
+            // some longe quem entra na cota de monstros ou de ambiente (o goblin das cavernas, como o morcego); as Sombras
+            // e os embers invocados e o lacaio espantalho ficam, como no original
+            boolean some = kind.category() != MobCategory.CREATURE && !kind.persistent;
             if (bicho.removeWhenFarAway(10000.0) != some) erros.add(kind.id + (some ? " não some longe" : " some longe"));
             bicho.discard();
         }

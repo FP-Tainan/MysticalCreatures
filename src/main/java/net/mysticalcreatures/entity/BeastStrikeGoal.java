@@ -13,8 +13,7 @@ final class BeastStrikeGoal extends MeleeAttackGoal {
     private final Creature creature;
 
     BeastStrikeGoal(Creature creature, Kind kind) {
-        // o ent dourado larga o alvo que some de vista; os outros seguem
-        super(creature, kind.chaseSpeed, kind.beast != Kind.Beast.GILDED);
+        super(creature, kind.chaseSpeed, kind.chaseMemory);
         this.creature = creature;
     }
 
