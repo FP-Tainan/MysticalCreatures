@@ -1,0 +1,6 @@
+{
+  "type": "mysticalcreatures:nest",
+  "template": "mysticalcreatures:nest/coral_sea_viper_egg",
+  "chance": 0.6,
+  "random_turn": true
+}

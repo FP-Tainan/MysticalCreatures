@@ -5,6 +5,11 @@ import java.util.Set;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
+import net.fabricmc.fabric.api.particle.v1.FabricParticleTypes;
+import net.minecraft.core.particles.SimpleParticleType;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.ItemStack;
+import net.mysticalcreatures.item.LegendaryItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
@@ -48,9 +53,11 @@ public final class Legendary {
     public static Holder<MobEffect> ROOT;
     public static Block DOOM_FIRE;
     public static EntityType<WispPurse> WISP_PURSE;
+    /** Os corvos que voam quando o espantalho sai da terra e quando ele morre. */
+    public static final SimpleParticleType CROWS = FabricParticleTypes.simple();
 
     /** Quem nasce por evento, na ordem do original: o primeiro que sair no sorteio nasce, e os outros não. */
-    private static final List<String> EVENT_KINDS = List.of("corpse_eater", "forest_mojo", "desert_mojo");
+    private static final List<String> EVENT_KINDS = List.of("corpse_eater", "forest_mojo", "desert_mojo", "field_scarecrow");
     /** Bichos que, mortos pelo jogador, não fazem nascer o devorador. */
     private static final Set<String> CORPSE_EATER_BLACKLIST = Set.of("minecraft:bee", "minecraft:cow", "minecraft:pig", "minecraft:chicken",
             "minecraft:cod", "minecraft:donkey", "minecraft:fox", "minecraft:horse", "minecraft:mooshroom", "minecraft:mule", "minecraft:ocelot",
@@ -92,6 +99,7 @@ public final class Legendary {
         WISP_PURSE = Registry.register(BuiltInRegistries.ENTITY_TYPE, purseKey,
                 EntityType.Builder.<WispPurse>of(WispPurse::new, MobCategory.MISC).sized(0.4F, 0.4F).clientTrackingRange(10).build(purseKey));
         FabricDefaultAttributeRegistry.register(WISP_PURSE, WispPurse.attributes());
+        Registry.register(BuiltInRegistries.PARTICLE_TYPE, MysticalCreatures.id("crows"), CROWS);
 
         ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
             if (!(entity.level() instanceof ServerLevel level) || !(source.getEntity() instanceof Player player) || player.isCreative() || player.isSpectator()) return;
@@ -105,19 +113,28 @@ public final class Legendary {
             }
         });
         PlayerBlockBreakEvents.AFTER.register((world, player, pos, state, blockEntity) -> {
-            if (!(world instanceof ServerLevel level) || player.isCreative() || player.isSpectator() || !player.hasCorrectToolForDrops(state)) return;
-            for (String id : EVENT_KINDS) {
-                Kind kind = Kind.byId(id);
-                float chance = breakChance(kind, state);
-                if (chance > 0.0F && level.getRandom().nextFloat() < chance) {
-                    spawnFromEvent(level, kind, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
-                    return;
-                }
-            }
+            if (world instanceof ServerLevel level) onBlockBroken(level, player, pos, state);
         });
     }
 
     // ---------------------------------------------------------------- nascimento por evento
+
+    /** O jogador quebrou um bloco: sorteia quem nasce dele, na ordem do original, e devolve quem nasceu. */
+    public static @Nullable Creature onBlockBroken(ServerLevel level, Player player, BlockPos pos, BlockState state) {
+        if (player.isCreative() || player.isSpectator() || !player.hasCorrectToolForDrops(state)) return null;
+        for (String id : EVENT_KINDS) {
+            Kind kind = Kind.byId(id);
+            float chance = breakChance(kind, state);
+            // com o chapéu de palha, o espantalho não sai, e cada plantação quebrada gasta o chapéu (sem sorteio)
+            ItemStack hat = chance > 0.0F && id.equals("field_scarecrow") ? LegendaryItems.strawHat(player) : ItemStack.EMPTY;
+            if (!hat.isEmpty()) {
+                hat.hurtAndBreak(1, player, EquipmentSlot.HEAD);
+                continue;
+            }
+            if (chance > 0.0F && level.getRandom().nextFloat() < chance) return spawnFromEvent(level, kind, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
+        }
+        return null;
+    }
 
     /** Chance de a criatura nascer quando o jogador mata uma entidade deste tipo. */
     public static float killChance(Kind kind, EntityType<?> killed) {
@@ -130,6 +147,8 @@ public final class Legendary {
         return switch (kind.id) {
             case "forest_mojo" -> state.is(BlockTags.FLOWERS) || state.is(BlockTags.SMALL_FLOWERS) ? 0.01F : 0.0F;
             case "desert_mojo" -> state.is(Blocks.CACTUS) || state.is(Blocks.DEAD_BUSH) ? 0.01F : 0.0F;
+            // o espantalho: qualquer plantação, em qualquer fase de crescimento
+            case "field_scarecrow" -> state.is(BlockTags.CROPS) ? 0.01F : 0.0F;
             default -> 0.0F;
         };
     }

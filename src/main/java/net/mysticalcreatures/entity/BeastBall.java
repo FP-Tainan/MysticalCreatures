@@ -40,7 +40,19 @@ public class BeastBall extends ThrowableBallProjectile {
         /** As bombas do engenheiro goblin (e as do jogador), desenhadas como os itens de bomba. */
         BOMB(Items.TNT, 0, 0),
         FIRE_BOMB(Items.FIRE_CHARGE, 0, 0),
-        GAS_BOMB(Items.FERMENTED_SPIDER_EYE, 0, 0);
+        GAS_BOMB(Items.FERMENTED_SPIDER_EYE, 0, 0),
+        /** A bola de fogo da fênix (fatia 12): dano 4 a velocidade 2, 5 s de fogo e explosão 2,5 que não quebra nada. */
+        PHOENIX_FIRE(Items.FIRE_CHARGE, 8, 0),
+        /** A do filhote de fênix: dano 1, 3 s de fogo e explosão 1, que só quebra com mobGriefing. */
+        BABY_FIRE(Items.FIRE_CHARGE, 2, 0),
+        /** O vento da fênix do vento: dano 5 e empurrão 3, sem fogo; a explosão 2 joga longe quem está a até 5 blocos. */
+        WIND(Items.FEATHER, 10, 3),
+        /** O do filhote da fênix do vento: dano 3, empurrão 3, explosão 1. */
+        BABY_WIND(Items.FEATHER, 6, 3),
+        /** O cuspe do rei cogumelo carmesim: dano 1 a velocidade 1; infecta todos a até 3,5 blocos de onde cai. */
+        CRIMSON_SPIT(Items.CRIMSON_FUNGUS, 1, 1),
+        /** O do rei distorcido: a infecção distorcida, e Náusea em quem leva o cuspe. */
+        WARPED_SPIT(Items.WARPED_FUNGUS, 1, 1);
 
         final Item item;
         final int damage;
@@ -103,6 +115,12 @@ public class BeastBall extends ThrowableBallProjectile {
                 }
                 case SPELL -> this.spellTick(level, ParticleTypes.WITCH, 1.0, 1, 60);
                 case GREEN_SPELL -> this.spellTick(level, ParticleTypes.HAPPY_VILLAGER, 1.5, 2, 80);
+                case PHOENIX_FIRE, BABY_FIRE -> level.sendParticles(ParticleTypes.FLAME, this.getX(), this.getY(), this.getZ(), 12, 0.3, 0.3, 0.3, 0.1);
+                case WIND, BABY_WIND -> {
+                    if (this.random.nextFloat() < 0.5F) level.sendParticles(ParticleTypes.EXPLOSION, this.getX(), this.getY(), this.getZ(), 12, 0.3, 0.3, 0.3, 0.1);
+                }
+                case CRIMSON_SPIT, WARPED_SPIT -> level.sendParticles(new net.minecraft.core.particles.DustParticleOptions(this.spitColor(), 1.0F),
+                        this.getX(), this.getY(), this.getZ(), 2, 0.1, 0.1, 0.1, 0.0);
             }
         }
     }
@@ -130,6 +148,7 @@ public class BeastBall extends ThrowableBallProjectile {
         super.onHitBlock(hitResult);
         // no bloco, a explosão sai no canto dele, como no original
         if (this.bomb() && this.level() instanceof ServerLevel level) this.explode(level, Vec3.atLowerCornerOf(hitResult.getBlockPos()));
+        if (this.level() instanceof ServerLevel level) RareBeasts.ballLanded(level, this, hitResult.getLocation(), null, false);
     }
 
     /**
@@ -169,6 +188,11 @@ public class BeastBall extends ThrowableBallProjectile {
         }
     }
 
+    /** A cor do cuspe dos reis cogumelo. */
+    private int spitColor() {
+        return this.type == Type.CRIMSON_SPIT ? 0x941717 : 0x12A68C;
+    }
+
     private boolean spell() {
         return this.type == Type.SPELL || this.type == Type.GREEN_SPELL;
     }
@@ -197,6 +221,7 @@ public class BeastBall extends ThrowableBallProjectile {
             this.spellHit(level, target, blocking);
             return;
         }
+        RareBeasts.ballLanded(level, this, this.position(), target, blocking);
         switch (this.type) {
             case SNOW -> {
                 target.setTicksFrozen(target.getTicksFrozen() + 40);

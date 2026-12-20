@@ -1,0 +1,41 @@
+{
+  "feature": "mysticalcreatures:coral_sea_viper_egg",
+  "placement": [
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:height_range",
+      "height": {
+        "type": "minecraft:biased_to_bottom",
+        "min_inclusive": {
+          "absolute": 40
+        },
+        "max_inclusive": {
+          "absolute": 63
+        }
+      }
+    },
+    {
+      "type": "minecraft:biome"
+    },
+    {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:matching_blocks",
+        "blocks": [
+          "minecraft:tube_coral_block",
+          "minecraft:brain_coral_block",
+          "minecraft:bubble_coral_block",
+          "minecraft:fire_coral_block",
+          "minecraft:horn_coral_block"
+        ],
+        "offset": [
+          0,
+          -1,
+          0
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "mysticalcreatures:item/coral_sea_viper_egg"
+  }
+}

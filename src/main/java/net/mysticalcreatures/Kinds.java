@@ -32,13 +32,18 @@ import net.mysticalcreatures.entity.BeastBall;
  * ele gravaria por cima um GeneratedKinds.java com os números estimados pelo tamanho do modelo.
  */
 final class Kinds {
-    static final List<String> SOUND_EVENTS = List.of("goblin.ambient", "goblin.sleep", "goblin.hurt", "goblin.death", "goblin_raider.ambient", "goblin_raider.sleep", "goblin_raider.hurt", "goblin_raider.death", "goblin_engineer.ambient", "goblin_engineer.sleep", "goblin_engineer.hurt", "goblin_engineer.death", "goblin_runt.ambient", "goblin_runt.sleep", "goblin_runt.hurt", "goblin_runt.death", "cave_goblin.hurt", "cave_goblin.death", "cave_goblin.step", "goblin_knight.ambient", "goblin_knight.sleep", "goblin_knight.hurt", "goblin_knight.death", "goblin_champion.ambient", "goblin_champion.sleep", "goblin_champion.hurt", "goblin_champion.death", "goblin_leader.ambient", "goblin_leader.sleep", "goblin_leader.hurt", "goblin_leader.death", "goblin_shaman.ambient", "goblin_shaman.hurt", "goblin_shaman.death", "goblin_blacksmith.hurt", "goblin_blacksmith.death", "goblin_engineeress.ambient", "goblin_engineeress.hurt", "goblin_engineeress.death", "glitteron.ambient", "glitteron.death", "chubby_glitteron.ambient", "goblins.crafting", "goblins.warrior_attack", "goblins.shaman_heal", "goblins.shaman_fire_charge", "goblins.shaman_fire_spell", "goblins.shaman_poison", "goblins.blacksmith_no", "corpse_eater.ambient", "corpse_eater.hurt", "corpse_eater.death", "forest_mojo.ambient", "forest_mojo.hurt", "forest_mojo.death", "desert_mojo.ambient", "desert_mojo.hurt", "desert_mojo.death", "hound.ambient", "hound.hurt", "hound.death", "corpse_eater.spawn", "corpse_eater.attack", "corpse_eater.attack_hit", "corpse_eater.step", "forest_mojo.spawn", "forest_mojo.attack_hit", "forest_mojo.step", "desert_mojo.spawn", "desert_mojo.attack_hit", "desert_mojo.step", "hound.attack_hit", "hound.root", "hound.step", "wisp.ambient", "wisp.death", "nether_wisp.ambient", "nether_wisp.death", "ender_wisp.ambient", "ender_wisp.death", "ghost.ambient", "ghost.hurt", "ghost.death", "small_ghost.ambient", "small_ghost.hurt", "small_ghost.death", "kodama.ambient", "kodama.rattle", "griffon.ambient", "griffon.hurt", "griffon.death", "dragon.ambient", "dragon.hurt", "dragon.death", "firebird.ambient", "firebird.hurt", "firebird.death", "courier_bird.ambient", "courier_bird.hurt", "courier_bird.death", "nether_bat.ambient", "nether_bat.hurt", "nether_bat.death", "giant_moth.ambient", "giant_moth.hurt", "giant_moth.death", "colelytra.ambient", "colelytra.hurt", "colelytra.death", "nightmare.ambient", "nightmare.hurt", "nightmare.death", "dire_wolf.ambient", "dire_wolf.hurt", "dire_wolf.death", "acencia.ambient", "acencia.hurt", "acencia.death", "riding_lizard.ambient", "riding_lizard.hurt", "riding_lizard.death", "ground_lizard.ambient", "ground_lizard.hurt", "ground_lizard.death", "nudibranch.ambient", "nudibranch.hurt", "nudibranch.death", "archelon.ambient", "archelon.hurt", "archelon.death", "griffon.angry", "dragon.angry", "firebird.angry", "courier_bird.angry", "nether_bat.angry", "giant_moth.angry", "colelytra.angry", "nightmare.angry", "dire_wolf.angry", "acencia.angry", "riding_lizard.angry", "ground_lizard.angry", "nudibranch.angry", "archelon.angry", "mounts.wing_whir", "mounts.fire", "mounts.staff_links", "mounts.staff_teleports", "mounts.staff_fails", "mounts.feather_drops", "the_furnace.hurt", "the_furnace.step", "the_furnace.slam", "soul_furnace.hurt", "soul_furnace.step", "soul_furnace.slam", "lizard.ambient", "lizard.hurt", "lizard.death", "lizard_warrior.ambient", "lizard_warrior.hurt", "lizard_warrior.death", "lizard_engineer.ambient", "lizard_engineer.hurt", "lizard_engineer.death", "lizard_engineer.step", "lizard_brute.ambient", "lizard_brute.hurt", "lizard_brute.death", "lizard_brute.step", "lizard_woman.ambient", "lizard_woman.hurt", "lizard_woman.death", "lizards.shot", "lizards.dig", "lizards.rumble");
+    static final List<String> SOUND_EVENTS = List.of("goblin.ambient", "goblin.sleep", "goblin.hurt", "goblin.death", "goblin_raider.ambient", "goblin_raider.sleep", "goblin_raider.hurt", "goblin_raider.death", "goblin_engineer.ambient", "goblin_engineer.sleep", "goblin_engineer.hurt", "goblin_engineer.death", "goblin_runt.ambient", "goblin_runt.sleep", "goblin_runt.hurt", "goblin_runt.death", "cave_goblin.hurt", "cave_goblin.death", "cave_goblin.step", "goblin_knight.ambient", "goblin_knight.sleep", "goblin_knight.hurt", "goblin_knight.death", "goblin_champion.ambient", "goblin_champion.sleep", "goblin_champion.hurt", "goblin_champion.death", "goblin_leader.ambient", "goblin_leader.sleep", "goblin_leader.hurt", "goblin_leader.death", "goblin_shaman.ambient", "goblin_shaman.hurt", "goblin_shaman.death", "goblin_blacksmith.hurt", "goblin_blacksmith.death", "goblin_engineeress.ambient", "goblin_engineeress.hurt", "goblin_engineeress.death", "glitteron.ambient", "glitteron.death", "chubby_glitteron.ambient", "goblins.crafting", "goblins.warrior_attack", "goblins.shaman_heal", "goblins.shaman_fire_charge", "goblins.shaman_fire_spell", "goblins.shaman_poison", "goblins.blacksmith_no", "corpse_eater.ambient", "corpse_eater.hurt", "corpse_eater.death", "forest_mojo.ambient", "forest_mojo.hurt", "forest_mojo.death", "desert_mojo.ambient", "desert_mojo.hurt", "desert_mojo.death", "hound.ambient", "hound.hurt", "hound.death", "corpse_eater.spawn", "corpse_eater.attack", "corpse_eater.attack_hit", "corpse_eater.step", "forest_mojo.spawn", "forest_mojo.attack_hit", "forest_mojo.step", "desert_mojo.spawn", "desert_mojo.attack_hit", "desert_mojo.step", "hound.attack_hit", "hound.root", "hound.step", "wisp.ambient", "wisp.death", "nether_wisp.ambient", "nether_wisp.death", "ender_wisp.ambient", "ender_wisp.death", "ghost.ambient", "ghost.hurt", "ghost.death", "small_ghost.ambient", "small_ghost.hurt", "small_ghost.death", "kodama.ambient", "kodama.rattle", "griffon.ambient", "griffon.hurt", "griffon.death", "dragon.ambient", "dragon.hurt", "dragon.death", "firebird.ambient", "firebird.hurt", "firebird.death", "courier_bird.ambient", "courier_bird.hurt", "courier_bird.death", "nether_bat.ambient", "nether_bat.hurt", "nether_bat.death", "giant_moth.ambient", "giant_moth.hurt", "giant_moth.death", "colelytra.ambient", "colelytra.hurt", "colelytra.death", "nightmare.ambient", "nightmare.hurt", "nightmare.death", "dire_wolf.ambient", "dire_wolf.hurt", "dire_wolf.death", "acencia.ambient", "acencia.hurt", "acencia.death", "riding_lizard.ambient", "riding_lizard.hurt", "riding_lizard.death", "ground_lizard.ambient", "ground_lizard.hurt", "ground_lizard.death", "nudibranch.ambient", "nudibranch.hurt", "nudibranch.death", "archelon.ambient", "archelon.hurt", "archelon.death", "griffon.angry", "dragon.angry", "firebird.angry", "courier_bird.angry", "nether_bat.angry", "giant_moth.angry", "colelytra.angry", "nightmare.angry", "dire_wolf.angry", "acencia.angry", "riding_lizard.angry", "ground_lizard.angry", "nudibranch.angry", "archelon.angry", "mounts.wing_whir", "mounts.fire", "mounts.staff_links", "mounts.staff_teleports", "mounts.staff_fails", "mounts.feather_drops", "the_furnace.hurt", "the_furnace.step", "the_furnace.slam", "soul_furnace.hurt", "soul_furnace.step", "soul_furnace.slam", "lizard.ambient", "lizard.hurt", "lizard.death", "lizard_warrior.ambient", "lizard_warrior.hurt", "lizard_warrior.death", "lizard_engineer.ambient", "lizard_engineer.hurt", "lizard_engineer.death", "lizard_engineer.step", "lizard_brute.ambient", "lizard_brute.hurt", "lizard_brute.death", "lizard_brute.step", "lizard_woman.ambient", "lizard_woman.hurt", "lizard_woman.death", "lizards.shot", "lizards.dig", "lizards.rumble", "field_scarecrow.spawn", "field_scarecrow.death", "field_scarecrow.step", "field_scarecrow.attack_hit", "phoenix.scream");
 
     private Kinds() {}
 
     /** O som de passo de um conjunto de sons de bloco (no 26.4 eles vêm juntos). */
     private static net.minecraft.sounds.SoundEvent stepOf(net.minecraft.world.level.block.sounds.BlockSoundCollection<java.util.Optional<net.minecraft.core.Holder<net.minecraft.sounds.SoundEvent>>> set) {
         return set.stepSound().orElseThrow().value();
+    }
+
+    /** O som de golpe de um conjunto de sons de bloco. */
+    private static net.minecraft.sounds.SoundEvent hitOf(net.minecraft.world.level.block.sounds.BlockSoundCollection<java.util.Optional<net.minecraft.core.Holder<net.minecraft.sounds.SoundEvent>>> set) {
+        return set.hitSound().orElseThrow().value();
     }
 
     /** Os 7 tipos de dano que o Legendary Creatures ignora (nomes decifrados pela ordem do molde do MCreator e do Ice and Fire). */
@@ -93,6 +98,11 @@ final class Kinds {
         new Kind("bogged_shadow", 1.4, 1.4, 35, 9, 0.32, HOSTILE, Kind.NONE, 0, 1, 1, "bogged_shadow")
                 .armor(5).knockback(1).follow(32).xp(0).flies()
                 .beast(Kind.Beast.SHADOW, 1.25, 0).death(10).ball(BeastBall.Type.BOGGED_HAUNT).persistent()
+                .sounds(SoundEvents.WITHER_SKELETON_AMBIENT, SoundEvents.WITHER_SKELETON_HURT, SoundEvents.WITHER_SKELETON_DEATH);
+        // a Sombra domada (fatia 12): a que o chocalho de osso chama; a do ovo não tem dono e só revida
+        new Kind("tamed_shadow", 1.4, 1.4, 30, 9, 0.32, NEUTRAL, Kind.NONE, 0, 1, 1, "shadow")
+                .armor(5).knockback(1).punch(1).follow(32).xp(0).flies()
+                .beast(Kind.Beast.SHADOW, 1.25, 0).death(10).ball(BeastBall.Type.TAMED_HAUNT).persistent()
                 .sounds(SoundEvents.WITHER_SKELETON_AMBIENT, SoundEvents.WITHER_SKELETON_HURT, SoundEvents.WITHER_SKELETON_DEATH);
         new Kind("ember", 0.7, 0.7, 13, 3, 0.28, HOSTILE, Kind.NONE, 0, 1, 1, "ember").xp(5).fireImmune()
                 .beast(Kind.Beast.PLAIN, 1.2, 0).forgetful().hitFire(0.4F, 4).persistent().glows("ember")
@@ -176,6 +186,45 @@ final class Kinds {
                 .phase(167, "minecraft:zombie", 4, "minecraft:cave_spider", 3).phase(84, "minecraft:zombie", 6, "minecraft:cave_spider", 4)
                 .immune(DamageTypes.ARROW, DamageTypes.TRIDENT, DamageTypes.MAGIC, DamageTypes.INDIRECT_MAGIC, DamageTypes.WITHER, DamageTypes.WITHER_SKULL)
                 .sounds(SoundEvents.WITHER_SKELETON_AMBIENT, SoundEvents.WITHER_SKELETON_HURT, SoundEvents.WITHER_SKELETON_DEATH).step(SoundEvents.WITHER_SKELETON_STEP);
+
+        // ---- fatia 12: as feras raras que faltavam do Luminous Beasts. A fênix e a serpente só nascem dos ovos (e dos
+        // ninhos). No original o rei cogumelo é 1 em 100 piglins (o distorcido, endermen) das florestas do Nether que
+        // vira rei; aqui nasce solto com o peso do piglin (do enderman) e 1 chance em 100, o que dá quase o mesmo.
+        new Kind("phoenix", 2.5, 1.8, 200, 15, 0.32, HOSTILE, Kind.NONE, 0, 1, 1, "phoenix")
+                .armor(6).knockback(1).punch(0.5).follow(64).xp(15).flies().fireImmune()
+                .beast(Kind.Beast.PHOENIX, 1.25, 0).ball(BeastBall.Type.PHOENIX_FIRE).death(12).rebirth("baby_phoenix")
+                .sounds(SoundEvents.ENDER_DRAGON_FLAP, SoundEvents.GENERIC_HURT, SoundEvents.GENERIC_DEATH).step(SoundEvents.ENDER_DRAGON_FLAP);
+        new Kind("baby_phoenix", 2.5, 1.8, 80, 6, 0.32, HOSTILE, Kind.NONE, 0, 1, 1, "baby_phoenix")
+                .armor(6).knockback(0.5).punch(0.5).follow(64).xp(15).flies().fireImmune().persistent()
+                .beast(Kind.Beast.PHOENIX, 1.25, 0).ball(BeastBall.Type.BABY_FIRE).death(12)
+                .sounds(SoundEvents.ENDER_DRAGON_FLAP, SoundEvents.GENERIC_HURT, SoundEvents.GENERIC_DEATH).step(SoundEvents.ENDER_DRAGON_FLAP);
+        new Kind("wind_phoenix", 2.5, 1.8, 250, 15, 0.32, HOSTILE, Kind.NONE, 0, 1, 1, "wind_phoenix")
+                .armor(6).knockback(1).punch(0.5).follow(64).xp(15).flies().fireImmune().persistent()
+                .beast(Kind.Beast.PHOENIX, 1.25, 0).ball(BeastBall.Type.WIND).death(12).rebirth("baby_wind_phoenix")
+                .sounds(SoundEvents.ENDER_DRAGON_FLAP, SoundEvents.GENERIC_HURT, SoundEvents.GENERIC_DEATH).step(SoundEvents.ENDER_DRAGON_FLAP);
+        new Kind("baby_wind_phoenix", 2.5, 1.8, 100, 6, 0.32, HOSTILE, Kind.NONE, 0, 1, 1, "baby_wind_phoenix")
+                .armor(6).knockback(0.5).punch(0.5).follow(64).xp(15).flies().fireImmune().persistent()
+                .beast(Kind.Beast.PHOENIX, 1.25, 0).ball(BeastBall.Type.BABY_WIND).death(12)
+                .sounds(SoundEvents.ENDER_DRAGON_FLAP, SoundEvents.GENERIC_HURT, SoundEvents.GENERIC_DEATH).step(SoundEvents.ENDER_DRAGON_FLAP);
+        // na água o original ignorava a velocidade 1,7 e nadava a uns 2 blocos por segundo; 0,5 dá um nado parecido
+        new Kind("sea_viper", 1.5, 1.5, 190, 12, 0.5, HOSTILE, Kind.NONE, 0, 1, 1, "sea_viper")
+                .armor(5).knockback(1).punch(1).follow(64).xp(0).swims().glows("sea_viper")
+                .beast(Kind.Beast.VIPER, 1.6, 2.0)
+                .sounds(SoundEvents.ELDER_GUARDIAN_AMBIENT, SoundEvents.ELDER_GUARDIAN_HURT, SoundEvents.ELDER_GUARDIAN_DEATH).step(SoundEvents.WATER_AMBIENT);
+        new Kind("coral_sea_viper", 1.5, 1.5, 225, 11, 0.5, HOSTILE, Kind.NONE, 0, 1, 1, "coral_sea_viper")
+                .armor(5).knockback(1).punch(1).follow(40).xp(0).swims().glows("coral_sea_viper")
+                .beast(Kind.Beast.VIPER, 1.6, 2.0)
+                .sounds(SoundEvents.ELDER_GUARDIAN_AMBIENT, SoundEvents.ELDER_GUARDIAN_HURT, SoundEvents.ELDER_GUARDIAN_DEATH).step(SoundEvents.WATER_AMBIENT);
+        new Kind("crimson_mushlin_king", 1.4, 2.7, 240, 8, 0.25, HOSTILE, List.of(CRIMSON_FOREST), 5, 1, 1,
+                "crimson_mushlin_king", "crimson_mushlin_king_shooting", "crimson_mushlin_king_blink").weights(1, 0, 0)
+                .armor(2).knockback(1).punch(2.5).follow(32).xp(10).rule(GROUND).chance(0.01F)
+                .beast(Kind.Beast.MUSHLIN, 1.1, 2.2).death(25).deathSkin(2)
+                .sounds(null, hitOf(SoundEvents.FUNGUS), SoundEvents.GENERIC_DEATH).step(stepOf(SoundEvents.NYLIUM));
+        new Kind("warped_mushlin_king", 1.4, 2.7, 280, 10, 0.25, HOSTILE, List.of(WARPED_FOREST), 1, 1, 1,
+                "warped_mushlin_king", "warped_mushlin_king_shooting", "warped_mushlin_king_blink").weights(1, 0, 0)
+                .armor(2).knockback(1).punch(2.5).follow(32).xp(10).rule(GROUND).chance(0.01F)
+                .beast(Kind.Beast.MUSHLIN, 1.1, 2.2).death(25).deathSkin(2)
+                .sounds(null, hitOf(SoundEvents.FUNGUS), SoundEvents.GENERIC_DEATH).step(stepOf(SoundEvents.NYLIUM));
 
         // ---- The Orcs: só nascem no acampamento (estrutura orc_camp: 6 fixos e 3 geradores, de grunt, batedor e xamã,
         // que soltam a qualquer luz), nunca soltos no mundo, como no original. A IA é a máquina
@@ -332,6 +381,10 @@ final class Kinds {
         new Kind("ender_wisp", 0.8, 1.0, 1, 0, 0.35, PASSIVE, Kind.NONE, 20, 1, 1, "ender_wisp")
                 .tags(BiomeTags.IS_END).knockback(0.5).xp(0).rule(GROUND).flies().glows("ender_wisp")
                 .immune(LEGENDARY_IMMUNE).brain(Kind.Brain.WISP).purse(2);
+        // o espantalho (outro, não o do Luminous) só nasce por evento: 1% ao quebrar plantação, menos com o chapéu de palha.
+        // Parado até ter alvo, sente o jogador a 24 blocos sem vê-lo e corre atrás dele (o +30% do correr do original)
+        new Kind("field_scarecrow", 0.8, 1.95, 25, 5, 0.3, HOSTILE, Kind.NONE, 0, 1, 1, "field_scarecrow")
+                .knockback(1).follow(24).xp(12).immune(LEGENDARY_IMMUNE).strike(10, 4, 6, 1.3, 1.6).birth(35).standsStill().crows();
 
         // ---- Ghosts: nenhum ataca; fantasma e kodama só de noite
         new Kind("ghost", 0.6, 0.6, 20, 0, 0.3, PASSIVE, Kind.NONE, 5, 1, 2, "ghost")

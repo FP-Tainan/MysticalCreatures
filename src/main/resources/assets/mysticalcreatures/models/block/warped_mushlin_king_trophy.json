@@ -1,0 +1,8 @@
+{
+  "parent": "mysticalcreatures:block/trophy/raremushlintrophy",
+  "textures": {
+    "0": "mysticalcreatures:block/trophy/raremushlintrophy",
+    "all": "mysticalcreatures:block/trophy/raremushlintrophy",
+    "particle": "minecraft:block/warped_nylium_side"
+  }
+}

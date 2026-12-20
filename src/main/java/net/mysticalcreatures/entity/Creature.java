@@ -81,7 +81,9 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
         /** O chocalho e a troca do kodama, o enterrar do fantasminha, o desencantar e a tocha do fantasma. */
         RATTLE("rattle"), RATTLE2("rattle2"), BARTER("barter"), BURY("bury"), UNENCHANT("unenchant"), PLACE("place"),
         /** A invocação da engenheira, os feitiços e a cura do xamã, o escudo dos guardas e a moeda do andarilho. */
-        TURRET("turret"), FIRE("fire"), POISON("poison"), HEAL("heal"), BLOCK("block"), GOLD("gold");
+        TURRET("turret"), FIRE("fire"), POISON("poison"), HEAL("heal"), BLOCK("block"), GOLD("gold"),
+        /** O rugido da serpente do mar (fatia 12). */
+        THRASH("thrash");
 
         public final String role;
 
@@ -133,8 +135,8 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
         }
         // o fogo-fátuo flutua sempre, mesmo parado
         if (kind.brain == Kind.Brain.WISP) this.setNoGravity(true);
-        // a Sombra também, como no original
-        if (kind.beast == Kind.Beast.SHADOW) this.setNoGravity(true);
+        // a Sombra e a fênix também, como no original
+        if (kind.beast == Kind.Beast.SHADOW || kind.beast == Kind.Beast.PHOENIX) this.setNoGravity(true);
         this.beast = kind.brain == Kind.Brain.LUMINOUS ? new Beast(this) : null;
         if (kind.pet != Kind.Pet.NONE) Pets.init(this);
     }
@@ -185,6 +187,12 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
     @Override
     public boolean causeFallDamage(double distance, float multiplier, DamageSource source) {
         return kind().move != Kind.Move.FLY && super.causeFallDamage(distance, multiplier, source);
+    }
+
+    /** A serpente do mar não é levada pela correnteza. */
+    @Override
+    public boolean isPushedByFluid() {
+        return kind().beast != Kind.Beast.VIPER && super.isPushedByFluid();
     }
 
     @Override
@@ -426,10 +434,13 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
                 this.goalSelector.addGoal(1, new FloatGoal(this));
                 if (kind.staresAt > 0.0F) this.goalSelector.addGoal(3, new LookAtPlayerGoal(this, Player.class, kind.staresAt));
                 this.goalSelector.addGoal(4, new StrikeGoal(this, kind.strike, null));
-                this.goalSelector.addGoal(kind.staresAt > 0.0F ? 7 : 5, new RandomStrollGoal(this, kind.strollSpeed, kind.strollInterval));
-                this.goalSelector.addGoal(6, new RandomLookAroundGoal(this));
+                // o espantalho fica parado até ter alvo e sente o jogador sem precisar vê-lo
+                if (!kind.standsStill) {
+                    this.goalSelector.addGoal(kind.staresAt > 0.0F ? 7 : 5, new RandomStrollGoal(this, kind.strollSpeed, kind.strollInterval));
+                    this.goalSelector.addGoal(6, new RandomLookAroundGoal(this));
+                }
                 this.targetSelector.addGoal(2, new HurtByTargetGoal(this));
-                this.targetSelector.addGoal(5, new NearestAttackableTargetGoal<>(this, Player.class, true));
+                this.targetSelector.addGoal(5, new NearestAttackableTargetGoal<>(this, Player.class, !kind.standsStill));
                 return;
             }
             case HOUND -> {
@@ -505,6 +516,10 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
      * (o yeti, o ent dourado e os crocodilos chamam os iguais) e caça ao jogador mesmo sem vê-lo.
      */
     private void registerBeastGoals(Kind kind) {
+        if (kind.beast == Kind.Beast.PHOENIX || kind.beast == Kind.Beast.VIPER) {
+            RareBeasts.registerGoals(this, kind, this.goalSelector, this.targetSelector);
+            return;
+        }
         if (kind.beast == Kind.Beast.SHADOW) {
             // a Sombra voa a esmo num cubo de 16 blocos e atira a cada 3 segundos em quem estiver a até 35; a domada (a do
             // chocalho de osso) segue o dono e atira a cada 2 segundos em quem ele ataca ou em quem o ataca, sem Escuridão
@@ -526,7 +541,8 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
             this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, false, false) {
                 @Override
                 public boolean canUse() {
-                    return !Creature.this.isTame() && super.canUse();
+                    // a Sombra domada do ovo, sem dono, não caça ninguém
+                    return !Creature.this.isTame() && kind.temper == Kind.Temper.HOSTILE && super.canUse();
                 }
             });
             this.targetSelector.addGoal(3, new HurtByTargetGoal(this));
@@ -875,6 +891,19 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
         if (kind.trail != null && kind.trailEvery > 0 && this.tickCount % kind.trailEvery == 0) {
             this.level().addParticle(kind.trail, this.getRandomX(0.6), this.getRandomY(), this.getRandomZ(0.6), 0.0, 0.0, 0.0);
         }
+        // os corvos do espantalho: 6 por tick nos 10 primeiros ticks de quem sai da terra, 5 por tick do 4º ao 8º da morte
+        if (kind.crows) {
+            if (this.action() == Action.SPAWN && this.tickCount - this.actionStart < 10) this.crows(6, 0.7, 0.1, 0.2);
+            if (this.deathTime >= 4 && this.deathTime <= 8) this.crows(5, 0.4, 0.5, 0.5);
+        }
+    }
+
+    private void crows(int count, double spread, double low, double range) {
+        for (int i = 0; i < count; i++) {
+            double dx = (this.random.nextDouble() * 2.0 - 1.0) * spread, dz = (this.random.nextDouble() * 2.0 - 1.0) * spread;
+            this.level().addParticle(net.mysticalcreatures.Legendary.CROWS, this.getX() + dx, this.getY() + low + this.random.nextDouble() * range,
+                    this.getZ() + dz, dx / 6.0, 0.23, dz / 6.0);
+        }
     }
 
     // ---------------------------------------------------------------- habilidades do original
@@ -915,7 +944,7 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
             level.sendParticles(ParticleTypes.COMPOSTER, this.getX(), this.getY() + 0.6, this.getZ(), 20, 0.3, 0.3, 0.3, 0.0);
         }
         boolean hurt = super.hurtServer(level, source, damage);
-        if (hurt && this.beast != null) this.beast.afterHurt(level);
+        if (hurt && this.beast != null) this.beast.afterHurt(level, source);
         return hurt;
     }
 

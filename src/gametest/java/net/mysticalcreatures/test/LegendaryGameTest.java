@@ -23,13 +23,15 @@ import net.mysticalcreatures.MysticalCreatures;
 import net.mysticalcreatures.block.DoomFireBlock;
 import net.mysticalcreatures.entity.Creature;
 import net.mysticalcreatures.entity.WispPurse;
+import net.mysticalcreatures.item.LegendaryItems;
 
 /**
  * As criaturas do Legendary Creatures na fatia 4: imunidades, golpe com tempo, Doom Fire do devorador, nascimento por
  * evento e de ovo saindo da terra, investida e mordida de raiz do cão e a bolsa de XP do fogo-fátuo.
  */
 public class LegendaryGameTest {
-    private static final List<String> LEGENDARY = List.of("corpse_eater", "forest_mojo", "desert_mojo", "hound", "wisp", "nether_wisp", "ender_wisp");
+    private static final List<String> LEGENDARY = List.of("corpse_eater", "forest_mojo", "desert_mojo", "hound", "wisp", "nether_wisp", "ender_wisp",
+            "field_scarecrow");
 
     private static Player playerAt(GameTestHelper helper, double x, double z) {
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
@@ -134,6 +136,69 @@ public class LegendaryGameTest {
         helper.succeedWhen(() -> {
             helper.assertFalse(fromEvent.isBeingBorn() || fromEgg.isBeingBorn(), "o nascimento não acabou");
             helper.assertTrue(fromEvent.action() != Creature.Action.SPAWN && fromEgg.action() != Creature.Action.SPAWN, "a animação de nascimento não acabou");
+        });
+    }
+
+    /**
+     * O espantalho sai de plantação quebrada (1%), menos de quem usa o chapéu de palha, que gasta 1 de durabilidade a cada
+     * plantação, sem sorteio.
+     */
+    @GameTest(maxTicks = 100)
+    public void scarecrowComesFromCropsUnlessHatted(GameTestHelper helper) {
+        Kind scarecrow = Kind.byId("field_scarecrow");
+        helper.assertTrue(Legendary.breakChance(scarecrow, Blocks.WHEAT.defaultBlockState()) == 0.01F, "trigo não dá espantalho");
+        helper.assertTrue(Legendary.breakChance(scarecrow, Blocks.POTATOES.defaultBlockState()) == 0.01F, "batata não dá espantalho");
+        helper.assertTrue(Legendary.breakChance(scarecrow, Blocks.POPPY.defaultBlockState()) == 0.0F, "papoula deu espantalho");
+        floor(helper, 0, 0, 4, 4);
+        ServerLevel level = helper.getLevel();
+        BlockPos crop = helper.absolutePos(new BlockPos(2, 2, 2));
+        Player player = playerAt(helper, 1.5, 1.5);
+        ItemStack hat = new ItemStack(LegendaryItems.STRAW_HAT);
+        player.setItemSlot(EquipmentSlot.HEAD, hat);
+        helper.assertTrue(hat.getMaxDamage() == 220, "o chapéu devia durar 220, dura " + hat.getMaxDamage());
+        for (int i = 0; i < 200; i++) {
+            helper.assertTrue(Legendary.onBlockBroken(level, player, crop, Blocks.WHEAT.defaultBlockState()) == null, "nasceu espantalho de quem usa o chapéu");
+        }
+        helper.assertTrue(player.getItemBySlot(EquipmentSlot.HEAD).getDamageValue() == 200, "o chapéu não gastou 1 por plantação");
+        player.setItemSlot(EquipmentSlot.HEAD, ItemStack.EMPTY);
+        int born = 0;
+        for (int i = 0; i < 1000; i++) {
+            Creature creature = Legendary.onBlockBroken(level, player, crop, Blocks.WHEAT.defaultBlockState());
+            if (creature == null) continue;
+            helper.assertTrue(creature.kind().id.equals("field_scarecrow") && creature.action() == Creature.Action.SPAWN, "o espantalho não saiu da terra");
+            born++;
+            creature.discard();
+        }
+        helper.assertTrue(born > 0 && born < 40, "de 1000 plantações saíram " + born + " espantalhos, longe de 1%");
+        helper.succeed();
+    }
+
+    /** Sem alvo o espantalho fica parado; com alvo, o dano sai 4 ticks depois do começo do golpe. */
+    @GameTest(maxTicks = 200)
+    public void scarecrowStandsStillThenStrikes(GameTestHelper helper) {
+        floor(helper, 0, 0, 3, 4);
+        Creature scarecrow = helper.spawn(Kind.byId("field_scarecrow").type(), new BlockPos(1, 2, 1));
+        Vec3 start = scarecrow.position();
+        long[] started = {-1};
+        long[] hit = {-1};
+        Player[] player = {null};
+        helper.runAfterDelay(60, () -> {
+            helper.assertTrue(scarecrow.position().distanceTo(start) < 0.05, "o espantalho andou sem alvo");
+            scarecrow.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.0);
+            player[0] = playerAt(helper, 1.5, 2.8);
+            scarecrow.setTarget(player[0]);
+        });
+        helper.onEachTick(() -> {
+            if (player[0] == null) return;
+            long now = helper.getLevel().getGameTime();
+            if (started[0] < 0 && scarecrow.action() == Creature.Action.ATTACK) started[0] = now;
+            if (hit[0] < 0 && player[0].getHealth() < player[0].getMaxHealth()) hit[0] = now;
+        });
+        helper.succeedWhen(() -> {
+            helper.assertTrue(started[0] >= 0, "o espantalho não começou o golpe");
+            helper.assertTrue(hit[0] >= 0, "o golpe não acertou");
+            long delay = hit[0] - started[0];
+            helper.assertTrue(delay >= 3 && delay <= 5, "o dano saiu " + delay + " ticks depois do começo, não 4");
         });
     }
 

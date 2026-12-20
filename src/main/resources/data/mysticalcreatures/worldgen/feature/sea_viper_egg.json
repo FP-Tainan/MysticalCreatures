@@ -1,0 +1,5 @@
+{
+  "type": "mysticalcreatures:nest",
+  "template": "mysticalcreatures:nest/sea_viper_egg",
+  "chance": 0.3
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "mysticalcreatures:block/trophy/mushlintrophy",
+  "textures": {
+    "0": "mysticalcreatures:block/trophy/mushlintrophy",
+    "all": "mysticalcreatures:block/trophy/mushlintrophy",
+    "particle": "minecraft:block/crimson_nylium_side"
+  }
+}

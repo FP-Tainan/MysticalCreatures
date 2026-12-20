@@ -35,6 +35,11 @@ public final class ModBlocks {
     /** Troféu de cada criatura do Luminous Beasts, pelo id dela no porte. */
     public static final Map<String, Block> TROPHIES = new LinkedHashMap<>();
 
+    /** O ovo de cada fera rara do Luminous Beasts (fatia 12), pelo id da fera que choca dele. */
+    public static final Map<String, EggBlock> EGGS = new LinkedHashMap<>();
+    /** A palha dos ninhos de fênix (a "hatch" do original). */
+    public static Block NEST_STRAW;
+
     /** A estátua de cada gnomo, pelo id dele. */
     public static final Map<String, Block> GNOME_STATUES = new LinkedHashMap<>();
     public static BlockEntityType<GnomeStatueBlockEntity> GNOME_STATUE;
@@ -67,6 +72,25 @@ public final class ModBlocks {
         trophy("frigid_gator", "frigid_gator_trophy", BlockSoundSets.GLASS, false, 0);
         trophy("witch_doctor", "witch_doctor_trophy", BlockSoundSets.WOOD, false, 0);
         trophy("woodland_witch_doctor", "woodland_witch_doctor_trophy", BlockSoundSets.WOOD, false, 0);
+        // fatia 12: fênix, serpentes e reis cogumelo
+        trophy("phoenix", "phoenix_trophy", BlockSoundSets.WOOD, false, 0);
+        trophy("wind_phoenix", "wind_phoenix_trophy", BlockSoundSets.WOOD, false, 0);
+        trophy("sea_viper", "sea_viper_trophy", BlockSoundSets.STONE, false, 0);
+        trophy("coral_sea_viper", "coral_sea_viper_trophy", BlockSoundSets.STONE, false, 0);
+        trophy("crimson_mushlin_king", "crimson_mushlin_king_trophy", BlockSoundSets.NYLIUM, true, 0);
+        trophy("warped_mushlin_king", "warped_mushlin_king_trophy", BlockSoundSets.NYLIUM, true, 0);
+
+        // os ovos: dureza 1, resistência 20, som de pedra; os de fênix pedem ferramenta de pedra (para nada, que o
+        // saque é vazio) e os de serpente brilham 5
+        egg("phoenix", "phoenix_egg", true);
+        egg("wind_phoenix", "wind_phoenix_egg", true);
+        egg("sea_viper", "sea_viper_egg", false);
+        egg("coral_sea_viper", "coral_sea_viper_egg", false);
+        // a palha dos ninhos: pega fogo fácil, como no original
+        NEST_STRAW = registerWithItem("nest_straw", Block::new, BlockBehaviour.Properties.of().strength(0.2F, 10.0F).sound(BlockSoundSets.GRASS)
+                .mapColor(net.minecraft.world.level.material.MapColor.COLOR_BROWN).noOcclusion().ignitedByLava()
+                .isRedstoneConductor((state, level, pos) -> false), new Item.Properties());
+        net.fabricmc.fabric.api.registry.FlammableBlockRegistry.getDefaultInstance().add(NEST_STRAW, 80, 200);
 
         // estátuas de gnomo: dureza 1,5 e som de madeira, como no original; sem saque nem receita (quebrada, some)
         for (String gnome : List.of("warrior_gnome", "archer_gnome", "healing_gnome")) {
@@ -83,6 +107,17 @@ public final class ModBlocks {
                         Component.translatable("tooltip.mysticalcreatures.lizard_banner").withStyle(ChatFormatting.GRAY)))));
         LIZARD_BANNER_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, MysticalCreatures.id("lizard_banner"),
                 new BlockEntityType<>(LizardBannerBlockEntity::new, Set.of(LIZARD_BANNER)));
+    }
+
+    private static void egg(String creature, String id, boolean phoenix) {
+        BlockBehaviour.Properties properties = BlockBehaviour.Properties.of()
+                .strength(1.0F, 20.0F)
+                .sound(BlockSoundSets.STONE)
+                .noOcclusion()
+                .instrument(NoteBlockInstrument.BASEDRUM)
+                .isRedstoneConductor((state, level, pos) -> false);
+        properties = phoenix ? properties.requiresCorrectToolForDrops() : properties.lightLevel(state -> 5);
+        EGGS.put(creature, registerWithItem(id, p -> new EggBlock(creature, p), properties, new Item.Properties()));
     }
 
     private static void trophy(String creature, String id, ResourceKey<BlockSoundSet> sound, boolean wooden, int light) {

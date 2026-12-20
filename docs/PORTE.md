@@ -14,7 +14,11 @@ O resumo que importa está aqui.
 **100% (560 de 560 pontos)** da lista de 89 criaturas. A fatia 11 trouxe as quatro estruturas: o acampamento orc, a
 estátua dos gnomos, o acampamento dos homens-lagarto e o acampamento goblin.
 
-**Na conta geral, 27% (560 de 2082).** O pente fino de 20/12/2026 (`docs/PENTE-FINO.md`) leu os 44 mods da pasta
+**Na conta geral, 29% (612 de 2086).** A fatia 12 está pela metade: já vieram o espantalho do Legendary e as 7 feras
+que faltavam do Luminous Beasts (com os dois filhotes de fênix, que viraram criaturas próprias e somaram 4 pontos à conta,
+que foi de 2082 para 2086); faltam os 5 goblins da taverna, a taverna e a caravana.
+
+Antes da fatia 12: **27% (560 de 2082).** O pente fino de 20/12/2026 (`docs/PENTE-FINO.md`) leu os 44 mods da pasta
 Mobs e achou 254 criaturas míticas fora da lista: 13 nos 9 mods já portados e 241 em 20 mods novos (Ice and Fire,
 Mowzie's Mobs, Mo'Creatures, Fangs n' Claws, Alex's Mobs, Primitive Mobs e outros). As fatias 1 a 11 cobriram a
 lista de 89; as fatias 12 a 32 trazem as 254 e as bases que elas dividem (1522 pontos), até os 100% da conta geral.
@@ -99,7 +103,7 @@ Se uma peça sair (por exemplo, se a licença não deixar portar os discos), ela
 | 10 | **Itens que vêm junto**: troféus, 4 discos, itens-assinatura, itens dos goblins, creeping_sprout, cajado e penas | 17 | feita |
 | 10b | **Extras**: os 5 homens-lagarto do tral (disfarce, mulher-lagarto que cura, choca e vende a espada, escopeta e pá do engenheiro, os quatro golpes, a cauda e o elmo do bruto) e o elfo da floresta (arqueiro, bando que marcha, trocas, Arco Élfico), com os itens deles | 12 + 22 + 3 | feita |
 | 11 | **Estruturas**: acampamento orc, acampamento goblin, estátua dos gnomos e acampamento dos homens-lagarto (com o estandarte e o porta-estandarte); aí sai o spawn provisório | 16 | feita |
-| 12 | **Restos dos mods já portados**: fênix, serpentes, reis cogumelo e Sombra domada (Luminous Beasts), o espantalho do Legendary e o droblin, o bardo, o taverneiro, o bêbado e o mercador dos goblins, com a taverna e a caravana de volta | 74 | em andamento |
+| 12 | **Restos dos mods já portados**: fênix (com os filhotes), serpentes, reis cogumelo e Sombra domada (Luminous Beasts), o espantalho do Legendary e o droblin, o bardo, o taverneiro, o bêbado e o mercador dos goblins, com a taverna e a caravana de volta | 78 | em andamento (52 feitos) |
 | 13 | **Luminous Overworld**: o Hollow e os 15 zumbis e esqueletos de bioma | 66 | a fazer |
 | 14 | **Dwarfs Tyranny**: a facção dos anões e os esqueletos | 3 + 64 | a fazer |
 | 15 | **Mo'Creatures**: wyvern, mantícora, espectros, ent, lobisomem, escorpião, ogros e golens | 88 | a fazer |
@@ -441,12 +445,64 @@ Acampamento goblin (Goblins Tyranny):
   tabela sai sem quantidades e sem condições. A dos baús dos lagartos e a do estandarte, da primeira metade da fatia,
   estavam assim e foram corrigidas; um teste olha agora todas as tabelas do mod.
 
+## O que a fatia 12 decidiu (20/12/2026, pode ser revisto)
+
+Espantalho do Legendary Creatures (`field_scarecrow`, porque `scarecrow` já é o do Luminous Beasts):
+
+- **Nasce como no original**: 1 vez em 100 ao quebrar plantação (com a ferramenta certa, fora do criativo), saindo da
+  terra. Quem usa o **chapéu de palha** não acorda espantalho: o chapéu gasta 1 de durabilidade (220 no
+  total) por planta quebrada no lugar dele.
+- **Parado até ter alvo**, depois golpeia com 3 a 5 ticks de atraso. Os corvos que saem dele são uma partícula própria
+  (12 quadros, rumo novo a cada 5 ticks, somem nos últimos 20% da vida). Sons, modelo (escala 0,65) e saque do
+  original; as sementes do saque são as da etiqueta `minecraft:villager_plantable_seeds`.
+
+Feras raras do Luminous Beasts:
+
+- **Fênix.** Voa, paira 4 blocos acima do alvo e atira bolas de fogo de 35 blocos (a do vento, de 40), como no original.
+  A bola da fênix explode no chão **sem quebrar bloco** (o original vinha com `Phoenix_Griefing` desligado); a que
+  acerta alguém, e as dos filhotes e da fênix do vento, quebram só com `mobGriefing`. A bola de vento joga longe quem
+  estiver a 5 blocos; o original usava a inclinação da cabeça como direção, o que jogava para o lado errado, e aqui
+  joga para longe da explosão, com 0,3 para cima.
+- **Os filhotes viraram criaturas próprias** (`baby_phoenix` e `baby_wind_phoenix`), como no original, com ovo de
+  criação: a fênix adulta morta some no 12º tick e deixa o filhote no lugar, com a explosão de luz e o grito (pitch
+  0,5). O filhote morre de vez e é quem solta o saque (troféu ou nada, pena de fênix 40%; o do vento, os dois sempre).
+  A fênix adulta não solta nada, como no original. O grito é o `eagle-scream` do original, que pelo nome vem do
+  Pixabay.
+- **Pena de fênix.** Na mão (qualquer uma), quem morre volta com todo o inventário e a experiência, e a pena é gasta.
+  O original ligava `keepInventory` e matava o jogador; aqui o inventário vai para um anexo do jogador e volta no
+  renascer, sem mexer na regra do mundo. Não age se o mundo já tem `keepInventory` e cede ao totem, que salva antes.
+- **Serpentes.** Nadam sempre (a velocidade de 1,7 do original não valia na água, e 0,5 dá o mesmo nado de uns 2 blocos
+  por segundo), secam fora d'água (15 de dano por segundo, menos a armadura), dão Fadiga ao atacante (20%) e Cegueira
+  na mordida. Com metade da vida e um jogador a 6 blocos, se debatem e rugem: 3 de dano (a de coral, 5), Cegueira e
+  empurrão nos jogadores a 7,5 blocos, Graça do Golfinho nelas; descansam 12 s.
+- **Reis cogumelo.** No original, 1 em 100 piglins que nascem na floresta carmesim vira o rei (o distorcido, 1 em 100
+  endermen da floresta distorcida). Trocar o bicho na hora de nascer pede um mixin e sorteia de novo a cada vez que o
+  chunk carrega; aqui o rei nasce solto nessas florestas, com o peso do piglin (do enderman) e 1 chance em 100, o que
+  dá quase o mesmo. Ferido, 1 vez em 7 ele para e cospe esporos: Infecção (2 de dano por segundo enquanto a vida for 3
+  ou mais) em quem estiver a 3,5 blocos de onde cai; o distorcido infecta por mais tempo e dá Náusea no atingido. Os
+  reis não pegam infecção. A textura animada do original (10 quadros) ficou só no primeiro, como a da Sombra.
+- **Trouxa de esporos.** Na mão, salva da morte (vida 6, Antídoto por 20 s e Regeneração) e infecta quem estiver a 3,5
+  blocos; não salva da morte que passa por invulnerabilidade (`/kill`, o vazio). O **Antídoto** tira infecção, veneno e
+  Wither.
+- **Presa da serpente.** Na mão secundária, dentro d'água: Resistência e Visão Noturna; gasta 1 a cada 8 s (750 no
+  total).
+- **Sombra domada.** Virou criatura própria (`tamed_shadow`), a que o chocalho de osso chama: 30 de vida e a bola
+  **sem** Escuridão. Antes o chocalho chamava a Sombra selvagem com 30 de vida, e ela atirava a bola com Escuridão. A do
+  ovo, sem dono, não caça ninguém; só revida.
+- **Ovos e ninhos.** Os 4 ovos são blocos (aceitam água; os de serpente brilham). Quebrados por jogador fora do
+  criativo, chocam a fera adulta; com Toque Suave, soltam o ovo. Os ninhos de fênix (palha e folhas, com o ovo no meio)
+  aparecem nas badlands (1 em 170 chunks, 30%), os da fênix do vento nos picos acima de Y 120 (1 em 320, 30%), o ovo de
+  serpente no fundo dos oceanos frios (1 em 250, 30%) e o de coral sobre blocos de coral no oceano quente, entre Y 40 e
+  63 (60% dos chunks). As opções de raridade do original (1 a 3) ficaram na 1, a padrão. A palha do ninho (`hatch` no
+  original) é um bloco que pega fogo fácil.
+- **Fora:** os discos de outros autores (o lugar deles no saque ficou vazio, como nas outras feras) e as conquistas.
+
 ## Inventário
 
 Legenda do tamanho do comportamento: **P** pequeno, **M** médio, **G** grande (ver a conta). "Fazer" é o que falta além
 dos dados, que as fatias 1 e 2 já trouxeram para todas.
 
-### Luminous Beasts (NeoForge 1.21.1, MCreator + GeckoLib; todas `Monster`) — 28 (13 feitas na fatia 5, 15 na 6)
+### Luminous Beasts (NeoForge 1.21.1, MCreator + GeckoLib; todas `Monster`) — 37 (13 feitas na fatia 5, 15 na 6, 9 na 12)
 
 Todas: ataque especial em área com atraso (18 delas), fases por vida, morte com animação segurada, textura de brilho
 (`*glow.png`), que o porte usa nas feras da fatia 6. Saque: troféu ou disco + item-assinatura 40% (fatia 10). Spawn de noite,
@@ -482,6 +538,15 @@ peso 1 a 3, grupo 1.
 | frigid_gator | Frigid Gator | igual, com lentidão | P |
 | witch_doctor | Witch Doctor | feitiço (veneno) a cada 60 t, fuga invisível, 2 fases com zumbis e aranhas | G |
 | woodland_witch_doctor | Woodland Witch Doctor | feitiço verde (veneno + lentidão), mais lacaios | P |
+| phoenix | Phoenix | voa e atira bolas de fogo de longe; renasce filhote; só do ovo e do ninho (fatia 12) | G |
+| baby_phoenix | Baby Phoenix | igual, mais fraco; morre de vez e solta o saque | (na fênix) |
+| wind_phoenix | Wind Phoenix | igual, bola de vento que joga longe | M |
+| baby_wind_phoenix | Baby Wind Phoenix | igual ao filhote | (na fênix do vento) |
+| sea_viper | Sea Viper | nada, seca fora d'água, rugido a 50%, cegueira na mordida | M |
+| coral_sea_viper | Coral Sea Viper | igual, rugido mais forte | P |
+| crimson_mushlin_king | Crimson Mushlin King | cospe esporos (infecção) quando ferido; floresta carmesim | G |
+| warped_mushlin_king | Warped Mushlin King | igual, infecção distorcida e náusea; floresta distorcida | M |
+| tamed_shadow | Tamed Shadow | a Sombra do chocalho de osso, bola sem Escuridão | P |
 
 ### The Orcs (Fabric 1.20, GeckoLib; `PathfinderMob`) — 4
 
@@ -537,7 +602,7 @@ acampamento, menos o goblin das cavernas e o andarilho.
 | glitteron | GlitteronEntity | domar, sentar, inventário 2 + armadura | G |
 | chubby_glitteron | ChubbyGlitteronEntity | montaria com inventário de 54 | G |
 
-### Legendary Creatures (Forge 1.20.1, GeckoLib; `PathfinderMob`) — 7 (feitas na fatia 4)
+### Legendary Creatures (Forge 1.20.1, GeckoLib; `PathfinderMob`) — 8 (7 feitas na fatia 4, o espantalho na 12)
 
 | criatura | original | fazer | tam. |
 |---|---|---|---|
@@ -548,6 +613,7 @@ acampamento, menos o goblin das cavernas e o andarilho.
 | wisp | WispEntity | foge; bolsa de 30 XP | M |
 | nether_wisp | NetherWispEntity | bolsa de 80 XP | P |
 | ender_wisp | EnderWispEntity | bolsa de 240 XP | P |
+| field_scarecrow | ScarecrowEntity | nasce ao quebrar plantação, parado até ter alvo, corvos; chapéu de palha | M |
 
 ### Ghosts (Fabric 1.21.1, GeckoLib; `TamableAnimal`) — 3 (feitas na fatia 7)
 

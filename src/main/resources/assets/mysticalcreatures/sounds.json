@@ -1364,5 +1364,39 @@
       "mysticalcreatures:liz/earthquake_rumble"
     ],
     "subtitle": "subtitles.mysticalcreatures.lizard_rumble"
+  },
+  "entity.field_scarecrow.spawn": {
+    "sounds": [
+      "mysticalcreatures:leg/scarecrow_spawn"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.field_scarecrow.spawn"
+  },
+  "entity.field_scarecrow.death": {
+    "sounds": [
+      "mysticalcreatures:leg/scarecrow_death"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.field_scarecrow.death"
+  },
+  "entity.field_scarecrow.step": {
+    "sounds": [
+      "mysticalcreatures:leg/scarecrow_step1",
+      "mysticalcreatures:leg/scarecrow_step2",
+      "mysticalcreatures:leg/scarecrow_step3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.field_scarecrow.step"
+  },
+  "entity.field_scarecrow.attack_hit": {
+    "sounds": [
+      "mysticalcreatures:leg/scarecrow_base_attack_hit1",
+      "mysticalcreatures:leg/scarecrow_base_attack_hit2",
+      "mysticalcreatures:leg/scarecrow_base_attack_hit3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.field_scarecrow.attack_hit"
+  },
+  "entity.phoenix.scream": {
+    "sounds": [
+      "mysticalcreatures:lum/phoenix_scream"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.phoenix.scream"
   }
 }

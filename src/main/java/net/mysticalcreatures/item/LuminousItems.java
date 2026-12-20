@@ -111,7 +111,7 @@ public final class LuminousItems {
         return ModItems.armor(ArmorType.HELMET, durability, defense, enchantment, toughness, knockback, SoundEvents.ARMOR_EQUIP_GENERIC, asset);
     }
 
-    private static Item signature(String id, String category, Item.Properties properties, @Nullable Ticker ticker) {
+    static Item signature(String id, String category, Item.Properties properties, @Nullable Ticker ticker) {
         // a descrição do original debaixo do nome: o tipo em dourado e o resto em amarelo
         properties.component(DataComponents.LORE, new ItemLore(List.of(Component.translatable("tooltip.mysticalcreatures.category." + category)
                 .withStyle(ChatFormatting.GOLD).append(Component.literal(" - ").withStyle(ChatFormatting.YELLOW))
@@ -221,14 +221,12 @@ public final class LuminousItems {
         return true;
     }
 
-    /** A Sombra domada: 30 de vida, segue e defende o dono, some depois de 300 s. */
+    /** A Sombra domada (30 de vida, bola sem Escuridão): segue e defende o dono, some depois de 300 s. */
     public static @Nullable Creature summonShadow(ServerLevel level, LivingEntity owner) {
-        Creature shadow = Kind.byId("shadow").type().create(level, EntitySpawnReason.MOB_SUMMONED);
+        Creature shadow = Kind.byId("tamed_shadow").type().create(level, EntitySpawnReason.MOB_SUMMONED);
         if (shadow == null) return null;
         shadow.snapTo(owner.getX(), owner.getY() + 1.0, owner.getZ(), owner.getYRot(), 0.0F);
         shadow.setDeltaMovement(Vec3.ZERO);
-        shadow.getAttribute(Attributes.MAX_HEALTH).setBaseValue(30.0);
-        shadow.setHealth(30.0F);
         if (owner instanceof Player player) shadow.tame(player);
         else shadow.setOwner(owner);
         shadow.setLifeLeft(6000);

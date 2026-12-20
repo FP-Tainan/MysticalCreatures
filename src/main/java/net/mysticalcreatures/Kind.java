@@ -328,6 +328,12 @@ public final class Kind {
     /** Partícula que a criatura solta a cada tantos ticks (a areia do mojo do deserto). */
     public @Nullable ParticleOptions trail;
     public int trailEvery;
+    /** Fica parado sem alvo (sem passeio nem olhar em volta) e sente o jogador sem precisar vê-lo (o espantalho). */
+    public boolean standsStill;
+    /** Solta corvos ao sair da terra e ao morrer (o espantalho). */
+    public boolean crows;
+    /** Quem nasce no lugar ao fim da morte (a fênix renasce filhote). */
+    public @Nullable String rebirth;
 
     Kind brain(Brain brain) {
         this.brain = brain;
@@ -429,6 +435,21 @@ public final class Kind {
         return this;
     }
 
+    Kind standsStill() {
+        this.standsStill = true;
+        return this;
+    }
+
+    Kind crows() {
+        this.crows = true;
+        return this;
+    }
+
+    Kind rebirth(String id) {
+        this.rebirth = id;
+        return this;
+    }
+
     // ---------------------------------------------------------------- Luminous Beasts
 
     /**
@@ -452,7 +473,7 @@ public final class Kind {
     public record Slam(float damage, int wear, String minion, int count) {}
 
     /** Quem tem algo além do ataque em área: o combo e o fôlego do yeti, o ouro do ent dourado, as maldições da múmia... */
-    public enum Beast { PLAIN, YETI, GILDED, MUMMY, STALKER, GATOR, SHADOW, FURNACE, HEADSMAN, EXECUTIONER, HERMIT, WITCH }
+    public enum Beast { PLAIN, YETI, GILDED, MUMMY, STALKER, GATOR, SHADOW, FURNACE, HEADSMAN, EXECUTIONER, HERMIT, WITCH, PHOENIX, VIPER, MUSHLIN }
 
     public Beast beast = Beast.PLAIN;
     /** Velocidade da perseguição do golpe (a do MeleeAttackGoal do original). */

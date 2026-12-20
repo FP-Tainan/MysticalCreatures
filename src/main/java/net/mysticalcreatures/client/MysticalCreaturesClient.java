@@ -69,6 +69,22 @@ public final class MysticalCreaturesClient implements ClientModInitializer {
         ModelArmorRenderer.registerGeo("armor_fake_ears", "fake_goblin_ears", net.minecraft.world.entity.EquipmentSlot.HEAD, net.mysticalcreatures.item.GoblinItems.FAKE_GOBLIN_EARS);
         // a cabeça de lagarto do tral: o modelo Java convertido, no lugar da cabeça
         ModelArmorRenderer.registerGeo("armor_lizard_head", "lizard_head", net.minecraft.world.entity.EquipmentSlot.HEAD, net.mysticalcreatures.item.LizardItems.LIZARD_HEAD);
+        // o chapéu de palha do Legendary: a copa, a aba e as quatro palhas soltas, como o modelo Java do original
+        ModelArmorRenderer.register("straw_hat", "straw_hat", head -> {
+            net.minecraft.client.model.geom.builders.PartDefinition hat = head.addOrReplaceChild("hat", net.minecraft.client.model.geom.builders.CubeListBuilder.create()
+                    .texOffs(0, 1).addBox(-4.5F, -8.6F, -4.5F, 9.0F, 4.0F, 9.0F)
+                    .texOffs(-10, 34).addBox(-5.5F, -4.6F, -5.5F, 12.0F, 0.0F, 12.0F), net.minecraft.client.model.geom.PartPose.offset(0.0F, 0.4F, 0.0F));
+            hat.addOrReplaceChild("hat_r1", net.minecraft.client.model.geom.builders.CubeListBuilder.create().texOffs(-14, 18).addBox(-7.7956F, -1.5529F, -8.0F, 2.0F, 0.0F, 14.0F),
+                    net.minecraft.client.model.geom.PartPose.offsetAndRotation(0.5F, -4.6F, 0.5F, 1.5708F, -1.309F, -1.5708F));
+            hat.addOrReplaceChild("hat_r2", net.minecraft.client.model.geom.builders.CubeListBuilder.create().texOffs(-14, 18).addBox(-7.7956F, -1.5529F, -8.0F, 2.0F, 0.0F, 14.0F),
+                    net.minecraft.client.model.geom.PartPose.offsetAndRotation(-0.5F, -4.6F, 0.5F, -3.1416F, 0.0F, -2.8798F));
+            hat.addOrReplaceChild("hat_r3", net.minecraft.client.model.geom.builders.CubeListBuilder.create().texOffs(-13, 19).addBox(-7.7956F, -1.5529F, -8.0F, 2.0F, 0.0F, 13.0F),
+                    net.minecraft.client.model.geom.PartPose.offsetAndRotation(0.5F, -4.6F, -0.5F, -1.5708F, 1.309F, -1.5708F));
+            hat.addOrReplaceChild("hat_r4", net.minecraft.client.model.geom.builders.CubeListBuilder.create().texOffs(-14, 18).addBox(-2.0F, 0.0F, -8.0F, 2.0F, 0.0F, 14.0F),
+                    net.minecraft.client.model.geom.PartPose.offsetAndRotation(-5.5F, -4.6F, 0.5F, 0.0F, 0.0F, -0.2618F));
+        }, net.mysticalcreatures.item.LegendaryItems.STRAW_HAT);
+        // os corvos que o espantalho do Legendary solta ao nascer e ao morrer
+        net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry.getInstance().register(net.mysticalcreatures.Legendary.CROWS, CrowParticle.Provider::new);
         // a bolsa do fogo-fátuo não é uma criatura: tem desenho próprio
         registrar.layer(JsonModels.location(PurseRenderer.MODEL), () -> JsonModels.layer(PurseRenderer.MODEL));
         EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, net.mysticalcreatures.Legendary.WISP_PURSE, PurseRenderer::new);

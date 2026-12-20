@@ -1,0 +1,8 @@
+{
+  "parent": "mysticalcreatures:block/trophy/seavipertrophy",
+  "textures": {
+    "1": "mysticalcreatures:block/trophy/vipertrophy",
+    "all": "mysticalcreatures:block/trophy/vipertrophy",
+    "particle": "minecraft:block/prismarine"
+  }
+}

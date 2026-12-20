@@ -368,6 +368,9 @@ public final class GoblinItems {
             case FIRE_BOMB -> FIRE_BOMB;
             case GAS_BOMB -> GAS_BOMB;
             case DIRT -> LuminousItems.DIRT_BALL;
+            case WIND, BABY_WIND -> RareBeastItems.WIND_ITEM;
+            case CRIMSON_SPIT -> RareBeastItems.CRIMSON_SHOT;
+            case WARPED_SPIT -> RareBeastItems.WARPED_SHOT;
             default -> null;
         };
     }

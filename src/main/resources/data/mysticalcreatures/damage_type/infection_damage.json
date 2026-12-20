@@ -1,0 +1,6 @@
+{
+  "effects": "drowning",
+  "exhaustion": 0.1,
+  "message_id": "mysticalcreatures.infection_damage",
+  "scaling": "always"
+}

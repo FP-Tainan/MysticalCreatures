@@ -1,0 +1,8 @@
+{
+  "parent": "mysticalcreatures:block/trophy/phoenixtrophy",
+  "textures": {
+    "0": "mysticalcreatures:block/trophy/phoenixtrophy",
+    "all": "mysticalcreatures:block/trophy/phoenixtrophy",
+    "particle": "minecraft:block/acacia_planks"
+  }
+}

@@ -95,10 +95,10 @@ public class ItemsGameTest {
 
     // ---------------------------------------------------------------- troféus
 
-    /** Os 21 troféus só ficam numa parede: põem-se virados para quem pôs e caem quando a parede some. */
+    /** Os 27 troféus só ficam numa parede: põem-se virados para quem pôs e caem quando a parede some. */
     @GameTest
     public void trophiesHangOnWalls(GameTestHelper helper) {
-        helper.assertTrue(ModBlocks.TROPHIES.size() == 21, "há " + ModBlocks.TROPHIES.size() + " troféus, não 21");
+        helper.assertTrue(ModBlocks.TROPHIES.size() == 27, "há " + ModBlocks.TROPHIES.size() + " troféus, não 27");
         BlockPos wall = new BlockPos(3, 2, 3), front = wall.south();
         for (Map.Entry<String, Block> trophy : ModBlocks.TROPHIES.entrySet()) {
             helper.setBlock(wall, Blocks.STONE);
@@ -184,7 +184,7 @@ public class ItemsGameTest {
         zombie.hurtServer(level, level.damageSources().generic(), 1000.0F);
         helper.assertTrue(zombie.isAlive() && zombie.getHealth() == 8.0F, "o chocalho não salvou: vida " + zombie.getHealth());
         helper.assertTrue(zombie.getMainHandItem().isEmpty(), "o chocalho não foi gasto");
-        List<Creature> shadows = level.getEntitiesOfClass(Creature.class, area(helper), c -> c.kind().id.equals("shadow"));
+        List<Creature> shadows = level.getEntitiesOfClass(Creature.class, area(helper), c -> c.kind().id.equals("tamed_shadow"));
         helper.assertTrue(shadows.size() == 1, "o chocalho chamou " + shadows.size() + " Sombras, não 1");
         zombie.damageCooldownTime = 0;
         zombie.hurtServer(level, level.damageSources().generic(), 1000.0F);

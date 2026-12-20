@@ -110,16 +110,25 @@ public final class Beast {
     /** Ticks dentro da concha do hermit king; 0 = fora. */
     private int hideTicks;
     private int retreatLeft;
+    /** A fênix, a serpente do mar e os reis cogumelo (fatia 12); null nas outras feras. */
+    private final @Nullable RareBeasts rare;
 
     Beast(Creature mob) {
         this.mob = mob;
         this.kind = mob.kind();
+        this.rare = RareBeasts.handles(this.kind) ? new RareBeasts(mob) : null;
+    }
+
+    /** O comportamento das feras raras da fatia 12, ou null. */
+    @Nullable RareBeasts rare() {
+        return this.rare;
     }
 
     // ---------------------------------------------------------------- golpe
 
     /** O golpe do MeleeAttackGoal do original: começa o golpe em área ou, sem ele (a múmia, o yeti no fôlego), bate normal. */
     void attack(ServerLevel level, LivingEntity target) {
+        if (this.rare != null && this.rare.spitting()) return;
         if (this.lockLeft > 0 || this.restLeft > 0 || this.slamTicks > 0 || this.hideTicks > 0) return;
         // a múmia não bate enquanto troca de maldição
         if (this.kind.beast == Kind.Beast.MUMMY && this.phaseTicks > 0) return;
@@ -368,7 +377,7 @@ public final class Beast {
 
     /** Parada: trocando de maldição, no fôlego, invocando, na pancada lenta, na concha ou sumida. */
     boolean busy() {
-        return this.phaseTicks > 0 || this.vanishLeft > 0 || this.slamTicks > 0 || this.hideTicks > 0;
+        return this.phaseTicks > 0 || this.vanishLeft > 0 || this.slamTicks > 0 || this.hideTicks > 0 || this.rare != null && this.rare.spitting();
     }
 
     /** Sem alvo: o hermit king dentro da concha e o feiticeiro fugindo. */
@@ -644,6 +653,7 @@ public final class Beast {
     /** A maldição da múmia, pela textura (variante), e o fogo dos embers. */
     void onMeleeHit(ServerLevel level, Entity target) {
         if (!(target instanceof LivingEntity living)) return;
+        if (this.rare != null) this.rare.onMeleeHit(living);
         if (this.kind.hitFireChance > 0.0F && this.mob.getRandom().nextFloat() < this.kind.hitFireChance) living.igniteForSeconds(this.kind.hitFireSeconds);
         if (this.kind.beast != Kind.Beast.MUMMY) return;
         switch (this.mob.getVariant()) {
@@ -661,7 +671,8 @@ public final class Beast {
     }
 
     /** O ent dourado solta ouro uma vez em cada faixa de 25 de vida em que cai. */
-    void afterHurt(ServerLevel level) {
+    void afterHurt(ServerLevel level, DamageSource source) {
+        if (this.rare != null) this.rare.afterHurt(level, source);
         if (this.kind.beast != Kind.Beast.GILDED || !this.mob.isAlive()) return;
         float health = this.mob.getHealth();
         for (int band = 0; band * 25 < this.kind.health; band++) {
@@ -696,6 +707,7 @@ public final class Beast {
 
     /** A cada tick da morte: a fornalha se apaga e solta fumaça e lava; o ember se desfaz em chamas. */
     void deathTick(ServerLevel level, int deathTime) {
+        if (this.rare != null) this.rare.deathTick(level, deathTime);
         boolean soul = this.kind.id.startsWith("soul");
         if (deathTime == 1) {
             if (this.kind.deathSkin >= 0) this.mob.setSkin(this.kind.deathSkin);
@@ -735,6 +747,7 @@ public final class Beast {
 
     void tick(ServerLevel level) {
         if (!this.mob.isAlive()) return;
+        if (this.rare != null) this.rare.tick(level);
         if (this.lockLeft > 0) this.lockLeft--;
         if (this.restLeft > 0) this.restLeft--;
         if (this.actionLeft > 0 && --this.actionLeft == 0) this.mob.setAction(Creature.Action.NONE);

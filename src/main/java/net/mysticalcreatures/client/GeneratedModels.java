@@ -84,6 +84,11 @@ final class GeneratedModels {
         r.layer(JsonModels.location("liz_lizard_woman"), () -> JsonModels.layer("liz_lizard_woman"));
         r.layer(JsonModels.location("liz_lizard_bolt"), () -> JsonModels.layer("liz_lizard_bolt"));
         r.layer(JsonModels.location("elf_wood_elf"), () -> JsonModels.layer("elf_wood_elf"));
+        r.layer(JsonModels.location("leg_scarecrow"), () -> JsonModels.layer("leg_scarecrow"));
+        r.layer(JsonModels.location("lb_phoenix"), () -> JsonModels.layer("lb_phoenix"));
+        r.layer(JsonModels.location("lb_babyphoenix"), () -> JsonModels.layer("lb_babyphoenix"));
+        r.layer(JsonModels.location("lb_seaviper"), () -> JsonModels.layer("lb_seaviper"));
+        r.layer(JsonModels.location("lb_mushlinking"), () -> JsonModels.layer("lb_mushlinking"));
         r.kind("yeti", 0.66F, JsonModels.location("lb_yeti"), root -> new JsonModel(root, "lb_yeti"));
         r.kind("arid_yeti", 0.66F, JsonModels.location("lb_yeti"), root -> new JsonModel(root, "lb_yeti"));
         r.kind("tree_ent", 0.66F, JsonModels.location("lb_treeent"), root -> new JsonModel(root, "lb_treeent"));
@@ -95,6 +100,7 @@ final class GeneratedModels {
         r.kind("bogged_bone_stalker", 1.32F, JsonModels.location("lb_rarebonestalker"), root -> new JsonModel(root, "lb_rarebonestalker"));
         r.kind("shadow", 0.0F, JsonModels.location("lb_stalker"), root -> new JsonModel(root, "lb_stalker"));
         r.kind("bogged_shadow", 0.0F, JsonModels.location("lb_stalker"), root -> new JsonModel(root, "lb_stalker"));
+        r.kind("tamed_shadow", 0.0F, JsonModels.location("lb_stalker"), root -> new JsonModel(root, "lb_stalker"));
         r.kind("ember", 0.30F, JsonModels.location("lb_ember"), root -> new JsonModel(root, "lb_ember"));
         r.kind("soul_ember", 0.30F, JsonModels.location("lb_ember"), root -> new JsonModel(root, "lb_ember"));
         r.kind("the_furnace", 1.50F, JsonModels.location("lb_furnace"), root -> new JsonModel(root, "lb_furnace"));
@@ -112,6 +118,14 @@ final class GeneratedModels {
         r.kind("frigid_gator", 2.00F, JsonModels.location("lb_vilegator"), root -> new JsonModel(root, "lb_vilegator"));
         r.kind("witch_doctor", 0.78F, JsonModels.location("lb_witchdoctor"), root -> new JsonModel(root, "lb_witchdoctor"));
         r.kind("woodland_witch_doctor", 0.78F, JsonModels.location("lb_witchdoctor"), root -> new JsonModel(root, "lb_witchdoctor"));
+        r.kind("phoenix", 0.5F, JsonModels.location("lb_phoenix"), root -> new JsonModel(root, "lb_phoenix"));
+        r.kind("baby_phoenix", 0.5F, JsonModels.location("lb_babyphoenix"), root -> new JsonModel(root, "lb_babyphoenix"));
+        r.kind("wind_phoenix", 0.5F, JsonModels.location("lb_phoenix"), root -> new JsonModel(root, "lb_phoenix"));
+        r.kind("baby_wind_phoenix", 0.5F, JsonModels.location("lb_babyphoenix"), root -> new JsonModel(root, "lb_babyphoenix"));
+        r.kind("sea_viper", 0.7F, JsonModels.location("lb_seaviper"), root -> new JsonModel(root, "lb_seaviper"));
+        r.kind("coral_sea_viper", 0.7F, JsonModels.location("lb_seaviper"), root -> new JsonModel(root, "lb_seaviper"));
+        r.kind("crimson_mushlin_king", 1.0F, JsonModels.location("lb_mushlinking"), root -> new JsonModel(root, "lb_mushlinking"));
+        r.kind("warped_mushlin_king", 1.0F, JsonModels.location("lb_mushlinking"), root -> new JsonModel(root, "lb_mushlinking"));
         r.kind("orc_grunt", 0.78F, JsonModels.location("orc_orc_grunt"), root -> new JsonModel(root, "orc_orc_grunt"));
         r.kind("orc_ranger", 0.78F, JsonModels.location("orc_orc_ranger"), root -> new JsonModel(root, "orc_orc_ranger"));
         r.kind("orc_shaman", 0.72F, JsonModels.location("orc_orc_shaman"), root -> new JsonModel(root, "orc_orc_shaman"));
@@ -174,5 +188,6 @@ final class GeneratedModels {
         r.kind("lizard_brute", 1.4F, JsonModels.location("liz_lizard_brute"), root -> new JsonModel(root, "liz_lizard_brute"));
         r.kind("lizard_woman", 0.5F, JsonModels.location("liz_lizard_woman"), root -> new JsonModel(root, "liz_lizard_woman"));
         r.kind("wood_elf", 0.5F, JsonModels.location("elf_wood_elf"), root -> new JsonModel(root, "elf_wood_elf"));
+        r.kind("field_scarecrow", 0.8F, JsonModels.location("leg_scarecrow"), root -> new JsonModel(root, "leg_scarecrow"));
     }
 }

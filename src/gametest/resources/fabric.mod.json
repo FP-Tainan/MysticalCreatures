@@ -14,6 +14,7 @@
       "net.mysticalcreatures.test.ElfGameTest",
       "net.mysticalcreatures.test.StructuresGameTest",
       "net.mysticalcreatures.test.LegendaryGameTest",
+      "net.mysticalcreatures.test.RareBeastsGameTest",
       "net.mysticalcreatures.test.LizardsGameTest",
       "net.mysticalcreatures.test.LuminousGameTest",
       "net.mysticalcreatures.test.LuminousBossesGameTest",
@@ -31,6 +32,7 @@
       "net.mysticalcreatures.test.LuminousBossesClientTest",
       "net.mysticalcreatures.test.MountsClientTest",
       "net.mysticalcreatures.test.PetsClientTest",
+      "net.mysticalcreatures.test.RareBeastsClientTest",
       "net.mysticalcreatures.test.ShowcaseClientTest",
       "net.mysticalcreatures.test.StructuresClientTest",
       "net.mysticalcreatures.test.VariantModelsClientTest"

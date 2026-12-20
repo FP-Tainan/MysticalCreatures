@@ -1,0 +1,8 @@
+{
+  "parent": "mysticalcreatures:block/trophy/rarephoenixtrophy",
+  "textures": {
+    "1": "mysticalcreatures:block/trophy/rarephoenixtrophy",
+    "all": "mysticalcreatures:block/trophy/rarephoenixtrophy",
+    "particle": "minecraft:block/stone"
+  }
+}

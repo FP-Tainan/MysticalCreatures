@@ -1,0 +1,8 @@
+{
+  "parent": "mysticalcreatures:block/trophy/rareseavipertrophy",
+  "textures": {
+    "2": "mysticalcreatures:block/trophy/rarevipertrophy",
+    "all": "mysticalcreatures:block/trophy/rarevipertrophy",
+    "particle": "minecraft:block/fire_coral_block"
+  }
+}
