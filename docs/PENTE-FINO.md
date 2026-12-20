@@ -10,11 +10,15 @@ executado), e separou as criaturas míticas das reais.
   (anão, goblin, ribbit).
 - **Fica no Wild Animals:** bicho que existe ou existiu de verdade, até os pré-históricos (megalodonte, mosassauro,
   mamute).
-- **A mesma criatura em dois mods vira uma só.** O Fangs n' Claws refez os monstros do Mo'Creatures (ogros, golem
-  grande, lobisomem, esqueleto de prata, cavalo do pesadelo, escorpião): fica a versão do Fangs n' Claws, que é a mais
-  nova. O Luminous Overworld traz as mesmas feras do Luminous Beasts: elas ficam como estão, e só entra o que é dele.
+- **Mo'Creatures e Fangs n' Claws (escolha sua, 20/12/2026).** O Fangs n' Claws refez vários monstros do Mo'Creatures.
+  Do lobisomem, do esqueleto de prata e do escorpião fica a versão do Mo'Creatures (o escorpião dele já tem os tipos
+  do deserto, do gelo e do Nether, então os três do Fangs n' Claws saem junto). O fantasma do Fangs n' Claws sai. Os
+  ogros, o golem grande e o cavalo hostil do Mo'Creatures entram, e os do Fangs n' Claws ficam com nome novo: ogre vira
+  hobgoblin, cave_ogre vira ciclope das cavernas (cave_cyclops), hell_ogre vira hobgoblin infernal (hell_hobgoblin) e
+  golem vira golem de terra (dirt_golem).
+- **A mesma criatura em dois mods vira uma só.** O Luminous Overworld traz as mesmas feras do Luminous Beasts: elas ficam como estão, e só entra o que é dele.
 - **Criaturas parecidas de autores diferentes continuam separadas**, porque o comportamento muda: os fantasmas do
-  Ghosts, do Ice and Fire e do Fangs n' Claws; os goblins do Goblins Tyranny, do Fangs n' Claws e do Primitive Mobs;
+  Ghosts e do Ice and Fire; os goblins do Goblins Tyranny, do Fangs n' Claws e do Primitive Mobs;
   os mímicos, os imps, as fadas, os yetis, os ents, os espantalhos, as fênix e os dragões de cada mod. Juntar as
   parecidas baixaria a conta; fica para decidir depois.
 
@@ -23,8 +27,8 @@ executado), e separou as criaturas míticas das reais.
 | | criaturas | mods |
 |---|---|---|
 | já no mod | 83 | 9 |
-| que ficaram de fora nesses 9 mods | 13 | (Luminous Beasts, Goblins Tyranny, Legendary Creatures) |
-| de mods novos | 245 | 20 |
+| que ficaram de fora nesses 9 mods | 43 | (Luminous Beasts e Overworld, Goblins Tyranny, Legendary Creatures) |
+| de mods novos | 215 | 20 |
 | **total de míticas** | **341** | **29** |
 
 Ficaram sem nenhuma mítica (só bichos reais, para o Wild Animals): Ecologics, Naturalist, Better Animals Plus,
@@ -42,17 +46,17 @@ Enderman Overhaul 3 e aranhas do Spider Overhaul 2.
 | parte | pontos |
 |---|---|
 | plano de hoje (83 criaturas, bases, itens e estruturas escolhidos) | 520 |
-| 258 criaturas novas | 1502 |
+| 258 criaturas novas | 1512 |
 | bases novas | 32 |
-| **total** | **2054** |
+| **total** | **2064** |
 
-**Pronto: 424 de 2054 pontos = 21%.** (Antes do pente fino, eram 82% de uma lista curta.)
+**Pronto: 424 de 2064 pontos = 21%.** (Antes do pente fino, eram 82% de uma lista curta.)
 
 ### O grupo em dúvida
 
 São 44 variantes de monstros do próprio jogo: os 15 zumbis e esqueletos de bioma do Luminous Overworld, os 21
 endermen do Enderman Overhaul, as 7 aranhas do Spider Overhaul e a do Realistic Spider. São monstros de fantasia, e o
-catálogo antigo da pasta já os punha no Mystical Creatures, então estão na conta. Sem elas, o total cai para 1831
+catálogo antigo da pasta já os punha no Mystical Creatures, então estão na conta. Sem elas, o total cai para 1841
 pontos e o pronto vira **23%**.
 
 ### O que não está na conta
@@ -173,7 +177,7 @@ As 83 de hoje continuam em `lista-criaturas.md`. Abaixo, só as que entram agora
 | umvuthana_crane | Umvuthana Crane | M |  |
 | elokosa_howler | Elokosa Howler | M | com o seguidor |
 
-### Mo'Creatures: 7 criaturas, 42 pontos
+### Mo'Creatures: 15 criaturas, 94 pontos
 
 | id original | nome | tam. | nota |
 |---|---|---|---|
@@ -184,28 +188,24 @@ As 83 de hoje continuam em `lista-criaturas.md`. Abaixo, só as que entram agora
 | ent | Ent | M | ent do Mo'Creatures (outro, não o do Luminous) |
 | hellrat | Hell Rat | P |  |
 | minigolem | Mini Golem | P |  |
+| werewolf | Werewolf | G | lobisomem; fica a versão do Mo'Creatures |
+| silverskeleton | Silver Skeleton | M | fica a versão do Mo'Creatures |
+| scorpion | Scorpion | M | 5 tipos (terra, caverna, gelo, Nether, morto-vivo) e sela; fica a versão do Mo'Creatures |
+| biggolem | Big Golem | G |  |
+| greenogre | Ogre | M |  |
+| caveogre | Cave Ogre | M |  |
+| fireogre | Fire Ogre | M |  |
+| horsemob | Horse Mob | M | cavalos hostis (pesadelo, morcego e outros) |
 
-### Fangs n' Claws + Mo'Creatures: 9 criaturas, 56 pontos
-
-| id original | nome | tam. | nota |
-|---|---|---|---|
-| ogre | Ogre | M | junta o greenogre do Mo'Creatures |
-| cave_ogre | Cave Ogre | M | junta o caveogre |
-| hell_ogre | Hell Ogre | M | junta o fireogre |
-| golem | Big Golem | G | junta o biggolem |
-| werewolf | Werewolf | G | junta o werewolf |
-| werevillager | Werevillager | P | vira lobisomem |
-| silver_skeleton | Silver Skeleton | M | junta o silverskeleton |
-| nightmare_horse | Nightmare Horse | M | junta o horsemob |
-| scorpion | Scorpion | M | junta o scorpion |
-
-### Fangs n' Claws: 16 criaturas, 90 pontos
+### Fangs n' Claws: 17 criaturas, 104 pontos
 
 | id original | nome | tam. | nota |
 |---|---|---|---|
-| desert_scorpion | Desert Scorpion | P |  |
-| frost_scorpion | Frost Scorpion | P |  |
-| nether_scorpion | Nether Scorpion | P |  |
+| hobgoblin | Hobgoblin | M | o ogre do Fangs n' Claws, renomeado |
+| cave_cyclops | Ciclope das cavernas (Cave Cyclops) | M | o cave_ogre, renomeado |
+| hell_hobgoblin | Hobgoblin infernal (Hell Hobgoblin) | M | o hell_ogre, renomeado |
+| dirt_golem | Golem de terra (Dirt Golem) | G | o golem, renomeado |
+| nightmare_horse | Nightmare Horse | M |  |
 | horse_bat | Horse Bat | M |  |
 | evil_bat | Evil Bat | P |  |
 | owlbear | Owlbear | M | com o filhote |
@@ -214,7 +214,6 @@ As 83 de hoje continuam em `lista-criaturas.md`. Abaixo, só as que entram agora
 | shrike | Shrike | M |  |
 | ice_golem | Ice Golem | M |  |
 | fire_ghost | Fire Ghost | M |  |
-| ghost | Ghost | M | outro fantasma |
 | goblin | Goblin | M | outro goblin |
 | dart_goblin | Dart Goblin | M |  |
 | imp | Imp | M | outro imp |
