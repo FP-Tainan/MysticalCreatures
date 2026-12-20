@@ -1,0 +1,9 @@
+{
+  "parent": "mysticalcreatures:block/goblin/hornalert",
+  "textures": {
+    "all": "mysticalcreatures:block/goblin/horn_alert",
+    "particle": "mysticalcreatures:block/goblin/horn_alert",
+    "0": "mysticalcreatures:block/goblin/horn_alert"
+  },
+  "render_type": "cutout"
+}

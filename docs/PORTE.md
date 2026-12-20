@@ -11,10 +11,10 @@ O resumo que importa está aqui.
 
 ## Onde estamos
 
-**99% (556 de 560 pontos)** da lista de 89 criaturas, com três das quatro estruturas da fatia 11 (o acampamento orc, a
-estátua dos gnomos e o acampamento dos homens-lagarto).
+**100% (560 de 560 pontos)** da lista de 89 criaturas. A fatia 11 trouxe as quatro estruturas: o acampamento orc, a
+estátua dos gnomos, o acampamento dos homens-lagarto e o acampamento goblin.
 
-**Na conta geral, 27% (556 de 2082).** O pente fino de 20/12/2026 (`docs/PENTE-FINO.md`) leu os 44 mods da pasta
+**Na conta geral, 27% (560 de 2082).** O pente fino de 20/12/2026 (`docs/PENTE-FINO.md`) leu os 44 mods da pasta
 Mobs e achou 254 criaturas míticas fora da lista: 13 nos 9 mods já portados e 241 em 20 mods novos (Ice and Fire,
 Mowzie's Mobs, Mo'Creatures, Fangs n' Claws, Alex's Mobs, Primitive Mobs e outros). As fatias abaixo cobrem a lista
 de 89; as dos mods novos entram no plano depois da fatia 11.
@@ -78,8 +78,8 @@ mariposa, acencia, geckotoa, nudibrânquia e archelon (M), pássaro mensageiro, 
 = 56. Na fatia 10, os itens: os do Luminous Beasts = 9, os dos goblins = 5, o broto = 1, o cajado e as penas = 2;
 total 17. Nos extras, as 6 bases e os 6 dados = 12, o comportamento do bruto (G), do engenheiro, da
 mulher-lagarto e do elfo (M), do homem-lagarto comum e do guerreiro (P) = 22, e os itens (escamas, cabeça e espada = 2,
-Arco Élfico = 1) = 3; total 37. Na fatia 11, o acampamento orc, a estátua dos gnomos e o acampamento dos
-homens-lagarto = 12. Total 556.
+Arco Élfico = 1) = 3; total 37. Na fatia 11, as quatro estruturas (o acampamento orc, a estátua dos gnomos, o
+acampamento dos homens-lagarto e o acampamento goblin) = 16. Total 560.
 
 Se uma peça sair (por exemplo, se a licença não deixar portar os discos), ela sai da conta e a porcentagem sobe.
 
@@ -98,7 +98,7 @@ Se uma peça sair (por exemplo, se a licença não deixar portar os discos), ela
 | 9 | **Montarias**: base de montaria + as 14 | 10 + 56 | feita |
 | 10 | **Itens que vêm junto**: troféus, 4 discos, itens-assinatura, itens dos goblins, creeping_sprout, cajado e penas | 17 | feita |
 | 10b | **Extras**: os 5 homens-lagarto do tral (disfarce, mulher-lagarto que cura, choca e vende a espada, escopeta e pá do engenheiro, os quatro golpes, a cauda e o elmo do bruto) e o elfo da floresta (arqueiro, bando que marcha, trocas, Arco Élfico), com os itens deles | 12 + 22 + 3 | feita |
-| 11 | **Estruturas**: acampamento orc, acampamento goblin, estátua dos gnomos e acampamento dos homens-lagarto (com o estandarte e o porta-estandarte); aí sai o spawn provisório | 16 | em andamento: acampamento orc, estátua dos gnomos e acampamento dos homens-lagarto feitos (12) |
+| 11 | **Estruturas**: acampamento orc, acampamento goblin, estátua dos gnomos e acampamento dos homens-lagarto (com o estandarte e o porta-estandarte); aí sai o spawn provisório | 16 | feita |
 
 O creepling vai inteiro na fatia 7, porque o que falta nele é quase todo a parte domada.
 
@@ -119,9 +119,9 @@ O creepling vai inteiro na fatia 7, porque o que falta nele é quase todo a part
 
 ## O que as fatias 1 a 10 decidiram (pode ser revisto)
 
-- **Spawn provisório.** Goblins combatentes nascem no escuro nos biomas do acampamento. Chefes do acampamento
-  (goblin_champion, goblin_leader), ferreiro e glitterons ficam só no ovo até a estrutura existir, porque no original
-  há um por acampamento. Tudo isso sai com o acampamento goblin. O dos orcs e o dos gnomos já saíram na fatia 11.
+- **Spawn provisório (acabou na fatia 11).** Os goblins combatentes nasciam no escuro nos biomas do acampamento, e os
+  chefes (goblin_champion, goblin_leader), o ferreiro e os glitterons ficavam só no ovo. Com as estruturas da fatia
+  11, os orcs, os gnomos, os homens-lagarto e os 13 goblins do acampamento só nascem nelas, como no original.
 - **Sem spawn natural, como no original:** gilded_ent, ember, soul_ember, sand_crab, pumpkin_minion, scarecrow_minion,
   demon_minion, ancient_demon_lord, corpse_eater, orc_warlord, grobot, shadow, bogged_shadow. Até a fatia do
   comportamento delas (invocação, evento), aparecem só pelo ovo. O devorador já nasce por evento (fatia 4) e as
@@ -370,6 +370,48 @@ Acampamento dos homens-lagarto (tral):
 - **Spawn.** O comum, o guerreiro e o engenheiro não nascem mais soltos. O bruto continua raro no escuro em pântano e
   mangue, porque o cerco, de onde ele vinha, não veio.
 
+Acampamento goblin (Goblins Tyranny):
+
+- **Os moldes são os do original** (35), com os nossos ids: o centro, com 6 goblins miúdos, e em volta as cabanas dos
+  caçadores, dos engenheiros, dos xamãs e do ferreiro, a cabana grande do chefe ou do campeão, a torre, o poço, a
+  entrada, os currais dos glitterons e os enfeites. Os goblins postos no molde ficam para sempre. A taverna (a terceira
+  cabana grande) saiu, com os barris de bebida, a louça dela e os cartazes; a caravana e o ponto de encontro
+  (goblins_spot) também não vieram, e nem a conquista do original.
+- **Os blocos de outros mods.** As cabanas do engenheiro e do xamã usavam blocos do Create e do Iron's Spellbooks, que
+  viraram blocos do jogo: engrenagens, caixa de câmbio e ventilador viram madeira de abeto descascada; a manivela,
+  alavanca; a esteira e o depósito, laje de pedra lisa; a bacia, caldeirão; a prensa, pistão; o eixo, corrente; a mesa
+  giratória, placa de pressão; a caixa de ferramentas, barril; a vela, lã branca; a mesa de inscrição, mesa de
+  cartografia; o caldeirão alquímico, suporte de poções; o pote de vagalumes, lanterna; o pedestal, muro de andesito.
+  A prancheta e o relógio somem. Nos suportes de armadura, as roupas de culto viram couro, o peitoral protótipo vira
+  cota de malha e o resto (óculos, chave, talismã, colar) some. Os atributos de outros mods gravados nos bichos e nos
+  suportes saem.
+- **Onde nasce.** Planície, planície nevada, savana e prado, a cada 16 chunks no máximo (no original, 12), a pelo
+  menos 6 chunks de aldeia. A checagem de terreno do original, o chão sob a caixa inteira das peças (com 4 blocos de
+  folga, olhado de 4 em 4 blocos, entre 5 abaixo e 4 acima do centro, sem água e com no máximo 8 de diferença), virou a
+  opção `footprint` do tipo `mysticalcreatures:camp`. O acampamento orc divide biomas com ele, mas uma zona de exclusão
+  entre os dois custaria muitos acampamentos, porque o jogo só olha a grade de posições, sem bioma nem terreno; então
+  os dois podem, raramente, se encostar.
+- **Spawn.** Os 13 goblins do acampamento (todos menos o das cavernas e o andarilho) não nascem mais soltos. O gerador de
+  zumbi do poço fica.
+- **Saque.** As 13 tabelas do original, sem a caneca, as bebidas, a bola de cura, os discos e o droblin, que não
+  vieram. Fornalha e defumador não guardam tabela de saque no jogo: o molde grava a tabela à parte e o processador
+  `mysticalcreatures:container_loot` sorteia na hora de pôr a peça (o combustível vai no lugar dele).
+- **Os blocos (30).** Podzol goblin e caminho de podzol (soltam terra), as toras e os totens (com eixo, como tronco),
+  laje e muros de toras, a estaca da paliçada (fere quem encosta), a tocha da cabana (luz 15, queima quem pisa), a
+  janela, a prateleira (só na parede), os 4 banquinhos de couro, o barril de moedas (solta 9 moedas), canecas, pratos e
+  garrafas (soltam a si mesmos, porque a caneca, o prato e as bebidas não vieram), o barril armadilha (aberto ou
+  quebrado, some e solta um goblin miúdo), o chifre de alarme e a bancada do engenheiro. Nenhum cai como areia; no
+  original, a estaca e a tocha caíam.
+- **O chifre de alarme.** Toca o chifre de cabra bem alto, acorda os goblins a até 32 blocos e põe todos atrás do
+  jogador mais perto (em sobrevivência e sem disfarce); depois descansa 5 s.
+- **A bancada do engenheiro** é só enfeite: duas metades, a segunda à direita, que o item põe juntas e que se desfazem
+  juntas. A tela de bombas e de drone do original não veio.
+- **As pinturas.** Só as duas da cabana do chefe, "Caçadores na floresta" e "O rei goblin", que também saem da pintura
+  comum; os cartazes da taverna saíram com ela.
+- **Tabelas de saque no formato do 26.4.** O jogo ignora sem aviso as chaves antigas (`functions`, `conditions`), e a
+  tabela sai sem quantidades e sem condições. A dos baús dos lagartos e a do estandarte, da primeira metade da fatia,
+  estavam assim e foram corrigidas; um teste olha agora todas as tabelas do mod.
+
 ## Inventário
 
 Legenda do tamanho do comportamento: **P** pequeno, **M** médio, **G** grande (ver a conta). "Fazer" é o que falta além
@@ -549,7 +591,9 @@ com a textura do original. Sem saque (o original só soltava o que ela levava).
 
 - `tools/EstruturaNbt.java`: lê e regrava os moldes de estrutura (.nbt) sem o jogo. `mostra` lista tamanho, paleta,
   baús com tabela de saque, geradores e entidades; `troca` muda ids por um mapa (`velho=novo`) e falha se sobrar
-  algum id de um mod proibido (`proibido=<mod>`). Rodar na raiz: `java tools/EstruturaNbt.java mostra <arq.nbt>`.
+  algum id de um mod proibido (`proibido=<mod>`); a linha `tira=<chave>` apaga essa chave em todo o molde (os dados do
+  NeoForge e de outros mods nos bichos). `textos <mod> <arq.nbt...>` conta os textos que citam o mod, para montar o
+  mapa. Rodar na raiz: `java tools/EstruturaNbt.java mostra <arq.nbt>`.
 
 ## Provas
 
@@ -637,9 +681,15 @@ com a textura do original. Sem saque (o original só soltava o que ela levava).
   crescer, dão Força e acertam o zumbi sem tocar no gnomo domado. O acampamento dos lagartos tem os 4 estandartes
   virados para fora, os 4 baús com a tabela dele e os 6 lagartos fixos (o porta-estandarte com o estandarte nas
   costas); a estrutura só aceita pântano e mangue e puxa as torres pelo encaixe; o estandarte quebrado se solta, e o
-  porta-estandarte morto por jogador o solta. Rodam no lote `structures`.
+  porta-estandarte morto por jogador o solta. Os 35 moldes do acampamento goblin, lidos crus e passados pelo
+  conversor do jogo, só citam blocos, bichos, pinturas, tabelas e pools que existem; o acampamento tem o espaçamento
+  e os biomas certos, nasce no chão plano com o centro e as peças em volta e não nasce solto no ar; as fornalhas do
+  ferreiro recebem só carvão no combustível, e o ferreiro fica; o chifre ignora o criativo e põe os goblins atrás do
+  jogador, o barril armadilha solta o goblin miúdo, a bancada sai e some em par e o barril de moedas dá 9 moedas.
+  Toda tabela de saque do mod está no formato do 26.4. Rodam no lote `structures`.
 - `StructuresClientTest` (cliente): fotos das três estátuas no trigo, do acampamento orc inteiro, com os 6 orcs, das
-  torres dos lagartos, com os 6 lagartos, e do estandarte de perto, no bloco e nas costas do porta-estandarte.
+  torres dos lagartos, com os 6 lagartos, do estandarte de perto, no bloco e nas costas do porta-estandarte, e do
+  acampamento goblin montado pelas peças do jigsaw, do alto e de perto, com os goblins.
 - `MountsClientTest` (cliente): arreios e baús chegam ao cliente; fotos das pequenas e médias com as quatro armaduras
   (a de couro tingida), das grandes (colelytra em camadas, o fogo do pesadelo, a archelon de armadura, a geckotoa com os
   dois baús), sentada e dormindo, e do menu com o bicho no quadro.

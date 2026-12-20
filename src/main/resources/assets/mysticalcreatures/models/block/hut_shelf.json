@@ -1,0 +1,9 @@
+{
+  "parent": "mysticalcreatures:block/goblin/shelf",
+  "textures": {
+    "all": "mysticalcreatures:block/goblin/bamboo_block_top",
+    "particle": "mysticalcreatures:block/goblin/bamboo_block_top",
+    "0": "mysticalcreatures:block/goblin/bamboo_block_top"
+  },
+  "render_type": "cutout"
+}

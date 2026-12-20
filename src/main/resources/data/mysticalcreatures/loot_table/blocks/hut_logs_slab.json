@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "mysticalcreatures:hut_logs_slab",
+          "modifier": [
+            {
+              "count": 2.0,
+              "add": false,
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "mysticalcreatures:hut_logs_slab",
+                "state": {
+                  "type": "double"
+                }
+              },
+              "type": "minecraft:set_count"
+            },
+            {
+              "type": "minecraft:explosion_decay"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

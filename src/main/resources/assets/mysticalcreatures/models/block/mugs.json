@@ -1,0 +1,9 @@
+{
+  "parent": "mysticalcreatures:block/goblin/mugs",
+  "textures": {
+    "all": "mysticalcreatures:block/goblin/mugs",
+    "particle": "mysticalcreatures:block/goblin/mugs",
+    "0": "mysticalcreatures:block/goblin/mugs"
+  },
+  "render_type": "cutout"
+}

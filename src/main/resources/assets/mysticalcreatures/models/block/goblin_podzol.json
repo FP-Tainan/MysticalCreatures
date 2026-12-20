@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "mysticalcreatures:block/goblin/dirt",
+    "up": "mysticalcreatures:block/goblin/podzol_top",
+    "north": "mysticalcreatures:block/goblin/podzol_side",
+    "east": "mysticalcreatures:block/goblin/podzol_side",
+    "south": "mysticalcreatures:block/goblin/podzol_side",
+    "west": "mysticalcreatures:block/goblin/podzol_side",
+    "particle": "mysticalcreatures:block/goblin/dirt"
+  },
+  "render_type": "solid"
+}

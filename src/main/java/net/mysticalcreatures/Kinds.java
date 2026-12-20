@@ -226,42 +226,42 @@ final class Kinds {
                 .tags(BiomeTags.IS_OVERWORLD).except(ConventionalBiomeTags.IS_DESERT, BiomeTags.IS_BADLANDS).minY(61).minTemperature(0).knockback(1).xp(8)
                 .mcreator(2.6).sounds(null, SoundEvents.CREEPER_HURT, SoundEvents.CREEPER_DEATH).immune(DamageTypes.CACTUS).hoeBreaksResistance();
 
-        // ---- Goblins Tyranny: 13 das 15 só nascem no acampamento goblin. Até ele existir, os combatentes comuns nascem
-        // no escuro nos biomas dele; chefes, ferreiro e glitterons ficam só no ovo. Como no original (PathfinderMob),
+        // ---- Goblins Tyranny: 13 das 15 só nascem no acampamento goblin (mysticalcreatures:goblin_camp), como no
+        // original; o goblin da caverna e o andarilho nascem soltos. Como no original (PathfinderMob),
         // ficam no pacífico, não impedem o sono, não somem longe e morrem em 1 segundo, com fumaça e sem o "puf".
-        new Kind("goblin", 0.6, 1.7, 20, 0, 0.3, HOSTILE, List.of(MEADOW), 6, 1, 2, "goblin")
-                .tags(ConventionalBiomeTags.IS_PLAINS, ConventionalBiomeTags.IS_SNOWY_PLAINS, ConventionalBiomeTags.IS_SAVANNA).knockback(1).follow(32).xp(0)
+        new Kind("goblin", 0.6, 1.7, 20, 0, 0.3, HOSTILE, Kind.NONE, 0, 1, 1, "goblin")
+                .knockback(1).follow(32).xp(0)
                 .goblin(Kind.Goblin.HUNTER).persistent().death(20);
-        new Kind("goblin_raider", 0.6, 1.7, 25, 0, 0.3, HOSTILE, List.of(MEADOW), 4, 1, 2, "goblin_raider")
-                .tags(ConventionalBiomeTags.IS_PLAINS, ConventionalBiomeTags.IS_SNOWY_PLAINS, ConventionalBiomeTags.IS_SAVANNA).knockback(1).follow(32).xp(0)
+        new Kind("goblin_raider", 0.6, 1.7, 25, 0, 0.3, HOSTILE, Kind.NONE, 0, 1, 1, "goblin_raider")
+                .knockback(1).follow(32).xp(0)
                 .goblin(Kind.Goblin.HUNTSMAN).persistent().death(20);
         // os gobs do original: uma criatura, três variantes com modelo e textura próprios
-        new Kind("goblin_runt", 0.9, 1.0, 9, 3, 0.2, HOSTILE, List.of(MEADOW), 12, 2, 3, "goblin_runt_1", "goblin_runt_2", "goblin_runt_3")
-                .tags(ConventionalBiomeTags.IS_PLAINS, ConventionalBiomeTags.IS_SNOWY_PLAINS, ConventionalBiomeTags.IS_SAVANNA).follow(32).xp(3)
+        new Kind("goblin_runt", 0.9, 1.0, 9, 3, 0.2, HOSTILE, Kind.NONE, 0, 1, 1, "goblin_runt_1", "goblin_runt_2", "goblin_runt_3")
+                .follow(32).xp(3)
                 .goblin(Kind.Goblin.GOBS).persistent().death(20).lootByVariant();
         // ambiente como o morcego, em caverna abaixo de Y 50; nunca ataca, só foge; o saque é o minério da textura
         new Kind("cave_goblin", 0.6, 1.2, 10, 0, 0.3, PASSIVE, Kind.NONE, 4, 1, 1, "cave_goblin_1", "cave_goblin_2", "cave_goblin_3", "cave_goblin_4")
                 .tags(BiomeTags.IS_OVERWORLD).group(MobCategory.AMBIENT).rule(CAVE).maxY(49).lootByVariant().follow(16).xp(0)
                 .goblin(Kind.Goblin.CAVE).death(20);
-        new Kind("goblin_knight", 1.0, 2.1, 60, 6, 0.3, HOSTILE, List.of(MEADOW), 2, 1, 1, "goblin_knight")
-                .tags(ConventionalBiomeTags.IS_PLAINS, ConventionalBiomeTags.IS_SNOWY_PLAINS, ConventionalBiomeTags.IS_SAVANNA).knockback(1).follow(24).xp(5)
+        new Kind("goblin_knight", 1.0, 2.1, 60, 6, 0.3, HOSTILE, Kind.NONE, 0, 1, 1, "goblin_knight")
+                .knockback(1).follow(24).xp(5)
                 .goblin(Kind.Goblin.KNIGHT).persistent().death(20);
         new Kind("goblin_champion", 1.0, 2.1, 100, 6, 0.3, HOSTILE, Kind.NONE, 0, 1, 1, "goblin_champion").knockback(1).follow(24).xp(5)
                 .goblin(Kind.Goblin.CHAMPION).persistent().death(20);
         new Kind("goblin_leader", 1.0, 2.1, 80, 6, 0.3, HOSTILE, Kind.NONE, 0, 1, 1, "goblin_leader").knockback(1).follow(24).xp(5)
                 .goblin(Kind.Goblin.LEADER).persistent().death(20);
         // morre com o som do jogo e, 1 segundo depois, some na fumaça com o som próprio
-        new Kind("goblin_shaman", 0.7, 1.7, 30, 0, 0.2, HOSTILE, List.of(MEADOW), 1, 1, 1, "goblin_shaman")
-                .tags(ConventionalBiomeTags.IS_PLAINS, ConventionalBiomeTags.IS_SNOWY_PLAINS, ConventionalBiomeTags.IS_SAVANNA).knockback(1).follow(24).xp(4).glows("goblin_shaman")
+        new Kind("goblin_shaman", 0.7, 1.7, 30, 0, 0.2, HOSTILE, Kind.NONE, 0, 1, 1, "goblin_shaman")
+                .knockback(1).follow(24).xp(4).glows("goblin_shaman")
                 .goblin(Kind.Goblin.SHAMAN).persistent().death(20).cries(null, SoundEvents.GENERIC_DEATH);
         new Kind("goblin_blacksmith", 1.0, 2.1, 10, 3, 0.3, NEUTRAL, Kind.NONE, 0, 1, 1, "goblin_blacksmith").knockback(1).follow(16).xp(0)
                 .goblin(Kind.Goblin.BLACKSMITH).persistent().death(20);
-        new Kind("goblin_engineer", 0.5, 1.4, 15, 0, 0.2, HOSTILE, List.of(MEADOW), 1, 1, 1, "goblin_engineer")
-                .tags(ConventionalBiomeTags.IS_PLAINS, ConventionalBiomeTags.IS_SNOWY_PLAINS, ConventionalBiomeTags.IS_SAVANNA).knockback(1).follow(32).xp(0)
+        new Kind("goblin_engineer", 0.5, 1.4, 15, 0, 0.2, HOSTILE, Kind.NONE, 0, 1, 1, "goblin_engineer")
+                .knockback(1).follow(32).xp(0)
                 .goblin(Kind.Goblin.ENGINEER).persistent().death(20);
         // não bate (dano 0): invoca até 2 grobôs
-        new Kind("goblin_engineeress", 0.5, 1.4, 15, 0, 0.2, HOSTILE, List.of(MEADOW), 1, 1, 1, "goblin_engineeress")
-                .tags(ConventionalBiomeTags.IS_PLAINS, ConventionalBiomeTags.IS_SNOWY_PLAINS, ConventionalBiomeTags.IS_SAVANNA).knockback(1).follow(32).xp(0)
+        new Kind("goblin_engineeress", 0.5, 1.4, 15, 0, 0.2, HOSTILE, Kind.NONE, 0, 1, 1, "goblin_engineeress")
+                .knockback(1).follow(32).xp(0)
                 .goblin(Kind.Goblin.ENGINEERESS).persistent().death(20);
         new Kind("goblin_wanderer", 0.8, 1.5, 20, 0, 0.3, PASSIVE, Kind.NONE, 1, 1, 1, "goblin_wanderer")
                 .tags(BiomeTags.IS_OVERWORLD).knockback(0.2).follow(16).xp(0).glows("goblin_wanderer")

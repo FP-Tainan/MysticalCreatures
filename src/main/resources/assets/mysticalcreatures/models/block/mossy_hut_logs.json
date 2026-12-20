@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "mysticalcreatures:block/goblin/mossy_hut_logs_top",
+    "up": "mysticalcreatures:block/goblin/mossy_hut_logs_top",
+    "north": "mysticalcreatures:block/goblin/mossy_hut_logs",
+    "east": "mysticalcreatures:block/goblin/mossy_hut_logs",
+    "south": "mysticalcreatures:block/goblin/mossy_hut_logs",
+    "west": "mysticalcreatures:block/goblin/mossy_hut_logs",
+    "particle": "mysticalcreatures:block/goblin/mossy_hut_logs_top"
+  },
+  "render_type": "solid"
+}

@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "mysticalcreatures:block/goblin/chiseled_spruce_log_top",
+    "up": "mysticalcreatures:block/goblin/chiseled_spruce_log_top",
+    "north": "mysticalcreatures:block/goblin/chiseled_spruce_log_1",
+    "east": "mysticalcreatures:block/goblin/chiseled_spruce_log_2",
+    "south": "mysticalcreatures:block/goblin/chiseled_spruce_log_3",
+    "west": "mysticalcreatures:block/goblin/chiseled_spruce_log_4",
+    "particle": "mysticalcreatures:block/goblin/chiseled_spruce_log_top"
+  },
+  "render_type": "solid"
+}

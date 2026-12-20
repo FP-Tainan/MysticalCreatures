@@ -23,7 +23,10 @@ import java.util.zip.GZIPOutputStream;
  * java tools/EstruturaNbt.java troca &lt;entrada.nbt&gt; &lt;saída.nbt&gt; &lt;mapa.txt&gt;
  *     troca todo texto igual a uma chave do mapa (linhas "velho=novo"; # comenta): ids de bloco da paleta, ids de
  *     entidade, tabelas de saque, pools de jigsaw. Um texto que sobrar com um espaço de nomes da lista "proibidos"
- *     (linha "proibido=theorcs") faz a troca falhar, para nada do mod original passar sem querer.
+ *     (linha "proibido=theorcs") faz a troca falhar, para nada do mod original passar sem querer. Uma linha
+ *     "tira=Chave" apaga essa chave de todo mapa do molde (o lixo do NeoForge nas entidades, a vida gravada).
+ * java tools/EstruturaNbt.java textos &lt;espaço&gt; &lt;molde.nbt&gt;...
+ *     os textos com aquele espaço de nomes ("goblins_tyranny:"), com a contagem, somando os moldes: a base do mapa
  * </pre>
  *
  * O jogo atualiza o resto do molde (blocos e entidades do próprio jogo) pela versão gravada nele, ao carregar.
@@ -33,6 +36,7 @@ public class EstruturaNbt {
         switch (args[0]) {
             case "mostra" -> mostra(Path.of(args[1]));
             case "troca" -> troca(Path.of(args[1]), Path.of(args[2]), Path.of(args[3]));
+            case "textos" -> textos(args[1], java.util.Arrays.stream(args, 2, args.length).map(Path::of).toList());
             default -> throw new IllegalArgumentException("uso: mostra <nbt> | troca <entrada> <saída> <mapa>");
         }
     }
@@ -221,16 +225,18 @@ public class EstruturaNbt {
     static void troca(Path in, Path out, Path mapFile) throws IOException {
         Map<String, String> map = new LinkedHashMap<>();
         List<String> forbidden = new ArrayList<>();
+        List<String> drop = new ArrayList<>();
         for (String line : Files.readAllLines(mapFile, StandardCharsets.UTF_8)) {
             line = line.strip();
             if (line.isEmpty() || line.startsWith("#")) continue;
             String[] sides = line.split("=", 2);
             if (sides[0].strip().equals("proibido")) forbidden.add(sides[1].strip() + ":");
+            else if (sides[0].strip().equals("tira")) drop.add(sides[1].strip());
             else map.put(sides[0].strip(), sides[1].strip());
         }
         Tag root = read(in);
         int[] changed = {0};
-        Tag result = rewrite(root, map, changed);
+        Tag result = rewrite(root, map, drop, changed);
         List<String> left = new ArrayList<>();
         collect(result, forbidden, left);
         if (!left.isEmpty()) throw new IllegalStateException(in.getFileName() + ": sobrou do mod original " + left);
@@ -239,7 +245,7 @@ public class EstruturaNbt {
         System.out.println(in.getFileName() + " -> " + out.getFileName() + ": " + changed[0] + " trocas");
     }
 
-    static Tag rewrite(Tag tag, Map<String, String> map, int[] changed) {
+    static Tag rewrite(Tag tag, Map<String, String> map, List<String> drop, int[] changed) {
         return switch (tag.type) {
             case 8 -> {
                 String value = (String) tag.value;
@@ -251,16 +257,34 @@ public class EstruturaNbt {
             case 9 -> {
                 ListTag list = (ListTag) tag.value;
                 List<Tag> items = new ArrayList<>();
-                for (Tag item : list.items) items.add(rewrite(item, map, changed));
+                for (Tag item : list.items) items.add(rewrite(item, map, drop, changed));
                 yield new Tag(9, new ListTag(list.elementType, items));
             }
             case 10 -> {
                 Map<String, Tag> copy = new LinkedHashMap<>();
-                compound(tag).forEach((k, v) -> copy.put(k, rewrite(v, map, changed)));
+                compound(tag).forEach((k, v) -> {
+                    if (drop.contains(k)) changed[0]++;
+                    else copy.put(k, rewrite(v, map, drop, changed));
+                });
                 yield new Tag(10, copy);
             }
             default -> tag;
         };
+    }
+
+    static void textos(String namespace, List<Path> files) throws IOException {
+        Map<String, Integer> found = new TreeMap<>();
+        for (Path file : files) count(read(file), namespace, found);
+        found.forEach((text, n) -> System.out.println(n + "\t" + text));
+    }
+
+    static void count(Tag tag, String namespace, Map<String, Integer> found) {
+        switch (tag.type) {
+            case 8 -> { if (((String) tag.value).contains(namespace)) found.merge((String) tag.value, 1, Integer::sum); }
+            case 9 -> list(tag).forEach(item -> count(item, namespace, found));
+            case 10 -> compound(tag).values().forEach(item -> count(item, namespace, found));
+            default -> { }
+        }
     }
 
     static void collect(Tag tag, List<String> forbidden, List<String> left) {

@@ -67,9 +67,11 @@ public final class MysticalCreatures implements ModInitializer {
         net.mysticalcreatures.entity.Lizards.register();
         net.mysticalcreatures.world.CampStructure.register();
         net.mysticalcreatures.world.GnomeFarmProcessor.register();
+        net.mysticalcreatures.world.ContainerLootProcessor.register();
         net.mysticalcreatures.entity.MountMenu.register();
         net.mysticalcreatures.item.ModItems.register();
         net.mysticalcreatures.block.ModBlocks.register();
+        net.mysticalcreatures.block.GoblinCampBlocks.register();
         // o totem na mão de um fantasma salva o dono da morte, antes do totem do próprio jogador
         net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.ALLOW_DEATH.register((entity, source, amount) ->
                 !(entity instanceof net.minecraft.server.level.ServerPlayer player) || !net.mysticalcreatures.entity.Pets.saveWithGhostTotem(player));

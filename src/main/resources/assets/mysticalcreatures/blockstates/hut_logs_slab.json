@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "mysticalcreatures:block/hut_logs_slab"
+    },
+    "type=top": {
+      "model": "mysticalcreatures:block/hut_logs_slab_top"
+    },
+    "type=double": {
+      "model": "mysticalcreatures:block/hut_logs_slab_full"
+    }
+  }
+}

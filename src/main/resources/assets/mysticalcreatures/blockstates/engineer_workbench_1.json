@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mysticalcreatures:block/engineer_workbench_1"
+    },
+    "facing=east": {
+      "model": "mysticalcreatures:block/engineer_workbench_1",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "mysticalcreatures:block/engineer_workbench_1",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "mysticalcreatures:block/engineer_workbench_1",
+      "y": 270
+    }
+  }
+}

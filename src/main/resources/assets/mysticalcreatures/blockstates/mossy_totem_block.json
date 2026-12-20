@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "mysticalcreatures:block/mossy_totem_block",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "mysticalcreatures:block/mossy_totem_block"
+    },
+    "axis=z": {
+      "model": "mysticalcreatures:block/mossy_totem_block",
+      "x": 90
+    }
+  }
+}

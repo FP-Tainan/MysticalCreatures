@@ -1,0 +1,10 @@
+{
+  "parent": "mysticalcreatures:block/goblin/wolfstool",
+  "textures": {
+    "all": "mysticalcreatures:block/goblin/wolfhide",
+    "particle": "mysticalcreatures:block/goblin/wolfhide",
+    "3": "mysticalcreatures:block/goblin/wolfhide",
+    "4": "mysticalcreatures:block/goblin/bamboo_block_top"
+  },
+  "render_type": "cutout"
+}

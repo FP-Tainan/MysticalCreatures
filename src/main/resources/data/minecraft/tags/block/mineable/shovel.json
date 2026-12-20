@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
-    "mysticalcreatures:bogged_bone_stalker_trophy"
+    "mysticalcreatures:bogged_bone_stalker_trophy",
+    "mysticalcreatures:podzol_path",
+    "mysticalcreatures:goblin_podzol"
   ]
 }

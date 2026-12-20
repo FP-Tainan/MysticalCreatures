@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "mysticalcreatures:block/goblin/barrel_bottom",
+    "up": "mysticalcreatures:block/goblin/barrel_top",
+    "north": "mysticalcreatures:block/goblin/trapped_front",
+    "east": "mysticalcreatures:block/goblin/trapped_side",
+    "south": "mysticalcreatures:block/goblin/trapped_side",
+    "west": "mysticalcreatures:block/goblin/trapped_side",
+    "particle": "mysticalcreatures:block/goblin/barrel_bottom"
+  },
+  "render_type": "solid"
+}

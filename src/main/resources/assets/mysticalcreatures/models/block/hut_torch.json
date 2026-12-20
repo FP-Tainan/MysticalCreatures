@@ -1,0 +1,9 @@
+{
+  "parent": "mysticalcreatures:block/goblin/huttorch",
+  "textures": {
+    "all": "mysticalcreatures:block/goblin/hut_torch",
+    "particle": "mysticalcreatures:block/goblin/hut_torch",
+    "0": "mysticalcreatures:block/goblin/hut_torch"
+  },
+  "render_type": "cutout"
+}

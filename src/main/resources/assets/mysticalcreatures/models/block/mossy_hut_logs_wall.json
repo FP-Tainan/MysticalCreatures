@@ -1,0 +1,8 @@
+{
+  "parent": "block/template_wall_side",
+  "textures": {
+    "wall": "mysticalcreatures:block/goblin/mossy_hut_logs",
+    "particle": "mysticalcreatures:block/goblin/mossy_hut_logs"
+  },
+  "render_type": "solid"
+}

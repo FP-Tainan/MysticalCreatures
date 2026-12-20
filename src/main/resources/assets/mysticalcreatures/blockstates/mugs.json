@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mysticalcreatures:block/mugs"
+    },
+    "facing=east": {
+      "model": "mysticalcreatures:block/mugs",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "mysticalcreatures:block/mugs",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "mysticalcreatures:block/mugs",
+      "y": 270
+    }
+  }
+}

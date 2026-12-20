@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mysticalcreatures:block/cow_stool"
+    },
+    "facing=east": {
+      "model": "mysticalcreatures:block/cow_stool",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "mysticalcreatures:block/cow_stool",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "mysticalcreatures:block/cow_stool",
+      "y": 270
+    }
+  }
+}

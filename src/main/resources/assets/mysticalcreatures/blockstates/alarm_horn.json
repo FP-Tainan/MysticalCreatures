@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mysticalcreatures:block/alarm_horn"
+    },
+    "facing=east": {
+      "model": "mysticalcreatures:block/alarm_horn",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "mysticalcreatures:block/alarm_horn",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "mysticalcreatures:block/alarm_horn",
+      "y": 270
+    }
+  }
+}

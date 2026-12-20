@@ -1,0 +1,9 @@
+{
+  "parent": "mysticalcreatures:block/goblin/engineer_workbench_2",
+  "textures": {
+    "all": "mysticalcreatures:block/goblin/engineer_workbench_2",
+    "particle": "mysticalcreatures:block/goblin/engineer_workbench_2",
+    "0": "mysticalcreatures:block/goblin/engineer_workbench_2"
+  },
+  "render_type": "cutout"
+}

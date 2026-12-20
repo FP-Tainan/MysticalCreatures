@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "mysticalcreatures:block/hut_logs",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "mysticalcreatures:block/hut_logs"
+    },
+    "axis=z": {
+      "model": "mysticalcreatures:block/hut_logs",
+      "x": 90
+    }
+  }
+}

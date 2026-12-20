@@ -1,0 +1,64 @@
+{
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "mysticalcreatures:goblin_camp/deco/hay1",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      }
+    }
+    ,
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "mysticalcreatures:goblin_camp/deco/hay2",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      }
+    }
+    ,
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "mysticalcreatures:goblin_camp/deco/tree_1",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      }
+    }
+    ,
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "mysticalcreatures:goblin_camp/deco/tree_2",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      }
+    }
+    ,
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "mysticalcreatures:goblin_camp/deco/tree_3",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      }
+    }
+    ,
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "mysticalcreatures:goblin_camp/deco/logs",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

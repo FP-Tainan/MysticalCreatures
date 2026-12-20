@@ -1,0 +1,13 @@
+{
+  "asset_id": "mysticalcreatures:hunters_in_the_forest",
+  "author": {
+    "color": "gray",
+    "translate": "painting.mysticalcreatures.hunters_in_the_forest.author"
+  },
+  "height": 2,
+  "title": {
+    "color": "yellow",
+    "translate": "painting.mysticalcreatures.hunters_in_the_forest.title"
+  },
+  "width": 4
+}

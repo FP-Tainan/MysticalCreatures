@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mysticalcreatures:block/hut_shelf"
+    },
+    "facing=east": {
+      "model": "mysticalcreatures:block/hut_shelf",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "mysticalcreatures:block/hut_shelf",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "mysticalcreatures:block/hut_shelf",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "mysticalcreatures:block/hut_shelf",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "mysticalcreatures:block/hut_shelf",
+      "x": 90
+    }
+  }
+}

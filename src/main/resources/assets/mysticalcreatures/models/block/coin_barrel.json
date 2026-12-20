@@ -1,0 +1,9 @@
+{
+  "parent": "mysticalcreatures:block/goblin/coinbarrel",
+  "textures": {
+    "all": "mysticalcreatures:block/goblin/coins",
+    "particle": "mysticalcreatures:block/goblin/coins",
+    "0": "mysticalcreatures:block/goblin/coins"
+  },
+  "render_type": "solid"
+}

@@ -28,6 +28,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 import net.minecraft.world.phys.Vec3;
 import net.mysticalcreatures.Kind;
 import net.mysticalcreatures.block.GnomeStatueBlock;
+import net.mysticalcreatures.block.GoblinCampBlocks;
 import net.mysticalcreatures.block.LizardBannerBlock;
 import net.mysticalcreatures.block.LizardBannerBlockEntity;
 import net.mysticalcreatures.block.ModBlocks;
@@ -288,6 +289,203 @@ public class StructuresGameTest {
             if (item.getItem().is(ModBlocks.LIZARD_BANNER.asItem())) count += item.getItem().getCount();
         }
         return count;
+    }
+
+    // ---------------------------------------------------------------- acampamento goblin (Goblins Tyranny)
+
+    /**
+     * Os 35 moldes do acampamento, lidos crus: cada bloco, criatura, pintura, tabela de saque e pool de encaixe que eles
+     * citam existe no jogo (um id que sobrou do mod original viraria ar ou sumiria sem aviso).
+     */
+    @GameTest(environment = STRUCTURES)
+    public void goblinCampTemplatesUseOnlyKnownIds(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        var found = level.getServer().getResourceManager().listResources("structure/goblin_camp", id -> id.getPath().endsWith(".nbt"));
+        helper.assertTrue(found.size() == 35, "o acampamento goblin tem " + found.size() + " moldes, e não 35");
+        var pools = level.registryAccess().lookupOrThrow(Registries.TEMPLATE_POOL);
+        var paintings = level.registryAccess().lookupOrThrow(Registries.PAINTING_VARIANT);
+        int goblins = 0;
+        for (var entry : found.entrySet()) {
+            CompoundTag tag;
+            try (var in = entry.getValue().open()) {
+                tag = net.minecraft.nbt.NbtIo.readCompressed(in, net.minecraft.nbt.NbtAccounter.unlimitedHeap());
+            // como o jogo lê: o molde antigo passa pelo conversor de dados (minecraft:chain vira iron_chain etc.)
+            tag = net.minecraft.util.datafix.DataFixTypes.STRUCTURE.updateToCurrentVersion(level.getServer().getFixerUpper(), tag,
+                    net.minecraft.nbt.NbtUtils.getDataVersion(tag, 500));
+            } catch (java.io.IOException e) {
+                throw helper.assertionException(Component.literal("o molde " + entry.getKey() + " não abriu: " + e));
+            }
+            String where = entry.getKey().getPath();
+            for (CompoundTag state : tag.getListOrEmpty("palette").compoundStream().toList()) {
+                String name = state.getStringOr("Name", state.getStringOr("id", ""));
+                helper.assertTrue(net.minecraft.core.registries.BuiltInRegistries.BLOCK.containsKey(Identifier.parse(name)), where + " usa o bloco " + state);
+            }
+            for (CompoundTag block : tag.getListOrEmpty("blocks").compoundStream().toList()) {
+                CompoundTag nbt = block.getCompoundOrEmpty("nbt");
+                for (String key : List.of("LootTable", "GoblinsLootTable")) {
+                    String table = nbt.getStringOr(key, "");
+                    if (table.isEmpty()) continue;
+                    helper.assertTrue(level.getServer().reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE, Identifier.parse(table)))
+                            != net.minecraft.world.level.storage.loot.LootTable.EMPTY, where + " usa a tabela " + table);
+                }
+                String pool = nbt.getStringOr("pool", "");
+                if (!pool.isEmpty() && !pool.equals("minecraft:empty")) {
+                    helper.assertTrue(pools.containsKey(Identifier.parse(pool)), where + " encaixa no pool " + pool);
+                }
+            }
+            for (CompoundTag entity : tag.getListOrEmpty("entities").compoundStream().toList()) {
+                CompoundTag nbt = entity.getCompoundOrEmpty("nbt");
+                String id = nbt.getStringOr("id", "");
+                helper.assertTrue(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.containsKey(Identifier.parse(id)), where + " põe a criatura " + id);
+                if (id.startsWith("mysticalcreatures:goblin")) goblins++;
+                String variant = nbt.getStringOr("variant", "");
+                if (id.equals("minecraft:painting") && !variant.isEmpty()) {
+                    helper.assertTrue(paintings.containsKey(Identifier.parse(variant)), where + " pendura a pintura " + variant);
+                }
+            }
+        }
+        helper.assertTrue(goblins >= 20, "os moldes do acampamento só têm " + goblins + " goblins");
+        helper.succeed();
+    }
+
+    /** O acampamento: o espaçamento, os biomas e o chão plano sob a caixa inteira das peças, como no Goblins Tyranny. */
+    @GameTest(environment = STRUCTURES)
+    public void goblinCampNeedsFlatGround(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        CampStructure camp = (CampStructure) level.registryAccess().lookupOrThrow(Registries.STRUCTURE).getValue(MysticalCreatures.id("goblin_camp"));
+        helper.assertTrue(camp != null, "a estrutura goblin_camp não carregou");
+        StructureSet set = level.registryAccess().lookupOrThrow(Registries.STRUCTURE_SET).getValue(MysticalCreatures.id("goblin_camp"));
+        helper.assertTrue(set != null && set.placement() instanceof RandomSpreadStructurePlacement spread && spread.spacing() == 16 && spread.separation() == 8,
+                "o espaçamento do acampamento goblin mudou");
+        var biomes = level.registryAccess().lookupOrThrow(Registries.BIOME);
+        helper.assertTrue(camp.biomes().contains(biomes.getOrThrow(net.minecraft.world.level.biome.Biomes.PLAINS))
+                && camp.biomes().contains(biomes.getOrThrow(net.minecraft.world.level.biome.Biomes.SNOWY_PLAINS))
+                && camp.biomes().contains(biomes.getOrThrow(net.minecraft.world.level.biome.Biomes.SAVANNA))
+                && camp.biomes().contains(biomes.getOrThrow(net.minecraft.world.level.biome.Biomes.MEADOW))
+                && !camp.biomes().contains(biomes.getOrThrow(net.minecraft.world.level.biome.Biomes.SWAMP)), "o acampamento goblin saiu das planícies");
+
+        // no chão plano do mundo de teste ele sai, com o centro e um bocado de peças em volta
+        ChunkPos chunk = ChunkPos.containing(helper.absolutePos(BlockPos.ZERO));
+        Optional<Structure.GenerationStub> stub = camp.findValidGenerationPoint(context(level, chunk));
+        helper.assertTrue(stub.isPresent(), "o acampamento goblin não nasceu no chão plano");
+        List<String> pieces = stub.get().getPiecesBuilder().build().pieces().stream()
+                .map(piece -> ((net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece) piece).getElement().toString()).toList();
+        helper.assertTrue(pieces.size() > 5 && pieces.get(0).contains("mysticalcreatures:goblin_camp/start"), "as peças do acampamento goblin são " + pieces);
+
+        // o mesmo acampamento solto 20 blocos acima do chão: o chão fica fora da faixa e ele não sai
+        Holder<StructureTemplatePool> pool = level.registryAccess().lookupOrThrow(Registries.TEMPLATE_POOL)
+                .getOrThrow(ResourceKey.create(Registries.TEMPLATE_POOL, MysticalCreatures.id("goblin_camp/start")));
+        Structure.StructureSettings settings = new Structure.StructureSettings(camp.biomes(), camp.spawnOverrides(), camp.step(), camp.terrainAdaptation());
+        int ground = stub.get().position().getY();
+        CampStructure floating = new CampStructure(settings, pool, 1, ConstantHeight.of(VerticalAnchor.absolute(ground + 20)), Optional.empty(), 64, Optional.empty(),
+                Optional.of(new CampStructure.Footprint(4, 4, 5, 4, 8, true)), LiquidSettings.IGNORE_WATERLOGGING);
+        helper.assertTrue(floating.findGenerationPoint(context(level, chunk)).isEmpty(), "o acampamento goblin nasceu no ar");
+        helper.succeed();
+    }
+
+    /** A cabana do ferreiro: o ferreiro fixo e as fornalhas, que o processador enche de carvão na hora de pôr a peça. */
+    @GameTest(environment = STRUCTURES)
+    public void goblinSmithyFurnacesGetTheirFuel(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        StructureTemplate template = level.getStructureTemplateManager().get(MysticalCreatures.id("goblin_camp/hut/hut_9")).orElseThrow();
+        var settings = new net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings()
+                .addProcessor(net.mysticalcreatures.world.ContainerLootProcessor.INSTANCE);
+        BlockPos origin = helper.absolutePos(new BlockPos(0, 1, 0));
+        template.placeInWorld(level, origin, origin, settings, level.getRandom(), 2);
+        BoundingBox box = template.getBoundingBox(settings, origin);
+        int furnaces = 0;
+        for (BlockPos pos : BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ())) {
+            if (!(level.getBlockEntity(pos) instanceof net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity furnace)) continue;
+            furnaces++;
+            ItemStack fuel = furnace.getItem(1);
+            helper.assertTrue(fuel.is(Items.COAL) || fuel.is(Items.CHARCOAL), "a fornalha em " + pos + " ficou com " + fuel + " no combustível");
+            helper.assertTrue(furnace.getItem(0).isEmpty(), "a fornalha em " + pos + " ficou com algo para assar");
+        }
+        helper.assertTrue(furnaces == 2, "a cabana do ferreiro tem " + furnaces + " fornalhas");
+        AABB area = AABB.of(box).inflate(1.0);
+        List<Creature> smiths = level.getEntitiesOfClass(Creature.class, area, creature -> creature.kind().id.equals("goblin_blacksmith"));
+        helper.assertTrue(smiths.size() == 1, "a cabana do ferreiro tem " + smiths.size() + " ferreiros");
+        for (Entity entity : level.getEntitiesOfClass(Entity.class, area.inflate(2.0))) entity.discard();
+        helper.succeed();
+    }
+
+    /** Os blocos que fazem algo: o chifre chama os goblins, o barril armadilha solta um goblin, a bancada é dupla e o barril dá moedas. */
+    @GameTest(environment = STRUCTURES)
+    public void goblinCampBlocksWork(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        for (int x = 0; x <= 8; x++) for (int z = 0; z <= 8; z++) helper.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
+
+        // o chifre: os goblins por perto partem para cima do jogador mais perto, e ele descansa antes de tocar de novo
+        BlockPos horn = helper.absolutePos(new BlockPos(1, 2, 1));
+        level.setBlock(horn, GoblinCampBlocks.ALARM_HORN.defaultBlockState(), 3);
+        // (o jogador falso que entra no mundo é sempre criativo, e o chifre não o escolhe; o de sobrevivência vai direto)
+        Mob goblin = (Mob) helper.spawnWithNoFreeWill(Kind.byId("goblin").type(), new Vec3(6.5, 2, 6.5));
+        ServerPlayer creative = helper.makeMockServerPlayerInLevel();
+        try {
+            creative.setPos(horn.getX() + 3.5, horn.getY(), horn.getZ() + 0.5);
+            GoblinCampBlocks.AlarmHornBlock.sound(level, horn);
+            helper.assertTrue(goblin.getTarget() == null, "o chifre pôs o goblin atrás do criativo");
+            helper.assertTrue(level.getBlockState(horn).getValue(GoblinCampBlocks.AlarmHornBlock.SOUNDING), "o chifre tocou sem descansar");
+        } finally {
+            level.getServer().getPlayerList().remove(creative);
+        }
+        Player survivor = helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+        survivor.setPos(Vec3.atCenterOf(horn));
+        GoblinCampBlocks.AlarmHornBlock.rally(level, horn, survivor);
+        helper.assertTrue(goblin.getTarget() == survivor, "o chifre não pôs o goblin atrás do jogador");
+        goblin.discard();
+
+        // o barril armadilha some e solta um goblin miúdo
+        BlockPos barrel = helper.absolutePos(new BlockPos(4, 2, 1));
+        level.setBlock(barrel, GoblinCampBlocks.TRAPPED_BARREL.defaultBlockState(), 3);
+        GoblinCampBlocks.TrappedBarrelBlock.spring(level, barrel);
+        helper.assertTrue(level.getBlockState(barrel).isAir(), "o barril armadilha ficou");
+        helper.assertTrue(level.getEntitiesOfClass(Creature.class, new AABB(barrel).inflate(2.0), c -> c.kind().id.equals("goblin_runt")).size() == 1,
+                "o barril armadilha não soltou o goblin miúdo");
+
+        // a bancada: a primeira metade põe a segunda à direita; sem a segunda, a primeira se desfaz
+        BlockPos bench = helper.absolutePos(new BlockPos(1, 2, 5));
+        BlockState first = GoblinCampBlocks.ENGINEER_WORKBENCH_1.defaultBlockState();
+        level.setBlock(bench, first, 3);
+        first.getBlock().setPlacedBy(level, bench, first, null, new ItemStack(GoblinCampBlocks.ENGINEER_WORKBENCH_1));
+        helper.assertTrue(level.getBlockState(bench.east()).is(GoblinCampBlocks.ENGINEER_WORKBENCH_2), "a bancada saiu sem a segunda metade");
+        level.destroyBlock(bench.east(), false);
+        helper.assertTrue(level.getBlockState(bench).isAir(), "a primeira metade da bancada ficou sozinha");
+
+        // o barril de moedas solta 9 moedas goblin
+        BlockPos coins = helper.absolutePos(new BlockPos(6, 2, 5));
+        level.setBlock(coins, GoblinCampBlocks.ALL.get("coin_barrel").defaultBlockState(), 3);
+        level.destroyBlock(coins, true);
+        int dropped = 0;
+        for (var item : level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, helper.getBounds().inflate(2.0))) {
+            if (item.getItem().is(net.mysticalcreatures.item.GoblinItems.GOBLIN_COIN)) dropped += item.getItem().getCount();
+        }
+        helper.assertTrue(dropped == 9, "o barril de moedas soltou " + dropped + " moedas");
+        for (Entity entity : level.getEntitiesOfClass(Entity.class, helper.getBounds().inflate(2.0), entity -> !(entity instanceof Player))) entity.discard();
+        helper.succeed();
+    }
+
+    /**
+     * As tabelas de saque do mod no formato do 26.4: o jogo ignora sem aviso as chaves antigas ({@code functions},
+     * {@code conditions}), e a tabela sai sem quantidades nem condições.
+     */
+    @GameTest(environment = STRUCTURES)
+    public void lootTablesUseTheCurrentFormat(GameTestHelper helper) {
+        var found = helper.getLevel().getServer().getResourceManager().listResources("loot_table",
+                id -> id.getNamespace().equals(MysticalCreatures.MODID) && id.getPath().endsWith(".json"));
+        helper.assertTrue(found.size() > 100, "só achei " + found.size() + " tabelas de saque do mod");
+        for (var entry : found.entrySet()) {
+            String text;
+            try (var in = entry.getValue().open()) {
+                text = new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+            } catch (java.io.IOException e) {
+                throw helper.assertionException(Component.literal("a tabela " + entry.getKey() + " não abriu: " + e));
+            }
+            for (String old : List.of("\"functions\"", "\"conditions\"", "\"function\"", "block_state_property")) {
+                helper.assertFalse(text.contains(old), entry.getKey() + " ainda usa " + old + ", do formato antigo");
+            }
+        }
+        helper.succeed();
     }
 
     private static final String FARM = "minecraft:village/plains/houses/plains_small_farm_1";

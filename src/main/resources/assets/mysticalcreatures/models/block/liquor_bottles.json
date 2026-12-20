@@ -1,0 +1,9 @@
+{
+  "parent": "mysticalcreatures:block/goblin/bottles",
+  "textures": {
+    "all": "mysticalcreatures:block/goblin/bottles",
+    "particle": "mysticalcreatures:block/goblin/bottles",
+    "0": "mysticalcreatures:block/goblin/bottles"
+  },
+  "render_type": "cutout"
+}

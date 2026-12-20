@@ -1,0 +1,13 @@
+{
+  "asset_id": "mysticalcreatures:the_goblin_king",
+  "author": {
+    "color": "gray",
+    "translate": "painting.mysticalcreatures.the_goblin_king.author"
+  },
+  "height": 4,
+  "title": {
+    "color": "yellow",
+    "translate": "painting.mysticalcreatures.the_goblin_king.title"
+  },
+  "width": 4
+}

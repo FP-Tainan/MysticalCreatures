@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mysticalcreatures:block/podzol_path"
+    },
+    "facing=east": {
+      "model": "mysticalcreatures:block/podzol_path",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "mysticalcreatures:block/podzol_path",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "mysticalcreatures:block/podzol_path",
+      "y": 270
+    }
+  }
+}

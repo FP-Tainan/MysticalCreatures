@@ -1,0 +1,7 @@
+{
+  "break_sound": "minecraft:entity.goat.horn_break",
+  "fall_sound": "minecraft:block.stone.fall",
+  "hit_sound": "minecraft:block.stone.hit",
+  "place_sound": "minecraft:entity.goat.step",
+  "step_sound": "minecraft:entity.goat.step"
+}

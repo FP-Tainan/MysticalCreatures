@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "mysticalcreatures:block/goblin/hut_logs_top",
+    "up": "mysticalcreatures:block/goblin/hut_logs_top",
+    "north": "mysticalcreatures:block/goblin/bamboo_block_top",
+    "east": "mysticalcreatures:block/goblin/bamboo_block_top",
+    "south": "mysticalcreatures:block/goblin/bamboo_block_top",
+    "west": "mysticalcreatures:block/goblin/bamboo_block_top",
+    "particle": "mysticalcreatures:block/goblin/hut_logs_top"
+  },
+  "render_type": "solid"
+}
