@@ -16,8 +16,8 @@ estátua dos gnomos, o acampamento dos homens-lagarto e o acampamento goblin.
 
 **Na conta geral, 27% (560 de 2082).** O pente fino de 20/12/2026 (`docs/PENTE-FINO.md`) leu os 44 mods da pasta
 Mobs e achou 254 criaturas míticas fora da lista: 13 nos 9 mods já portados e 241 em 20 mods novos (Ice and Fire,
-Mowzie's Mobs, Mo'Creatures, Fangs n' Claws, Alex's Mobs, Primitive Mobs e outros). As fatias abaixo cobrem a lista
-de 89; as dos mods novos entram no plano depois da fatia 11.
+Mowzie's Mobs, Mo'Creatures, Fangs n' Claws, Alex's Mobs, Primitive Mobs e outros). As fatias 1 a 11 cobriram a
+lista de 89; as fatias 12 a 32 trazem as 254 e as bases que elas dividem (1522 pontos), até os 100% da conta geral.
 
 A fatia 1 levou o mod de 16% para 32% (166 de 516). As suas decisões de 19/12/2026 mudaram a lista: o kodama e os
 goblins pequenos voltaram a ser uma criatura cada, como no original, e entraram 4 criaturas novas. Isso baixou o mod
@@ -99,8 +99,37 @@ Se uma peça sair (por exemplo, se a licença não deixar portar os discos), ela
 | 10 | **Itens que vêm junto**: troféus, 4 discos, itens-assinatura, itens dos goblins, creeping_sprout, cajado e penas | 17 | feita |
 | 10b | **Extras**: os 5 homens-lagarto do tral (disfarce, mulher-lagarto que cura, choca e vende a espada, escopeta e pá do engenheiro, os quatro golpes, a cauda e o elmo do bruto) e o elfo da floresta (arqueiro, bando que marcha, trocas, Arco Élfico), com os itens deles | 12 + 22 + 3 | feita |
 | 11 | **Estruturas**: acampamento orc, acampamento goblin, estátua dos gnomos e acampamento dos homens-lagarto (com o estandarte e o porta-estandarte); aí sai o spawn provisório | 16 | feita |
+| 12 | **Restos dos mods já portados**: fênix, serpentes, reis cogumelo e Sombra domada (Luminous Beasts), o espantalho do Legendary e o droblin, o bardo, o taverneiro, o bêbado e o mercador dos goblins, com a taverna e a caravana de volta | 74 | em andamento |
+| 13 | **Luminous Overworld**: o Hollow e os 15 zumbis e esqueletos de bioma | 66 | a fazer |
+| 14 | **Dwarfs Tyranny**: a facção dos anões e os esqueletos | 3 + 64 | a fazer |
+| 15 | **Mo'Creatures**: wyvern, mantícora, espectros, ent, lobisomem, escorpião, ogros e golens | 88 | a fazer |
+| 16 | **Fangs n' Claws**: hobgoblins, ciclope, golens, owlbear, verme roxo, goblins, imp e mímico | 92 | a fazer |
+| 17 | **Primitive Mobs, parte 1**: o Trollager e metade dos médios | 83 | a fazer |
+| 18 | **Primitive Mobs, parte 2**: os outros médios e os pequenos | 83 | a fazer |
+| 19 | **Mowzie's Mobs, parte 1**: os 4 chefes, a naga, os ataques e as máscaras | 4 + 40 | a fazer |
+| 20 | **Mowzie's Mobs, parte 2**: foliaath, grottol, lantern, bluff, a tribo umvuthana e o elokosa | 48 | a fazer |
+| 21 | **Ice and Fire, parte 1**: a base dos dragões, os 3 dragões e o Black Frost; anfíptero, hipogrifo e hipocampo | 10 + 54 | a fazer |
+| 22 | **Ice and Fire, parte 2**: serpente marinha, hidra, ciclope, verme da morte, górgona, sereia, cocatriz, ave estinfália, pixie, troll e fantasma | 74 | a fazer |
+| 23 | **Ice and Fire, parte 3**: a colônia dos myrmex e as 7 criaturas do pavor | 4 + 82 | a fazer |
+| 24 | **Saint's Dragons**: os 9 dragões, a mercadora e o Moop | 6 + 82 | a fazer |
+| 25 | **Mar**: Thalassophobia e o dragão do oceano e o mermorph do Sea Dwellers | 100 | a fazer |
+| 26 | **Alex's Mobs, parte 1**: os 5 grandes e alguns médios | 64 | a fazer |
+| 27 | **Alex's Mobs, parte 2** | 64 | a fazer |
+| 28 | **Alex's Mobs, parte 3** | 64 | a fazer |
+| 29 | **Creatures and Beasts** e os pequenos (Ribbits, Snuffles, Familiar Fauna, Bee Queen) | 72 | a fazer |
+| 30 | **Exotic Birds** e as aranhas (Spider Overhaul, Realistic Spider) | 2 + 74 | a fazer |
+| 31 | **Enderman Overhaul, parte 1** | 3 + 59 | a fazer |
+| 32 | **Enderman Overhaul, parte 2** | 63 | a fazer |
 
 O creepling vai inteiro na fatia 7, porque o que falta nele é quase todo a parte domada.
+
+As fatias 12 a 32 (plano de 20/12/2026) contam sobre os 2082 pontos da conta geral; ao fim de cada uma, ela fica
+em 30, 34, 37, 41, 45, 49, 53, 56, 58, 61, 65, 69, 73, 78, 81, 84, 87, 90, 94, 97 e 100%. Os pontos são a
+estimativa do pente fino; o levantamento de cada mod acerta o número antes da fatia dele. A ordem começa pelo que
+já tem base (os restos dos 9 mods, os anões ao lado dos goblins), põe o Ice and Fire depois que a montaria e o voo
+já estiverem provados em mais bichos e deixa por último as variantes de monstros do jogo, que são as mais simples.
+Dos mods novos vem só o que a criatura precisa para funcionar (o que ela solta, o ovo, a estrutura onde ela nasce);
+os itens e estruturas à parte, como as centenas de itens do Ice and Fire, ficam fora, a não ser que você peça.
 
 ## Decisões tomadas (19/12/2026)
 
