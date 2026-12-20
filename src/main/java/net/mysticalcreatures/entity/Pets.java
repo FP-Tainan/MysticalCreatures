@@ -94,8 +94,19 @@ public final class Pets {
             case GHOST -> Ghosts.ghostInteract(mob, player, hand);
             case SMALL_GHOST -> Ghosts.smallInteract(mob, player, hand);
             case KODAMA -> Kodamas.interact(mob, player, hand);
+            case WARRIOR_GNOME, ARCHER_GNOME, HEALING_GNOME -> gnomeInteract(mob, player);
             default -> null;
         };
+    }
+
+    /**
+     * Gnomo agachado e clicado (sem dono ou pelo dono) vira estátua, guardando tudo dele; acordá-lo de novo devolve o
+     * mesmo gnomo, como no Gnyfty Gnomes.
+     */
+    private static @Nullable InteractionResult gnomeInteract(Creature mob, Player player) {
+        if (!player.isShiftKeyDown() || mob.isTame() && !mob.isOwnedBy(player)) return null;
+        if (mob.level().isClientSide()) return InteractionResult.SUCCESS;
+        return net.mysticalcreatures.block.GnomeStatueBlock.sleep(mob) ? InteractionResult.SUCCESS : InteractionResult.PASS;
     }
 
     static void tick(Creature mob, ServerLevel level) {

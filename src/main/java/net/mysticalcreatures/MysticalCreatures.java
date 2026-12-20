@@ -65,6 +65,8 @@ public final class MysticalCreatures implements ModInitializer {
         net.mysticalcreatures.entity.Pets.register();
         net.mysticalcreatures.entity.Goblins.register();
         net.mysticalcreatures.entity.Lizards.register();
+        net.mysticalcreatures.world.CampStructure.register();
+        net.mysticalcreatures.world.GnomeFarmProcessor.register();
         net.mysticalcreatures.entity.MountMenu.register();
         net.mysticalcreatures.item.ModItems.register();
         net.mysticalcreatures.block.ModBlocks.register();

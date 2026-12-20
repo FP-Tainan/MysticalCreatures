@@ -341,5 +341,8 @@
   "entity.mysticalcreatures.wood_elf": "Wood Elf",
   "item.mysticalcreatures.wood_elf_spawn_egg": "Wood Elf Spawn Egg",
   "item.mysticalcreatures.elven_bow": "Elven Bow",
-  "tooltip.mysticalcreatures.elven_bow": "Fires instantly. Overheats after 10 shots in a row."
+  "tooltip.mysticalcreatures.elven_bow": "Fires instantly. Overheats after 10 shots in a row.",
+  "block.mysticalcreatures.warrior_gnome_statue": "Warrior Gnome Statue",
+  "block.mysticalcreatures.archer_gnome_statue": "Archer Gnome Statue",
+  "block.mysticalcreatures.healing_gnome_statue": "Healing Gnome Statue"
 }

@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "mysticalcreatures:orc_camp",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 1157146,
+    "spacing": 40,
+    "separation": 30
+  }
+}

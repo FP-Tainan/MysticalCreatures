@@ -11,9 +11,10 @@ O resumo que importa está aqui.
 
 ## Onde estamos
 
-**97% (544 de 560 pontos)** da lista de 89 criaturas, depois dos extras (o elfo e os homens-lagarto).
+**99% (552 de 560 pontos)** da lista de 89 criaturas, com metade da fatia 11 (o acampamento orc e a estátua dos
+gnomos).
 
-**Na conta geral, 26% (544 de 2082).** O pente fino de 20/12/2026 (`docs/PENTE-FINO.md`) leu os 44 mods da pasta
+**Na conta geral, 27% (552 de 2082).** O pente fino de 20/12/2026 (`docs/PENTE-FINO.md`) leu os 44 mods da pasta
 Mobs e achou 254 criaturas míticas fora da lista: 13 nos 9 mods já portados e 241 em 20 mods novos (Ice and Fire,
 Mowzie's Mobs, Mo'Creatures, Fangs n' Claws, Alex's Mobs, Primitive Mobs e outros). As fatias abaixo cobrem a lista
 de 89; as dos mods novos entram no plano depois da fatia 11.
@@ -77,7 +78,7 @@ mariposa, acencia, geckotoa, nudibrânquia e archelon (M), pássaro mensageiro, 
 = 56. Na fatia 10, os itens: os do Luminous Beasts = 9, os dos goblins = 5, o broto = 1, o cajado e as penas = 2;
 total 17. Nos extras, as 6 bases e os 6 dados = 12, o comportamento do bruto (G), do engenheiro, da
 mulher-lagarto e do elfo (M), do homem-lagarto comum e do guerreiro (P) = 22, e os itens (escamas, cabeça e espada = 2,
-Arco Élfico = 1) = 3; total 37. Total 544.
+Arco Élfico = 1) = 3; total 37. Na fatia 11, o acampamento orc e a estátua dos gnomos = 8. Total 552.
 
 Se uma peça sair (por exemplo, se a licença não deixar portar os discos), ela sai da conta e a porcentagem sobe.
 
@@ -96,7 +97,7 @@ Se uma peça sair (por exemplo, se a licença não deixar portar os discos), ela
 | 9 | **Montarias**: base de montaria + as 14 | 10 + 56 | feita |
 | 10 | **Itens que vêm junto**: troféus, 4 discos, itens-assinatura, itens dos goblins, creeping_sprout, cajado e penas | 17 | feita |
 | 10b | **Extras**: os 5 homens-lagarto do tral (disfarce, mulher-lagarto que cura, choca e vende a espada, escopeta e pá do engenheiro, os quatro golpes, a cauda e o elmo do bruto) e o elfo da floresta (arqueiro, bando que marcha, trocas, Arco Élfico), com os itens deles | 12 + 22 + 3 | feita |
-| 11 | **Estruturas**: acampamento orc, acampamento goblin, estátua dos gnomos e acampamento dos homens-lagarto (com o estandarte e o porta-estandarte); aí sai o spawn provisório | 16 | próxima |
+| 11 | **Estruturas**: acampamento orc, acampamento goblin, estátua dos gnomos e acampamento dos homens-lagarto (com o estandarte e o porta-estandarte); aí sai o spawn provisório | 16 | em andamento: acampamento orc e estátua dos gnomos feitos (8) |
 
 O creepling vai inteiro na fatia 7, porque o que falta nele é quase todo a parte domada.
 
@@ -117,9 +118,9 @@ O creepling vai inteiro na fatia 7, porque o que falta nele é quase todo a part
 
 ## O que as fatias 1 a 10 decidiram (pode ser revisto)
 
-- **Spawn provisório.** Orcs e goblins combatentes nascem no escuro nos biomas do acampamento; gnomos, perto de
-  aldeão. Chefes do acampamento (orc_warlord, goblin_champion, goblin_leader), ferreiro e glitterons ficam só no ovo
-  até a estrutura existir, porque no original há um por acampamento. Tudo isso sai na fatia 11.
+- **Spawn provisório.** Goblins combatentes nascem no escuro nos biomas do acampamento. Chefes do acampamento
+  (goblin_champion, goblin_leader), ferreiro e glitterons ficam só no ovo até a estrutura existir, porque no original
+  há um por acampamento. Tudo isso sai com o acampamento goblin. O dos orcs e o dos gnomos já saíram na fatia 11.
 - **Sem spawn natural, como no original:** gilded_ent, ember, soul_ember, sand_crab, pumpkin_minion, scarecrow_minion,
   demon_minion, ancient_demon_lord, corpse_eater, orc_warlord, grobot, shadow, bogged_shadow. Até a fatia do
   comportamento delas (invocação, evento), aparecem só pelo ovo. O devorador já nasce por evento (fatia 4) e as
@@ -211,7 +212,7 @@ O creepling vai inteiro na fatia 7, porque o que falta nele é quase todo a part
   desenhado como item, e o voo usa o controle do jogo no lugar do `GhostMoveControl`.
 - **Kodama (fatia 7).** Nasce de noite, como no original, e também na geração do mundo a qualquer hora.
 - **Gnomos (fatia 7).** O original só tem a animação parada: pernas e braços são do desenho procedural, com os dois
-  braços à frente para mirar e o direito no golpe. Ficam sem dono até a estátua (fatia 11). O arqueiro não fere de
+  braços à frente para mirar e o direito no golpe. O dono vem com a estátua (fatia 11). O arqueiro não fere de
   perto (só a flecha), o curandeiro segue a 24 blocos e nenhum revida sozinho nem nada (afundam), como no original.
   Falam com a voz do aldeão uma oitava acima.
 - **Goblins não são monstros (fatia 8).** Como no original (`PathfinderMob`), ficam no pacífico (só o combate para; a
@@ -325,6 +326,34 @@ Elfo da floresta (Rich's Races: Wood Elves):
   existia no original (era o genérico): foi feito do rosto de uma das caras.
 - **Licença.** O mod não diz a licença das texturas, e as caras parecem vir de skins da comunidade. Antes de publicar,
   vale conferir, como foi feito com os discos.
+
+## O que a fatia 11 decidiu (20/12/2026, pode ser revisto)
+
+Acampamento orc (The Orcs):
+
+- **O molde é o do original**, com os nossos ids, e o jogo converte sozinho o resto (blocos que mudaram de nome, itens
+  encantados, estandartes) pelo DataVersion gravado nele. Os 6 orcs fixos (3 grunts, batedor, xamã e o chefe) e o
+  aldeão preso na jaula ficam para sempre; o saque dos baús é o do original (tabelas do jogo, bem acima do normal para a
+  superfície, com o barril de 8 diamantes e a picareta Fortuna III e o arco Força V).
+- **Onde nasce.** Selva, floresta, taiga, planície e savana, a cada 40 chunks no máximo. A checagem de terreno que o
+  original fazia por mixin virou um tipo de estrutura próprio (`mysticalcreatures:camp`, um jigsaw com a opção
+  `terrain`): o centro entre Y 65 e 70 e o chão a até 5 blocos dessa altura, sem água, num raio de 32 blocos.
+- **Geradores a qualquer luz.** Os 3 geradores (grunt, xamã e batedor) soltam orcs de dia também, como no original,
+  onde os orcs não tinham regra de spawn. Fora do acampamento nenhum orc nasce.
+
+Estátua dos gnomos (Gnyfty Gnomes):
+
+- **Uma por peça de aldeia com plantação**, no lugar da primeira plantação, com o tipo sorteado (1/3 cada). Vale para
+  as aldeias do jogo (as cinco e as de zumbi). O sorteio sai da semente do mundo e da posição da peça, e a peça é olhada
+  inteira: no original, a estátua se perdia quando a plantação caía num chunk diferente do primeiro.
+- **Acordar e dormir.** Clicar na estátua acorda o gnomo, domado por quem clicou. O dono agachado clica no gnomo e ele
+  vira estátua de novo, guardando tudo dele (vida, nome, dono). A estátua gira com a peça da aldeia (no original
+  ficava sempre virada para o norte).
+- **Parada, ajuda.** A do curandeiro põe farinha de osso em volta a cada 5 s, a do guerreiro dá Força I aos jogadores a
+  até 8 blocos e a do arqueiro atira no monstro mais perto, a até 12 blocos. O arqueiro não atira nos bichos do mod que
+  não eram monstros nem nos domados, como o golem de ferro.
+- **Sem saque e sem receita**, como no original: quebrada, a estátua some. O gnomo não nasce solto no mundo; os ovos
+  continuam.
 
 ## Inventário
 
@@ -503,6 +532,10 @@ com a textura do original. Sem saque (o original só soltava o que ela levava).
   textura animada (`quadro`), refeitos em Java a partir do port.js, com o mesmo resultado. Rodar na raiz:
   `java -cp <gson.jar> tools/Porte.java modelo <geo.json> <animation.json> <saída.json> [escala] [papel=animação]`.
 
+- `tools/EstruturaNbt.java`: lê e regrava os moldes de estrutura (.nbt) sem o jogo. `mostra` lista tamanho, paleta,
+  baús com tabela de saque, geradores e entidades; `troca` muda ids por um mapa (`velho=novo`) e falha se sobrar
+  algum id de um mod proibido (`proibido=<mod>`). Rodar na raiz: `java tools/EstruturaNbt.java mostra <arq.nbt>`.
+
 ## Provas
 
 - `MobAttributesGameTest`: todo goal tem o atributo que lê; todas as 89 pensam sem derrubar o servidor (o grobô pode se
@@ -582,6 +615,12 @@ com a textura do original. Sem saque (o original só soltava o que ela levava).
 - `LizardsClientTest` (cliente): o tiro do engenheiro e o bruto sem elmo chegam ao cliente; fotos dos lagartos, dos
   brutos (o sem elmo golpeando), dos seis elfos (um mirando) e da cabeça, da espada e do arco num suporte, com o
   projétil.
+- `StructuresGameTest`: o acampamento orc tem os 3 geradores (a qualquer luz), as tabelas de saque, o barril do
+  tesouro com a picareta Fortuna III, os blocos convertidos e os 6 orcs fixos com o aldeão na jaula; ele só nasce no
+  chão plano na faixa de altura e não nasce com degrau. A fazenda da aldeia, posta em dois pedaços, fica com uma
+  estátua só; a estátua acorda o gnomo domado, que dorme e volta igual (nome, vida e dono); as estátuas fazem o trigo
+  crescer, dão Força e acertam o zumbi sem tocar no gnomo domado. Rodam no lote `structures`.
+- `StructuresClientTest` (cliente): fotos das três estátuas no trigo e do acampamento orc inteiro, com os 6 orcs.
 - `MountsClientTest` (cliente): arreios e baús chegam ao cliente; fotos das pequenas e médias com as quatro armaduras
   (a de couro tingida), das grandes (colelytra em camadas, o fogo do pesadelo, a archelon de armadura, a geckotoa com os
   dois baús), sentada e dormindo, e do menu com o bicho no quadro.

@@ -12,6 +12,7 @@
       "net.mysticalcreatures.test.GoblinsGameTest",
       "net.mysticalcreatures.test.ItemsGameTest",
       "net.mysticalcreatures.test.ElfGameTest",
+      "net.mysticalcreatures.test.StructuresGameTest",
       "net.mysticalcreatures.test.LegendaryGameTest",
       "net.mysticalcreatures.test.LizardsGameTest",
       "net.mysticalcreatures.test.LuminousGameTest",
@@ -31,6 +32,7 @@
       "net.mysticalcreatures.test.MountsClientTest",
       "net.mysticalcreatures.test.PetsClientTest",
       "net.mysticalcreatures.test.ShowcaseClientTest",
+      "net.mysticalcreatures.test.StructuresClientTest",
       "net.mysticalcreatures.test.VariantModelsClientTest"
     ]
   }

@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.function.Function;
 
 import net.minecraft.ChatFormatting;
@@ -17,6 +18,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
@@ -25,10 +27,17 @@ import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.mysticalcreatures.MysticalCreatures;
 import net.mysticalcreatures.item.ModItems;
 
-/** Os blocos que vêm com os itens (fatia 10): troféus do Luminous Beasts, couros e crânio dos goblins, penas. */
+/**
+ * Os blocos que vêm com os itens (fatia 10): troféus do Luminous Beasts, couros e crânio dos goblins, penas; e as
+ * estátuas de gnomo das aldeias (fatia 11).
+ */
 public final class ModBlocks {
     /** Troféu de cada criatura do Luminous Beasts, pelo id dela no porte. */
     public static final Map<String, Block> TROPHIES = new LinkedHashMap<>();
+
+    /** A estátua de cada gnomo, pelo id dele. */
+    public static final Map<String, Block> GNOME_STATUES = new LinkedHashMap<>();
+    public static BlockEntityType<GnomeStatueBlockEntity> GNOME_STATUE;
 
     private ModBlocks() {}
 
@@ -55,6 +64,14 @@ public final class ModBlocks {
         trophy("frigid_gator", "frigid_gator_trophy", BlockSoundSets.GLASS, false, 0);
         trophy("witch_doctor", "witch_doctor_trophy", BlockSoundSets.WOOD, false, 0);
         trophy("woodland_witch_doctor", "woodland_witch_doctor_trophy", BlockSoundSets.WOOD, false, 0);
+
+        // estátuas de gnomo: dureza 1,5 e som de madeira, como no original; sem saque nem receita (quebrada, some)
+        for (String gnome : List.of("warrior_gnome", "archer_gnome", "healing_gnome")) {
+            BlockBehaviour.Properties properties = BlockBehaviour.Properties.of().strength(1.5F).sound(BlockSoundSets.WOOD).noOcclusion();
+            GNOME_STATUES.put(gnome, registerWithItem(gnome + "_statue", p -> new GnomeStatueBlock(gnome, p), properties, new Item.Properties()));
+        }
+        GNOME_STATUE = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, MysticalCreatures.id("gnome_statue"),
+                new BlockEntityType<>(GnomeStatueBlockEntity::new, Set.copyOf(GNOME_STATUES.values())));
     }
 
     private static void trophy(String creature, String id, ResourceKey<BlockSoundSet> sound, boolean wooden, int light) {

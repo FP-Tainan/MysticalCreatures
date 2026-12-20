@@ -46,9 +46,6 @@ final class Kinds {
     private static final ResourceKey<DamageType>[] LEGENDARY_IMMUNE = new ResourceKey[] {DamageTypes.FALL, DamageTypes.DROWN, DamageTypes.CACTUS,
             DamageTypes.IN_WALL, DamageTypes.FALLING_STALACTITE, DamageTypes.FALLING_ANVIL, DamageTypes.DRAGON_BREATH};
 
-    /** Biomas do acampamento orc (o porte usa como spawn natural até o acampamento existir). */
-    private static final List<ResourceKey<Biome>> ORC_CAMP = List.of(PLAINS, SUNFLOWER_PLAINS, SAVANNA, SAVANNA_PLATEAU, WINDSWEPT_SAVANNA);
-
     static void bootstrap() {
         // ---- Luminous Beasts: todas Monster no original, nascem de noite (ou no Nether), peso 1 a 3, grupo 1
         new Kind("yeti", 1.2, 2.5, 190, 12, 0.22, HOSTILE, List.of(SNOWY_SLOPES, SNOWY_PLAINS, SNOWY_TAIGA, FROZEN_PEAKS, ICE_SPIKES), 3, 1, 1, "yeti", "yeti_breath")
@@ -180,17 +177,15 @@ final class Kinds {
                 .immune(DamageTypes.ARROW, DamageTypes.TRIDENT, DamageTypes.MAGIC, DamageTypes.INDIRECT_MAGIC, DamageTypes.WITHER, DamageTypes.WITHER_SKULL)
                 .sounds(SoundEvents.WITHER_SKELETON_AMBIENT, SoundEvents.WITHER_SKELETON_HURT, SoundEvents.WITHER_SKELETON_DEATH).step(SoundEvents.WITHER_SKELETON_STEP);
 
-        // ---- The Orcs: só nascem no acampamento; até ele existir, nascem no escuro nos biomas dele. A IA é a máquina
+        // ---- The Orcs: só nascem no acampamento (estrutura orc_camp: 6 fixos e 3 geradores, de grunt, batedor e xamã,
+        // que soltam a qualquer luz), nunca soltos no mundo, como no original. A IA é a máquina
         // de estados do original (Kind.orc): passeio em volta de casa, rugido, perseguição e golpe, flecha ou veneno.
         // Imunes a veneno pela etiqueta minecraft:immune_to_poison; sem sons próprios, como no original.
-        new Kind("orc_grunt", 1.5, 2.25, 40, 5, 0.3, HOSTILE, ORC_CAMP, 6, 1, 3, "orc_grunt_1", "orc_grunt_2", "orc_grunt_3")
-                .tags(BiomeTags.IS_JUNGLE, BiomeTags.IS_FOREST, BiomeTags.IS_TAIGA).follow(24).xp(0)
+        new Kind("orc_grunt", 1.5, 2.25, 40, 5, 0.3, HOSTILE, Kind.NONE, 0, 1, 1, "orc_grunt_1", "orc_grunt_2", "orc_grunt_3").follow(24).xp(0)
                 .orc(24, 8, 40, 3.0F, 0.75F, 60, Kind.Ranged.NONE);
-        new Kind("orc_ranger", 1.5, 2.25, 20, 3, 0.3, HOSTILE, ORC_CAMP, 4, 1, 2, "orc_ranger_1", "orc_ranger_2", "orc_ranger_3")
-                .tags(BiomeTags.IS_JUNGLE, BiomeTags.IS_FOREST, BiomeTags.IS_TAIGA).follow(32).xp(0)
+        new Kind("orc_ranger", 1.5, 2.25, 20, 3, 0.3, HOSTILE, Kind.NONE, 0, 1, 1, "orc_ranger_1", "orc_ranger_2", "orc_ranger_3").follow(32).xp(0)
                 .orc(32, 4, 160, 16.0F, 0.0F, 100, Kind.Ranged.BOW);
-        new Kind("orc_shaman", 1.5, 2.25, 20, 1.25, 0.3, HOSTILE, ORC_CAMP, 2, 1, 1, "orc_shaman_1", "orc_shaman_2")
-                .tags(BiomeTags.IS_JUNGLE, BiomeTags.IS_FOREST, BiomeTags.IS_TAIGA).follow(24).xp(0)
+        new Kind("orc_shaman", 1.5, 2.25, 20, 1.25, 0.3, HOSTILE, Kind.NONE, 0, 1, 1, "orc_shaman_1", "orc_shaman_2").follow(24).xp(0)
                 .orc(24, 4, 80, 3.0F, 1.25F, 60, Kind.Ranged.POTION);
         // chefe do acampamento: um por acampamento, sem spawn solto
         new Kind("orc_warlord", 1.5, 2.25, 150, 10, 0.3, HOSTILE, Kind.NONE, 0, 1, 1, "orc_warlord_1", "orc_warlord_2").follow(24).xp(0)
@@ -350,13 +345,13 @@ final class Kinds {
         new Kind("kodama", 0.4, 0.8, 6, 0, 0.24, PASSIVE, List.of(OLD_GROWTH_SPRUCE_TAIGA), 25, 1, 3, "kodama_1", "kodama_2", "kodama_3", "kodama_4", "kodama_5")
                 .weights(0, 1, 1, 1, 1).tags(BiomeTags.IS_FOREST).rule(NIGHT).atGeneration().pet(Kind.Pet.KODAMA);
 
-        // ---- Gnyfty Gnomes: no original vêm da estátua nas fazendas da vila; até ela existir, nascem perto de aldeão.
+        // ---- Gnyfty Gnomes: nunca nascem soltos; vêm da estátua que aparece nas plantações das aldeias (block/GnomeStatue).
         // Falam com a voz do aldeão uma oitava acima e afundam na água.
-        new Kind("warrior_gnome", 0.6, 1.4, 30, 5, 0.28, NEUTRAL, Kind.NONE, 3, 1, 1, "warrior_gnome").tags(BiomeTags.IS_OVERWORLD).follow(24).rule(VILLAGE)
+        new Kind("warrior_gnome", 0.6, 1.4, 30, 5, 0.28, NEUTRAL, Kind.NONE, 0, 1, 1, "warrior_gnome").follow(24)
                 .pet(Kind.Pet.WARRIOR_GNOME).voice(2.0F).sounds(SoundEvents.VILLAGER_AMBIENT, SoundEvents.VILLAGER_HURT, SoundEvents.VILLAGER_DEATH);
-        new Kind("archer_gnome", 0.6, 1.4, 18, 0, 0.26, NEUTRAL, Kind.NONE, 3, 1, 1, "archer_gnome").tags(BiomeTags.IS_OVERWORLD).follow(24).rule(VILLAGE)
+        new Kind("archer_gnome", 0.6, 1.4, 18, 0, 0.26, NEUTRAL, Kind.NONE, 0, 1, 1, "archer_gnome").follow(24)
                 .pet(Kind.Pet.ARCHER_GNOME).shows(net.minecraft.world.item.Items.BOW).voice(2.0F).sounds(SoundEvents.VILLAGER_AMBIENT, SoundEvents.VILLAGER_HURT, SoundEvents.VILLAGER_DEATH);
-        new Kind("healing_gnome", 0.6, 1.4, 24, 0, 0.24, PASSIVE, Kind.NONE, 2, 1, 1, "healing_gnome").tags(BiomeTags.IS_OVERWORLD).follow(24).rule(VILLAGE)
+        new Kind("healing_gnome", 0.6, 1.4, 24, 0, 0.24, PASSIVE, Kind.NONE, 0, 1, 1, "healing_gnome").follow(24)
                 .pet(Kind.Pet.HEALING_GNOME).voice(2.0F).sounds(SoundEvents.VILLAGER_AMBIENT, SoundEvents.VILLAGER_HURT, SoundEvents.VILLAGER_DEATH);
 
         // ---- Mythic Mounts: montarias (cavalo no original), sem saque. Velocidade: a mínima do sorteio do original (0,225; a archelon 0,15); quem nasce sorteia.

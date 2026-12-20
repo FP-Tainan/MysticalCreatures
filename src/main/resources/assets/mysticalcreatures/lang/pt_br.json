@@ -341,5 +341,8 @@
   "entity.mysticalcreatures.wood_elf": "Elfo da floresta",
   "item.mysticalcreatures.wood_elf_spawn_egg": "Ovo Gerador de Elfo da floresta",
   "item.mysticalcreatures.elven_bow": "Arco élfico",
-  "tooltip.mysticalcreatures.elven_bow": "Dispara na hora. Superaquece depois de 10 tiros seguidos."
+  "tooltip.mysticalcreatures.elven_bow": "Dispara na hora. Superaquece depois de 10 tiros seguidos.",
+  "block.mysticalcreatures.warrior_gnome_statue": "Estátua de gnomo guerreiro",
+  "block.mysticalcreatures.archer_gnome_statue": "Estátua de gnomo arqueiro",
+  "block.mysticalcreatures.healing_gnome_statue": "Estátua de gnomo curandeiro"
 }
