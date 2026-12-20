@@ -59,12 +59,12 @@ A pasta `Mobs/extras` (tral, Rich's Races: Wood Elves e Tensura) chegou depois d
 como você pediu, os 5 homens-lagarto do tral e o elfo da floresta: eles foram para a lista do mod (de 83 para 89
 criaturas, 41 pontos), e não para as 254 de fora. Era 507 de 2041 (25%) depois da fatia 10.
 
-### O grupo em dúvida
+### As variantes de monstros do jogo (entram)
 
 São 44 variantes de monstros do próprio jogo: os 15 zumbis e esqueletos de bioma do Luminous Overworld, os 21
-endermen do Enderman Overhaul, as 7 aranhas do Spider Overhaul e a do Realistic Spider. São monstros de fantasia, e o
-catálogo antigo da pasta já os punha no Mystical Creatures, então estão na conta. Sem elas, o total cai para 1859
-pontos e o pronto vira **30%** (560 de 1859).
+endermen do Enderman Overhaul, as 7 aranhas do Spider Overhaul e a do Realistic Spider. Ficaram em dúvida até
+20/12/2026, quando você decidiu que entram ("pode adicionar sim"); por isso a conta é a de 2082 pontos. Sem elas,
+seriam 1859 pontos, e o pronto, 30% (560 de 1859).
 
 ### O que não está na conta
 
