@@ -31,6 +31,12 @@ wisp = C:/Users/taina/Downloads/Base Extras/Mobs/legendarycreatures-1.20.1-1.1.2
 nether_wisp = C:/Users/taina/Downloads/Base Extras/Mobs/legendarycreatures-1.20.1-1.1.2.1/data/legendarycreatures/loot_tables/entities/nether_wisp.json
 ender_wisp = C:/Users/taina/Downloads/Base Extras/Mobs/legendarycreatures-1.20.1-1.1.2.1/data/legendarycreatures/loot_tables/entities/ender_wisp.json
 
+# Rich's Races: Wood Elves (o arco vem pela mão do elfo, com 10% de chance de cair)
+wood_elf = C:/Users/taina/Downloads/Base Extras/Mobs/extras/richs_races_wood_elves-2.0.1-forge-1.20.1/data/richs_races_wood_elves/loot_tables/entities/wood_elf.json
+
+# tral (os homens-lagarto): o saque do original era por código; as tabelas foram escritas à mão, com a moeda zlatnik
+# trocada por pepita de ouro e sem a maça do bogatyr no bruto.
+
 # Goblins Tyranny: o goblin das cavernas solta o minério da sua textura (variantes 1 a 4)
 cave_goblin_1 = C:/Users/taina/Downloads/Base Extras/Mobs/goblins_tyranny-neoforge-1.21.1-1.2.5/data/goblins_tyranny/loot_table/entities/coal_cave_goblin.json
 cave_goblin_2 = C:/Users/taina/Downloads/Base Extras/Mobs/goblins_tyranny-neoforge-1.21.1-1.2.5/data/goblins_tyranny/loot_table/entities/copper_cave_goblin.json

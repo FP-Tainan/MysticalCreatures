@@ -1,0 +1,11 @@
+{
+  "texW": 32, "texH": 32, "scale": 1,
+  "parts": [
+    {"name":"bone","pos":[0,0,0],"rot":[-1.5708,0,0], "cubes": [
+       {"uv":[0,13],"inflate":0,"mirror":false,"from":[-1.5,-1.5,-2.5],"size":[3,3,5]},
+       {"uv":[16,13],"inflate":0.25,"mirror":false,"from":[-1.5,-1.5,-2.5],"size":[3,3,5]}
+    ]}
+  ],
+  "anims": {
+  }
+}

@@ -64,6 +64,7 @@ public final class MysticalCreatures implements ModInitializer {
         Luminous.register();
         net.mysticalcreatures.entity.Pets.register();
         net.mysticalcreatures.entity.Goblins.register();
+        net.mysticalcreatures.entity.Lizards.register();
         net.mysticalcreatures.entity.MountMenu.register();
         net.mysticalcreatures.item.ModItems.register();
         net.mysticalcreatures.block.ModBlocks.register();
@@ -76,8 +77,9 @@ public final class MysticalCreatures implements ModInitializer {
         }
         for (Kind kind : Kind.all()) {
             ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, id(kind.id));
-            // as montarias do Mythic Mounts são uma classe própria (sela, baú, pulo carregado e o menu do cavalo)
-            EntityType.EntityFactory<Creature> factory = kind.mount != null ? net.mysticalcreatures.entity.MountCreature::new : Creature::new;
+            // as montarias do Mythic Mounts são uma classe própria (sela, baú, pulo carregado e o menu do cavalo); o elfo também (as trocas)
+            EntityType.EntityFactory<Creature> factory = kind.mount != null ? net.mysticalcreatures.entity.MountCreature::new
+                    : kind.brain == Kind.Brain.ELF ? net.mysticalcreatures.entity.WoodElf::new : Creature::new;
             EntityType.Builder<Creature> builder = EntityType.Builder.<Creature>of(factory, kind.category())
                     .sized(kind.width, kind.height)
                     .clientTrackingRange(10);

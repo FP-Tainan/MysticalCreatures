@@ -291,7 +291,10 @@ public class ItemsGameTest {
     public void staffLinksCallsAndCommands(GameTestHelper helper) {
         floor(helper);
         MountCreature griffon = (MountCreature) helper.spawnWithNoFreeWill(Kind.byId("griffon").type(), new Vec3(5.5, 2, 5.5));
-        Player player = player(helper, 1.5, 1.5);
+        // longe da borda e olhando para a frente: o grifo vem para 1 bloco ao lado, na direção do olhar, e o jogador falso
+        // nasce virado ao acaso; do canto, metade das direções punha a caixa do grifo na parede da prova
+        Player player = player(helper, 2.5, 2.5);
+        player.setYRot(0.0F);
         ItemStack staff = new ItemStack(ExtraItems.SUMMONING_STAFF);
         player.setItemInHand(InteractionHand.MAIN_HAND, staff);
         player.interactOn(griffon, InteractionHand.MAIN_HAND, Vec3.ZERO);

@@ -104,6 +104,8 @@ public final class Kind {
     /** Peso de cada variante ao nascer; vazio = todas iguais. */
     public int[] variantWeights = new int[0];
     public double armor, knockbackResistance, followRange = 16.0;
+    /** Empurrão extra do golpe (o atributo do jogo), como nos lagartos do tral. */
+    public double attackKnockback;
     /** XP ao morrer; negativo = o padrão do jogo (5 para hostis; 1 a 3 para os outros, como os animais). */
     public int xp = -1;
     public SpawnRule spawnRule;
@@ -150,6 +152,11 @@ public final class Kind {
     /** Resistência a empurrão, de 0 a 1. */
     Kind knockback(double resistance) {
         this.knockbackResistance = resistance;
+        return this;
+    }
+
+    Kind punch(double knockback) {
+        this.attackKnockback = knockback;
         return this;
     }
 
@@ -233,7 +240,10 @@ public final class Kind {
      * tempo do Legendary Creatures (que o cão soma à investida e à mordida de raiz), a fuga dos fogos-fátuos e as feras do
      * Luminous Beasts (golpe em área com atraso e fases por vida).
      */
-    public enum Brain { GENERIC, MCREATOR, ORC, LEGENDARY, HOUND, WISP, LUMINOUS, PET, GOBLIN, MOUNT }
+    public enum Brain { GENERIC, MCREATOR, ORC, LEGENDARY, HOUND, WISP, LUMINOUS, PET, GOBLIN, MOUNT, LIZARD, ELF }
+
+    /** Os homens-lagarto do tral: o comum, o guerreiro, o engenheiro (tiro e coronhada), o bruto (quatro golpes) e a mulher-lagarto (cura e choca). */
+    public enum Lizard { NONE, LIZARD, WARRIOR, ENGINEER, BRUTE, WOMAN }
 
     /**
      * Os goblins do Goblins Tyranny, pela classe do original. {@code fights} diz quem atende ao alerta de combate.
@@ -250,6 +260,7 @@ public final class Kind {
     }
 
     public Goblin goblin = Goblin.NONE;
+    public Lizard lizard = Lizard.NONE;
 
     /** Bichos de estimação: o que cada um faz além de seguir o dono e sentar. */
     public enum Pet { NONE, CREEPLING, GHOST, SMALL_GHOST, KODAMA, WARRIOR_GNOME, ARCHER_GNOME, HEALING_GNOME }
@@ -735,6 +746,19 @@ public final class Kind {
     Kind goblin(Goblin goblin) {
         this.brain = Brain.GOBLIN;
         this.goblin = goblin;
+        return this;
+    }
+
+    /** O elfo da floresta do Rich's Races: classe própria (arqueiro, comerciante, bando que marcha). */
+    Kind elf() {
+        this.brain = Brain.ELF;
+        return this;
+    }
+
+    /** Homem-lagarto do tral: as metas, os golpes e o resto de {@code lizard}. */
+    Kind lizard(Lizard lizard) {
+        this.brain = Brain.LIZARD;
+        this.lizard = lizard;
         return this;
     }
 

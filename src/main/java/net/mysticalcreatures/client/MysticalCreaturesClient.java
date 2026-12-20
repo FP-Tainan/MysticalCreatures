@@ -61,10 +61,13 @@ public final class MysticalCreaturesClient implements ClientModInitializer {
         ModelArmorRenderer.registerGeo("armor_loincloth", "blue_loincloth", net.minecraft.world.entity.EquipmentSlot.CHEST, net.mysticalcreatures.item.GoblinItems.BLUE_LOINCLOTH);
         ModelArmorRenderer.registerGeo("armor_loincloth", "red_loincloth", net.minecraft.world.entity.EquipmentSlot.CHEST, net.mysticalcreatures.item.GoblinItems.RED_LOINCLOTH);
         ModelArmorRenderer.registerGeo("armor_fake_ears", "fake_goblin_ears", net.minecraft.world.entity.EquipmentSlot.HEAD, net.mysticalcreatures.item.GoblinItems.FAKE_GOBLIN_EARS);
+        // a cabeça de lagarto do tral: o modelo Java convertido, no lugar da cabeça
+        ModelArmorRenderer.registerGeo("armor_lizard_head", "lizard_head", net.minecraft.world.entity.EquipmentSlot.HEAD, net.mysticalcreatures.item.LizardItems.LIZARD_HEAD);
         // a bolsa do fogo-fátuo não é uma criatura: tem desenho próprio
         registrar.layer(JsonModels.location(PurseRenderer.MODEL), () -> JsonModels.layer(PurseRenderer.MODEL));
         EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, net.mysticalcreatures.Legendary.WISP_PURSE, PurseRenderer::new);
         EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, net.mysticalcreatures.Luminous.BEAST_BALL, net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, net.mysticalcreatures.entity.Lizards.LIZARD_BOLT, LizardBoltRenderer::new);
         // o bolso dos glitterons
         // um objeto por menu: o registro não aceita o mesmo valor duas vezes
         net.minecraft.client.gui.screens.MenuScreens.ScreenConstructor<net.mysticalcreatures.entity.PackMenu, PackScreen> glitteron = (menu, inventory, title) -> new PackScreen(menu, inventory, title);

@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "mysticalcreatures:goblin_shield"
+    "mysticalcreatures:goblin_shield",
+    "mysticalcreatures:elven_bow"
   ]
 }

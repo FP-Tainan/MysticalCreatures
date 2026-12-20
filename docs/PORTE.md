@@ -1,21 +1,22 @@
 # Porte das criaturas para o 26.4
 
-O Mystical Creatures junta 83 criaturas de 9 mods (lista em `lista-criaturas.md`) numa entidade só, `Creature`,
+O Mystical Creatures junta 89 criaturas de 11 mods (lista em `lista-criaturas.md`) numa entidade só, `Creature`,
 guiada pelos dados de cada `Kind` (lista em `Kinds.java`). Este arquivo diz de onde vem cada uma, o que já está pronto,
 o que falta e em que ordem o trabalho vai.
 
 Os levantamentos completos de cada mod (com bytecode lido por `javap`, nada executado) ficaram nas notas da sessão:
 `levantamento-luminous-beasts.md`, `levantamento-orcs-demonios-creep.md`, `levantamento-goblins.md`,
-`levantamento-legendary-ghosts-gnomes.md` e `levantamento-mythic-mounts.md`. O resumo que importa está aqui.
+`levantamento-legendary-ghosts-gnomes.md`, `levantamento-mythic-mounts.md`, `spec11_lagartos_B.md` e `spec11_elfo.md`.
+O resumo que importa está aqui.
 
 ## Onde estamos
 
-**98% (507 de 519 pontos)** da lista de 83 criaturas, depois da fatia 10.
+**97% (544 de 560 pontos)** da lista de 89 criaturas, depois dos extras (o elfo e os homens-lagarto).
 
-**Na conta geral, 25% (507 de 2041).** O pente fino de 20/12/2026 (`docs/PENTE-FINO.md`) leu os 44 mods da pasta
+**Na conta geral, 26% (544 de 2082).** O pente fino de 20/12/2026 (`docs/PENTE-FINO.md`) leu os 44 mods da pasta
 Mobs e achou 254 criaturas míticas fora da lista: 13 nos 9 mods já portados e 241 em 20 mods novos (Ice and Fire,
 Mowzie's Mobs, Mo'Creatures, Fangs n' Claws, Alex's Mobs, Primitive Mobs e outros). As fatias abaixo cobrem a lista
-de 83; as dos mods novos entram no plano depois da fatia 11.
+de 89; as dos mods novos entram no plano depois da fatia 11.
 
 A fatia 1 levou o mod de 16% para 32% (166 de 516). As suas decisões de 19/12/2026 mudaram a lista: o kodama e os
 goblins pequenos voltaram a ser uma criatura cada, como no original, e entraram 4 criaturas novas. Isso baixou o mod
@@ -26,6 +27,13 @@ dele, com invocação e projétil (50 pontos), e a fatia 7, a base de domar com 
 creepling (35 pontos), a fatia 8, a base dos goblins e os 15 goblins e glitterons (63 pontos), e a fatia 9, a base
 de montaria e as 14 montarias do Mythic Mounts (66 pontos), e a fatia 10, os itens que vêm junto (17 pontos). Na
 fatia 10, os discos com músicas de outros autores saíram da conta, que caiu de 520 para 519.
+
+Depois da fatia 10 entraram os extras que você pediu em 20/12/2026 ("tudo q eu quero é Elfo e homem lagarto"), da
+pasta `Mobs/extras`: dos três mods dela, os 5 homens-lagarto do tral e o elfo da floresta do Rich's Races: Wood Elves.
+O Tensura tem homens-lagarto (só o comum, sem a mulher, o bruto e o engenheiro) e não tem elfo; o tral era o mais
+completo e já é do 26.1. A lista foi de 83 para 89 criaturas e a conta, de 519 para 560 (41 pontos novos, 37 feitos:
+fica faltando o acampamento dos homens-lagarto, que vai na fatia 11). Na conta geral, os 41 somam aos 2041 do pente
+fino, que não tinha lido a pasta `extras`.
 
 ### A conta
 
@@ -49,13 +57,15 @@ Somam-se as peças que vêm junto:
 | itens dos goblins (couros, tangas, armas, bombas, carne, moeda, maça) | 5 |
 | creeping_sprout | 1 |
 | cajado de invocação e penas brilhantes das montarias | 2 |
-| acampamento orc, acampamento goblin, estátua dos gnomos (4 cada) | 12 |
+| itens dos homens-lagarto (escamas, cabeça-disfarce, espada envenenada) | 2 |
+| Arco Élfico | 1 |
+| acampamento orc, acampamento goblin, estátua dos gnomos, acampamento dos homens-lagarto (4 cada) | 16 |
 
-Total: 83 (base) + 83 (dados) + 304 (comportamento) + 20 (bases) + 17 (itens) + 12 (estruturas) = **519**.
+Total: 89 (base) + 89 (dados) + 326 (comportamento) + 20 (bases) + 20 (itens) + 16 (estruturas) = **560**.
 
-O comportamento soma 152 unidades (P = 1, M = 2, G = 3) × 2 = 304.
+O comportamento soma 163 unidades (P = 1, M = 2, G = 3) × 2 = 326.
 
-Pronto hoje: as 83 bases e os 83 dados = 166, mais o comportamento das 12 criaturas da fatia 3 (4 orcs, 7 demônios e
+Pronto hoje: as 83 bases e os 83 dados da lista antiga = 166, mais o comportamento das 12 criaturas da fatia 3 (4 orcs, 7 demônios e
 o halloweed) = 38, o das 7 da fatia 4 (devorador M, os dois mojos P, cão G, fogo-fátuo M, os outros dois P) = 22, a
 base do Luminous Beasts = 4 e o comportamento das 28 feras dele: 13 na fatia 5 = 46 e 15 na fatia 6 (fornalhas,
 headsman, hermit king, executor e feiticeiro G, os outros 10 P) = 50. Na fatia 7, a base de domar = 3 e o
@@ -65,7 +75,9 @@ campeão, líder, engenheira e grobô (M), raider, nanico, ferreiro e andarilho 
 montaria = 10 e o comportamento das 14: dragão, colelytra e pesadelo (G), grifo, pássaro de fogo, morcego do Nether,
 mariposa, acencia, geckotoa, nudibrânquia e archelon (M), pássaro mensageiro, lobo terrível e lagarto de montaria (P)
 = 56. Na fatia 10, os itens: os do Luminous Beasts = 9, os dos goblins = 5, o broto = 1, o cajado e as penas = 2;
-total 17. Total 507.
+total 17. Nos extras, as 6 bases e os 6 dados = 12, o comportamento do bruto (G), do engenheiro, da
+mulher-lagarto e do elfo (M), do homem-lagarto comum e do guerreiro (P) = 22, e os itens (escamas, cabeça e espada = 2,
+Arco Élfico = 1) = 3; total 37. Total 544.
 
 Se uma peça sair (por exemplo, se a licença não deixar portar os discos), ela sai da conta e a porcentagem sobe.
 
@@ -83,7 +95,8 @@ Se uma peça sair (por exemplo, se a licença não deixar portar os discos), ela
 | 8 | **Goblins**: facção, arqueiros, escudo, xamã, engenheiro, engenheira e grobô, glitterons | 3 + 60 | feita |
 | 9 | **Montarias**: base de montaria + as 14 | 10 + 56 | feita |
 | 10 | **Itens que vêm junto**: troféus, 4 discos, itens-assinatura, itens dos goblins, creeping_sprout, cajado e penas | 17 | feita |
-$1próxima |
+| 10b | **Extras**: os 5 homens-lagarto do tral (disfarce, mulher-lagarto que cura, choca e vende a espada, escopeta e pá do engenheiro, os quatro golpes, a cauda e o elmo do bruto) e o elfo da floresta (arqueiro, bando que marcha, trocas, Arco Élfico), com os itens deles | 12 + 22 + 3 | feita |
+| 11 | **Estruturas**: acampamento orc, acampamento goblin, estátua dos gnomos e acampamento dos homens-lagarto (com o estandarte e o porta-estandarte); aí sai o spawn provisório | 16 | próxima |
 
 O creepling vai inteiro na fatia 7, porque o que falta nele é quase todo a parte domada.
 
@@ -265,6 +278,54 @@ O creepling vai inteiro na fatia 7, porque o que falta nele é quase todo a part
   dimensão; o original não olha o dono) e, na montaria ligada, dá as ordens do graveto. A firebird solta uma pena da
   sua cor a cada 5 a 10 minutos; as 4 penas brilham com luz 15 e soltam faíscas.
 
+## O que os extras decidiram (20/12/2026, pode ser revisto)
+
+Homens-lagarto (tral):
+
+- **Monstros comuns, sem invasão.** Não são `Raider`, não entram em raid nem nas tags `#illager`/`#raiders`. O cerco
+  "Revenge of the Reptiles", o efeito e o prêmio dele saem, porque dependem da aldeia eslava do tral, que ficou de
+  fora. Caçam jogador, aldeão e golem de ferro.
+- **Moeda.** A moeda zlatnik do tral virou pepita de ouro: 1 a 3 (45%) no comum, no guerreiro e no engenheiro, 3 a 7
+  (55%) na mulher-lagarto, 20 a 25 no bruto, e 40 pela espada. A maça do bogatyr sai da queda do bruto; o resto fica (8
+  escamas, 2 blocos de diamante a 48%, 2 maçãs douradas encantadas a 35%).
+- **Spawn provisório.** O comum, o guerreiro e o engenheiro nascem no escuro em pântano e mangue; o bruto, raro, no
+  mesmo lugar (no original ele vinha com o cerco); a mulher-lagarto só pelo ovo. Tudo isso sai quando o acampamento
+  existir (fatia 11), com o estandarte, a camada nas costas e o porta-estandarte.
+- **Disfarce.** Com a cabeça de lagarto o jogador passa por amigo de todos menos do bruto; bater direto em um lagarto
+  acaba com o disfarce por 60 s, para todos.
+- **Mulher-lagarto.** Continua monstro (como no original), mas não luta: foge de quem não está disfarçado, dá
+  Regeneração aos parentes a cada 2 s e, sozinha, às vezes choca um homem-lagarto (1 em 300 a cada 2 s). Com o
+  disfarce, troca 40 pepitas pela espada.
+- **Quebra de blocos.** A pá do engenheiro (que cava até o alvo) e o pisão do bruto (que levanta o chão) respeitam
+  `mobGriefing`.
+- **Variantes** sorteadas e gravadas (o original usava o id da entidade, que muda a cada carga). A cauda do bruto bate
+  em quem está atrás, como no original (até no grobô, que se explode), e para quando ele está morrendo.
+- **Alcance e animações.** Alcance corpo a corpo padrão do porte (o do original, ~1,2 bloco, é curto para um bicho de 3
+  blocos); o bruto alcança 4,7. As animações seguem os papéis do `JsonModel`, com "hit" ao ser ferido, sem a
+  transição de 7 ticks do original. Sons que o original não usava ficaram de fora.
+- **Itens.** A espada envenenada é espada de verdade (gasta durabilidade, aceita encantos de espada) com o dano e a
+  velocidade do original e Veneno II por 13 s. A cabeça é capacete de defesa 0, como no original, e se conserta com
+  escamas (a tag do original não existia). A receita da cabeça é a do original (escamas em volta de um capacete de
+  couro e linha).
+
+Elfo da floresta (Rich's Races: Wood Elves):
+
+- **Arqueiro e comerciante numa classe própria** (`WoodElf`), neutro com o jogador. Caça os monstros do jogo menos
+  creeper, chefes, enderman, piglin zumbi e Warden (o original provocava os três à toa) e, dos bichos do mod, só os
+  hostis sem dono. Quem bate num elfo vira alvo do bando.
+- **Bando e marcha.** Do ovo sai um elfo só; o que nasce sozinho no mundo traz de 1 a 3 amigos, todos com caras
+  diferentes, que marcham juntos na diagonal e param para olhar o jogador. Ele nasce com a mesma frequência do original
+  (o original tentava no tique múltiplo de 2400; aqui é a chance de 1 em 2400), na cota dos bichos de ambiente.
+- **Trocas.** Por bagas-doces, como no original: flechas, maçã, bagas brilhantes e muda de carvalho, e em 10% dos elfos o
+  Arco Élfico. Não reabastecem. Quem troca deixa o elfo fixo no mundo (no original ele sumia longe, com as trocas).
+- **Arco Élfico.** Dispara na hora; segurando o botão sai uma rajada; o décimo tiro seguido superaquece por 5 s. Só
+  aceita os encantos de durabilidade (no original os de arco apareciam e não faziam nada). Não tem receita, como no
+  original. O elfo cai com ele em 10% das mortes.
+- **Visual.** As 6 caras, com as orelhas, viraram uma textura de 128×64 cada; os olhos brilham de leve. O ovo não
+  existia no original (era o genérico): foi feito do rosto de uma das caras.
+- **Licença.** O mod não diz a licença das texturas, e as caras parecem vir de skins da comunidade. Antes de publicar,
+  vale conferir, como foi feito com os discos.
+
 ## Inventário
 
 Legenda do tamanho do comportamento: **P** pequeno, **M** médio, **G** grande (ver a conta). "Fazer" é o que falta além
@@ -391,6 +452,24 @@ Sem spawn natural nem ovo no original: vêm da estátua nas fazendas da vila. S�
 | archer_gnome | ArcherGnomeEntity | flecha, recuando como o esqueleto (feito) | M |
 | healing_gnome | HealingGnomeEntity | joga poção de cura em jogador e aldeão; todos curam os domados perto (feito) | M |
 
+### tral (NeoForge 26.1.2; `Raider` no original) — 5 homens-lagarto (feitos nos extras)
+
+Todos: disfarce com a cabeça de lagarto, revide que avisa os da mesma espécie, sons do original, animação de ferido.
+
+| criatura | original | fazer | tam. |
+|---|---|---|---|
+| lizard | Lizard | corpo a corpo (feito) | P |
+| lizard_warrior | LizardWarrior | corpo a corpo, duas pinturas; o porta-estandarte vem com o acampamento | P |
+| lizard_engineer | LizardEngineer | escopeta (projétil com clarão), coronhada de perto, cava até o alvo (feito) | M |
+| lizard_brute | LizardBrute | golpe de maça, pisão, esmagada e giro; cauda; elmo que cai na metade da vida; ignora o disfarce (feito) | G |
+| lizard_woman | LizardWoman | foge, cura, choca, vende a espada (feito) | M |
+
+### Rich's Races: Wood Elves (Forge 1.20.1; `PathfinderMob` + `Merchant`) — 1 (feito nos extras)
+
+| criatura | original | fazer | tam. |
+|---|---|---|---|
+| wood_elf | WoodElfEntity | arqueiro, bando que marcha, trocas por bagas-doces, Arco Élfico (feito) | M |
+
 ### Mythic Mounts (Fabric 1.20.1, GeckoLib; cavalo vanilla) — 14 (feitas na fatia 9)
 
 Todas: domar por item, sela e armadura de cavalo, baú e inventário, comandos com graveto, rotina de sentar e dormir.
@@ -426,7 +505,8 @@ com a textura do original. Sem saque (o original só soltava o que ela levava).
 
 ## Provas
 
-- `MobAttributesGameTest`: todo goal tem o atributo que lê; todas as 83 pensam sem derrubar o servidor.
+- `MobAttributesGameTest`: todo goal tem o atributo que lê; todas as 89 pensam sem derrubar o servidor (o grobô pode se
+  explodir, se a cauda do bruto o acertar).
 - `CreatureDataGameTest`: tipo, ovo, saque, nomes e texturas de cada criatura; saque no formato do 26.4; todo spawn
   natural cai em algum bioma.
 - `CreatureBaseGameTest`: só as hostis agem como monstro, menos os goblins.
@@ -490,6 +570,18 @@ com a textura do original. Sem saque (o original só soltava o que ela levava).
   areia das almas; a queda da acencia (35%, nada na neve) e a neve em pó; a nudibrânquia que cura quem vai montado; a
   rajada do dragão; as cores da colelytra e as misturas de corante; sela, armadura, baú e carga caindo na morte.
   Rodam no lote `mounts`.
+- `LizardsGameTest`: a cabeça engana até o jogador bater num lagarto; o bruto vê através do disfarce e o comum não
+  (lote `lizards_disguise`, com um jogador de sobrevivência de verdade no mundo); a mulher-lagarto só vende a espada
+  com disfarce e 40 pepitas, cura os parentes e choca um lagarto, guerreiro ou engenheiro; o engenheiro atira; o elmo
+  do bruto cai na metade da vida; a maça acerta depois de levantada; a espada dá Veneno II e a cabeça vai na cabeça.
+  Rodam no lote `lizards`.
+- `ElfGameTest`: quem o elfo caça (e quem não); o do ovo vem só, com o arco e sem marcha, e o natural traz o bando com
+  caras diferentes e a mesma marcha; ele mira o monstro e atira; as trocas abrem, custam bagas-doces e ficam gravadas,
+  e trocar o deixa fixo; sem flecha o arco não dispara, com flecha gasta uma e um de durabilidade, e o décimo tiro
+  seguido superaquece; ele só aceita os encantos de durabilidade. Rodam no lote `elves`.
+- `LizardsClientTest` (cliente): o tiro do engenheiro e o bruto sem elmo chegam ao cliente; fotos dos lagartos, dos
+  brutos (o sem elmo golpeando), dos seis elfos (um mirando) e da cabeça, da espada e do arco num suporte, com o
+  projétil.
 - `MountsClientTest` (cliente): arreios e baús chegam ao cliente; fotos das pequenas e médias com as quatro armaduras
   (a de couro tingida), das grandes (colelytra em camadas, o fogo do pesadelo, a archelon de armadura, a geckotoa com os
   dois baús), sentada e dormindo, e do menu com o bicho no quadro.

@@ -48,12 +48,16 @@ Enderman Overhaul 3 e aranhas do Spider Overhaul 2.
 
 | parte | pontos |
 |---|---|
-| plano de hoje (83 criaturas, bases, itens e estruturas escolhidos) | 519 |
+| plano de hoje (89 criaturas, com os extras; bases, itens e estruturas escolhidos) | 560 |
 | 254 criaturas novas | 1490 |
 | bases novas | 32 |
-| **total** | **2041** |
+| **total** | **2082** |
 
-**Pronto: 507 de 2041 pontos = 25%** (depois da fatia 10; antes do pente fino, a lista curta já estava em 82%).
+**Pronto: 544 de 2082 pontos = 26%** (depois dos extras; antes do pente fino, a lista curta já estava em 82%).
+
+A pasta `Mobs/extras` (tral, Rich's Races: Wood Elves e Tensura) chegou depois deste pente fino. Dela só entraram,
+como você pediu, os 5 homens-lagarto do tral e o elfo da floresta: eles foram para a lista do mod (de 83 para 89
+criaturas, 41 pontos), e não para as 254 de fora. Era 507 de 2041 (25%) depois da fatia 10.
 
 ### O grupo em dúvida
 

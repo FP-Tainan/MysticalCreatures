@@ -115,6 +115,7 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
     /** O que os bichos de estimação guardam (troca do kodama, desencantar do fantasma...). */
     private final Pets.State petState = new Pets.State();
     private final Goblins.State goblinState = new Goblins.State();
+    private final Lizards.State lizardState = new Lizards.State();
 
     public Creature(EntityType<? extends Creature> type, Level level) {
         super(type, level);
@@ -144,6 +145,10 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
 
     public Goblins.State goblinState() {
         return this.goblinState;
+    }
+
+    public Lizards.State lizardState() {
+        return this.lizardState;
     }
 
     /** Põe o item no lugar com saque garantido na morte e deixa a criatura ficar (o que o bicho segura não se perde). */
@@ -243,6 +248,10 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
         }
         if (kind().brain == Kind.Brain.GOBLIN) {
             net.minecraft.world.InteractionResult result = Goblins.interact(this, player, hand);
+            if (result != null) return result;
+        }
+        if (kind().brain == Kind.Brain.LIZARD) {
+            net.minecraft.world.InteractionResult result = Lizards.interact(this, player, hand);
             if (result != null) return result;
         }
         return super.mobInteract(player, hand);
@@ -377,6 +386,7 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
                 .add(Attributes.FLYING_SPEED, kind.speed)
                 .add(Attributes.ARMOR, kind.armor)
                 .add(Attributes.KNOCKBACK_RESISTANCE, Math.clamp(kind.knockbackResistance, 0.0, 1.0))
+                .add(Attributes.ATTACK_KNOCKBACK, kind.attackKnockback)
                 .add(Attributes.STEP_HEIGHT, kind.height > 2.0F ? 1.0 : 0.6)
                 // o alcance da isca (o glitteron atrás da carne, o andarilho atrás da moeda)
                 .add(Attributes.TEMPT_RANGE, 10.0);
@@ -445,6 +455,10 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
             }
             case GOBLIN -> {
                 Goblins.registerGoals(this, this.goalSelector, this.targetSelector);
+                return;
+            }
+            case LIZARD -> {
+                Lizards.registerGoals(this, this.goalSelector, this.targetSelector);
                 return;
             }
             default -> { }
@@ -589,6 +603,7 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
     @Override
     public void performRangedAttack(LivingEntity target, float power) {
         if (this.beast != null && this.level() instanceof ServerLevel level) this.beast.shoot(level, target);
+        if (kind().lizard == Kind.Lizard.ENGINEER) Lizards.armShot(this);
     }
 
     public int getSkin() {
@@ -772,8 +787,8 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
     protected void playStepSound(BlockPos pos, net.minecraft.world.level.block.state.BlockState state) {
         Kind kind = kind();
         SoundEvent step = MysticalCreatures.sound(kind, "step");
-        // os passos do goblin das cavernas são baixinhos
-        if (step != null) this.playSound(step, kind.goblin == Kind.Goblin.CAVE ? 0.15F : 1.0F, 1.0F);
+        // os passos do goblin das cavernas, do engenheiro e do bruto lagartos são baixinhos
+        if (step != null) this.playSound(step, kind.goblin == Kind.Goblin.CAVE || kind.brain == Kind.Brain.LIZARD ? 0.15F : 1.0F, 1.0F);
         else if (kind.stepSound != null) this.playSound(kind.stepSound, 0.15F, 1.0F);
         // a Sombra voa em silêncio
         else if (kind.beast != Kind.Beast.SHADOW) super.playStepSound(pos, state);
@@ -883,6 +898,7 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
         }
         if (kind.pet != Kind.Pet.NONE) Pets.beforeHurt(this, level, source);
         if (kind.brain == Kind.Brain.GOBLIN && !Goblins.beforeHurt(this, level, source)) return false;
+        if (kind.brain == Kind.Brain.LIZARD) Lizards.beforeHurt(this, level, source);
         if (kind.hoeBreaksResistance && source.getEntity() instanceof LivingEntity attacker && attacker.getMainHandItem().is(ItemTags.HOES)
                 && this.hasEffect(MobEffects.RESISTANCE)) {
             this.removeEffect(MobEffects.RESISTANCE);
@@ -1018,6 +1034,8 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
 
     @Override
     public boolean doHurtTarget(ServerLevel level, Entity target) {
+        // o bruto lagarto começa o golpe da maça; o dano sai no meio da animação
+        if (kind().lizard == Kind.Lizard.BRUTE) return Lizards.startSwing(this, target);
         // o golpe com tempo já toca a animação dele pela ação
         if (kind().strike == null) {
             this.attackAnimTicks = ATTACK_ANIM_TICKS;
@@ -1044,6 +1062,7 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
             if (this.beast != null) this.beast.tick(level);
             if (kind().pet != Kind.Pet.NONE && !this.isNoAi()) Pets.tick(this, level);
             if (kind().brain == Kind.Brain.GOBLIN && !this.isNoAi()) Goblins.tick(this, level);
+            if (kind().brain == Kind.Brain.LIZARD && !this.isNoAi()) Lizards.tick(this, level);
         }
         if (kind().pet != Kind.Pet.NONE && this.level().isClientSide()) Pets.clientTick(this);
         if (this.beast != null && this.level().isClientSide()) this.beast.clientTick(this.level());

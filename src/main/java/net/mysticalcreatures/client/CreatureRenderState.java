@@ -27,6 +27,8 @@ public class CreatureRenderState extends LivingEntityRenderState {
     public float actionSeconds;
     /** Segundos desde a morte, nas feras que seguram a animação de morte; 0 = viva ou a queda do jogo. */
     public float deathSeconds;
+    /** Segundos desde o último ferimento, para quem tem a animação "hit"; -1 = não está ferido. */
+    public float hurtSeconds = -1.0F;
     /** Montaria: mostra sela e rédea, baú e as peças de armadura do modelo; escalando (a acencia). */
     public boolean mount, saddled, chested, armored, climbing;
     /** A textura da armadura de cavalo por cima do corpo, e a cor da de couro; null = sem armadura. */

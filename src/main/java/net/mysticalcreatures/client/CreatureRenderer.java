@@ -17,6 +17,8 @@ import net.mysticalcreatures.entity.Creature;
 public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState, EntityModel<CreatureRenderState>> {
     private final Identifier[] textures;
     private final Identifier[] glows;
+    /** A textura sem o elmo de cada variante (o bruto lagarto); as outras criaturas não usam. */
+    private final Identifier[] bare;
     /** Um modelo por variante; quando a criatura tem um só, a lista tem um. */
     private final List<EntityModel<CreatureRenderState>> models;
     private final boolean swims;
@@ -30,6 +32,7 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
         this.models = List.copyOf(models);
         this.textures = kind.variants.stream().map(name -> MysticalCreatures.id("textures/entity/" + name + ".png")).toArray(Identifier[]::new);
         this.glows = kind.variants.stream().map(name -> kind.glowing.contains(name) ? MysticalCreatures.id("textures/entity/" + name + "_glow.png") : null).toArray(Identifier[]::new);
+        this.bare = kind.variants.stream().map(name -> MysticalCreatures.id("textures/entity/" + name + "_bare.png")).toArray(Identifier[]::new);
         this.swims = kind.move == Kind.Move.SWIM;
         this.alpha = kind.alpha;
         this.shownItem = kind.shownItem;
@@ -119,6 +122,8 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
         // a cara de fôlego do yeti tapa a da variante por um tempo
         int skin = entity.getSkin() >= 0 ? Math.floorMod(entity.getSkin(), this.textures.length) : state.variant;
         state.texture = this.textures[skin];
+        // o bruto lagarto perde o elmo na metade da vida (volta se ele se curar, como no original)
+        if (entity.kind().lizard == net.mysticalcreatures.Kind.Lizard.BRUTE && entity.getHealth() <= entity.getMaxHealth() / 2.0F) state.texture = this.bare[skin];
         // o creepling só brilha domado
         state.glow = entity.kind().glowsTame && !entity.isTame() ? null : this.glows[skin];
         state.flying = entity.isFlying();
@@ -148,6 +153,7 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
         state.attackProgress = entity.attackProgress(partialTick);
         state.actionRole = entity.action().role;
         state.actionSeconds = entity.actionSeconds(partialTick);
+        state.hurtSeconds = entity.hurtTime > 0 ? (10 - entity.hurtTime + partialTick) * 0.05F : -1.0F;
         // a fera que tem animação de morte toca ela no lugar da queda de lado do jogo
         state.deathSeconds = 0.0F;
         if (state.deathTime > 0.0F && entity.kind().deathTicks > 0 && this.modelFor(state.variant) instanceof JsonModel json && json.hasAnimation("death")) {

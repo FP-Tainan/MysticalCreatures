@@ -32,6 +32,8 @@ public class JsonModel extends EntityModel<CreatureRenderState> {
     private final @Nullable ModelPart rightArm, leftArm;
     // os arreios, o baú e as peças de armadura das montarias, que só aparecem quando ela os tem
     private final List<ModelPart> saddle = new ArrayList<>(), chests = new ArrayList<>(), armor = new ArrayList<>();
+    /** O clarão do cano (o engenheiro lagarto), visível só no tiro. */
+    private final List<ModelPart> muzzle = new ArrayList<>();
 
     private record Limb(ModelPart part, float phase) {}
 
@@ -68,6 +70,7 @@ public class JsonModel extends EntityModel<CreatureRenderState> {
         for (String bone : List.of("saddle", "bridle")) if (parts.containsKey(bone)) this.saddle.add(parts.get(bone));
         for (String bone : List.of("chests", "chests2")) if (parts.containsKey(bone)) this.chests.add(parts.get(bone));
         for (String bone : List.of("armor1", "armor2", "armor3")) if (parts.containsKey(bone)) this.armor.add(parts.get(bone));
+        for (String bone : List.of("fire_1", "fire_2")) if (parts.containsKey(bone)) this.muzzle.add(parts.get(bone));
         this.procedural = !this.animations.containsKey("idle") && !this.animations.containsKey("walk") && !this.animations.containsKey("swim");
         if (this.procedural) {
             Map<String, ModelPart> byName = new HashMap<>();
@@ -128,6 +131,8 @@ public class JsonModel extends EntityModel<CreatureRenderState> {
         super.setupAnim(state);
         if (this.mushroomRed != null) this.mushroomRed.visible = state.mushroom == 1;
         if (this.mushroomBrown != null) this.mushroomBrown.visible = state.mushroom == 2;
+        // o clarão do cano do engenheiro lagarto só aparece no tiro
+        for (ModelPart flash : this.muzzle) flash.visible = state.actionRole.equals("shoot");
         if (state.mount) {
             for (ModelPart part : this.saddle) part.visible = state.saddled;
             for (ModelPart part : this.chests) part.visible = state.chested;
@@ -161,7 +166,10 @@ public class JsonModel extends EntityModel<CreatureRenderState> {
         if (state.holding && this.animations.containsKey(role + "_hold")) role += "_hold";
         KeyframeAnimation animation = this.animations.get(role);
         if (animation == null) animation = this.animations.get("idle");
-        if (animation != null) animation.apply((long) (state.ageInTicks * 50.0F), 1.0F);
+        // ferido: a animação "hit" no lugar da de andar ou parado, pelo tempo do ferimento (os lagartos do tral)
+        KeyframeAnimation hit = state.hurtSeconds >= 0.0F ? this.animations.get("hit") : null;
+        if (hit != null) hit.apply((long) (state.hurtSeconds * 1000.0F), 1.0F);
+        else if (animation != null) animation.apply((long) (state.ageInTicks * 50.0F), 1.0F);
         // pose somada no chão (asas fechadas), para quem tem
         KeyframeAnimation rest = state.flying ? null : this.animations.get("rest");
         if (rest != null) rest.apply((long) (state.ageInTicks * 50.0F), 1.0F);

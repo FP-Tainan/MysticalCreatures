@@ -1,4 +1,4 @@
-# Mystical Creatures: lista de criaturas (83)
+# Mystical Creatures: lista de criaturas (89)
 
 | id | Nome | Nome em inglês |
 |---|---|---|
@@ -85,3 +85,9 @@
 | ground_lizard | Lagarto rasteiro | Ground Lizard |
 | nudibranch | Nudibrânquio gigante | Giant Nudibranch |
 | archelon | Arquelônio | Archelon |
+| lizard | Homem-lagarto | Lizard |
+| lizard_warrior | Homem-lagarto guerreiro | Lizard Warrior |
+| lizard_engineer | Homem-lagarto engenheiro | Lizard Engineer |
+| lizard_brute | Homem-lagarto bruto | Lizard Brute |
+| lizard_woman | Mulher-lagarto | Lizard Woman |
+| wood_elf | Elfo da floresta | Wood Elf |

@@ -37,6 +37,8 @@ public final class ModItems {
         LuminousItems.register();
         GoblinItems.register();
         ExtraItems.register();
+        LizardItems.register();
+        ElfItems.register();
     }
 
     private static Item disc(String song) {

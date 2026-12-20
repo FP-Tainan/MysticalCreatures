@@ -83,7 +83,7 @@ public class MobAttributesGameTest {
      * quebra de outro jeito ao pensar, derruba a prova aqui e não no mundo do jogador.
      */
     /**
-     * Num lote só dela: as 83 juntas brigam (os goblins acordam o grupo, o engenheiro joga bomba) e, ao lado de outra
+     * Num lote só dela: as 89 juntas brigam (os goblins acordam o grupo, o engenheiro joga bomba) e, ao lado de outra
      * prova, feririam o aldeão dela ou entrariam nas contagens.
      */
     @GameTest(environment = "mysticalcreatures:every_creature", maxTicks = 80)
@@ -98,7 +98,8 @@ public class MobAttributesGameTest {
         helper.runAfterDelay(40, () -> {
             List<String> mortos = new ArrayList<>();
             for (Creature bicho : todos) {
-                if (bicho.isRemoved() && bicho.getRemovalReason() != Entity.RemovalReason.KILLED) mortos.add(bicho.kind().id);
+                // o grobô que apanha (da cauda do bruto lagarto, por exemplo) se explode: some sem morrer, e é de propósito
+                if (bicho.isRemoved() && bicho.getRemovalReason() != Entity.RemovalReason.KILLED && bicho.kind().goblin != Kind.Goblin.GROBOT) mortos.add(bicho.kind().id);
                 bicho.discard();
             }
             if (!mortos.isEmpty()) helper.fail("sumiram sem morrer: " + String.join(", ", mortos));

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": "mysticalcreatures:lizard_scales",
+    "H": "minecraft:leather_helmet",
+    "S": "minecraft:string"
+  },
+  "pattern": [
+    "CCC",
+    "CHC",
+    "S S"
+  ],
+  "result": {
+    "id": "mysticalcreatures:lizard_head"
+  }
+}

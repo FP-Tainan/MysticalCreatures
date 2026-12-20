@@ -1235,5 +1235,134 @@
         "stream": true
       }
     ]
+  },
+  "entity.lizard.ambient": {
+    "sounds": [
+      "mysticalcreatures:liz/lizard_hiss_1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.lizard.hurt": {
+    "sounds": [
+      "mysticalcreatures:liz/lizard_hurt_1",
+      "mysticalcreatures:liz/lizard_hurt_2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.lizard.death": {
+    "sounds": [
+      "mysticalcreatures:liz/lizard_death"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.lizard_warrior.ambient": {
+    "sounds": [
+      "mysticalcreatures:liz/lizard_chatter_1",
+      "mysticalcreatures:liz/lizard_chatter_2",
+      "mysticalcreatures:liz/lizard_chatter_3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.lizard_warrior.hurt": {
+    "sounds": [
+      "mysticalcreatures:liz/lizard_hurt_1",
+      "mysticalcreatures:liz/lizard_hurt_2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.lizard_warrior.death": {
+    "sounds": [
+      "mysticalcreatures:liz/lizard_death"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.lizard_engineer.ambient": {
+    "sounds": [
+      "mysticalcreatures:liz/lizard_growl"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.lizard_engineer.hurt": {
+    "sounds": [
+      "mysticalcreatures:liz/lizard_hurt_1",
+      "mysticalcreatures:liz/lizard_hurt_2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.lizard_engineer.death": {
+    "sounds": [
+      "mysticalcreatures:liz/lizard_death"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.lizard_engineer.step": {
+    "sounds": [
+      "mysticalcreatures:liz/lizard_engineer_hammer_1",
+      "mysticalcreatures:liz/lizard_engineer_hammer_2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.step"
+  },
+  "entity.lizard_brute.ambient": {
+    "sounds": [
+      "mysticalcreatures:liz/lizard_brute_roar"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.lizard_roar"
+  },
+  "entity.lizard_brute.hurt": {
+    "sounds": [
+      "mysticalcreatures:liz/lizard_hurt_1",
+      "mysticalcreatures:liz/lizard_hurt_2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.lizard_brute.death": {
+    "sounds": [
+      "mysticalcreatures:liz/lizard_death"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.lizard_brute.step": {
+    "sounds": [
+      "mysticalcreatures:liz/lizard_brute_footstep_1",
+      "mysticalcreatures:liz/lizard_brute_footstep_2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.step"
+  },
+  "entity.lizard_woman.ambient": {
+    "sounds": [
+      "mysticalcreatures:liz/lizard_growl"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.lizard_woman.hurt": {
+    "sounds": [
+      "mysticalcreatures:liz/lizard_hurt_1",
+      "mysticalcreatures:liz/lizard_hurt_2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.lizard_woman.death": {
+    "sounds": [
+      "mysticalcreatures:liz/lizard_woman_scream_death"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.lizard_scream"
+  },
+  "entity.lizards.shot": {
+    "sounds": [
+      "mysticalcreatures:liz/lizard_engineer_shot"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.lizard_shot"
+  },
+  "entity.lizards.dig": {
+    "sounds": [
+      "mysticalcreatures:liz/lizard_engineer_dig"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.lizard_dig"
+  },
+  "entity.lizards.rumble": {
+    "sounds": [
+      "mysticalcreatures:liz/earthquake_rumble"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.lizard_rumble"
   }
 }
