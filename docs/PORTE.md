@@ -10,9 +10,9 @@ Os levantamentos completos de cada mod (com bytecode lido por `javap`, nada exec
 
 ## Onde estamos
 
-**82% (424 de 520 pontos)** da lista de 83 criaturas, depois da fatia 8.
+**94% (490 de 520 pontos)** da lista de 83 criaturas, depois da fatia 9.
 
-**Na conta geral, 21% (424 de 2042).** O pente fino de 20/12/2026 (`docs/PENTE-FINO.md`) leu os 44 mods da pasta
+**Na conta geral, 24% (490 de 2042).** O pente fino de 20/12/2026 (`docs/PENTE-FINO.md`) leu os 44 mods da pasta
 Mobs e achou 254 criaturas míticas fora da lista: 13 nos 9 mods já portados e 241 em 20 mods novos (Ice and Fire,
 Mowzie's Mobs, Mo'Creatures, Fangs n' Claws, Alex's Mobs, Primitive Mobs e outros). As fatias abaixo cobrem a lista
 de 83; as dos mods novos entram no plano depois da fatia 11.
@@ -23,7 +23,8 @@ para 30% (154 de 520), e a fatia 2 refez base e dados dessas 6, voltando a 32%. 
 dos orcs, dos demônios e do halloweed (38 pontos), a fatia 4, o das 7 do Legendary Creatures (22 pontos), e a
 fatia 5, a base do Luminous Beasts e as 13 feras de corpo a corpo dele (50 pontos), a fatia 6, as outras 15 feras
 dele, com invocação e projétil (50 pontos), e a fatia 7, a base de domar com os fantasmas, o kodama, os gnomos e o
-creepling (35 pontos), e a fatia 8, a base dos goblins e os 15 goblins e glitterons (63 pontos).
+creepling (35 pontos), a fatia 8, a base dos goblins e os 15 goblins e glitterons (63 pontos), e a fatia 9, a base
+de montaria e as 14 montarias do Mythic Mounts (66 pontos).
 
 ### A conta
 
@@ -59,7 +60,10 @@ base do Luminous Beasts = 4 e o comportamento das 28 feras dele: 13 na fatia 5 =
 headsman, hermit king, executor e feiticeiro G, os outros 10 P) = 50. Na fatia 7, a base de domar = 3 e o
 comportamento de fantasma e creepling (G) e de fantasminha, kodama e os 3 gnomos (M) = 32. Na fatia 8, a base dos
 goblins = 3 e o comportamento dos 15: xamã, engenheiro, glitteron e o gordo (G), goblin, o das cavernas, cavaleiro,
-campeão, líder, engenheira e grobô (M), raider, nanico, ferreiro e andarilho (P) = 60. Total 424.
+campeão, líder, engenheira e grobô (M), raider, nanico, ferreiro e andarilho (P) = 60. Na fatia 9, a base de
+montaria = 10 e o comportamento das 14: dragão, colelytra e pesadelo (G), grifo, pássaro de fogo, morcego do Nether,
+mariposa, acencia, geckotoa, nudibrânquia e archelon (M), pássaro mensageiro, lobo terrível e lagarto de montaria (P)
+= 56. Total 490.
 
 Se uma peça sair (por exemplo, se a licença não deixar portar os discos), ela sai da conta e a porcentagem sobe.
 
@@ -75,8 +79,8 @@ Se uma peça sair (por exemplo, se a licença não deixar portar os discos), ela
 | 6 | **Feras com invocação e projétil**: fornalhas e embers, executores, headsman e espantalho com lacaios, hermit kings e caranguejos, feiticeiros | 50 | feita |
 | 7 | **Base de domar**: fantasmas, kodama, gnomos, creepling (selvagem e domado) | 3 + 32 | feita |
 | 8 | **Goblins**: facção, arqueiros, escudo, xamã, engenheiro, engenheira e grobô, glitterons | 3 + 60 | feita |
-| 9 | **Montarias**: base de montaria + as 14 | 10 + 56 | próxima |
-| 10 | **Itens que vêm junto**: troféus, itens-assinatura, itens dos goblins, creeping_sprout, cajado e penas; os discos só depois de conferir a licença das músicas | 18 |  |
+| 9 | **Montarias**: base de montaria + as 14 | 10 + 56 | feita |
+| 10 | **Itens que vêm junto**: troféus, itens-assinatura, itens dos goblins, creeping_sprout, cajado e penas; os discos só depois de conferir a licença das músicas | 18 | próxima |
 | 11 | **Estruturas**: acampamento orc, acampamento goblin e estátua dos gnomos; aí sai o spawn provisório | 12 |  |
 
 O creepling vai inteiro na fatia 7, porque o que falta nele é quase todo a parte domada.
@@ -95,7 +99,7 @@ O creepling vai inteiro na fatia 7, porque o que falta nele é quase todo a part
    mercador, os gobs bêbados e a isca dos goblins. A Sombra domada do original (invocada pelo item bone_rattle) vira a
    mesma Sombra com dono, na fatia de itens.
 
-## O que as fatias 1 a 8 decidiram (pode ser revisto)
+## O que as fatias 1 a 9 decidiram (pode ser revisto)
 
 - **Spawn provisório.** Orcs e goblins combatentes nascem no escuro nos biomas do acampamento; gnomos, perto de
   aldeão. Chefes do acampamento (orc_warlord, goblin_champion, goblin_leader), ferreiro e glitterons ficam só no ovo
@@ -216,6 +220,27 @@ O creepling vai inteiro na fatia 7, porque o que falta nele é quase todo a part
 - **Glitterons (fatia 8).** O glitteron domado só junta pilhas que cabem inteiras no bolso e não pega nada a 4 blocos
   de um jogador. O gordo é montado por qualquer um, sem sela (a textura é a com sela, a padrão do original), e abre os
   54 espaços com o jogador agachado. O bolso dos dois cai na morte, menos o que tem Maldição do Desaparecimento.
+- **Montarias numa classe própria (fatia 9).** No original elas são cavalos do jogo; aqui, `MountCreature` (filha da
+  `Creature`) refaz o que o cavalo dava: sela e armadura de cavalo nos lugares do jogo (etiquetas `can_equip_saddle` e
+  `can_wear_horse_armor`; só na domada e adulta, e o dispensador também põe), o baú com o menu e os três fundos do
+  original, o pulo carregado e a tecla de inventário montado. Qualquer jogador monta a domada; só guia com sela.
+- **Domar só pelo item (fatia 9).** O original também deixava domar montando, como o cavalo (o rodeio); aqui só com o
+  item de domar e a chance dele (pesadelo 3%, dragão 5%, as outras 10%). Cada tentativa gasta um item.
+- **Atributos sorteados (fatia 9).** Vida, velocidade e pulo saem como no original (a velocidade da tabela é a mínima
+  do sorteio). O original sorteia de novo, a cada tick, o bônus de pulo que entra na velocidade máxima de voo e de nado;
+  aqui vale a média dele, 0,7.
+- **Voo e nado montados (fatia 9).** A conta é a do original: o olhar do cavaleiro sobe e desce, o pulo no ar (ou cair
+  mais de 2 blocos) liga o voo e a queda fica lenta; na água, o pulo é uma arrancada. A queda lenta vem da gravidade da
+  montaria, sem pôr Queda Lenta nela. Quem voa decide o voo do lado de quem pilota; o servidor só marca o voo (para o
+  desenho e o som das asas) depois de 10 ticks no ar.
+- **Bravas que não são monstros (fatia 9).** Dragão, morcego do Nether, pesadelo e lagarto de montaria atacam o
+  jogador enquanto selvagens, mas, como cavalos do original, não impedem o sono nem somem longe.
+- **Rotina (fatia 9).** Como no original: anda de 25 s a 4 min e meio, senta, dorme (curando 0,5 de vida a cada meio
+  segundo) e acorda sentada; água, lava ou um alvo a levantam. O graveto do dono alterna seguir, sentar e vagar; o de
+  outro jogador só senta e levanta.
+- **O que ficou de fora ou diferente (fatia 9).** A pena brilhante da firebird entra com o item, na fatia 10. A
+  colelytra reconhece os ingredientes de corante do jogo por uma lista fixa (o original lia as receitas). As armaduras
+  de cobre e de netherite usam a textura "outra" do original. Os sons saem a 25%, o volume padrão do original.
 
 ## Inventário
 
@@ -343,10 +368,11 @@ Sem spawn natural nem ovo no original: vêm da estátua nas fazendas da vila. S�
 | archer_gnome | ArcherGnomeEntity | flecha, recuando como o esqueleto (feito) | M |
 | healing_gnome | HealingGnomeEntity | joga poção de cura em jogador e aldeão; todos curam os domados perto (feito) | M |
 
-### Mythic Mounts (Fabric 1.20.1, GeckoLib; cavalo vanilla) — 14
+### Mythic Mounts (Fabric 1.20.1, GeckoLib; cavalo vanilla) — 14 (feitas na fatia 9)
 
 Todas: domar por item, sela e armadura de cavalo, baú e inventário, comandos com graveto, rotina de sentar e dormir.
-Hoje os modelos mostram sela, rédea e baús sempre (os ossos precisam ligar e desligar). Sem saque.
+Os modelos mostram sela, rédea, baús e as placas da archelon só quando ela os tem, e a armadura de cavalo vai por cima
+com a textura do original. Sem saque (o original só soltava o que ela levava).
 
 | criatura | original | fazer | tam. |
 |---|---|---|---|
@@ -431,5 +457,18 @@ Hoje os modelos mostram sela, rédea e baús sempre (os ossos precisam ligar e d
   caranguejos do hermit king olha só a área da prova e a do XP do fantasma soma os orbes que se juntaram.
 - `GoblinsClientTest` (cliente): o sono e o escudo chegam ao cliente; fotos dos guerreiros, dos magos e engenhosos e
   dos glitterons (sentado, com armadura e o gordo).
+- `MountsGameTest`: domar pelo item (a carne errada não doma; o grifo acaba domado e senta); sela e armadura de
+  cavalo só na domada e adulta, montar e guiar com sela, a armadura que protege; sem sela monta mas não guia, e a mini
+  não leva jogador alto; baú, carinho e menu no 2º clique agachado (4 colunas no grifo, 9 na geckotoa, 54 espaços na
+  archelon; sela e armadura no lugar certo; o atalho), a tesoura que tira o baú e o derruba; os três gravetos do dono e
+  os dois de outro jogador; filhote do mesmo dono, sem baú e a 40%; fungo distorcido e carmesim (mini a 30%); vida,
+  velocidade e pulo sorteados dentro do original; baú, seguir, mini, idade e cores gravados; a conta do voo e do nado
+  pelo olhar; decolar e voltar ao chão quando alguém monta; o pesadelo sem Wither, de pé na lava e mais rápido na
+  areia das almas; a queda da acencia (35%, nada na neve) e a neve em pó; a nudibrânquia que cura quem vai montado; a
+  rajada do dragão; as cores da colelytra e as misturas de corante; sela, armadura, baú e carga caindo na morte.
+  Rodam no lote `mounts`.
+- `MountsClientTest` (cliente): arreios e baús chegam ao cliente; fotos das pequenas e médias com as quatro armaduras
+  (a de couro tingida), das grandes (colelytra em camadas, o fogo do pesadelo, a archelon de armadura, a geckotoa com os
+  dois baús), sentada e dormindo, e do menu com o bicho no quadro.
 
 Filtros: `./gradlew runGameTest -PtestesServidor=MobAttributes` e `./gradlew runClientGameTest -PtestesCliente=Showcase`.

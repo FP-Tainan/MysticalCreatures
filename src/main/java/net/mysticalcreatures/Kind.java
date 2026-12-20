@@ -233,7 +233,7 @@ public final class Kind {
      * tempo do Legendary Creatures (que o cão soma à investida e à mordida de raiz), a fuga dos fogos-fátuos e as feras do
      * Luminous Beasts (golpe em área com atraso e fases por vida).
      */
-    public enum Brain { GENERIC, MCREATOR, ORC, LEGENDARY, HOUND, WISP, LUMINOUS, PET, GOBLIN }
+    public enum Brain { GENERIC, MCREATOR, ORC, LEGENDARY, HOUND, WISP, LUMINOUS, PET, GOBLIN, MOUNT }
 
     /**
      * Os goblins do Goblins Tyranny, pela classe do original. {@code fights} diz quem atende ao alerta de combate.
@@ -478,6 +478,8 @@ public final class Kind {
     public int hideTicks;
     /** Não some longe do jogador (as Sombras e os embers invocados, o lacaio espantalho). */
     public boolean persistent;
+    /** Montaria do Mythic Mounts; null nas outras. */
+    public @Nullable Mount mount;
     /**
      * No original é um monstro do jogo (as feras do Luminous, os demônios e o Creep & Crop): os golens o caçam. As outras
      * (orcs, goblins, Legendary, fantasmas, gnomos e montarias) não eram, e os golens as deixam em paz.
@@ -607,6 +609,75 @@ public final class Kind {
     Kind persistent() {
         this.persistent = true;
         return this;
+    }
+
+    /**
+     * Montaria do Mythic Mounts: colunas do baú (10 = os 54 espaços da archelon), chance de domar, o que doma, o que
+     * reproduz e o que ela come para curar.
+     */
+    Kind mount(int columns, float tameChance, java.util.function.Predicate<net.minecraft.world.item.ItemStack> tames,
+               java.util.function.Predicate<net.minecraft.world.item.ItemStack> breeds, java.util.function.Predicate<net.minecraft.world.item.ItemStack> eats) {
+        this.brain = Brain.MOUNT;
+        this.mount = new Mount(columns, tameChance, tames, breeds, eats);
+        return this;
+    }
+
+    /** Ajustes da montaria depois de {@link #mount}. */
+    Kind mountWith(java.util.function.Consumer<Mount> setup) {
+        setup.accept(this.mount);
+        return this;
+    }
+
+    /** O que uma montaria do Mythic Mounts tem de próprio, lido da configuração do original. */
+    public static final class Mount {
+        /** WALK só anda; FLY alterna chão e voo; SWIM nada (e anda); CLIMB escala paredes montada. */
+        public enum Style { WALK, FLY, SWIM, CLIMB }
+
+        public final int columns;
+        public final float tameChance;
+        public final java.util.function.Predicate<net.minecraft.world.item.ItemStack> tames, breeds, eats;
+        public Style style = Style.WALK;
+        /** Presas que ela caça enquanto selvagem. */
+        public List<EntityType<?>> prey = List.of();
+        /** Foge do jogador (o courier bird). */
+        public boolean flees;
+        /** Defende o dono e ataca com ele; sem isso e sem hostilidade, foge em pânico quando apanha. */
+        public boolean battles = true;
+        /** Velocidade da configuração do original (0,45; a archelon 0,15), de onde sai o sorteio. */
+        public double configSpeed = 0.45;
+        /** Vida a mais no sorteio: dois dados de tantas faces (5; a acencia e o pesadelo 6). */
+        public int healthDie = 5;
+        /** Fator do pulo sorteado (1,25; a acencia e o pesadelo 1,5). */
+        public double jumpFactor = 1.25;
+        /** Escala do filhote. */
+        public float childScale = 0.5F;
+        /** Desenhada com a luz no máximo (a firebird e o pesadelo). */
+        public boolean bright;
+        /** Fator da velocidade em terra das que nadam (a archelon é lenta fora da água). */
+        public float landSpeed = 1.0F;
+        /** Volume dos sons, em relação ao padrão do original (o grifo e a geckotoa falam baixo). */
+        public float volume = 1.0F;
+        /** Blocos que ela procura e fica olhando (as tochas da mariposa). */
+        public List<net.minecraft.world.level.block.Block> seeks = List.of();
+
+        Mount(int columns, float tameChance, java.util.function.Predicate<net.minecraft.world.item.ItemStack> tames,
+              java.util.function.Predicate<net.minecraft.world.item.ItemStack> breeds, java.util.function.Predicate<net.minecraft.world.item.ItemStack> eats) {
+            this.columns = columns;
+            this.tameChance = tameChance;
+            this.tames = tames;
+            this.breeds = breeds;
+            this.eats = eats;
+        }
+
+        /** Espaços do baú: 3 fileiras por coluna, ou 54 na archelon. */
+        public int chestSize() {
+            return this.columns >= 10 ? 54 : 3 * this.columns;
+        }
+
+        /** Velocidade mínima do sorteio do original: a da configuração mais a metade da faixa, vezes 0,25. */
+        public double minSpeed() {
+            return (this.configSpeed + 0.45) * 0.25;
+        }
     }
 
     /** Sorteia a variante de quem nasce, pelos pesos quando há. */

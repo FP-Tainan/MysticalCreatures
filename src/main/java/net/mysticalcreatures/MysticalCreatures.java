@@ -64,6 +64,7 @@ public final class MysticalCreatures implements ModInitializer {
         Luminous.register();
         net.mysticalcreatures.entity.Pets.register();
         net.mysticalcreatures.entity.Goblins.register();
+        net.mysticalcreatures.entity.MountMenu.register();
         // o totem na mão de um fantasma salva o dono da morte, antes do totem do próprio jogador
         net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.ALLOW_DEATH.register((entity, source, amount) ->
                 !(entity instanceof net.minecraft.server.level.ServerPlayer player) || !net.mysticalcreatures.entity.Pets.saveWithGhostTotem(player));
@@ -73,7 +74,9 @@ public final class MysticalCreatures implements ModInitializer {
         }
         for (Kind kind : Kind.all()) {
             ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, id(kind.id));
-            EntityType.Builder<Creature> builder = EntityType.Builder.<Creature>of(Creature::new, kind.category())
+            // as montarias do Mythic Mounts são uma classe própria (sela, baú, pulo carregado e o menu do cavalo)
+            EntityType.EntityFactory<Creature> factory = kind.mount != null ? net.mysticalcreatures.entity.MountCreature::new : Creature::new;
+            EntityType.Builder<Creature> builder = EntityType.Builder.<Creature>of(factory, kind.category())
                     .sized(kind.width, kind.height)
                     .clientTrackingRange(10);
             if (kind.fireImmune) builder = builder.fireImmune();

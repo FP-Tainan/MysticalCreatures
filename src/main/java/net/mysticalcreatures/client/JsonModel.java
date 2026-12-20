@@ -30,6 +30,8 @@ public class JsonModel extends EntityModel<CreatureRenderState> {
     private final @Nullable ModelPart mushroomRed, mushroomBrown;
     // os braços dos gnomos, que miram e golpeiam sem animação (no original, tudo no código)
     private final @Nullable ModelPart rightArm, leftArm;
+    // os arreios, o baú e as peças de armadura das montarias, que só aparecem quando ela os tem
+    private final List<ModelPart> saddle = new ArrayList<>(), chests = new ArrayList<>(), armor = new ArrayList<>();
 
     private record Limb(ModelPart part, float phase) {}
 
@@ -63,6 +65,9 @@ public class JsonModel extends EntityModel<CreatureRenderState> {
         this.mushroomBrown = parts.get("mushroom_brown");
         this.rightArm = parts.get("right_arm");
         this.leftArm = parts.get("left_arm");
+        for (String bone : List.of("saddle", "bridle")) if (parts.containsKey(bone)) this.saddle.add(parts.get(bone));
+        for (String bone : List.of("chests", "chests2")) if (parts.containsKey(bone)) this.chests.add(parts.get(bone));
+        for (String bone : List.of("armor1", "armor2", "armor3")) if (parts.containsKey(bone)) this.armor.add(parts.get(bone));
         this.procedural = !this.animations.containsKey("idle") && !this.animations.containsKey("walk") && !this.animations.containsKey("swim");
         if (this.procedural) {
             Map<String, ModelPart> byName = new HashMap<>();
@@ -123,6 +128,11 @@ public class JsonModel extends EntityModel<CreatureRenderState> {
         super.setupAnim(state);
         if (this.mushroomRed != null) this.mushroomRed.visible = state.mushroom == 1;
         if (this.mushroomBrown != null) this.mushroomBrown.visible = state.mushroom == 2;
+        if (state.mount) {
+            for (ModelPart part : this.saddle) part.visible = state.saddled;
+            for (ModelPart part : this.chests) part.visible = state.chested;
+            for (ModelPart part : this.armor) part.visible = state.armored;
+        }
         // morrendo: só a animação de morte, que segura o último quadro
         KeyframeAnimation death = state.deathSeconds > 0.0F ? this.animations.get("death") : null;
         if (death != null) {
@@ -138,8 +148,10 @@ public class JsonModel extends EntityModel<CreatureRenderState> {
         }
         boolean moving = state.walkAnimationSpeed > 0.05F;
         String role;
-        if (state.sitting && this.animations.containsKey("sit")) role = "sit";
-        else if (state.sleeping && this.animations.containsKey("sleep")) role = "sleep";
+        // dormir ganha de sentar (a montaria dorme sentada)
+        if (state.sleeping && this.animations.containsKey("sleep")) role = "sleep";
+        else if (state.sitting && this.animations.containsKey("sit")) role = "sit";
+        else if (state.climbing && this.animations.containsKey("climb")) role = "climb";
         else if (state.flying && this.animations.containsKey("fly")) role = "fly";
         else if (state.aquatic || state.isInWater) role = moving && this.animations.containsKey("swim") ? "swim" : "idle";
         else if (moving) role = state.running && this.animations.containsKey("run") ? "run" : this.animations.containsKey("walk") ? "walk" : "swim";

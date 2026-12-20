@@ -205,5 +205,12 @@
   "subtitles.mysticalcreatures.attack": "Criatura ataca",
   "subtitles.mysticalcreatures.attack_hit": "Criatura morde",
   "subtitles.mysticalcreatures.step": "Passos",
-  "subtitles.mysticalcreatures.root": "Cão não larga"
+  "subtitles.mysticalcreatures.root": "Cão não larga",
+  "subtitles.mysticalcreatures.angry": "Criatura rosna",
+  "subtitles.mysticalcreatures.wing_whir": "Asas zumbem",
+  "subtitles.mysticalcreatures.fire": "Fogo estala",
+  "info.mysticalcreatures.mount_follow": "Seguindo",
+  "info.mysticalcreatures.mount_sit": "Sentada",
+  "info.mysticalcreatures.mount_wander": "Vagando",
+  "container.mysticalcreatures.mount": "Montaria"
 }

@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "mysticalcreatures:yeti"
+    "mysticalcreatures:yeti",
+    "mysticalcreatures:acencia"
   ]
 }

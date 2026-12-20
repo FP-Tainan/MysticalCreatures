@@ -1,4 +1,116 @@
 {
+  "entity.griffon.angry": {
+    "sounds": [
+      "mysticalcreatures:myt/griffon_angry1",
+      "mysticalcreatures:myt/griffon_angry2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.angry"
+  },
+  "entity.dragon.angry": {
+    "sounds": [
+      "mysticalcreatures:myt/dragon_angry1",
+      "mysticalcreatures:myt/dragon_angry2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.angry"
+  },
+  "entity.firebird.angry": {
+    "sounds": [
+      "mysticalcreatures:myt/firebird_angry1",
+      "mysticalcreatures:myt/firebird_angry2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.angry"
+  },
+  "entity.courier_bird.angry": {
+    "sounds": [
+      "mysticalcreatures:myt/courier_bird_angry1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.angry"
+  },
+  "entity.nether_bat.angry": {
+    "sounds": [
+      "mysticalcreatures:myt/nether_bat_hurt1",
+      "mysticalcreatures:myt/nether_bat_hurt2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.angry"
+  },
+  "entity.giant_moth.angry": {
+    "sounds": [
+      "mysticalcreatures:myt/giant_moth_angry1",
+      "mysticalcreatures:myt/giant_moth_angry2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.angry"
+  },
+  "entity.colelytra.angry": {
+    "sounds": [
+      "mysticalcreatures:myt/colelytra_angry1",
+      "mysticalcreatures:myt/colelytra_angry2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.angry"
+  },
+  "entity.nightmare.angry": {
+    "sounds": [
+      "minecraft:mob/horse/angry1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.angry"
+  },
+  "entity.dire_wolf.angry": {
+    "sounds": [
+      "mysticalcreatures:myt/dire_wolf_angry1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.angry"
+  },
+  "entity.acencia.angry": {
+    "sounds": [
+      "mysticalcreatures:myt/acencia_angry1",
+      "mysticalcreatures:myt/acencia_angry2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.angry"
+  },
+  "entity.riding_lizard.angry": {
+    "sounds": [
+      "mysticalcreatures:myt/riding_lizard_angry1",
+      "mysticalcreatures:myt/riding_lizard_angry2",
+      "mysticalcreatures:myt/riding_lizard_angry3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.angry"
+  },
+  "entity.ground_lizard.angry": {
+    "sounds": [
+      "mysticalcreatures:myt/ground_lizard_angry1",
+      "mysticalcreatures:myt/ground_lizard_angry2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.angry"
+  },
+  "entity.nudibranch.angry": {
+    "sounds": [
+      "mysticalcreatures:myt/nudibranch_angry1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.angry"
+  },
+  "entity.archelon.angry": {
+    "sounds": [
+      "mysticalcreatures:myt/archelon_angry1",
+      "mysticalcreatures:myt/archelon_angry2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.angry"
+  },
+  "entity.mounts.wing_whir": {
+    "sounds": [
+      "mysticalcreatures:myt/wing_whir"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.wing_whir"
+  },
+  "entity.mounts.fire": {
+    "sounds": [
+      "minecraft:block/campfire/crackle1",
+      "minecraft:block/campfire/crackle2",
+      "minecraft:block/campfire/crackle3",
+      "minecraft:block/campfire/crackle4",
+      "minecraft:block/campfire/crackle5",
+      "minecraft:block/campfire/crackle6"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.fire"
+  },
   "entity.goblin.ambient": {
     "sounds": [
       "mysticalcreatures:gob/goblin_idle_1",

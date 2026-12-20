@@ -205,5 +205,12 @@
   "subtitles.mysticalcreatures.attack": "Creature attacks",
   "subtitles.mysticalcreatures.attack_hit": "Creature bites",
   "subtitles.mysticalcreatures.step": "Footsteps",
-  "subtitles.mysticalcreatures.root": "Hound holds on"
+  "subtitles.mysticalcreatures.root": "Hound holds on",
+  "subtitles.mysticalcreatures.angry": "Creature growls",
+  "subtitles.mysticalcreatures.wing_whir": "Wings whir",
+  "subtitles.mysticalcreatures.fire": "Fire crackles",
+  "info.mysticalcreatures.mount_follow": "Following",
+  "info.mysticalcreatures.mount_sit": "Sitting",
+  "info.mysticalcreatures.mount_wander": "Wandering",
+  "container.mysticalcreatures.mount": "Mount"
 }

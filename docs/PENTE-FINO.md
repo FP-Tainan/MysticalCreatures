@@ -53,14 +53,14 @@ Enderman Overhaul 3 e aranhas do Spider Overhaul 2.
 | bases novas | 32 |
 | **total** | **2042** |
 
-**Pronto: 424 de 2042 pontos = 21%.** (Antes do pente fino, eram 82% de uma lista curta.)
+**Pronto: 490 de 2042 pontos = 24%** (depois da fatia 9; antes do pente fino, a lista curta já estava em 82%).
 
 ### O grupo em dúvida
 
 São 44 variantes de monstros do próprio jogo: os 15 zumbis e esqueletos de bioma do Luminous Overworld, os 21
 endermen do Enderman Overhaul, as 7 aranhas do Spider Overhaul e a do Realistic Spider. São monstros de fantasia, e o
 catálogo antigo da pasta já os punha no Mystical Creatures, então estão na conta. Sem elas, o total cai para 1819
-pontos e o pronto vira **23%**.
+pontos e o pronto vira **27%**.
 
 ### O que não está na conta
 

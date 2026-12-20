@@ -24,10 +24,12 @@ public class CreatureBaseGameTest {
             boolean hostil = kind.temper == Kind.Temper.HOSTILE && kind.brain != Kind.Brain.GOBLIN;
             if (kind.type().isAllowedInPeaceful() == hostil) erros.add(kind.id + (hostil ? " fica no pacífico" : " some no pacífico"));
             Creature bicho = helper.spawnWithNoFreeWill(kind.type(), new BlockPos(1, 2, 1));
-            if (bicho.isPreventingPlayerRest(helper.getLevel(), jogador) != hostil) erros.add(kind.id + (hostil ? " deixa dormir" : " impede o sono"));
+            // as montarias do Mythic Mounts são cavalos no original: deixam dormir e não somem, mesmo as bravas
+            boolean montaria = kind.mount != null;
+            if (bicho.isPreventingPlayerRest(helper.getLevel(), jogador) != (hostil && !montaria)) erros.add(kind.id + (hostil && !montaria ? " deixa dormir" : " impede o sono"));
             // some longe quem entra na cota de monstros ou de ambiente (o goblin das cavernas, como o morcego); as Sombras
             // e os embers invocados e o lacaio espantalho ficam, como no original
-            boolean some = kind.category() != MobCategory.CREATURE && !kind.persistent;
+            boolean some = kind.category() != MobCategory.CREATURE && !kind.persistent && !montaria;
             if (bicho.removeWhenFarAway(10000.0) != some) erros.add(kind.id + (some ? " não some longe" : " some longe"));
             bicho.discard();
         }

@@ -203,6 +203,11 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
         this.entityData.set(OWNER, java.util.Optional.ofNullable(owner).map(net.minecraft.world.entity.EntityReference::of));
     }
 
+    /** Passa o dono adiante sem precisar dele por perto (o filhote da montaria nasce do mesmo dono). */
+    public void setOwnerReference(net.minecraft.world.entity.@Nullable EntityReference<LivingEntity> owner) {
+        this.entityData.set(OWNER, java.util.Optional.ofNullable(owner));
+    }
+
     public boolean isTame() {
         return this.entityData.get(OWNER).isPresent();
     }
@@ -619,6 +624,11 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
     public Vec3 home() {
         if (this.home == null) this.home = this.position();
         return this.home;
+    }
+
+    /** Muda o centro do passeio (a montaria guarda onde foi deixada). */
+    public void setHome(Vec3 home) {
+        this.home = home;
     }
 
     public int getVariant() {

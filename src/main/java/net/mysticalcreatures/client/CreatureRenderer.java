@@ -5,6 +5,7 @@ import java.util.List;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.resources.Identifier;
@@ -34,6 +35,7 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
         this.shownItem = kind.shownItem;
         if (!kind.glowing.isEmpty()) this.addLayer(new GlowLayer(this));
         this.addLayer(new ItemLayer(this));
+        if (kind.mount != null) this.addLayer(new MountLayer(this));
     }
 
     /** O modelo que a variante usa. */
@@ -154,6 +156,69 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
         }
         // o grobô e os glitterons morrem de pé
         if (entity.kind().upright) state.deathTime = 0.0F;
+        state.mount = false;
+        state.climbing = false;
+        state.armorTexture = null;
+        state.overlays.clear();
+        if (entity instanceof net.mysticalcreatures.entity.MountCreature mount) this.extractMount(mount, state);
+    }
+
+    /** Os pedaços de montaria: arreios, baú, armadura, sono, as cores da colelytra, o fogo do pesadelo e o brilho. */
+    private void extractMount(net.mysticalcreatures.entity.MountCreature mount, CreatureRenderState state) {
+        Kind kind = mount.kind();
+        state.mount = true;
+        state.saddled = mount.isSaddled();
+        state.chested = mount.hasChest();
+        state.climbing = mount.isClimbing();
+        state.sleeping = mount.isMountSleeping();
+        net.minecraft.world.item.ItemStack armor = mount.getBodyArmorItem();
+        state.armored = !armor.isEmpty();
+        if (state.armored) {
+            String material = armor.is(net.minecraft.world.item.Items.LEATHER_HORSE_ARMOR) ? "leather" : armor.is(net.minecraft.world.item.Items.IRON_HORSE_ARMOR) ? "iron"
+                    : armor.is(net.minecraft.world.item.Items.GOLDEN_HORSE_ARMOR) ? "gold" : armor.is(net.minecraft.world.item.Items.DIAMOND_HORSE_ARMOR) ? "diamond" : "other";
+            state.armorTexture = MysticalCreatures.id("textures/entity/armor/" + kind.id + "_" + material + ".png");
+            // a de couro sai na cor tingida (sem tinta, o marrom do couro)
+            state.armorTint = material.equals("leather") ? net.minecraft.util.ARGB.opaque(net.minecraft.world.item.component.DyedItemColor.getOrDefault(armor, 0xA06540)) : -1;
+        }
+        if (kind.id.equals("colelytra")) {
+            // a cor do casco e as três camadas de desenho (pintas, listras...) por cima
+            state.texture = MysticalCreatures.id("textures/entity/colelytra/" + net.minecraft.world.item.DyeColor.byId(mount.getVariant()).getName() + ".png");
+            int special = mount.special();
+            for (int layer = 0; layer < 3; layer++) {
+                int pattern = net.mysticalcreatures.entity.MountCreature.layerPattern(special, layer);
+                if (pattern >= net.mysticalcreatures.entity.MountCreature.PATTERNS.length - 1) continue;
+                String color = net.mysticalcreatures.entity.MountCreature.PATTERN_COLORS[Math.min(net.mysticalcreatures.entity.MountCreature.layerColor(special, layer), 2)];
+                state.overlays.add(MysticalCreatures.id("textures/entity/colelytra/" + net.mysticalcreatures.entity.MountCreature.PATTERNS[pattern] + "_" + color + ".png"));
+            }
+        } else if (kind.id.equals("nightmare")) {
+            // o fogo do pesadelo: oito quadros, dois ticks cada
+            int frame = (int) (state.ageInTicks / 2.0F) % NIGHTMARE_FRAMES.length;
+            state.texture = MysticalCreatures.id("textures/entity/" + kind.variants.get(state.variant) + NIGHTMARE_FRAMES[frame] + ".png");
+        }
+        if (kind.mount != null && kind.mount.bright) state.lightCoords = net.minecraft.util.LightCoordsUtil.FULL_BRIGHT;
+    }
+
+    private static final String[] NIGHTMARE_FRAMES = {"", "_frame1b", "_frame2", "_frame2b", "_frame3", "_frame3b", "_frame4", "_frame4b"};
+
+    /** As camadas da colelytra e a armadura de cavalo, desenhadas no mesmo modelo por cima do corpo, como no original. */
+    static final class MountLayer extends net.minecraft.client.renderer.entity.layers.RenderLayer<CreatureRenderState, EntityModel<CreatureRenderState>> {
+        MountLayer(net.minecraft.client.renderer.entity.RenderLayerParent<CreatureRenderState, EntityModel<CreatureRenderState>> parent) {
+            super(parent);
+        }
+
+        @Override
+        public void submit(PoseStack poseStack, SubmitNodeCollector collector, int light, CreatureRenderState state, float yRot, float xRot) {
+            if (state.isInvisible) return;
+            int order = 1;
+            for (Identifier overlay : state.overlays) {
+                collector.order(order++).submitModel(this.getParentModel(), state, poseStack, net.minecraft.client.renderer.rendertype.RenderTypes.entityCutout(overlay),
+                        light, LivingEntityRenderer.getOverlayCoords(state, 0.0F), -1, null, state.outlineColor);
+            }
+            if (state.armorTexture != null) {
+                collector.order(order).submitModel(this.getParentModel(), state, poseStack, net.minecraft.client.renderer.rendertype.RenderTypes.entityCutout(state.armorTexture),
+                        light, LivingEntityRenderer.getOverlayCoords(state, 0.0F), state.armorTint, null, state.outlineColor);
+            }
+        }
     }
 
     /** Troca o modelo pelo da variante antes de desenhar: o desenho do jogo e as camadas usam o modelo do renderizador. */

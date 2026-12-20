@@ -4,7 +4,10 @@ import static net.minecraft.world.level.biome.Biomes.*;
 import static net.mysticalcreatures.Kind.SpawnRule.*;
 import static net.mysticalcreatures.Kind.Temper.*;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
+import java.util.function.Predicate;
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalBiomeTags;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -14,7 +17,11 @@ import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.tags.BiomeTags;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Blocks;
 import net.mysticalcreatures.entity.BeastBall;
@@ -25,7 +32,7 @@ import net.mysticalcreatures.entity.BeastBall;
  * ele gravaria por cima um GeneratedKinds.java com os números estimados pelo tamanho do modelo.
  */
 final class Kinds {
-    static final List<String> SOUND_EVENTS = List.of("goblin.ambient", "goblin.sleep", "goblin.hurt", "goblin.death", "goblin_raider.ambient", "goblin_raider.sleep", "goblin_raider.hurt", "goblin_raider.death", "goblin_engineer.ambient", "goblin_engineer.sleep", "goblin_engineer.hurt", "goblin_engineer.death", "goblin_runt.ambient", "goblin_runt.sleep", "goblin_runt.hurt", "goblin_runt.death", "cave_goblin.hurt", "cave_goblin.death", "cave_goblin.step", "goblin_knight.ambient", "goblin_knight.sleep", "goblin_knight.hurt", "goblin_knight.death", "goblin_champion.ambient", "goblin_champion.sleep", "goblin_champion.hurt", "goblin_champion.death", "goblin_leader.ambient", "goblin_leader.sleep", "goblin_leader.hurt", "goblin_leader.death", "goblin_shaman.ambient", "goblin_shaman.hurt", "goblin_shaman.death", "goblin_blacksmith.hurt", "goblin_blacksmith.death", "goblin_engineeress.ambient", "goblin_engineeress.hurt", "goblin_engineeress.death", "glitteron.ambient", "glitteron.death", "chubby_glitteron.ambient", "goblins.crafting", "goblins.warrior_attack", "goblins.shaman_heal", "goblins.shaman_fire_charge", "goblins.shaman_fire_spell", "goblins.shaman_poison", "goblins.blacksmith_no", "corpse_eater.ambient", "corpse_eater.hurt", "corpse_eater.death", "forest_mojo.ambient", "forest_mojo.hurt", "forest_mojo.death", "desert_mojo.ambient", "desert_mojo.hurt", "desert_mojo.death", "hound.ambient", "hound.hurt", "hound.death", "corpse_eater.spawn", "corpse_eater.attack", "corpse_eater.attack_hit", "corpse_eater.step", "forest_mojo.spawn", "forest_mojo.attack_hit", "forest_mojo.step", "desert_mojo.spawn", "desert_mojo.attack_hit", "desert_mojo.step", "hound.attack_hit", "hound.root", "hound.step", "wisp.ambient", "wisp.death", "nether_wisp.ambient", "nether_wisp.death", "ender_wisp.ambient", "ender_wisp.death", "ghost.ambient", "ghost.hurt", "ghost.death", "small_ghost.ambient", "small_ghost.hurt", "small_ghost.death", "kodama.ambient", "kodama.rattle", "griffon.ambient", "griffon.hurt", "griffon.death", "dragon.ambient", "dragon.hurt", "dragon.death", "firebird.ambient", "firebird.hurt", "firebird.death", "courier_bird.ambient", "courier_bird.hurt", "courier_bird.death", "nether_bat.ambient", "nether_bat.hurt", "nether_bat.death", "giant_moth.ambient", "giant_moth.hurt", "giant_moth.death", "colelytra.ambient", "colelytra.hurt", "colelytra.death", "nightmare.ambient", "nightmare.hurt", "nightmare.death", "dire_wolf.ambient", "dire_wolf.hurt", "dire_wolf.death", "acencia.ambient", "acencia.hurt", "acencia.death", "riding_lizard.ambient", "riding_lizard.hurt", "riding_lizard.death", "ground_lizard.ambient", "ground_lizard.hurt", "ground_lizard.death", "nudibranch.ambient", "nudibranch.hurt", "nudibranch.death", "archelon.ambient", "archelon.hurt", "archelon.death", "the_furnace.hurt", "the_furnace.step", "the_furnace.slam", "soul_furnace.hurt", "soul_furnace.step", "soul_furnace.slam");
+    static final List<String> SOUND_EVENTS = List.of("goblin.ambient", "goblin.sleep", "goblin.hurt", "goblin.death", "goblin_raider.ambient", "goblin_raider.sleep", "goblin_raider.hurt", "goblin_raider.death", "goblin_engineer.ambient", "goblin_engineer.sleep", "goblin_engineer.hurt", "goblin_engineer.death", "goblin_runt.ambient", "goblin_runt.sleep", "goblin_runt.hurt", "goblin_runt.death", "cave_goblin.hurt", "cave_goblin.death", "cave_goblin.step", "goblin_knight.ambient", "goblin_knight.sleep", "goblin_knight.hurt", "goblin_knight.death", "goblin_champion.ambient", "goblin_champion.sleep", "goblin_champion.hurt", "goblin_champion.death", "goblin_leader.ambient", "goblin_leader.sleep", "goblin_leader.hurt", "goblin_leader.death", "goblin_shaman.ambient", "goblin_shaman.hurt", "goblin_shaman.death", "goblin_blacksmith.hurt", "goblin_blacksmith.death", "goblin_engineeress.ambient", "goblin_engineeress.hurt", "goblin_engineeress.death", "glitteron.ambient", "glitteron.death", "chubby_glitteron.ambient", "goblins.crafting", "goblins.warrior_attack", "goblins.shaman_heal", "goblins.shaman_fire_charge", "goblins.shaman_fire_spell", "goblins.shaman_poison", "goblins.blacksmith_no", "corpse_eater.ambient", "corpse_eater.hurt", "corpse_eater.death", "forest_mojo.ambient", "forest_mojo.hurt", "forest_mojo.death", "desert_mojo.ambient", "desert_mojo.hurt", "desert_mojo.death", "hound.ambient", "hound.hurt", "hound.death", "corpse_eater.spawn", "corpse_eater.attack", "corpse_eater.attack_hit", "corpse_eater.step", "forest_mojo.spawn", "forest_mojo.attack_hit", "forest_mojo.step", "desert_mojo.spawn", "desert_mojo.attack_hit", "desert_mojo.step", "hound.attack_hit", "hound.root", "hound.step", "wisp.ambient", "wisp.death", "nether_wisp.ambient", "nether_wisp.death", "ender_wisp.ambient", "ender_wisp.death", "ghost.ambient", "ghost.hurt", "ghost.death", "small_ghost.ambient", "small_ghost.hurt", "small_ghost.death", "kodama.ambient", "kodama.rattle", "griffon.ambient", "griffon.hurt", "griffon.death", "dragon.ambient", "dragon.hurt", "dragon.death", "firebird.ambient", "firebird.hurt", "firebird.death", "courier_bird.ambient", "courier_bird.hurt", "courier_bird.death", "nether_bat.ambient", "nether_bat.hurt", "nether_bat.death", "giant_moth.ambient", "giant_moth.hurt", "giant_moth.death", "colelytra.ambient", "colelytra.hurt", "colelytra.death", "nightmare.ambient", "nightmare.hurt", "nightmare.death", "dire_wolf.ambient", "dire_wolf.hurt", "dire_wolf.death", "acencia.ambient", "acencia.hurt", "acencia.death", "riding_lizard.ambient", "riding_lizard.hurt", "riding_lizard.death", "ground_lizard.ambient", "ground_lizard.hurt", "ground_lizard.death", "nudibranch.ambient", "nudibranch.hurt", "nudibranch.death", "archelon.ambient", "archelon.hurt", "archelon.death", "griffon.angry", "dragon.angry", "firebird.angry", "courier_bird.angry", "nether_bat.angry", "giant_moth.angry", "colelytra.angry", "nightmare.angry", "dire_wolf.angry", "acencia.angry", "riding_lizard.angry", "ground_lizard.angry", "nudibranch.angry", "archelon.angry", "mounts.wing_whir", "mounts.fire", "the_furnace.hurt", "the_furnace.step", "the_furnace.slam", "soul_furnace.hurt", "soul_furnace.step", "soul_furnace.slam");
 
     private Kinds() {}
 
@@ -328,45 +335,158 @@ final class Kinds {
         new Kind("healing_gnome", 0.6, 1.4, 24, 0, 0.24, PASSIVE, Kind.NONE, 2, 1, 1, "healing_gnome").tags(BiomeTags.IS_OVERWORLD).follow(24).rule(VILLAGE)
                 .pet(Kind.Pet.HEALING_GNOME).voice(2.0F).sounds(SoundEvents.VILLAGER_AMBIENT, SoundEvents.VILLAGER_HURT, SoundEvents.VILLAGER_DEATH);
 
-        // ---- Mythic Mounts: montarias (cavalo no original), sem saque. Velocidade ~0,28 (o original sorteia 0,23 a 0,34).
+        // ---- Mythic Mounts: montarias (cavalo no original), sem saque. Velocidade: a mínima do sorteio do original (0,225; a archelon 0,15); quem nasce sorteia.
         // Os pesos altos do original vinham com chance, frequência por chunk e teto global; aqui viram peso menor + teto.
-        new Kind("griffon", 1.4375, 2.3125, 35, 7, 0.28, NEUTRAL, List.of(WINDSWEPT_HILLS, WINDSWEPT_GRAVELLY_HILLS, WINDSWEPT_FOREST, SNOWY_SLOPES, JAGGED_PEAKS), 10, 1, 1,
+        new Kind("griffon", 1.4375, 2.3125, 35, 7, 0.225, NEUTRAL, List.of(WINDSWEPT_HILLS, WINDSWEPT_GRAVELLY_HILLS, WINDSWEPT_FOREST, SNOWY_SLOPES, JAGGED_PEAKS), 10, 1, 1,
                 "griffon_1", "griffon_2", "griffon_3", "griffon_4", "griffon_5", "griffon_6")
                 .knockback(1).rule(SURFACE).minY(100).chance(0.7F).flies();
-        new Kind("dragon", 3.625, 3.6875, 40, 10, 0.28, HOSTILE, Kind.NONE, 5, 1, 1, "dragon_1", "dragon_2", "dragon_3", "dragon_4", "dragon_5", "dragon_6", "dragon_7")
+        new Kind("dragon", 3.625, 3.6875, 40, 10, 0.225, HOSTILE, Kind.NONE, 5, 1, 1, "dragon_1", "dragon_2", "dragon_3", "dragon_4", "dragon_5", "dragon_6", "dragon_7")
                 .tags(BiomeTags.IS_OVERWORLD).knockback(1).rule(CAVE).chance(0.1F).cap(1).flies().fireImmune();
-        new Kind("firebird", 1.5, 1.375, 20, 3, 0.28, NEUTRAL, Kind.NONE, 1, 1, 1, "firebird_1", "firebird_2", "firebird_3", "firebird_4")
+        new Kind("firebird", 1.5, 1.375, 20, 3, 0.225, NEUTRAL, Kind.NONE, 1, 1, 1, "firebird_1", "firebird_2", "firebird_3", "firebird_4")
                 .tags(BiomeTags.IS_OVERWORLD).weights(5, 5, 5, 1).knockback(1).rule(VILLAGE).minY(60).chance(0.02F).cap(1).flies().fireImmune();
         // anda, não voa; foge do jogador
-        new Kind("courier_bird", 1.0, 1.5, 20, 4, 0.28, NEUTRAL, List.of(JUNGLE, SPARSE_JUNGLE, BAMBOO_JUNGLE), 12, 2, 4,
+        new Kind("courier_bird", 1.0, 1.5, 20, 4, 0.225, NEUTRAL, List.of(JUNGLE, SPARSE_JUNGLE, BAMBOO_JUNGLE), 12, 2, 4,
                 "courier_bird_1", "courier_bird_2", "courier_bird_3", "courier_bird_4", "courier_bird_5", "courier_bird_6", "courier_bird_7")
                 .knockback(0.5).rule(SURFACE);
-        new Kind("nether_bat", 2.0, 1.75, 25, 4, 0.28, HOSTILE, List.of(CRIMSON_FOREST, WARPED_FOREST), 5, 1, 1, "nether_bat_1", "nether_bat_2", "nether_bat_3")
+        new Kind("nether_bat", 2.0, 1.75, 25, 4, 0.225, HOSTILE, List.of(CRIMSON_FOREST, WARPED_FOREST), 5, 1, 1, "nether_bat_1", "nether_bat_2", "nether_bat_3")
                 .knockback(0.5).rule(GROUND).cap(4).flies().fireImmune();
-        new Kind("giant_moth", 2.0, 1.125, 10, 2, 0.28, PASSIVE, List.of(DARK_FOREST), 10, 1, 1, "giant_moth_1", "giant_moth_2", "giant_moth_3", "giant_moth_4", "giant_moth_5")
+        new Kind("giant_moth", 2.0, 1.125, 10, 2, 0.225, PASSIVE, List.of(DARK_FOREST), 10, 1, 1, "giant_moth_1", "giant_moth_2", "giant_moth_3", "giant_moth_4", "giant_moth_5")
                 .rule(SURFACE).chance(0.7F).flies();
-        new Kind("colelytra", 2.0, 1.8125, 14, 2, 0.28, PASSIVE, List.of(MUSHROOM_FIELDS), 10, 3, 3, "colelytra_1", "colelytra_2", "colelytra_3", "colelytra_4")
+        new Kind("colelytra", 2.0, 1.8125, 14, 2, 0.225, PASSIVE, List.of(MUSHROOM_FIELDS), 10, 3, 3, "colelytra_1", "colelytra_2", "colelytra_3", "colelytra_4")
                 .knockback(1).rule(SURFACE).flies();
-        new Kind("nightmare", 1.75, 2.25, 35, 5, 0.28, HOSTILE, List.of(BASALT_DELTAS, SOUL_SAND_VALLEY), 10, 2, 3,
+        new Kind("nightmare", 1.75, 2.25, 35, 5, 0.225, HOSTILE, List.of(BASALT_DELTAS, SOUL_SAND_VALLEY), 10, 2, 3,
                 "nightmare_1", "nightmare_2", "nightmare_3", "nightmare_4", "nightmare_5", "nightmare_6")
                 .weights(5, 5, 1, 1, 5, 1).knockback(1).rule(GROUND).chance(0.25F).cap(5).fireImmune();
-        new Kind("dire_wolf", 1.25, 2.6875, 30, 7, 0.28, NEUTRAL, Kind.NONE, 10, 2, 4, "dire_wolf_1", "dire_wolf_2", "dire_wolf_3", "dire_wolf_4")
+        new Kind("dire_wolf", 1.25, 2.6875, 30, 7, 0.225, NEUTRAL, Kind.NONE, 10, 2, 4, "dire_wolf_1", "dire_wolf_2", "dire_wolf_3", "dire_wolf_4")
                 .tags(ConventionalBiomeTags.IS_OLD_GROWTH).knockback(1).rule(SURFACE);
-        new Kind("acencia", 1.75, 2.1875, 28, 10, 0.28, NEUTRAL, List.of(GROVE, SNOWY_TAIGA), 10, 2, 3, "acencia_1", "acencia_2", "acencia_3", "acencia_4", "acencia_5")
+        new Kind("acencia", 1.75, 2.1875, 28, 10, 0.225, NEUTRAL, List.of(GROVE, SNOWY_TAIGA), 10, 2, 3, "acencia_1", "acencia_2", "acencia_3", "acencia_4", "acencia_5")
                 .knockback(1).rule(SURFACE);
-        new Kind("riding_lizard", 1.0, 1.75, 20, 3, 0.28, HOSTILE, List.of(DESERT), 1, 2, 3, "riding_lizard_1", "riding_lizard_2", "riding_lizard_3", "riding_lizard_4")
+        new Kind("riding_lizard", 1.0, 1.75, 20, 3, 0.225, HOSTILE, List.of(DESERT), 1, 2, 3, "riding_lizard_1", "riding_lizard_2", "riding_lizard_3", "riding_lizard_4")
                 .knockback(0.5).rule(SURFACE).chance(0.5F).cap(3);
         // foge quando apanha; nasce em caverna, no grupo dos monstros
-        new Kind("ground_lizard", 2.375, 1.75, 35, 4, 0.28, PASSIVE, Kind.NONE, 5, 1, 1, "ground_lizard_1", "ground_lizard_2", "ground_lizard_3")
+        new Kind("ground_lizard", 2.375, 1.75, 35, 4, 0.225, PASSIVE, Kind.NONE, 5, 1, 1, "ground_lizard_1", "ground_lizard_2", "ground_lizard_3")
                 .tags(BiomeTags.IS_OVERWORLD).group(MobCategory.MONSTER).knockback(1).rule(CAVE).minY(60).cap(1);
-        new Kind("nudibranch", 1.5625, 1.6875, 25, 3, 0.28, NEUTRAL, List.of(WARM_OCEAN), 20, 2, 4, "nudibranch_1", "nudibranch_2", "nudibranch_3", "nudibranch_4", "nudibranch_5")
+        new Kind("nudibranch", 1.5625, 1.6875, 25, 3, 0.225, NEUTRAL, List.of(WARM_OCEAN), 20, 2, 4, "nudibranch_1", "nudibranch_2", "nudibranch_3", "nudibranch_4", "nudibranch_5")
                 .knockback(1).swims();
-        new Kind("archelon", 3.9375, 3.4375, 60, 6, 0.28, NEUTRAL, List.of(DEEP_LUKEWARM_OCEAN), 1, 1, 1, "archelon_1", "archelon_2", "archelon_3", "archelon_4")
+        new Kind("archelon", 3.9375, 3.4375, 60, 6, 0.15, NEUTRAL, List.of(DEEP_LUKEWARM_OCEAN), 1, 1, 1, "archelon_1", "archelon_2", "archelon_3", "archelon_4")
                 .weights(14, 4, 1, 1).knockback(1).chance(0.1F).cap(2).swims();
+
+        mounts();
 
         // os monstros do original, que os golens caçam
         for (Kind kind : Kind.all()) {
             kind.enemy = kind.brain == Kind.Brain.LUMINOUS || kind.brain == Kind.Brain.MCREATOR || kind.id.equals("creepling");
         }
+    }
+
+    // ---- grupos de itens da configuração do Mythic Mounts (itemGroups e itemGroupCategories)
+    private static final Item[] FLOWERS = {Items.SUGAR, Items.DANDELION, Items.POPPY, Items.BLUE_ORCHID, Items.ALLIUM, Items.AZURE_BLUET, Items.RED_TULIP,
+            Items.ORANGE_TULIP, Items.WHITE_TULIP, Items.PINK_TULIP, Items.OXEYE_DAISY, Items.CORNFLOWER, Items.LILY_OF_THE_VALLEY, Items.LILAC, Items.ROSE_BUSH,
+            Items.PEONY, Items.FLOWERING_AZALEA_LEAVES};
+    private static final Item[] MUSHROOMS = {Items.BROWN_MUSHROOM, Items.RED_MUSHROOM, Items.CRIMSON_FUNGUS, Items.WARPED_FUNGUS};
+    // cave_vines não tem item no jogo: as bagas brilhantes são o item da trepadeira
+    private static final Item[] ROOTS = {Items.GLOW_BERRIES, Items.VINE, Items.HANGING_ROOTS, Items.GLOW_LICHEN, Items.CRIMSON_ROOTS, Items.WARPED_ROOTS,
+            Items.NETHER_WART, Items.CACTUS};
+    private static final Item[] VEGETABLES = {Items.POTATO, Items.CARROT, Items.BEETROOT};
+    private static final Item[] FRUITS = {Items.SWEET_BERRIES, Items.MELON_SLICE, Items.APPLE, Items.GLOW_BERRIES};
+    // tall_seagrass também não tem item
+    private static final Item[] SEAWEED = {Items.SEAGRASS, Items.KELP};
+    private static final Item[] FISH = {Items.SALMON, Items.COD, Items.TROPICAL_FISH, Items.PUFFERFISH};
+    private static final Item[] MEATS = {Items.RABBIT, Items.CHICKEN, Items.MUTTON, Items.BEEF, Items.PORKCHOP, Items.EGG};
+    private static final Item[] SCAVENGE = {Items.EGG, Items.ROTTEN_FLESH, Items.SPIDER_EYE};
+
+    private static Predicate<ItemStack> items(Item[]... groups) {
+        Set<Item> set = new HashSet<>();
+        for (Item[] group : groups) set.addAll(List.of(group));
+        return stack -> set.contains(stack.getItem());
+    }
+
+    private static Predicate<ItemStack> items(Item... items) {
+        return items(new Item[][] {items});
+    }
+
+    /**
+     * O que cada montaria doma, reproduz e come, as presas, o pânico e o estilo, da configuração (v12) do original.
+     * Comida: a lista {@code foodItems} de cada uma, com os grupos e as categorias abertos.
+     */
+    private static void mounts() {
+        Kind.byId("griffon").mount(4, 0.10F, items(Items.RABBIT, Items.MUTTON), items(Items.RABBIT, Items.MUTTON), items(MEATS))
+                .mountWith(m -> {
+                    m.style = Kind.Mount.Style.FLY;
+                    m.prey = List.of(EntityTypes.SHEEP, EntityTypes.RABBIT);
+                    m.volume = 0.5F;
+                });
+        Kind.byId("dragon").mount(9, 0.05F, items(Items.GOLD_INGOT, Items.DIAMOND, Items.EMERALD),
+                        items(Items.GOLDEN_CARROT, Items.GOLDEN_APPLE, Items.GLISTERING_MELON_SLICE), items(MEATS))
+                .mountWith(m -> {
+                    m.style = Kind.Mount.Style.FLY;
+                    m.childScale = 0.3F;
+                });
+        Kind.byId("firebird").mount(3, 0.10F, items(Items.GOLDEN_APPLE), items(Items.GOLDEN_APPLE), items(Items.GOLDEN_APPLE))
+                .mountWith(m -> {
+                    m.style = Kind.Mount.Style.FLY;
+                    m.bright = true;
+                });
+        Kind.byId("courier_bird").mount(3, 0.10F, items(Items.SWEET_BERRIES), items(Items.SWEET_BERRIES, Items.MELON_SLICE), items(FRUITS))
+                .mountWith(m -> m.flees = true);
+        Kind.byId("nether_bat").mount(3, 0.10F, items(Items.PORKCHOP), items(Items.PORKCHOP, Items.APPLE, Items.ROTTEN_FLESH),
+                        items(SCAVENGE, VEGETABLES, FRUITS, MUSHROOMS))
+                .mountWith(m -> m.style = Kind.Mount.Style.FLY);
+        Kind.byId("giant_moth").mount(2, 0.10F, items(FLOWERS), items(Items.SUGAR, Items.MELON_SLICE, Items.GLISTERING_MELON_SLICE), items(FLOWERS, FRUITS))
+                .mountWith(m -> {
+                    m.style = Kind.Mount.Style.FLY;
+                    m.battles = false;
+                    m.seeks = List.of(Blocks.TORCH, Blocks.WALL_TORCH, Blocks.REDSTONE_TORCH, Blocks.REDSTONE_WALL_TORCH, Blocks.SOUL_TORCH, Blocks.SOUL_WALL_TORCH);
+                });
+        // a colelytra também reproduz com qualquer ingrediente de corante (no código dela)
+        Kind.byId("colelytra").mount(5, 0.10F, items(FLOWERS, MUSHROOMS), items(MUSHROOMS), items(FLOWERS, MUSHROOMS))
+                .mountWith(m -> {
+                    m.style = Kind.Mount.Style.FLY;
+                    m.battles = false;
+                });
+        Kind.byId("nightmare").mount(4, 0.03F, items(Items.BONE, Items.COAL, Items.CHARCOAL), items(Items.BLAZE_ROD, Items.FIRE_CHARGE),
+                        items(MUSHROOMS, ROOTS, new Item[] {Items.BONE, Items.COAL, Items.CHARCOAL, Items.BLAZE_ROD, Items.FIRE_CHARGE}))
+                .mountWith(m -> {
+                    m.prey = List.of(EntityTypes.SKELETON, EntityTypes.WITHER_SKELETON);
+                    m.healthDie = 6;
+                    m.jumpFactor = 1.5;
+                    m.childScale = 0.6F;
+                    m.bright = true;
+                });
+        Kind.byId("dire_wolf").mount(4, 0.10F, items(Items.BONE), items(Items.RABBIT, Items.CHICKEN, Items.MUTTON, Items.BEEF, Items.PORKCHOP), items(MEATS))
+                .mountWith(m -> {
+                    m.prey = List.of(EntityTypes.SHEEP, EntityTypes.SKELETON);
+                    m.childScale = 0.4F;
+                });
+        Kind.byId("acencia").mount(4, 0.10F, items(Items.MUTTON, Items.SALMON), items(Items.RABBIT, Items.CHICKEN, Items.MUTTON, Items.SALMON), items(MEATS))
+                .mountWith(m -> {
+                    m.style = Kind.Mount.Style.CLIMB;
+                    m.prey = List.of(EntityTypes.RABBIT, EntityTypes.SHEEP, EntityTypes.GOAT, EntityTypes.CHICKEN);
+                    m.healthDie = 6;
+                    m.jumpFactor = 1.5;
+                });
+        Kind.byId("riding_lizard").mount(2, 0.10F, items(Items.RABBIT, Items.CHICKEN), items(Items.RABBIT, Items.CHICKEN, Items.PUMPKIN, Items.ROTTEN_FLESH),
+                        items(SCAVENGE, VEGETABLES, FRUITS, MUSHROOMS))
+                .mountWith(m -> m.prey = List.of(EntityTypes.RABBIT, EntityTypes.CHICKEN));
+        Kind.byId("ground_lizard").mount(9, 0.10F, items(Items.MELON, Items.PUMPKIN, Items.HAY_BLOCK), items(Items.MELON, Items.PUMPKIN, Items.HAY_BLOCK),
+                        items(VEGETABLES, FRUITS, MUSHROOMS))
+                .mountWith(m -> {
+                    m.battles = false;
+                    m.volume = 0.5F;
+                });
+        Kind.byId("nudibranch").mount(3, 0.10F, items(Items.SEAGRASS), items(Items.KELP), items(SEAWEED))
+                .mountWith(m -> {
+                    m.style = Kind.Mount.Style.SWIM;
+                    m.battles = false;
+                });
+        Kind.byId("archelon").mount(10, 0.10F, items(Items.COD, Items.SALMON), items(Items.COD, Items.SALMON), items(SEAWEED, FISH))
+                .mountWith(m -> {
+                    m.style = Kind.Mount.Style.SWIM;
+                    m.prey = List.of(EntityTypes.SALMON);
+                    m.battles = false;
+                    m.configSpeed = 0.15;
+                    m.landSpeed = 0.2F;
+                    m.volume = 0.75F;
+                });
     }
 }

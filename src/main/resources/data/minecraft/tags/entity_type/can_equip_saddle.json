@@ -1,0 +1,19 @@
+{
+  "replace": false,
+  "values": [
+    "mysticalcreatures:griffon",
+    "mysticalcreatures:dragon",
+    "mysticalcreatures:firebird",
+    "mysticalcreatures:courier_bird",
+    "mysticalcreatures:nether_bat",
+    "mysticalcreatures:giant_moth",
+    "mysticalcreatures:colelytra",
+    "mysticalcreatures:nightmare",
+    "mysticalcreatures:dire_wolf",
+    "mysticalcreatures:acencia",
+    "mysticalcreatures:riding_lizard",
+    "mysticalcreatures:ground_lizard",
+    "mysticalcreatures:nudibranch",
+    "mysticalcreatures:archelon"
+  ]
+}

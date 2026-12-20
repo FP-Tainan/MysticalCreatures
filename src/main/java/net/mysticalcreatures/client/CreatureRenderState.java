@@ -27,4 +27,11 @@ public class CreatureRenderState extends LivingEntityRenderState {
     public float actionSeconds;
     /** Segundos desde a morte, nas feras que seguram a animação de morte; 0 = viva ou a queda do jogo. */
     public float deathSeconds;
+    /** Montaria: mostra sela e rédea, baú e as peças de armadura do modelo; escalando (a acencia). */
+    public boolean mount, saddled, chested, armored, climbing;
+    /** A textura da armadura de cavalo por cima do corpo, e a cor da de couro; null = sem armadura. */
+    public @Nullable Identifier armorTexture;
+    public int armorTint = -1;
+    /** Camadas por cima da textura (os desenhos da colelytra), na ordem. */
+    public final java.util.List<Identifier> overlays = new java.util.ArrayList<>();
 }
