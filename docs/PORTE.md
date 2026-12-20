@@ -10,11 +10,12 @@ Os levantamentos completos de cada mod (com bytecode lido por `javap`, nada exec
 
 ## Onde estamos
 
-**32% (166 de 520 pontos)**, depois da fatia 2.
+**39% (204 de 520 pontos)**, depois da fatia 3.
 
 A fatia 1 levou o mod de 16% para 32% (166 de 516). As suas decisões de 19/12/2026 mudaram a lista: o kodama e os
 goblins pequenos voltaram a ser uma criatura cada, como no original, e entraram 4 criaturas novas. Isso baixou o mod
-para 30% (154 de 520), e a fatia 2 refez base e dados dessas 6, voltando a 32%.
+para 30% (154 de 520), e a fatia 2 refez base e dados dessas 6, voltando a 32%. A fatia 3 trouxe o comportamento
+dos orcs, dos demônios e do halloweed (38 pontos).
 
 ### A conta
 
@@ -44,8 +45,8 @@ Total: 83 (base) + 83 (dados) + 304 (comportamento) + 20 (bases) + 18 (itens) + 
 
 O comportamento soma 152 unidades (P = 1, M = 2, G = 3) × 2 = 304.
 
-Pronto hoje: as 83 bases e os 83 dados = 166. Nenhum comportamento conta ainda: mesmo os demônios mais simples (molde
-do MCreator, igual à IA genérica) ainda têm sons e imunidades do original por fazer.
+Pronto hoje: as 83 bases e os 83 dados = 166, mais o comportamento das 12 criaturas da fatia 3 (4 orcs, 7 demônios e
+o halloweed) = 38. Total 204.
 
 Se uma peça sair (por exemplo, se a licença não deixar portar os discos), ela sai da conta e a porcentagem sobe.
 
@@ -55,8 +56,8 @@ Se uma peça sair (por exemplo, se a licença não deixar portar os discos), ela
 |---|---|---|---|
 | 1 | **Dados fiéis** das 83 (atributos, caixa, spawn, saque, escala do modelo) e provas | 83 | feita |
 | 2 | **Lista nova**: kodama com as 5 variantes e goblin_runt com as 3 (modelo próprio por variante no desenho); saem mossy_kodama, elder_kodama, goblin_brat e goblin_whelp; entram engenheira goblin, Sombra, Sombra do pântano e Cherry Tree Ent (modelo, texturas, ovo, nomes e dados lidos do jar); conversor de modelo em Java, porque o `port.js` precisa de Node | 12 | feita |
-| 3 | **Demônios, Creep & Crop e Orcs**: sons do original, imunidades, rugido dos orcs, flecha do ranger, poção do xamã, lacaio temporário, invocação do lorde e o lorde ancestral de 10%, resistência do halloweed (o creepling vai inteiro para a fatia 7) | 38 | próxima |
-| 4 | **Legendary Creatures**: spawn por evento (devorador e mojos), investida e mordida de raiz do hound, fuga e bolsa de XP dos fogos-fátuos, Doom Fire | 22 |  |
+| 3 | **Demônios, Creep & Crop e Orcs**: sons do original, imunidades, rugido dos orcs, flecha do ranger, poção do xamã, lacaio temporário, invocação do lorde e o lorde ancestral de 10%, resistência do halloweed (o creepling vai inteiro para a fatia 7) | 38 | feita |
+| 4 | **Legendary Creatures**: spawn por evento (devorador e mojos), investida e mordida de raiz do hound, fuga e bolsa de XP dos fogos-fátuos, Doom Fire | 22 | próxima |
 | 5 | **Base do Luminous Beasts + feras de corpo a corpo**: yeti, ents (com o Cherry), múmias, crocodilos, bone stalkers e as Sombras | 4 + 46 |  |
 | 6 | **Feras com invocação e projétil**: fornalhas e embers, executores, headsman e espantalho com lacaios, hermit kings e caranguejos, feiticeiros | 50 |  |
 | 7 | **Base de domar**: fantasmas, kodama, gnomos, creepling (selvagem e domado) | 3 + 32 |  |
@@ -81,7 +82,7 @@ O creepling vai inteiro na fatia 7, porque o que falta nele é quase todo a part
    mercador, os gobs bêbados e a isca dos goblins. A Sombra domada do original (invocada pelo item bone_rattle) vira a
    mesma Sombra com dono, na fatia de itens.
 
-## O que as fatias 1 e 2 decidiram (pode ser revisto)
+## O que as fatias 1 a 3 decidiram (pode ser revisto)
 
 - **Spawn provisório.** Orcs e goblins combatentes nascem no escuro nos biomas do acampamento; gnomos, perto de
   aldeão. Chefes do acampamento (orc_warlord, goblin_champion, goblin_leader), ferreiro e glitterons ficam só no ovo
@@ -92,14 +93,25 @@ O creepling vai inteiro na fatia 7, porque o que falta nele é quase todo a part
 - **Teto por região.** O Legendary tem uma categoria de spawn própria (até 5) e as montarias, um teto global. Aqui
   viram um teto por criatura num raio de 128 blocos (`Kind.cap`), e os pesos altos do original (50, 100) viram pesos
   menores, porque vinham junto de chance e frequência por chunk.
-- **Ataque à distância provisório.** Ranger, goblins arqueiros, xamãs, engenheiro, feiticeiros e gnomo arqueiro ainda
-  usam o golpe genérico, com o dano do projétil do original (2 ou 3).
+- **Ataque à distância provisório.** Goblins arqueiros, xamã goblin, engenheiro, feiticeiros e gnomo arqueiro ainda
+  usam o golpe genérico, com o dano do projétil do original (2 ou 3). O orc batedor e o orc xamã já atiram (fatia 3).
   A engenheira goblin, que no original não bate (só invoca grobôs), persegue com dano 0.
 - **XP.** Onde o levantamento achou o número, ele está em `Kinds`; orcs e goblins dão 0, como a classe-mãe deles. Onde
   não achou, vale o padrão do jogo (5 para hostis, 1 a 3 para os outros).
 - **Montarias** sem saque (no original elas só derrubam o inventário) e com velocidade 0,28 (o original sorteia de 0,23
   a 0,34). As que atacam o jogador à vista (dragon, nether_bat, nightmare, riding_lizard) ficaram hostis.
 - **Variantes.** Os orcs usam uma textura só no original; o porte sorteia entre as que estão no jar.
+- **Água (fatia 3).** Orcs e criaturas do MCreator não têm a meta de boiar no original e afundariam; aqui boiam, para
+  não se afogarem num rio.
+- **Golpe animado (fatia 3).** Os mods do MCreator têm a animação de golpe no arquivo, mas nunca a tocam; aqui ela
+  toca. Nos orcs, o golpe, o rugido e os tiros trocam a animação inteira, como no original.
+- **Orcs (fatia 3).** Um alvo dado por fora (comando, prova) vale como jogador visto. O tiro leve do batedor fica com o
+  dano padrão da flecha (~3): o modificador de 3,33 do original nunca era aplicado.
+- **Lordes demônios (fatia 3).** Invocam quando o alvo muda, ao pegar ou largar, como o evento do Forge que o original
+  usa. A recarga e a vida do lacaio são contadores salvos na criatura, sem o efeito "Lord's Influence". O lacaio tem
+  ovo (o original não tinha), e quem nasce do ovo também some em 12 s.
+- **Imunidades do MCreator (fatia 3).** Os nomes internos foram decifrados pela ordem fixa do molde: demônios só
+  fogo (o chort nem isso); lordes também Wither e caveira do Wither; Creep & Crop, cacto.
 
 ## Inventário
 
@@ -150,29 +162,29 @@ Todos: máquina de estados própria (vagar, rugido "aggro", perseguir), só mira
 
 | criatura | original | fazer | tam. |
 |---|---|---|---|
-| orc_grunt | orc_grunt | rugido antes de perseguir; imune a veneno | M |
-| orc_ranger | orc_ranger | flecha leve (até 16 blocos) e pesada (mais longe), nunca corpo a corpo; animações de tiro | M |
-| orc_shaman | orc_shaman | golpe fraco + poção de veneno arremessada | M |
-| orc_warlord | orc_boss | rugido; chefe sem barra; saque de 1 a 3 totens | P |
+| orc_grunt | orc_grunt | rugido antes de perseguir; imune a veneno (feito na fatia 3) | M |
+| orc_ranger | orc_ranger | flecha leve (até 16 blocos) e pesada (mais longe), nunca corpo a corpo; animações de tiro (feito) | M |
+| orc_shaman | orc_shaman | golpe fraco + poção de veneno arremessada (feito) | M |
+| orc_warlord | orc_boss | rugido; chefe sem barra (feito); saque de 1 a 3 totens | P |
 
 ### Imps & Demons (Forge 1.20.1, MCreator + GeckoLib; `Monster`) — 7
 
 | criatura | original | fazer | tam. |
 |---|---|---|---|
-| imp | ImpEntity | sons do saqueador; imunidades a dano a confirmar | P |
-| imp_guard | ImpGuardEntity | idem, ferido com som de blaze | P |
-| chort | ChortEntity | sons do saqueador | P |
-| demon | DemonEntity | sons do saqueador | P |
-| demon_minion | DemonMinionEntity | some 12 s depois de nascer, sem passear; brilho `demon_glow` | M |
-| demon_lord | DemonLordEntity | invoca 2 lacaios ao pegar alvo (recarga 10 s); 10% vira o ancestral; sons do Wither | G |
-| ancient_demon_lord | AncientDemonLordEntity | mesma invocação | P |
+| imp | ImpEntity | sons do saqueador; imune a fogo (feito na fatia 3) | P |
+| imp_guard | ImpGuardEntity | idem, ferido com som de blaze (feito) | P |
+| chort | ChortEntity | sons do saqueador (feito) | P |
+| demon | DemonEntity | sons do saqueador (feito) | P |
+| demon_minion | DemonMinionEntity | some 12 s depois de nascer, sem passear; brilho `demon_glow` (feito) | M |
+| demon_lord | DemonLordEntity | invoca 2 lacaios ao trocar de alvo (recarga 10 s); 10% vira o ancestral; sons do Wither; imune ao Wither (feito) | G |
+| ancient_demon_lord | AncientDemonLordEntity | mesma invocação (feito) | P |
 
 ### Creep & Crop (Forge 1.20.1, MCreator + GeckoLib; `Monster`) — 2
 
 | criatura | original | fazer | tam. |
 |---|---|---|---|
 | creepling | CreeplingEntity (+ CreeplingTamedEntity) | domar com vela, seguir/sentar, curar com farinha de osso; só o domado brilha; sons de creeper | G |
-| halloweed | HalloweedEntity | Resistência II permanente, tirada por golpe de enxada; sons de creeper | M |
+| halloweed | HalloweedEntity | Resistência II permanente, tirada por golpe de enxada; sons de creeper; imune a cacto (feito na fatia 3) | M |
 
 ### Goblins Tyranny (NeoForge 1.21.1, GeckoLib; `PathfinderMob`) — 15
 
@@ -266,6 +278,11 @@ Hoje os modelos mostram sela, rédea e baús sempre (os ossos precisam ligar e d
   natural cai em algum bioma.
 - `CreatureBaseGameTest`: só as hostis agem como monstro.
 - `ShowcaseClientTest` (cliente): foto de cada criatura.
+- `AbilitiesGameTest`: imunidade a veneno dos orcs; rugido e golpe do grunt; flecha do batedor; poção do xamã;
+  lacaios do lorde com recarga; lacaio que some em 12 s; lorde que nasce ancestral (uns 10%); Resistência do halloweed
+  que a enxada tira; imunidades e alcance fixo do MCreator.
+- `ActionsClientTest` (cliente): rugido, tiros e arremesso dos orcs chegam ao cliente; fotos de cada pose e do lacaio
+  com brilho.
 - `VariantModelsClientTest` (cliente): kodama e gobs desenhados com o modelo de cada variante; fotos das variantes e
   das criaturas novas da fatia 2.
 

@@ -63,6 +63,8 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
         state.aquatic = this.swims;
         state.running = entity.isAggressive();
         state.attackProgress = entity.attackProgress(partialTick);
+        state.actionRole = entity.action().role;
+        state.actionSeconds = entity.actionSeconds(partialTick);
     }
 
     /** Troca o modelo pelo da variante antes de desenhar: o desenho do jogo e as camadas usam o modelo do renderizador. */

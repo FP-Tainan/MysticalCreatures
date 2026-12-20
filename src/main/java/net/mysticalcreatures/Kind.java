@@ -8,11 +8,14 @@ import java.util.List;
 import java.util.Map;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.mysticalcreatures.entity.Creature;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Um tipo de criatura: tamanho, força, temperamento, onde nasce e quais texturas usa. A lista está em {@link Kinds},
@@ -217,6 +220,107 @@ public final class Kind {
     Kind weights(int... weights) {
         if (weights.length != this.variants.size()) throw new IllegalArgumentException(this.id + ": um peso por variante");
         this.variantWeights = weights;
+        return this;
+    }
+
+    // ---------------------------------------------------------------- comportamento do original
+
+    /**
+     * Quem decide o que a criatura faz. GENERIC: a IA comum do porte. MCREATOR: o molde dos mods feitos no MCreator
+     * (golpe, revide, passeio, olhar em volta e caça ao jogador mesmo sem vê-lo). ORC: a máquina de estados do The Orcs
+     * (passeio em volta de casa, rugido, perseguição e golpe ou tiro).
+     */
+    public enum Brain { GENERIC, MCREATOR, ORC }
+
+    /** O que o orc faz à distância. */
+    public enum Ranged { NONE, BOW, POTION }
+
+    /**
+     * Números da máquina de estados de um orc: raio em que ele nota o jogador, raio e espera do passeio, alcance do golpe
+     * (ou do tiro leve, no batedor) e o extra que o golpe ainda acerta, duração do rugido e o ataque à distância.
+     */
+    public record Orc(float aggroRadius, float wanderDistance, int wanderWait, float meleeRange, float extraRange, int roarTicks, Ranged ranged) {}
+
+    public Brain brain = Brain.GENERIC;
+    public @Nullable Orc orc;
+    /** Passeia quando não tem o que fazer (o lacaio dos lordes não passeia). */
+    public boolean strolls = true;
+    /** Alcance fixo do golpe, em blocos, medido entre os pés (o molde do MCreator); 0 = o do jogo, pela caixa. */
+    public double meleeReach;
+    /** Sons do jogo que o original usa; o ambiente pode ser calado de propósito. */
+    public @Nullable SoundEvent ambientSound, hurtSound, deathSound;
+    public boolean silentAmbient;
+    /** Tipos de dano que não ferem (além do fogo, que vem de {@link #fireImmune}). */
+    public final List<ResourceKey<DamageType>> immuneTo = new ArrayList<>();
+    /** Invoca {@link #summonCount} desta criatura ao trocar de alvo, com recarga (os lordes demônios). */
+    public @Nullable String summons;
+    public int summonCount, summonCooldown;
+    /** Some sozinha tantos ticks depois de nascer (o lacaio); 0 = nunca. */
+    public int lifetime;
+    /** Ao nascer, vira esta outra criatura com esta chance (o lorde que nasce ancestral). */
+    public @Nullable String becomes;
+    public float becomesChance;
+    /** Nasce com Resistência II quase eterna, que um golpe de enxada tira (o halloweed). */
+    public boolean hoeBreaksResistance;
+
+    Kind brain(Brain brain) {
+        this.brain = brain;
+        return this;
+    }
+
+    /** O molde do MCreator, com o alcance fixo do golpe em blocos. */
+    Kind mcreator(double reach) {
+        this.brain = Brain.MCREATOR;
+        this.meleeReach = reach;
+        return this;
+    }
+
+    Kind orc(float aggroRadius, float wanderDistance, int wanderWait, float meleeRange, float extraRange, int roarTicks, Ranged ranged) {
+        this.brain = Brain.ORC;
+        this.orc = new Orc(aggroRadius, wanderDistance, wanderWait, meleeRange, extraRange, roarTicks, ranged);
+        return this;
+    }
+
+    Kind stays() {
+        this.strolls = false;
+        return this;
+    }
+
+    /** Sons do jogo; null no ambiente = sem som de ambiente. */
+    Kind sounds(@Nullable SoundEvent ambient, SoundEvent hurt, SoundEvent death) {
+        this.ambientSound = ambient;
+        this.silentAmbient = ambient == null;
+        this.hurtSound = hurt;
+        this.deathSound = death;
+        return this;
+    }
+
+    @SafeVarargs
+    final Kind immune(ResourceKey<DamageType>... types) {
+        this.immuneTo.addAll(List.of(types));
+        return this;
+    }
+
+    Kind summons(String id, int count, int cooldown) {
+        this.summons = id;
+        this.summonCount = count;
+        this.summonCooldown = cooldown;
+        return this;
+    }
+
+    Kind lifetime(int ticks) {
+        this.lifetime = ticks;
+        return this;
+    }
+
+    Kind becomes(String id, float chance) {
+        this.becomes = id;
+        this.becomesChance = chance;
+        return this;
+    }
+
+    Kind hoeBreaksResistance() {
+        this.hoeBreaksResistance = true;
         return this;
     }
 

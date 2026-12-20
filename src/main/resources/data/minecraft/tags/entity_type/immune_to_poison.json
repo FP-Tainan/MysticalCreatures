@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "mysticalcreatures:orc_grunt",
+    "mysticalcreatures:orc_ranger",
+    "mysticalcreatures:orc_shaman",
+    "mysticalcreatures:orc_warlord"
+  ]
+}

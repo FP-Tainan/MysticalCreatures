@@ -6,11 +6,13 @@
   "environment": "*",
   "entrypoints": {
     "fabric-gametest": [
+      "net.mysticalcreatures.test.AbilitiesGameTest",
       "net.mysticalcreatures.test.CreatureBaseGameTest",
       "net.mysticalcreatures.test.CreatureDataGameTest",
       "net.mysticalcreatures.test.MobAttributesGameTest"
     ],
     "fabric-client-gametest": [
+      "net.mysticalcreatures.test.ActionsClientTest",
       "net.mysticalcreatures.test.ShowcaseClientTest",
       "net.mysticalcreatures.test.VariantModelsClientTest"
     ]

@@ -76,6 +76,13 @@ public class JsonModel extends EntityModel<CreatureRenderState> {
     @Override
     public void setupAnim(CreatureRenderState state) {
         super.setupAnim(state);
+        // ação com animação própria (rugido, tiro, arremesso, golpe dos orcs): toca só ela, pelo tempo dela, como o
+        // controlador único do original, que troca uma animação pela outra
+        KeyframeAnimation action = state.actionRole.isEmpty() ? null : this.animations.get(state.actionRole);
+        if (action != null) {
+            action.apply((long) (state.actionSeconds * 1000.0F), 1.0F);
+            return;
+        }
         boolean moving = state.walkAnimationSpeed > 0.05F;
         String role;
         if (state.sleeping && this.animations.containsKey("sleep")) role = "sleep";

@@ -7,6 +7,8 @@ import static net.mysticalcreatures.Kind.Temper.*;
 import java.util.List;
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalBiomeTags;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.biome.Biome;
@@ -81,38 +83,55 @@ final class Kinds {
         new Kind("woodland_witch_doctor", 0.9, 2.0, 250, 3, 0.23, HOSTILE, List.of(OLD_GROWTH_PINE_TAIGA, OLD_GROWTH_SPRUCE_TAIGA), 1, 1, 1, "woodland_witch_doctor")
                 .knockback(0.5).follow(64).xp(0).rule(NIGHT);
 
-        // ---- The Orcs: só nascem no acampamento; até ele existir, nascem no escuro nos biomas dele.
-        // O ranger atira flechas (dano ~3) e o xamã bate fraco e joga veneno; o golpe genérico usa esses números.
+        // ---- The Orcs: só nascem no acampamento; até ele existir, nascem no escuro nos biomas dele. A IA é a máquina
+        // de estados do original (Kind.orc): passeio em volta de casa, rugido, perseguição e golpe, flecha ou veneno.
+        // Imunes a veneno pela etiqueta minecraft:immune_to_poison; sem sons próprios, como no original.
         new Kind("orc_grunt", 1.5, 2.25, 40, 5, 0.3, HOSTILE, ORC_CAMP, 6, 1, 3, "orc_grunt_1", "orc_grunt_2", "orc_grunt_3")
-                .tags(BiomeTags.IS_JUNGLE, BiomeTags.IS_FOREST, BiomeTags.IS_TAIGA).follow(24).xp(0);
+                .tags(BiomeTags.IS_JUNGLE, BiomeTags.IS_FOREST, BiomeTags.IS_TAIGA).follow(24).xp(0)
+                .orc(24, 8, 40, 3.0F, 0.75F, 60, Kind.Ranged.NONE);
         new Kind("orc_ranger", 1.5, 2.25, 20, 3, 0.3, HOSTILE, ORC_CAMP, 4, 1, 2, "orc_ranger_1", "orc_ranger_2", "orc_ranger_3")
-                .tags(BiomeTags.IS_JUNGLE, BiomeTags.IS_FOREST, BiomeTags.IS_TAIGA).follow(32).xp(0);
+                .tags(BiomeTags.IS_JUNGLE, BiomeTags.IS_FOREST, BiomeTags.IS_TAIGA).follow(32).xp(0)
+                .orc(32, 4, 160, 16.0F, 0.0F, 100, Kind.Ranged.BOW);
         new Kind("orc_shaman", 1.5, 2.25, 20, 1.25, 0.3, HOSTILE, ORC_CAMP, 2, 1, 1, "orc_shaman_1", "orc_shaman_2")
-                .tags(BiomeTags.IS_JUNGLE, BiomeTags.IS_FOREST, BiomeTags.IS_TAIGA).follow(24).xp(0);
+                .tags(BiomeTags.IS_JUNGLE, BiomeTags.IS_FOREST, BiomeTags.IS_TAIGA).follow(24).xp(0)
+                .orc(24, 4, 80, 3.0F, 1.25F, 60, Kind.Ranged.POTION);
         // chefe do acampamento: um por acampamento, sem spawn solto
-        new Kind("orc_warlord", 1.5, 2.25, 150, 10, 0.3, HOSTILE, Kind.NONE, 0, 1, 1, "orc_warlord_1", "orc_warlord_2").follow(24).xp(0);
+        new Kind("orc_warlord", 1.5, 2.25, 150, 10, 0.3, HOSTILE, Kind.NONE, 0, 1, 1, "orc_warlord_1", "orc_warlord_2").follow(24).xp(0)
+                .orc(24, 8, 120, 3.0F, 1.5F, 60, Kind.Ranged.NONE);
 
-        // ---- Imps & Demons (MCreator): no Nether, qualquer bioma; o chort é da superfície
+        // ---- Imps & Demons (MCreator): no Nether, qualquer bioma; o chort é da superfície. Golpe a 1,8 bloco, sons do
+        // saqueador; os lordes, sem som de ambiente, com os do Wither e imunes a ele
         new Kind("imp", 0.8, 1.4, 30, 5, 0.26, HOSTILE, Kind.NONE, 10, 1, 3, "imp")
-                .tags(BiomeTags.IS_NETHER).knockback(0.8).xp(5).rule(GROUND).fireImmune();
+                .tags(BiomeTags.IS_NETHER).knockback(0.8).xp(5).rule(GROUND).fireImmune()
+                .mcreator(1.8).sounds(SoundEvents.PILLAGER_AMBIENT, SoundEvents.PILLAGER_HURT, SoundEvents.PILLAGER_DEATH);
         new Kind("imp_guard", 0.9, 1.4, 45, 5, 0.26, HOSTILE, Kind.NONE, 8, 1, 3, "imp_guard")
-                .tags(BiomeTags.IS_NETHER).armor(2).knockback(1).xp(7).rule(GROUND).fireImmune();
-        new Kind("chort", 0.8, 1.4, 15, 5, 0.26, HOSTILE, Kind.NONE, 10, 1, 3, "chort").tags(BiomeTags.IS_OVERWORLD).knockback(0.4).xp(4);
+                .tags(BiomeTags.IS_NETHER).armor(2).knockback(1).xp(7).rule(GROUND).fireImmune()
+                .mcreator(1.8).sounds(SoundEvents.PILLAGER_AMBIENT, SoundEvents.BLAZE_HURT, SoundEvents.PILLAGER_DEATH);
+        new Kind("chort", 0.8, 1.4, 15, 5, 0.26, HOSTILE, Kind.NONE, 10, 1, 3, "chort").tags(BiomeTags.IS_OVERWORLD).knockback(0.4).xp(4)
+                .mcreator(1.8).sounds(SoundEvents.PILLAGER_AMBIENT, SoundEvents.PILLAGER_HURT, SoundEvents.PILLAGER_DEATH);
         new Kind("demon", 0.9, 1.9, 50, 8, 0.29, HOSTILE, Kind.NONE, 8, 1, 3, "demon")
-                .tags(BiomeTags.IS_NETHER).knockback(0.8).xp(8).rule(GROUND).fireImmune().glows("demon");
-        // só invocado pelos lordes
-        new Kind("demon_minion", 0.9, 1.9, 50, 8, 0.33, HOSTILE, Kind.NONE, 0, 1, 1, "demon_minion").xp(0).fireImmune();
+                .tags(BiomeTags.IS_NETHER).knockback(0.8).xp(8).rule(GROUND).fireImmune().glows("demon")
+                .mcreator(1.8).sounds(SoundEvents.PILLAGER_AMBIENT, SoundEvents.PILLAGER_HURT, SoundEvents.PILLAGER_DEATH);
+        // só invocado pelos lordes: não passeia e some 12 s depois de nascer
+        new Kind("demon_minion", 0.9, 1.9, 50, 8, 0.33, HOSTILE, Kind.NONE, 0, 1, 1, "demon_minion").xp(0).fireImmune().glows("demon_minion")
+                .mcreator(1.8).stays().lifetime(240).sounds(SoundEvents.PILLAGER_AMBIENT, SoundEvents.PILLAGER_HURT, SoundEvents.PILLAGER_DEATH);
+        // ao pegar ou trocar de alvo, invoca 2 lacaios (recarga de 10 s); 10% dos que nascem são o ancestral
         new Kind("demon_lord", 0.9, 2.9, 100, 9, 0.27, HOSTILE, Kind.NONE, 2, 1, 1, "demon_lord")
-                .tags(BiomeTags.IS_NETHER).knockback(1).xp(20).rule(GROUND).fireImmune().glows("demon_lord");
+                .tags(BiomeTags.IS_NETHER).knockback(1).xp(20).rule(GROUND).fireImmune().glows("demon_lord")
+                .mcreator(1.8).sounds(null, SoundEvents.WITHER_HURT, SoundEvents.WITHER_DEATH).immune(DamageTypes.WITHER, DamageTypes.WITHER_SKULL)
+                .summons("demon_minion", 2, 200).becomes("ancient_demon_lord", 0.1F);
         // só aparece como 10% dos lordes que nascem
         new Kind("ancient_demon_lord", 0.9, 2.9, 200, 14, 0.27, HOSTILE, Kind.NONE, 0, 1, 1, "ancient_demon_lord")
-                .knockback(1).xp(35).fireImmune().glows("ancient_demon_lord");
+                .knockback(1).xp(35).fireImmune().glows("ancient_demon_lord")
+                .mcreator(1.8).sounds(null, SoundEvents.WITHER_HURT, SoundEvents.WITHER_DEATH).immune(DamageTypes.WITHER, DamageTypes.WITHER_SKULL)
+                .summons("demon_minion", 2, 200);
 
-        // ---- Creep & Crop: superfície acima de Y 60, fora de deserto, badlands e frio
+        // ---- Creep & Crop: superfície acima de Y 60, fora de deserto, badlands e frio; imunes a cacto, sons do creeper
         new Kind("creepling", 0.7, 0.9, 15, 5, 0.28, HOSTILE, Kind.NONE, 18, 1, 3, "creepling")
                 .tags(BiomeTags.IS_OVERWORLD).except(ConventionalBiomeTags.IS_DESERT, BiomeTags.IS_BADLANDS).minY(61).minTemperature(0).xp(5);
         new Kind("halloweed", 0.9, 1.9, 30, 7, 0.27, HOSTILE, Kind.NONE, 12, 1, 3, "halloweed")
-                .tags(BiomeTags.IS_OVERWORLD).except(ConventionalBiomeTags.IS_DESERT, BiomeTags.IS_BADLANDS).minY(61).minTemperature(0).knockback(1).xp(8);
+                .tags(BiomeTags.IS_OVERWORLD).except(ConventionalBiomeTags.IS_DESERT, BiomeTags.IS_BADLANDS).minY(61).minTemperature(0).knockback(1).xp(8)
+                .mcreator(2.6).sounds(null, SoundEvents.CREEPER_HURT, SoundEvents.CREEPER_DEATH).immune(DamageTypes.CACTUS).hoeBreaksResistance();
 
         // ---- Goblins Tyranny: 14 das 16 só nascem no acampamento goblin. Até ele existir, os combatentes comuns nascem
         // no escuro nos biomas dele; chefes, ferreiro e glitterons ficam só no ovo. Arqueiros, xamã e engenheiro atacam à

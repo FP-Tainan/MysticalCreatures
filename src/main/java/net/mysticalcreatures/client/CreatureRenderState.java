@@ -13,4 +13,7 @@ public class CreatureRenderState extends LivingEntityRenderState {
     public int variant;
     /** Avanço da animação de ataque, de 0 a 1; -1 quando não está atacando. */
     public float attackProgress = -1.0F;
+    /** Papel da animação da ação em curso (rugido, tiro...) e há quantos segundos ela começou; vazio = nenhuma. */
+    public String actionRole = "";
+    public float actionSeconds;
 }
