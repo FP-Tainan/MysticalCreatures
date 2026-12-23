@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "mysticalcreatures:totem_of_frost"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "mysticalcreatures:entities/ice_golem"
+}

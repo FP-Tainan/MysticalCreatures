@@ -1949,5 +1949,458 @@
       "mysticalcreatures:moc/whip"
     ],
     "subtitle": "subtitles.mysticalcreatures.whip"
+  },
+  "entity.hobgoblin.ambient": {
+    "sounds": [
+      "mysticalcreatures:fangs/ogre/ogre_idle1",
+      "mysticalcreatures:fangs/ogre/ogre_idle2",
+      "mysticalcreatures:fangs/ogre/ogre_idle3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.hobgoblin.hurt": {
+    "sounds": [
+      "mysticalcreatures:fangs/ogre/ogre_hurt1",
+      "mysticalcreatures:fangs/ogre/ogre_hurt2",
+      "mysticalcreatures:fangs/ogre/ogre_hurt3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.hobgoblin.death": {
+    "sounds": [
+      "mysticalcreatures:fangs/ogre/ogre_death"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.hobgoblin.roar": {
+    "sounds": [
+      "mysticalcreatures:fangs/ogre/ogre_roar"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.fangs_roar"
+  },
+  "entity.cave_cyclops.ambient": {
+    "sounds": [
+      "mysticalcreatures:fangs/ogre/ogre_idle1",
+      "mysticalcreatures:fangs/ogre/ogre_idle2",
+      "mysticalcreatures:fangs/ogre/ogre_idle3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.cave_cyclops.hurt": {
+    "sounds": [
+      "mysticalcreatures:fangs/ogre/ogre_hurt1",
+      "mysticalcreatures:fangs/ogre/ogre_hurt2",
+      "mysticalcreatures:fangs/ogre/ogre_hurt3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.cave_cyclops.death": {
+    "sounds": [
+      "mysticalcreatures:fangs/ogre/ogre_death"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.cave_cyclops.roar": {
+    "sounds": [
+      "mysticalcreatures:fangs/ogre/ogre_roar"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.fangs_roar"
+  },
+  "entity.hell_hobgoblin.ambient": {
+    "sounds": [
+      "mysticalcreatures:fangs/ogre/ogre_idle1",
+      "mysticalcreatures:fangs/ogre/ogre_idle2",
+      "mysticalcreatures:fangs/ogre/ogre_idle3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.hell_hobgoblin.hurt": {
+    "sounds": [
+      "mysticalcreatures:fangs/ogre/ogre_hurt1",
+      "mysticalcreatures:fangs/ogre/ogre_hurt2",
+      "mysticalcreatures:fangs/ogre/ogre_hurt3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.hell_hobgoblin.death": {
+    "sounds": [
+      "mysticalcreatures:fangs/ogre/ogre_death"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.hell_hobgoblin.roar": {
+    "sounds": [
+      "mysticalcreatures:fangs/ogre/ogre_roar"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.fangs_roar"
+  },
+  "entity.dirt_golem.ambient": {
+    "sounds": [
+      "mysticalcreatures:fangs/golem/golem_idle1",
+      "mysticalcreatures:fangs/golem/golem_idle2",
+      "mysticalcreatures:fangs/golem/golem_idle3",
+      "mysticalcreatures:fangs/golem/golem_idle4"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.dirt_golem.hurt": {
+    "sounds": [
+      "mysticalcreatures:fangs/golem/golem_hurt1",
+      "mysticalcreatures:fangs/golem/golem_hurt2",
+      "mysticalcreatures:fangs/golem/golem_hurt3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.dirt_golem.death": {
+    "sounds": [
+      "mysticalcreatures:fangs/golem/golem_death"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.ice_golem.ambient": {
+    "sounds": [
+      "mysticalcreatures:fangs/golem/golem_idle1",
+      "mysticalcreatures:fangs/golem/golem_idle2",
+      "mysticalcreatures:fangs/golem/golem_idle3",
+      "mysticalcreatures:fangs/golem/golem_idle4"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.ice_golem.hurt": {
+    "sounds": [
+      "mysticalcreatures:fangs/golem/golem_hurt1",
+      "mysticalcreatures:fangs/golem/golem_hurt2",
+      "mysticalcreatures:fangs/golem/golem_hurt3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.ice_golem.death": {
+    "sounds": [
+      "mysticalcreatures:fangs/golem/golem_death"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.fang_goblin.ambient": {
+    "sounds": [
+      "mysticalcreatures:fangs/goblin/goblin_idle1",
+      "mysticalcreatures:fangs/goblin/goblin_idle2",
+      "mysticalcreatures:fangs/goblin/goblin_idle3",
+      "mysticalcreatures:fangs/goblin/goblin_idle4"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.fang_goblin.hurt": {
+    "sounds": [
+      "mysticalcreatures:fangs/goblin/goblin_hurt1",
+      "mysticalcreatures:fangs/goblin/goblin_hurt2",
+      "mysticalcreatures:fangs/goblin/goblin_hurt3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.fang_goblin.death": {
+    "sounds": [
+      "mysticalcreatures:fangs/goblin/goblin_death1",
+      "mysticalcreatures:fangs/goblin/goblin_death2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.dart_goblin.ambient": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:fangs/goblin/goblin_idle1",
+        "volume": 0.8
+      },
+      {
+        "name": "mysticalcreatures:fangs/goblin/goblin_idle2",
+        "volume": 0.8
+      },
+      {
+        "name": "mysticalcreatures:fangs/goblin/goblin_idle3",
+        "volume": 0.8
+      },
+      {
+        "name": "mysticalcreatures:fangs/goblin/goblin_idle4",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.dart_goblin.hurt": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:fangs/goblin/goblin_hurt1",
+        "volume": 0.8
+      },
+      {
+        "name": "mysticalcreatures:fangs/goblin/goblin_hurt2",
+        "volume": 0.8
+      },
+      {
+        "name": "mysticalcreatures:fangs/goblin/goblin_hurt3",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.dart_goblin.death": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:fangs/goblin/goblin_death1",
+        "volume": 0.8
+      },
+      {
+        "name": "mysticalcreatures:fangs/goblin/goblin_death2",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.fang_imp.ambient": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:fangs/goblin/goblin_idle1",
+        "volume": 0.8
+      },
+      {
+        "name": "mysticalcreatures:fangs/goblin/goblin_idle2",
+        "volume": 0.8
+      },
+      {
+        "name": "mysticalcreatures:fangs/goblin/goblin_idle3",
+        "volume": 0.8
+      },
+      {
+        "name": "mysticalcreatures:fangs/goblin/goblin_idle4",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.fang_imp.hurt": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:fangs/goblin/goblin_hurt1",
+        "volume": 0.8
+      },
+      {
+        "name": "mysticalcreatures:fangs/goblin/goblin_hurt2",
+        "volume": 0.8
+      },
+      {
+        "name": "mysticalcreatures:fangs/goblin/goblin_hurt3",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.fang_imp.death": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:fangs/goblin/goblin_death1",
+        "volume": 0.8
+      },
+      {
+        "name": "mysticalcreatures:fangs/goblin/goblin_death2",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.purple_worm.ambient": {
+    "sounds": [
+      "mysticalcreatures:fangs/purple_worm/purple_worm_idle1",
+      "mysticalcreatures:fangs/purple_worm/purple_worm_idle2",
+      "mysticalcreatures:fangs/purple_worm/purple_worm_idle3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.purple_worm.hurt": {
+    "sounds": [
+      "mysticalcreatures:fangs/purple_worm/purple_worm_hurt1",
+      "mysticalcreatures:fangs/purple_worm/purple_worm_hurt2",
+      "mysticalcreatures:fangs/purple_worm/purple_worm_hurt3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.purple_worm.death": {
+    "sounds": [
+      "mysticalcreatures:fangs/purple_worm/purple_worm_death"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.fang_goblin.celebrate": {
+    "sounds": [
+      "mysticalcreatures:fangs/goblin/goblin_celebrate"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.goblin_celebrate"
+  },
+  "entity.fangs.dart_hit": {
+    "sounds": [
+      "mysticalcreatures:fangs/dart_hit"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.dart_hit"
+  },
+  "entity.fangs.blowgun_shoot": {
+    "sounds": [
+      "mysticalcreatures:fangs/blowgun_shoot"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.blowgun"
+  },
+  "entity.fangs.fire_breath": {
+    "sounds": [
+      "mysticalcreatures:fangs/fire_breath_loop"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.fire_breath"
+  },
+  "entity.fangs.rock_impact": {
+    "sounds": [
+      "mysticalcreatures:fangs/rock_impact"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.rock_impact"
+  },
+  "entity.fangs.howl": {
+    "sounds": [
+      "mysticalcreatures:fangs/owlbear/owlbear_howl_1",
+      "mysticalcreatures:fangs/owlbear/owlbear_howl_2",
+      "mysticalcreatures:fangs/owlbear/owlbear_howl_3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.owlbear_howl"
+  },
+  "entity.fangs.slash": {
+    "sounds": [
+      "mysticalcreatures:fangs/owlbear/owlbear_slash"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.attack"
+  },
+  "entity.fangs.flap": {
+    "sounds": [
+      "mysticalcreatures:fangs/owlbear/owlbear_flap_1",
+      "mysticalcreatures:fangs/owlbear/owlbear_flap_2",
+      "mysticalcreatures:fangs/owlbear/owlbear_flap_3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.wing_flap"
+  },
+  "entity.fangs.owlbear_hurt": {
+    "sounds": [
+      "mysticalcreatures:fangs/owlbear/owlbear_hurt"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.fangs.owlbear_death": {
+    "sounds": [
+      "mysticalcreatures:fangs/owlbear/owlbear_death"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.fangs.cub_hurt": {
+    "sounds": [
+      "mysticalcreatures:fangs/owlbear/baby_owlbear_hurt"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.fangs.cub_death": {
+    "sounds": [
+      "mysticalcreatures:fangs/owlbear/baby_owlbear_death"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.fangs.mimic_open": {
+    "sounds": [
+      "mysticalcreatures:fangs/mimic/mimic_open"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mimic_open"
+  },
+  "entity.fangs.mimic_death": {
+    "sounds": [
+      "mysticalcreatures:fangs/mimic/mimic_death"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.fangs.plant_open": {
+    "sounds": [
+      "mysticalcreatures:fangs/carnivorous_plant/carnivorous_plant_open"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.plant_open"
+  },
+  "entity.fangs.plant_close": {
+    "sounds": [
+      "mysticalcreatures:fangs/carnivorous_plant/carnivorous_plant_close"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.plant_close"
+  },
+  "entity.fangs.plant_bite": {
+    "sounds": [
+      "mysticalcreatures:fangs/carnivorous_plant/carnivorous_plant_bite"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.plant_bite"
+  },
+  "entity.fangs.worm_claw": {
+    "sounds": [
+      "mysticalcreatures:fangs/purple_worm/purple_worm_attack_claw"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.attack"
+  },
+  "entity.fangs.worm_bite": {
+    "sounds": [
+      "mysticalcreatures:fangs/purple_worm/purple_worm_attack_bite1",
+      "mysticalcreatures:fangs/purple_worm/purple_worm_attack_bite2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.attack_hit"
+  },
+  "entity.fangs.worm_split": {
+    "sounds": [
+      "mysticalcreatures:fangs/purple_worm/purple_worm_attack_split1",
+      "mysticalcreatures:fangs/purple_worm/purple_worm_attack_split2",
+      "mysticalcreatures:fangs/purple_worm/purple_worm_attack_split3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.worm_split"
+  },
+  "entity.fangs.worm_volley": {
+    "sounds": [
+      "mysticalcreatures:fangs/purple_worm/purple_worm_attack_split_volley"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.worm_split"
+  },
+  "entity.fangs.worm_breath": {
+    "sounds": [
+      "mysticalcreatures:fangs/purple_worm/purple_worm_attack_breath"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.worm_breath"
+  },
+  "entity.fangs.worm_emerge": {
+    "sounds": [
+      "mysticalcreatures:fangs/purple_worm/purple_worm_emerge"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.worm_emerge"
+  },
+  "entity.fangs.worm_hide": {
+    "sounds": [
+      "mysticalcreatures:fangs/purple_worm/purple_worm_hide"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.worm_hide"
+  },
+  "entity.fangs.acid_splash": {
+    "sounds": [
+      "mysticalcreatures:fangs/purple_worm/acid_splash"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.acid_splash"
+  },
+  "entity.fangs.acid_puddle": {
+    "sounds": [
+      "mysticalcreatures:fangs/purple_worm/acid_puddle_loop"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.acid_puddle"
+  },
+  "entity.fangs.arm_emerge": {
+    "sounds": [
+      "mysticalcreatures:fangs/purple_worm/small_emerge"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.worm_emerge"
+  },
+  "entity.fangs.arm_dig": {
+    "sounds": [
+      "mysticalcreatures:fangs/purple_worm/small_dig"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.worm_hide"
   }
 }

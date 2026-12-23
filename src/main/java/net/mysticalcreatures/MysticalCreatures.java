@@ -77,6 +77,7 @@ public final class MysticalCreatures implements ModInitializer {
         net.mysticalcreatures.entity.Dwarfs.register();
         net.mysticalcreatures.block.WyvernLairBlocks.register();
         net.mysticalcreatures.entity.moc.MocEntities.register();
+        net.mysticalcreatures.entity.fangs.FangEntities.register();
         net.minecraft.core.Registry.register(BuiltInRegistries.FEATURE_TYPE, id("wyvern_tree"), net.mysticalcreatures.world.WyvernTreeFeature.CODEC);
         // o totem na mão de um fantasma salva o dono da morte, antes do totem do próprio jogador
         net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.ALLOW_DEATH.register((entity, source, amount) ->
@@ -98,6 +99,7 @@ public final class MysticalCreatures implements ModInitializer {
                     : kind.brain == Kind.Brain.GOLEM_MOLE ? net.mysticalcreatures.entity.GolemMole::new
                     // as do Mo'Creatures, uma classe por espécie
                     : kind.brain == Kind.Brain.MOC ? net.mysticalcreatures.entity.moc.MocCreature.factory(kind.moc)
+                    : kind.brain == Kind.Brain.FANGS ? net.mysticalcreatures.entity.fangs.FangCreature.factory(kind.fang)
                     // o taverneiro e o mercador goblins vendem pela tela de troca do jogo
                     : kind.goblin == Kind.Goblin.BARTENDER || kind.goblin == Kind.Goblin.MERCHANT ? net.mysticalcreatures.entity.GoblinTrader::new : Creature::new;
             EntityType.Builder<Creature> builder = EntityType.Builder.<Creature>of(factory, kind.category())

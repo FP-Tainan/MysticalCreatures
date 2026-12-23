@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "I": "minecraft:iron_nugget",
+    "B": "minecraft:bamboo",
+    "S": "#mysticalcreatures:scorpion_stings",
+    "G": "mysticalcreatures:giant_feather"
+  },
+  "pattern": [
+    " I ",
+    "BSB",
+    " G "
+  ],
+  "result": {
+    "id": "mysticalcreatures:poisonous_dart",
+    "count": 8
+  }
+}

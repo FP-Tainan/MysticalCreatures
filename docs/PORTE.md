@@ -1,6 +1,6 @@
 # Porte das criaturas para o 26.4
 
-O Mystical Creatures junta 147 criaturas de 14 mods (lista em `lista-criaturas.md`) numa entidade só, `Creature`,
+O Mystical Creatures junta 162 criaturas de 15 mods (lista em `lista-criaturas.md`) numa entidade só, `Creature`,
 guiada pelos dados de cada `Kind` (lista em `Kinds.java`). Este arquivo diz de onde vem cada uma, o que já está pronto,
 o que falta e em que ordem o trabalho vai.
 
@@ -14,7 +14,12 @@ O resumo que importa está aqui.
 **100% (560 de 560 pontos)** da lista de 89 criaturas. A fatia 11 trouxe as quatro estruturas: o acampamento orc, a
 estátua dos gnomos, o acampamento dos homens-lagarto e o acampamento goblin.
 
-**Na conta geral, 41% (859 de 2086).** A fatia 15 trouxe o Mo'Creatures (88 pontos): os três ogros, os dois
+**Na conta geral, 46% (951 de 2086).** A fatia 16 trouxe o Fangs n' Claws (92 pontos): os hobgoblins e o
+ciclope das cavernas, os golens de terra e de gelo, o goblin ladrão e o dardeiro, o imp alado, o urso-coruja e o da
+neve, o morcego maligno, o fantasma de fogo, o mímico, a planta carnívora e o verme roxo, com os forcados, a
+zarabatana, as armaduras de coruja e os seis efeitos deles.
+
+Antes da fatia 16: **41% (859 de 2086).** A fatia 15 trouxe o Mo'Creatures (88 pontos): os três ogros, os dois
 espectros, o rato infernal, o esqueleto de prata, o lobisomem, o minigolem e o golem gigante, o ent, a mantícora, o
 escorpião e a serpe, com os ovos, as essências, as armaduras de quitina e o Covil das Serpes.
 
@@ -118,7 +123,7 @@ Se uma peça sair (por exemplo, se a licença não deixar portar os discos), ela
 | 13 | **Luminous Overworld**: o Oco e os 15 zumbis e esqueletos de bioma | 66 | feita |
 | 14 | **Dwarfs Tyranny**: a facção dos anões (reputação, gemas, loja, missões, alarme e patrulha), os esqueletos, o golem toupeira e as vilas subterrâneas | 3 + 64 | feita |
 | 15 | **Mo'Creatures**: serpe (12 tipos, montaria), mantícora, escorpião, espectros, ent, lobisomem, ogros e golens, com ovos, essências, armaduras de quitina e o Covil das Serpes | 88 | feita |
-| 16 | **Fangs n' Claws**: hobgoblins, ciclope, golens, owlbear, verme roxo, goblins, imp e mímico | 92 | a fazer |
+| 16 | **Fangs n' Claws**: hobgoblins e ciclope, golens de terra e de gelo, goblin ladrão e dardeiro, imp, ursos-coruja (domáveis, voam), morcego, fantasma de fogo, mímico, planta carnívora e o verme roxo, com os itens e efeitos deles | 92 | feita |
 | 17 | **Primitive Mobs, parte 1**: o Trollager e metade dos médios | 83 | a fazer |
 | 18 | **Primitive Mobs, parte 2**: os outros médios e os pequenos | 83 | a fazer |
 | 19 | **Mowzie's Mobs, parte 1**: os 4 chefes, a naga, os ataques e as máscaras | 4 + 40 | a fazer |
@@ -601,6 +606,32 @@ Goblins da taverna e da caravana do Goblins Tyranny:
 - **Fora:** amuletos, medalhão, pergaminhos, cajado de teleporte, larvas e os blocos do covil dos ogros (o original não os
   usa em nada que as 14 precisem). A receita do cajado com chifre de unicórnio também; ele sai da essência da luz.
 
+## O que a fatia 16 decidiu (23/12/2026, pode ser revisto)
+
+- **Dois erros antigos consertados** (commit `236c1e0`): a fatia 15 tinha deixado invisíveis as criaturas dos outros mods,
+  e os 108 modelos vindos do GeckoLib estavam espelhados desde a fatia 2, com textura trocada nos cubos que têm uma imagem
+  por face (goblins e orcs). O conversor `tools/Porte.java` já sai certo.
+- **Nomes.** Ogre virou hobgoblin, cave_ogre virou ciclope das cavernas (`cave_cyclops`), hell_ogre virou
+  `hell_hobgoblin` e golem virou `dirt_golem`, como você pediu. O goblin e o imp têm os ids `fang_goblin` e `fang_imp`,
+  porque os nomes curtos já eram de outros mods. Lobisomem, esqueleto de prata, escorpião e fantasma são dos outros mods.
+- **O verme roxo só sai do ovo ou de comando**, porque no original ele não nasce sozinho em lugar nenhum. O mímico toma o
+  lugar de baús das masmorras e das estruturas, como lá.
+- **Corpo do verme.** Cada parte dele leva golpe onde está desenhada. O original fazia o cliente mandar as posições; aqui o
+  servidor calcula os ossos pela animação, então ninguém trapaceia. Braços e partes não ficam no disco.
+- **Mexer no mundo** depende de `mobGriefing`: o golem arrancar blocos e deixar entulho, o goblin roubar.
+- **Goblin ladrão** com coisa roubada não some; morto, devolve. A cada 25 goblins nascidos, um traz um dardeiro.
+- **Urso-coruja.** O filhote cresce no lugar; mergulho e nevasca poupam o dono, os outros bichos dele e os filhotes. O uivo
+  é parado.
+- **Mímico.** Engole o baú sem deixar bloco de marca; o tesouro é sorteado na morte; com tesouro dentro não some no
+  pacífico; mastigando, ninguém o empurra.
+- **Planta carnívora.** O broto também leva dano.
+- **Som.** O passo do golem e do hobgoblin saía com volume 10 a 12, ouvido a mais de 150 blocos; aqui é 2.
+- **Congelado** só vem do golem de gelo, do totem de gelo e da nevasca. O imp marca uma vez por investida.
+- **Poção de peçonha** leva os ferrões do nosso escorpião (Mo'Creatures), já que os do Fangs ficaram fora.
+- **Fora:** garra de captura, sela reforçada, machadinha, flecha veloz, armadilha de urso, equipamento de presa, de pelo e de
+  escorpião, lanterna vil, bloco fantasma, os encantamentos e as conquistas: nenhum deles é preciso para as 15. A garra
+  pesada cai do hobgoblin, mas ainda não serve para nada, porque o que se fazia com ela está nesse grupo.
+
 ## Licenças dos mods de origem (lidas em 23/12/2026)
 
 O `fabric.mod.json` diz "porte particular, sem distribuição", mas o repositório no GitHub é **público**, então as texturas,
@@ -725,6 +756,23 @@ Todos andam a 0,2. Os esqueletos têm 80% dos números dos vivos.
 | manticore | MoCEntityManticore, PetManticore | 4 tipos pelo bioma, ferroada de fogo, lentidão ou veneno; mansa: sela, baú de 18, voo, fantasma | G |
 | scorpion | MoCEntityScorpion, PetScorpion | 5 tipos; mãe com filhotes, carregado na mão, montaria que pula, essências | M |
 | wyvern | MoCEntityWyvern | 12 tipos; mansa: sela, baú, armadura, voo, transformação da mãe pelas essências, fantasma | G |
+
+### Fangs n' Claws (NeoForge 1.21.1, GeckoLib) — 15 (feitas na fatia 16)
+
+| criatura | original | comportamento (feito) | tam. |
+|---|---|---|---|
+| hobgoblin, cave_cyclops | OgreEntity, CaveOgreEntity | pancada que fere em volta e quebra blocos; três em dez têm duas cabeças; queimam ao sol | M, M |
+| hell_hobgoblin | HellOgreEntity | o mesmo, com sopro de fogo | M |
+| dirt_golem, ice_golem | GolemEntity, IceGolemEntity | dormem amontoados; os golpes descascam o corpo e só caídos se ferem; atiram a mão esquerda e a refazem com blocos do chão; o de gelo congela e guarda peixe | G, G |
+| fang_goblin | GoblinEntity | cerca o jogador em bando; rouba um item da mochila e foge até levar um golpe | M |
+| dart_goblin | DartGoblinEntity | dardo envenenado a 14 blocos; foge de quem o fere | P |
+| fang_imp | ImpEntity | voa em volta e investe com o forcado; a terceira marca de fogo explode | M |
+| owlbear, shrike | OwlbearEntity, ShrikeEntity | levantam voo se o alvo foge; um mergulha e atordoa, o outro sopra a nevasca e atira penas; o filhote é domado com salmão, cresce, usa coleira e defende o dono | G, G |
+| evil_bat | EvilBatEntity | dorme no teto, dá o bote e recua | P |
+| fire_ghost | FireGhostEntity | atravessa paredes e põe fogo em quem toca | P |
+| mimic | MimicEntity | 1 em 20 baús de masmorra e estrutura; mastiga quem abre e guarda o tesouro | M |
+| carnivorous_plant | CarnivorousPlantEntity | escondida, brota com algo vivo a 3 blocos; o broto é armadilha e, alimentado, vira a planta | M |
+| purple_worm | PurpleWormEntity | chefe de 300 de vida e 12 blocos: sai do chão, sete partes que se ferem, mordida, garra, braços, salva e, na segunda fase, sopro de ácido | G |
 
 ### The Orcs (Fabric 1.20, GeckoLib; `PathfinderMob`) — 4
 
@@ -1024,5 +1072,13 @@ com a textura do original. Sem saque (o original só soltava o que ela levava).
   de cada tipo; as armaduras, espadas e ferrões; o chicote. Rodam nos lotes `moc*`.
 - `MocClientTest` (cliente): fotos das 14 em cada textura e estado, dos itens, dos blocos e das armaduras; o voo na serpe
   com as teclas do jogador; e a viagem ao Covil, com o chão, as árvores e as serpes de lá, e a volta só pelo portal.
+
+- `FangGameTest`: os números das 15 e os saques; a pancada e o sopro dos hobgoblins; as fases do golem de terra e a mão que
+  volta; o golem de gelo congela e larga peixe; o goblin rouba e foge; o dardo; a marca do imp; domar o
+  urso-coruja e a pancada dele; a nevasca e as penas; o morcego, o olho maligno e o fantasma de fogo; o mímico engole, guarda e devolve; a
+  planta e o broto comem; o verme sai, ataca e cospe; o ácido gasta a armadura; as poções; o forcado, a zarabatana, o totem e as
+  armaduras. Rodam nos lotes `fangs*`.
+- `FangClientTest` (cliente): fotos das 15 paradas, atacando, dormindo e voando, dos itens na mão, das armaduras e dos
+  efeitos; e confere que os ossos do verme calculados no servidor caem onde o modelo é desenhado.
 
 Filtros: `./gradlew runGameTest -PtestesServidor=MobAttributes` e `./gradlew runClientGameTest -PtestesCliente=Showcase`.

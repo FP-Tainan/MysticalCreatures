@@ -44,6 +44,7 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
         if (kind.lizard != Kind.Lizard.NONE) this.addLayer(new BannerLayer(this, context));
         if (kind.brain == Kind.Brain.SKELETON_DWARF && kind.dwarf == Kind.Dwarf.INNKEEPER) this.addLayer(new BarrelLayer(this));
         if (kind.moc == Kind.Moc.BIG_GOLEM) this.addLayer(new SwirlLayer(this));
+        if (kind.brain == Kind.Brain.FANGS) this.addLayer(new net.mysticalcreatures.client.fangs.FangLayer(this));
     }
 
     private Identifier named(String texture) {
@@ -145,12 +146,13 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
     @Override
     protected int getModelTint(CreatureRenderState state) {
         if (state.moc.alpha < 1.0F || state.moc.shade < 1.0F) return net.minecraft.util.ARGB.colorFromFloat(state.moc.alpha, state.moc.shade, state.moc.shade, state.moc.shade);
-        return this.alpha < 1.0F ? net.minecraft.util.ARGB.white(this.alpha) : -1;
+        float alpha = this.alpha * state.fangs.alpha;
+        return alpha < 1.0F ? net.minecraft.util.ARGB.white(alpha) : -1;
     }
 
     @Override
     protected net.minecraft.client.renderer.rendertype.@org.jspecify.annotations.Nullable RenderType getRenderType(CreatureRenderState state, boolean bodyVisible, boolean forceTransparent, boolean glowing) {
-        if ((this.alpha < 1.0F || state.moc.alpha < 1.0F) && bodyVisible) return net.minecraft.client.renderer.rendertype.RenderTypes.entityTranslucent(this.getTextureLocation(state));
+        if ((this.alpha < 1.0F || state.moc.alpha < 1.0F || state.fangs.alpha < 1.0F) && bodyVisible) return net.minecraft.client.renderer.rendertype.RenderTypes.entityTranslucent(this.getTextureLocation(state));
         return super.getRenderType(state, bodyVisible, forceTransparent, glowing);
     }
 
@@ -174,6 +176,7 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
         }
         // o creepling só brilha domado
         state.glow = entity.kind().glowsTame && !entity.isTame() ? null : this.glows[skin];
+        if (entity instanceof net.mysticalcreatures.entity.fangs.FangCreature fang) this.extractFang(fang, state, partialTick);
         state.flying = entity.isFlying();
         state.aquatic = this.swims;
         state.running = entity.isAggressive();
@@ -215,7 +218,7 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
         state.hurtSeconds = entity.hurtTime > 0 ? (10 - entity.hurtTime + partialTick) * 0.05F : -1.0F;
         // a fera que tem animação de morte toca ela no lugar da queda de lado do jogo
         state.deathSeconds = 0.0F;
-        if (state.deathTime > 0.0F && entity.kind().deathTicks > 0 && this.modelFor(state.variant) instanceof JsonModel json && json.hasAnimation("death")) {
+        if (state.deathTime > 0.0F && entity.kind().deathTicks > 0 && (this.modelFor(state.variant) instanceof JsonModel json ? json.hasAnimation("death") : this.modelFor(state.variant) instanceof net.mysticalcreatures.client.fangs.FangModel fang && fang.has("death"))) {
             state.deathSeconds = state.deathTime / 20.0F;
             state.deathTime = 0.0F;
         }
@@ -230,10 +233,35 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
         state.bannerScale = entity.kind().height / 3.0F;
     }
 
+    /** As do Fangs n' Claws: a textura e o brilho do momento, os itens presos aos ossos e o verde do pasto onde o golem está. */
+    private void extractFang(net.mysticalcreatures.entity.fangs.FangCreature entity, CreatureRenderState state, float partialTick) {
+        net.mysticalcreatures.entity.fangs.FangLook look = state.fangs;
+        entity.look(look, partialTick);
+        if (!look.texture.isEmpty()) state.texture = this.named(look.texture);
+        if (!look.glow) state.glow = null;
+        for (net.minecraft.client.renderer.item.ItemStackRenderState item : state.boneItems.values()) item.clear();
+        look.items.forEach((bone, stack) -> this.itemModelResolver.updateForLiving(state.boneItems.computeIfAbsent(bone, key -> new net.minecraft.client.renderer.item.ItemStackRenderState()), stack,
+                bone.equals("leftItem") ? net.minecraft.world.item.ItemDisplayContext.THIRD_PERSON_LEFT_HAND : bone.equals("rightItem") ? net.minecraft.world.item.ItemDisplayContext.THIRD_PERSON_RIGHT_HAND
+                        : net.minecraft.world.item.ItemDisplayContext.FIXED, entity));
+        state.itemSeed = entity.getUUID().getMostSignificantBits();
+        if (look.biomeGrass && entity.level() instanceof net.minecraft.client.multiplayer.ClientLevel level) {
+            state.grassTint = net.minecraft.util.ARGB.opaque(net.minecraft.client.renderer.BiomeColors.getAverageGrassColor(level, entity.blockPosition()));
+        }
+    }
+
+    /** O verme roxo tem 12 blocos de altura e a caixa dele, 5. */
+    @Override
+    protected net.minecraft.world.phys.AABB getBoundingBoxForCulling(Creature entity, float partialTick) {
+        net.minecraft.world.phys.AABB box = super.getBoundingBoxForCulling(entity, partialTick);
+        return entity.kind().fang == Kind.Fang.WORM ? box.inflate(12.0) : entity.kind().brain == Kind.Brain.FANGS ? box.inflate(2.0) : box;
+    }
+
     /** As criaturas do Mo'Creatures: a parede que escalam, a inclinação, o tombo, o tamanho e o quanto descem, na ordem do original. */
     @Override
     protected void scale(CreatureRenderState state, PoseStack poseStack) {
         super.scale(state, poseStack);
+        if (state.fangs.spin != 0.0F) poseStack.rotateDegrees(com.mojang.math.Axis.YP, state.fangs.spin);
+        if (state.fangs.size != 1.0F) poseStack.scale(state.fangs.size, state.fangs.size, state.fangs.size);
         net.mysticalcreatures.entity.moc.MocLook look = state.moc;
         if (look.climbing) poseStack.rotateDegrees(com.mojang.math.Axis.XP, -90.0F);
         if (look.pitch != 0.0F) poseStack.rotateDegrees(com.mojang.math.Axis.XP, -look.pitch);
@@ -354,6 +382,7 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
     /** Troca o modelo pelo da variante antes de desenhar: o desenho do jogo e as camadas usam o modelo do renderizador. */
     @Override
     public void submit(CreatureRenderState state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
+        if (state.fangs.hidden) return;
         // o lobisomem tem dois modelos: o lobo e a gente
         this.model = state.moc.human ? this.models.getLast() : this.modelFor(state.moc.texture.isEmpty() ? state.variant : 0);
         super.submit(state, poseStack, collector, camera);

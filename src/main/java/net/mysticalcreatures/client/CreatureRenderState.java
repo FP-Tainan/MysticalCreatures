@@ -43,6 +43,11 @@ public class CreatureRenderState extends LivingEntityRenderState {
     /** A gema que o anão aldeão quer, sobre a cabeça dele. */
     /** O que as criaturas do Mo'Creatures contam ao modelo delas. */
     public final net.mysticalcreatures.entity.moc.MocLook moc = new net.mysticalcreatures.entity.moc.MocLook();
+    /** O que as do Fangs n' Claws contam ao modelo delas, os itens nos ossos, a semente da inclinação dos peixes e a cor do pasto. */
+    public final net.mysticalcreatures.entity.fangs.FangLook fangs = new net.mysticalcreatures.entity.fangs.FangLook();
+    public final java.util.Map<String, net.minecraft.client.renderer.item.ItemStackRenderState> boneItems = new java.util.LinkedHashMap<>();
+    public long itemSeed;
+    public int grassTint = -1;
     public final net.minecraft.client.renderer.item.ItemStackRenderState requestItem = new net.minecraft.client.renderer.item.ItemStackRenderState();
     /** O estandarte dos homens-lagarto nas costas (no espaço da sela); a escala acompanha a altura do bicho. */
     public boolean banner;

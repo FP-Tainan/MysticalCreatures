@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "mysticalcreatures:snow_duvet",
+  "base": "mysticalcreatures:owl_boots",
+  "result": {
+    "id": "mysticalcreatures:shrike_boots"
+  },
+  "template": "mysticalcreatures:shrike_upgrade_smithing_template"
+}

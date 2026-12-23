@@ -2,6 +2,9 @@
   "replace": false,
   "values": [
     "mysticalcreatures:goblin_shield",
-    "mysticalcreatures:elven_bow"
+    "mysticalcreatures:elven_bow",
+    "mysticalcreatures:blowgun",
+    "mysticalcreatures:fire_pitchfork",
+    "mysticalcreatures:hellfire_pitchfork"
   ]
 }

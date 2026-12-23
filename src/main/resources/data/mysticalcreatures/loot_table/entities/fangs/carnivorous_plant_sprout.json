@@ -1,0 +1,5 @@
+{
+  "type": "minecraft:entity",
+  "pools": [],
+  "random_sequence": "mysticalcreatures:entities/fangs/carnivorous_plant_sprout"
+}

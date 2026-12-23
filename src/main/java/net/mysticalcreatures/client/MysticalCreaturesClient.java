@@ -53,6 +53,43 @@ public final class MysticalCreaturesClient implements ClientModInitializer {
         }
     }
 
+    private static void fang(String id, float shadow, String... models) {
+        Kind kind = Kind.byId(id);
+        if (models.length != kind.variants.size()) throw new IllegalArgumentException(id + ": um modelo por variante");
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, kind.type(), context -> {
+            List<EntityModel<CreatureRenderState>> baked = new ArrayList<>();
+            for (String name : models) baked.add(new net.mysticalcreatures.client.fangs.FangModel(name));
+            return new CreatureRenderer(context, kind, baked, shadow);
+        });
+    }
+
+    /** As criaturas do Fangs n' Claws (fatia 16), com as sombras dos originais, o que elas lançam e as duas armaduras de penas. */
+    private static void fangs() {
+        fang("hobgoblin", 0.0F, "fng_ogre", "fng_ogre_siamese");
+        fang("cave_cyclops", 0.0F, "fng_cave_ogre", "fng_cave_ogre_siamese");
+        fang("hell_hobgoblin", 0.0F, "fng_hell_ogre");
+        fang("dirt_golem", 0.0F, "fng_golem");
+        fang("ice_golem", 0.0F, "fng_ice_golem");
+        fang("fang_goblin", 0.3F, "fng_goblin");
+        fang("dart_goblin", 0.3F, "fng_dart_goblin");
+        fang("fang_imp", 0.25F, "fng_imp");
+        fang("owlbear", 0.8F, "fng_owlbear", "fng_baby_owlbear");
+        fang("shrike", 0.8F, "fng_owlbear", "fng_baby_owlbear");
+        fang("evil_bat", 0.2F, "fng_evil_bat");
+        fang("fire_ghost", 0.6F, "fng_fire_ghost");
+        fang("mimic", 0.5F, "fng_mimic");
+        fang("carnivorous_plant", 0.4F, "fng_carnivorous_plant", "fng_carnivorous_plant_sprout");
+        fang("purple_worm", 1.6F, "purple_worm");
+        net.mysticalcreatures.client.fangs.FangRenderers.register();
+        String[] pieces = {"head", "chest", "legs", "feet"};
+        net.minecraft.world.entity.EquipmentSlot[] slots = {net.minecraft.world.entity.EquipmentSlot.HEAD, net.minecraft.world.entity.EquipmentSlot.CHEST,
+                net.minecraft.world.entity.EquipmentSlot.LEGS, net.minecraft.world.entity.EquipmentSlot.FEET};
+        for (int i = 0; i < pieces.length; i++) {
+            ModelArmorRenderer.registerGeo("armor_owl_" + pieces[i], "owl_armor", slots[i], net.mysticalcreatures.item.FangItems.OWL_ARMOR[i]);
+            ModelArmorRenderer.registerGeo("armor_owl_" + pieces[i], "shrike_armor", slots[i], net.mysticalcreatures.item.FangItems.SHRIKE_ARMOR[i]);
+        }
+    }
+
     @Override
     public void onInitializeClient() {
         Registrar registrar = new Registrar();
@@ -123,6 +160,7 @@ public final class MysticalCreaturesClient implements ClientModInitializer {
         }
         net.minecraft.client.gui.screens.MenuScreens.ScreenConstructor<net.mysticalcreatures.entity.GolemMenu, GolemScreen> golem = GolemScreen::new;
         net.minecraft.core.Registry.register(BuiltInClientRegistries.MENU_SCREEN, net.minecraft.core.registries.BuiltInRegistries.MENU.getKey(net.mysticalcreatures.entity.GolemMenu.TYPE), golem);
+        fangs();
         // o menu das montarias
         net.minecraft.client.gui.screens.MenuScreens.ScreenConstructor<net.mysticalcreatures.entity.MountMenu, MountScreen> mount = MountScreen::new;
         net.minecraft.core.Registry.register(BuiltInClientRegistries.MENU_SCREEN, net.minecraft.core.registries.BuiltInRegistries.MENU.getKey(net.mysticalcreatures.entity.MountMenu.TYPE), mount);

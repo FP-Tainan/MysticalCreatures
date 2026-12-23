@@ -5,8 +5,15 @@
   "mixins": [
     "CarvedPumpkinMixin",
     "IronGolemMixin",
+    "LingeringPotionMixin",
+    "LivingEntityMixin",
+    "MonsterRoomMixin",
     "SinglePoolElementMixin",
-    "SnowGolemMixin"
+    "SnowGolemMixin",
+    "SplashPotionMixin",
+    "StructurePieceMixin",
+    "ThrownTridentAccessor",
+    "ThrownTridentMixin"
   ],
   "injectors": {
     "defaultRequire": 1

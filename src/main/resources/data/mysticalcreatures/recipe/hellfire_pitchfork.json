@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": "mysticalcreatures:black_horn",
+    "F": "mysticalcreatures:fire_pitchfork",
+    "C": "minecraft:coal_block"
+  },
+  "pattern": [
+    "BBB",
+    " F ",
+    " C "
+  ],
+  "result": {
+    "id": "mysticalcreatures:hellfire_pitchfork"
+  }
+}

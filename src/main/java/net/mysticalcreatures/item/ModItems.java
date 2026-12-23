@@ -44,6 +44,7 @@ public final class ModItems {
         TavernItems.register();
         DwarfItems.register();
         MocItems.register();
+        FangItems.register();
     }
 
     private static Item disc(String song) {

@@ -1,4 +1,4 @@
-# Mystical Creatures: lista de criaturas (147)
+# Mystical Creatures: lista de criaturas (162)
 
 | id | Nome | Nome em inglês |
 |---|---|---|
@@ -119,6 +119,21 @@
 | manticore | Mantícora | Manticore |
 | scorpion | Escorpião gigante | Giant Scorpion |
 | wyvern | Serpe | Wyvern |
+| hobgoblin | Hobgoblin | Hobgoblin |
+| cave_cyclops | Ciclope das cavernas | Cave Cyclops |
+| hell_hobgoblin | Hobgoblin infernal | Hell Hobgoblin |
+| dirt_golem | Golem de terra | Dirt Golem |
+| ice_golem | Golem de gelo | Ice Golem |
+| fang_goblin | Goblin ladrão | Thieving Goblin |
+| dart_goblin | Goblin dardeiro | Dart Goblin |
+| fang_imp | Imp alado | Winged Imp |
+| owlbear | Urso-coruja | Owlbear |
+| shrike | Urso-coruja da neve | Shrike |
+| evil_bat | Morcego maligno | Evil Bat |
+| fire_ghost | Fantasma de fogo | Fire Ghost |
+| mimic | Mímico | Mimic |
+| carnivorous_plant | Planta carnívora | Carnivorous Plant |
+| purple_worm | Verme roxo | Purple Worm |
 | field_scarecrow | Espantalho | Scarecrow |
 | wisp | Fogo-fátuo | Wisp |
 | nether_wisp | Fogo-fátuo do Nether | Nether Wisp |

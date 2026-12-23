@@ -50,7 +50,7 @@ import org.jspecify.annotations.Nullable;
 
 /** Entidade única de todas as criaturas: o que muda de uma para outra vem do {@link Kind} ligado ao tipo. */
 public class Creature extends Monster implements net.minecraft.world.entity.monster.RangedAttackMob, net.minecraft.world.entity.OwnableEntity {
-    private static final EntityDataAccessor<Integer> VARIANT = SynchedEntityData.defineId(Creature.class, EntityDataSerializers.INT);
+    protected static final EntityDataAccessor<Integer> VARIANT = SynchedEntityData.defineId(Creature.class, EntityDataSerializers.INT);
     /** Textura que tapa a da variante por um tempo (a cara de fôlego do yeti); -1 = a da variante. */
     private static final EntityDataAccessor<Integer> SKIN = SynchedEntityData.defineId(Creature.class, EntityDataSerializers.INT);
     /** Ação em curso nos 8 bits de baixo; o resto conta as trocas, para o cliente ver de novo a mesma ação. */
@@ -90,7 +90,14 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
         BREAK1("break1"), BREAK2("break2"), BREAK3("break3"), BREAK4("break4"), BREAK5("break5"), TALK_A("talk_a"), TALK_B("talk_b"),
         SIT_DOWN("sit_down"), SIT_UP("sit_up"), WAVE("wave"), GIFT("gift"), EAT("eat"), SPIT("spit"), NO("no"),
         /** A pancada no chão dos reis anões e a invocação do rei esqueleto; o golem toupeira cavando e recolhendo. */
-        SMASH("smash"), SUMMON("summon"), MINE("mine"), COLLECT("collect");
+        SMASH("smash"), SUMMON("summon"), MINE("mine"), COLLECT("collect"),
+        /** Fangs n' Claws (fatia 16): o gancho e as fases do golem, o sopro, o voo da owlbear, o furto, a investida e a boca do mímico. */
+        UPPERCUT("uppercut"), WAKE("wake"), FALL("fall"), DOWN("down"), RISE("rise"), BREATH("breath"), DIVE("dive"), DIVE_END("dive_end"),
+        STEAL("steal"), DASH("dash"), CATCH("catch"), CHEW("chew"), JUMP("jump"),
+        /** O verme roxo: as garras, a mordida, as cuspidas e a virada do corpo. */
+        CLAW_RIGHT("claw_right"), CLAW_LEFT("claw_left"), BITE("bite"), SPLIT("split"), MULTISPLIT("multisplit"), VOLLEY("volley"),
+        TURN_RIGHT_START("turn_right_start"), TURN_RIGHT("turn_right"), TURN_RIGHT_END("turn_right_end"),
+        TURN_LEFT_START("turn_left_start"), TURN_LEFT("turn_left"), TURN_LEFT_END("turn_left_end");
 
         public final String role;
 
@@ -1005,6 +1012,7 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
             if (pos.getY() < kind.minY || pos.getY() > kind.maxY) return false;
             if (kind.chance < 1.0F && random.nextFloat() >= kind.chance) return false;
             if (kind.moonPhase >= 0 && level.environmentAttributes().getValue(EnvironmentAttributes.MOON_PHASE, Vec3.atCenterOf(pos)).index() != kind.moonPhase) return false;
+            if (kind.brain == Kind.Brain.FANGS && !net.mysticalcreatures.entity.fangs.FangCreature.mayBeBorn(kind, type, level, pos)) return false;
             if (kind.cap > 0 && level.getEntities(type, new AABB(pos).inflate(Kind.CAP_RADIUS), e -> true).size() >= kind.cap) return false;
         }
         boolean anyLight = EntitySpawnReason.ignoresLightRequirements(reason);
@@ -1092,6 +1100,11 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
         boolean hit = super.doHurtTarget(level, target);
         if (hit && this.beast != null) this.beast.onMeleeHit(level, target);
         return hit;
+    }
+
+    /** O golpe do jogo puro, sem animação: o das criaturas que contam o próprio gesto. */
+    protected final boolean landHit(ServerLevel level, Entity target) {
+        return super.doHurtTarget(level, target);
     }
 
     @Override

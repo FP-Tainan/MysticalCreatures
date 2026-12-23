@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "minecraft:elytra",
+  "base": "mysticalcreatures:owl_chestplate",
+  "result": {
+    "id": "mysticalcreatures:shrike_chestplate"
+  },
+  "template": "mysticalcreatures:shrike_upgrade_smithing_template"
+}
