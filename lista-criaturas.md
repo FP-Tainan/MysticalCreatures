@@ -1,4 +1,4 @@
-# Mystical Creatures: lista de criaturas (104)
+# Mystical Creatures: lista de criaturas (120)
 
 | id | Nome | Nome em inglês |
 |---|---|---|
@@ -76,6 +76,22 @@
 | forest_mojo | Mojo da floresta | Forest Mojo |
 | desert_mojo | Mojo do deserto | Desert Mojo |
 | hound | Cão das raízes | Root Hound |
+| hollow | Oco | Hollow |
+| auburn_skeleton | Esqueleto outonal | Auburn Skeleton |
+| auburn_zombie | Zumbi outonal | Auburn Zombie |
+| cherry_skeleton | Esqueleto de cerejeira | Cherry Skeleton |
+| cherry_zombie | Zumbi de cerejeira | Cherry Zombie |
+| dark_oak_skeleton | Esqueleto da floresta escura | Dark Oak Forest Skeleton |
+| dark_oak_zombie | Zumbi da floresta escura | Dark Oak Forest Zombie |
+| frigid_skeleton | Esqueleto gélido | Frigid Skeleton |
+| frigid_zombie | Zumbi gélido | Frigid Zombie |
+| miner_skeleton | Esqueleto mineiro | Miner Skeleton |
+| miner_zombie | Zumbi mineiro | Miner Zombie |
+| savannah_skeleton | Esqueleto da savana | Savanna Skeleton |
+| savannah_zombie | Zumbi da savana | Savanna Zombie |
+| swamp_skeleton | Esqueleto do pântano | Swamp Skeleton |
+| swamp_zombie | Zumbi do pântano | Swamp Zombie |
+| sunken_skeleton | Esqueleto submerso | Sunken |
 | field_scarecrow | Espantalho | Scarecrow |
 | wisp | Fogo-fátuo | Wisp |
 | nether_wisp | Fogo-fátuo do Nether | Nether Wisp |

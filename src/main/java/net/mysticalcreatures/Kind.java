@@ -50,7 +50,12 @@ public final class Kind {
         /** Em chão firme, com um aldeão a até 64 blocos. */
         VILLAGE,
         /** Em chão firme na sombra, a qualquer hora: sem luz de bloco, luz do céu até 7 e fora de caverna (o Cherry Tree Ent). */
-        SHADE
+        SHADE,
+        /**
+         * Em chão firme sem luz de bloco, a qualquer hora (os mortos-vivos do Luminous Overworld); a conta de luz dos
+         * monstros do jogo ainda tira o dia claro.
+         */
+        UNLIT
     }
 
     public static final List<ResourceKey<Biome>> FORESTS = List.of(Biomes.FOREST, Biomes.BIRCH_FOREST, Biomes.FLOWER_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.CHERRY_GROVE);
@@ -240,7 +245,28 @@ public final class Kind {
      * tempo do Legendary Creatures (que o cão soma à investida e à mordida de raiz), a fuga dos fogos-fátuos e as feras do
      * Luminous Beasts (golpe em área com atraso e fases por vida).
      */
-    public enum Brain { GENERIC, MCREATOR, ORC, LEGENDARY, HOUND, WISP, LUMINOUS, PET, GOBLIN, MOUNT, LIZARD, ELF }
+    public enum Brain { GENERIC, MCREATOR, ORC, LEGENDARY, HOUND, WISP, LUMINOUS, PET, GOBLIN, MOUNT, LIZARD, ELF, UNDEAD }
+
+    /**
+     * Os mortos-vivos do Luminous Overworld: no original são o zumbi e o esqueleto do jogo com outra cara, e herdam deles
+     * o arco, a queima ao sol, os reforços, a conversão e o resto.
+     */
+    public enum Undead { NONE, ZOMBIE, SKELETON }
+
+    public Undead undead = Undead.NONE;
+    /**
+     * O tiro do molde do MCreator, que passa na frente do arco do jogo: uma flecha simples e muda a cada 2,5 s, até 10
+     * blocos, andando a 1,25×.
+     */
+    public boolean volley;
+    /** O golpe de alcance curto do molde do MCreator na frente de tudo, com a velocidade dele; 0 = sem. */
+    public double closeMelee;
+    /** As metas que o molde do MCreator soma: revide, passeio a 0,8×, olhar em volta e caça ao jogador sem precisar vê-lo. */
+    public boolean template;
+    /** Boia na água (os zumbis da floresta escura e do pântano), e por isso quase nunca vira afogado. */
+    public boolean floats;
+    /** O que nasce na cabeça (o capacete de ferro dos mineiros). */
+    public net.minecraft.world.item.@Nullable Item helmet;
 
     /** Os homens-lagarto do tral: o comum, o guerreiro, o engenheiro (tiro e coronhada), o bruto (quatro golpes) e a mulher-lagarto (cura e choca). */
     public enum Lizard { NONE, LIZARD, WARRIOR, ENGINEER, BRUTE, WOMAN }
@@ -782,6 +808,47 @@ public final class Kind {
     Kind lizard(Lizard lizard) {
         this.brain = Brain.LIZARD;
         this.lizard = lizard;
+        return this;
+    }
+
+    /** Zumbi do Luminous Overworld: o zumbi do jogo com o golpe curto (1,0×) e as metas do molde do MCreator. */
+    Kind zombie() {
+        this.brain = Brain.UNDEAD;
+        this.undead = Undead.ZOMBIE;
+        this.closeMelee = 1.0;
+        this.template = true;
+        return this;
+    }
+
+    /** Esqueleto do Luminous Overworld: o esqueleto do jogo, com o arco e a fuga do sol. */
+    Kind skeleton() {
+        this.brain = Brain.UNDEAD;
+        this.undead = Undead.SKELETON;
+        return this;
+    }
+
+    Kind volley() {
+        this.volley = true;
+        return this;
+    }
+
+    Kind closeMelee(double speed) {
+        this.closeMelee = speed;
+        return this;
+    }
+
+    Kind template() {
+        this.template = true;
+        return this;
+    }
+
+    Kind floats() {
+        this.floats = true;
+        return this;
+    }
+
+    Kind helmet(net.minecraft.world.item.Item helmet) {
+        this.helmet = helmet;
         return this;
     }
 

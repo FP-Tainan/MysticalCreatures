@@ -16,6 +16,8 @@ public class CreatureRenderState extends LivingEntityRenderState {
     /** O item da mão e o da cabeça, desenhados nos ossos {@code item} (ou {@code bow}) e {@code glow_1}. */
     public final net.minecraft.client.renderer.item.ItemStackRenderState heldItem = new net.minecraft.client.renderer.item.ItemStackRenderState(),
             hatItem = new net.minecraft.client.renderer.item.ItemStackRenderState();
+    /** Virando outro bicho (o esqueleto na neve fofa, o zumbi afogado): treme. */
+    public boolean converting;
     /** Cogumelo na cabeça do fantasma, que o modelo mostra com ossos próprios: 0 nenhum, 1 vermelho, 2 marrom. */
     public int mushroom;
     /** Variante do indivíduo, que escolhe a textura e, quando há, o modelo. */

@@ -138,6 +138,9 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
             else state.sleeping = true;
         }
         net.minecraft.world.item.ItemStack held = entity.getMainHandItem();
+        // o esqueleto e o zumbi do Luminous não mostram o que seguram: o arco já é parte do modelo
+        if (entity.kind().brain == net.mysticalcreatures.Kind.Brain.UNDEAD) held = net.minecraft.world.item.ItemStack.EMPTY;
+        state.converting = entity instanceof net.mysticalcreatures.entity.Undead undead && undead.isConverting();
         state.holding = !held.isEmpty();
         state.aiming = entity.isAggressive() && this.modelFor(state.variant) instanceof JsonModel aim && aim.bowBone();
         if (held.isEmpty() && this.shownItem != null) {
@@ -170,6 +173,11 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
         if (entity instanceof net.mysticalcreatures.entity.MountCreature mount) this.extractMount(mount, state);
         state.banner = entity.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.SADDLE).is(net.mysticalcreatures.block.ModBlocks.LIZARD_BANNER.asItem());
         state.bannerScale = entity.kind().height / 3.0F;
+    }
+
+    @Override
+    protected boolean isShaking(CreatureRenderState state) {
+        return super.isShaking(state) || state.converting;
     }
 
     /** Os pedaços de montaria: arreios, baú, armadura, sono, as cores da colelytra, o fogo do pesadelo e o brilho. */

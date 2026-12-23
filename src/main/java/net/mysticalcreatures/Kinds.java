@@ -402,6 +402,65 @@ final class Kinds {
         new Kind("field_scarecrow", 0.8, 1.95, 25, 5, 0.3, HOSTILE, Kind.NONE, 0, 1, 1, "field_scarecrow")
                 .knockback(1).follow(24).xp(12).immune(LEGENDARY_IMMUNE).strike(10, 4, 6, 1.3, 1.6).birth(35).standsStill().crows();
 
+        // ---- Luminous Overworld: o zumbi e o esqueleto do jogo com a cara de cada bioma. Todos 0,6 × 2,0, 25 de vida,
+        // armadura 2 e 0,22 de velocidade; o zumbi bate 3 e enxerga 32, o esqueleto 4 e 16. Nascem sem luz de bloco, a
+        // qualquer hora (o dia claro sai pela conta de luz do jogo). O esqueleto troca a textura (os braços que miram) ao
+        // ganhar o primeiro alvo: a segunda metade das variantes não sai no sorteio.
+        new Kind("hollow", 0.6, 2.0, 25, 4, 0.22, HOSTILE, List.of(DESERT), 80, 1, 2, "hollow_1", "hollow_2")
+                .weights(1, 0).armor(2).follow(16).rule(UNLIT).skeleton().volley().template().stares(6.0F)
+                .sounds(SoundEvents.STRAY_AMBIENT, SoundEvents.STRAY_HURT, SoundEvents.STRAY_DEATH).step(SoundEvents.SKELETON_STEP);
+        new Kind("auburn_skeleton", 0.6, 2.0, 25, 4, 0.22, HOSTILE, List.of(FOREST), 20, 1, 3, "auburn_skeleton_1", "auburn_skeleton_2")
+                .weights(1, 0).armor(2).follow(16).rule(UNLIT).skeleton()
+                .sounds(SoundEvents.SKELETON_AMBIENT, SoundEvents.SKELETON_HURT, SoundEvents.SKELETON_DEATH).step(SoundEvents.SKELETON_STEP);
+        new Kind("auburn_zombie", 0.6, 2.0, 25, 3, 0.22, HOSTILE, List.of(FOREST), 20, 1, 3, "auburn_zombie")
+                .armor(2).follow(32).rule(UNLIT).zombie().stares(6.0F)
+                .sounds(SoundEvents.ZOMBIE_AMBIENT, SoundEvents.ZOMBIE_HURT, SoundEvents.ZOMBIE_DEATH).step(SoundEvents.ZOMBIE_STEP);
+        new Kind("cherry_skeleton", 0.6, 2.0, 25, 4, 0.22, HOSTILE, List.of(CHERRY_GROVE), 80, 1, 3, "cherry_skeleton_1", "cherry_skeleton_2")
+                .weights(1, 0).armor(2).follow(16).rule(UNLIT).skeleton()
+                .sounds(SoundEvents.SKELETON_AMBIENT, SoundEvents.SKELETON_HURT, SoundEvents.SKELETON_DEATH).step(SoundEvents.SKELETON_STEP);
+        new Kind("cherry_zombie", 0.6, 2.0, 25, 3, 0.22, HOSTILE, List.of(CHERRY_GROVE), 80, 1, 3, "cherry_zombie")
+                .armor(2).follow(32).rule(UNLIT).zombie().stares(6.0F)
+                .sounds(SoundEvents.ZOMBIE_AMBIENT, SoundEvents.ZOMBIE_HURT, SoundEvents.ZOMBIE_DEATH).step(SoundEvents.ZOMBIE_STEP);
+        new Kind("dark_oak_skeleton", 0.6, 2.0, 25, 4, 0.22, HOSTILE, List.of(DARK_FOREST), 100, 1, 3, "dark_oak_skeleton_1", "dark_oak_skeleton_2")
+                .weights(1, 0).armor(2).follow(16).rule(UNLIT).skeleton().volley()
+                .sounds(SoundEvents.SKELETON_AMBIENT, SoundEvents.SKELETON_HURT, SoundEvents.SKELETON_DEATH).step(SoundEvents.SKELETON_STEP);
+        // os zumbis da floresta escura e do pântano boiam e pisam como tijolo de lama
+        new Kind("dark_oak_zombie", 0.6, 2.0, 25, 3, 0.22, HOSTILE, List.of(DARK_FOREST), 100, 1, 3, "dark_oak_zombie")
+                .armor(2).follow(32).rule(UNLIT).zombie().floats().stares(6.0F)
+                .sounds(SoundEvents.ZOMBIE_AMBIENT, SoundEvents.ZOMBIE_HURT, SoundEvents.ZOMBIE_DEATH).step(SoundEvents.MUD_BRICKS.stepSound().orElseThrow().value());
+        new Kind("frigid_skeleton", 0.6, 2.0, 25, 4, 0.22, HOSTILE, List.of(SNOWY_BEACH, SNOWY_PLAINS, SNOWY_TAIGA, SNOWY_SLOPES, ICE_SPIKES), 100, 1, 3,
+                "frigid_skeleton_1", "frigid_skeleton_2")
+                .weights(1, 0).armor(2).follow(16).rule(UNLIT).skeleton().volley()
+                .sounds(SoundEvents.STRAY_AMBIENT, SoundEvents.STRAY_HURT, SoundEvents.STRAY_DEATH).step(SoundEvents.GLASS.stepSound().orElseThrow().value());
+        new Kind("frigid_zombie", 0.6, 2.0, 25, 3, 0.22, HOSTILE, List.of(SNOWY_SLOPES, SNOWY_BEACH, SNOWY_PLAINS, SNOWY_TAIGA, ICE_SPIKES), 100, 1, 3, "frigid_zombie")
+                .armor(2).follow(32).rule(UNLIT).zombie().stares(6.0F)
+                .sounds(SoundEvents.ZOMBIE_AMBIENT, SoundEvents.ZOMBIE_HURT, SoundEvents.ZOMBIE_DEATH).step(SoundEvents.ZOMBIE_STEP);
+        // os mineiros nascem de capacete de ferro, só nos biomas de caverna
+        new Kind("miner_skeleton", 0.6, 2.0, 25, 4, 0.22, HOSTILE, List.of(LUSH_CAVES, DRIPSTONE_CAVES), 50, 1, 3, "miner_skeleton_1", "miner_skeleton_2")
+                .tags(ConventionalBiomeTags.IS_CAVE).weights(1, 0).armor(2).follow(16).rule(UNLIT).skeleton().helmet(Items.IRON_HELMET)
+                .sounds(SoundEvents.SKELETON_AMBIENT, SoundEvents.SKELETON_HURT, SoundEvents.SKELETON_DEATH).step(SoundEvents.SKELETON_STEP);
+        new Kind("miner_zombie", 0.6, 2.0, 25, 3, 0.22, HOSTILE, List.of(LUSH_CAVES, DRIPSTONE_CAVES), 50, 1, 3, "miner_zombie")
+                .tags(ConventionalBiomeTags.IS_CAVE).armor(2).follow(32).rule(UNLIT).zombie().stares(6.0F).helmet(Items.IRON_HELMET)
+                .sounds(SoundEvents.ZOMBIE_AMBIENT, SoundEvents.ZOMBIE_HURT, SoundEvents.ZOMBIE_DEATH).step(SoundEvents.ZOMBIE_STEP);
+        new Kind("savannah_skeleton", 0.6, 2.0, 25, 4, 0.22, HOSTILE, List.of(SAVANNA, SAVANNA_PLATEAU, WINDSWEPT_SAVANNA), 120, 1, 3,
+                "savannah_skeleton_1", "savannah_skeleton_2")
+                .weights(1, 0).armor(2).follow(16).rule(UNLIT).skeleton().volley()
+                .sounds(SoundEvents.SKELETON_AMBIENT, SoundEvents.SKELETON_HURT, SoundEvents.SKELETON_DEATH).step(SoundEvents.SKELETON_STEP);
+        new Kind("savannah_zombie", 0.6, 2.0, 25, 3, 0.22, HOSTILE, List.of(SAVANNA, SAVANNA_PLATEAU, WINDSWEPT_SAVANNA), 100, 1, 3, "savannah_zombie")
+                .armor(2).follow(32).rule(UNLIT).zombie().stares(6.0F)
+                .sounds(SoundEvents.HUSK_AMBIENT, SoundEvents.HUSK_HURT, SoundEvents.HUSK_DEATH).step(SoundEvents.HUSK_STEP);
+        // o submerso das praias: tiro ou golpe curto (1,2×), o que entrar primeiro, voz de afogado e três cores sorteadas por igual
+        new Kind("sunken_skeleton", 0.6, 2.0, 25, 4, 0.22, HOSTILE, List.of(BEACH, SNOWY_BEACH), 75, 1, 2,
+                "sunken_skeleton_1", "sunken_skeleton_yellow_1", "sunken_skeleton_blue_1", "sunken_skeleton_2", "sunken_skeleton_yellow_2", "sunken_skeleton_blue_2")
+                .weights(1, 1, 1, 0, 0, 0).armor(2).follow(16).rule(UNLIT).skeleton().volley().closeMelee(1.2).template()
+                .sounds(SoundEvents.DROWNED_AMBIENT_WATER, SoundEvents.STRAY_HURT, SoundEvents.STRAY_DEATH).step(SoundEvents.DROWNED_SWIM);
+        new Kind("swamp_skeleton", 0.6, 2.0, 25, 4, 0.22, HOSTILE, List.of(MANGROVE_SWAMP, SWAMP), 100, 1, 3, "swamp_skeleton_1", "swamp_skeleton_2")
+                .weights(1, 0).armor(2).follow(16).rule(UNLIT).skeleton()
+                .sounds(SoundEvents.SKELETON_AMBIENT, SoundEvents.SKELETON_HURT, SoundEvents.SKELETON_DEATH).step(SoundEvents.SKELETON_STEP);
+        new Kind("swamp_zombie", 0.6, 2.0, 25, 3, 0.22, HOSTILE, List.of(MANGROVE_SWAMP, SWAMP), 100, 1, 3, "swamp_zombie")
+                .armor(2).follow(32).rule(UNLIT).zombie().floats().stares(6.0F)
+                .sounds(SoundEvents.ZOMBIE_AMBIENT, SoundEvents.ZOMBIE_HURT, SoundEvents.ZOMBIE_DEATH).step(SoundEvents.MUD_BRICKS.stepSound().orElseThrow().value());
+
         // ---- Ghosts: nenhum ataca; fantasma e kodama só de noite
         new Kind("ghost", 0.6, 0.6, 20, 0, 0.3, PASSIVE, Kind.NONE, 5, 1, 2, "ghost")
                 .tags(BiomeTags.IS_FOREST).rule(NIGHT).flies().fireImmune().glows("ghost")
@@ -464,7 +523,7 @@ final class Kinds {
 
         // os monstros do original, que os golens caçam
         for (Kind kind : Kind.all()) {
-            kind.enemy = kind.brain == Kind.Brain.LUMINOUS || kind.brain == Kind.Brain.MCREATOR || kind.id.equals("creepling");
+            kind.enemy = kind.brain == Kind.Brain.LUMINOUS || kind.brain == Kind.Brain.MCREATOR || kind.brain == Kind.Brain.UNDEAD || kind.id.equals("creepling");
         }
     }
 

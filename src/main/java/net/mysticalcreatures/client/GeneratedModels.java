@@ -93,6 +93,22 @@ final class GeneratedModels {
         r.layer(JsonModels.location("lb_babyphoenix"), () -> JsonModels.layer("lb_babyphoenix"));
         r.layer(JsonModels.location("lb_seaviper"), () -> JsonModels.layer("lb_seaviper"));
         r.layer(JsonModels.location("lb_mushlinking"), () -> JsonModels.layer("lb_mushlinking"));
+        r.layer(JsonModels.location("lo_hollow"), () -> JsonModels.layer("lo_hollow"));
+        r.layer(JsonModels.location("lo_auburnskeleton"), () -> JsonModels.layer("lo_auburnskeleton"));
+        r.layer(JsonModels.location("lo_auburnzombie"), () -> JsonModels.layer("lo_auburnzombie"));
+        r.layer(JsonModels.location("lo_cherryskeleton"), () -> JsonModels.layer("lo_cherryskeleton"));
+        r.layer(JsonModels.location("lo_cherryzombie"), () -> JsonModels.layer("lo_cherryzombie"));
+        r.layer(JsonModels.location("lo_darkoakskeleton"), () -> JsonModels.layer("lo_darkoakskeleton"));
+        r.layer(JsonModels.location("lo_darkoakzombie"), () -> JsonModels.layer("lo_darkoakzombie"));
+        r.layer(JsonModels.location("lo_coldskeleton"), () -> JsonModels.layer("lo_coldskeleton"));
+        r.layer(JsonModels.location("lo_coldzombie"), () -> JsonModels.layer("lo_coldzombie"));
+        r.layer(JsonModels.location("lo_minerskeleton"), () -> JsonModels.layer("lo_minerskeleton"));
+        r.layer(JsonModels.location("lo_minerzombie"), () -> JsonModels.layer("lo_minerzombie"));
+        r.layer(JsonModels.location("lo_savannahskeleton"), () -> JsonModels.layer("lo_savannahskeleton"));
+        r.layer(JsonModels.location("lo_savannahzombie"), () -> JsonModels.layer("lo_savannahzombie"));
+        r.layer(JsonModels.location("lo_sunken"), () -> JsonModels.layer("lo_sunken"));
+        r.layer(JsonModels.location("lo_swampskeleton"), () -> JsonModels.layer("lo_swampskeleton"));
+        r.layer(JsonModels.location("lo_swampzombie"), () -> JsonModels.layer("lo_swampzombie"));
         r.kind("yeti", 0.66F, JsonModels.location("lb_yeti"), root -> new JsonModel(root, "lb_yeti"));
         r.kind("arid_yeti", 0.66F, JsonModels.location("lb_yeti"), root -> new JsonModel(root, "lb_yeti"));
         r.kind("tree_ent", 0.66F, JsonModels.location("lb_treeent"), root -> new JsonModel(root, "lb_treeent"));
@@ -198,5 +214,22 @@ final class GeneratedModels {
         r.kind("lizard_woman", 0.5F, JsonModels.location("liz_lizard_woman"), root -> new JsonModel(root, "liz_lizard_woman"));
         r.kind("wood_elf", 0.5F, JsonModels.location("elf_wood_elf"), root -> new JsonModel(root, "elf_wood_elf"));
         r.kind("field_scarecrow", 0.8F, JsonModels.location("leg_scarecrow"), root -> new JsonModel(root, "leg_scarecrow"));
+        // os mortos-vivos do Luminous Overworld (fatia 13): a sombra de 0,5 dos originais
+        r.kind("hollow", 0.5F, JsonModels.location("lo_hollow"), root -> new JsonModel(root, "lo_hollow"));
+        r.kind("auburn_skeleton", 0.5F, JsonModels.location("lo_auburnskeleton"), root -> new JsonModel(root, "lo_auburnskeleton"));
+        r.kind("auburn_zombie", 0.5F, JsonModels.location("lo_auburnzombie"), root -> new JsonModel(root, "lo_auburnzombie"));
+        r.kind("cherry_skeleton", 0.5F, JsonModels.location("lo_cherryskeleton"), root -> new JsonModel(root, "lo_cherryskeleton"));
+        r.kind("cherry_zombie", 0.5F, JsonModels.location("lo_cherryzombie"), root -> new JsonModel(root, "lo_cherryzombie"));
+        r.kind("dark_oak_skeleton", 0.5F, JsonModels.location("lo_darkoakskeleton"), root -> new JsonModel(root, "lo_darkoakskeleton"));
+        r.kind("dark_oak_zombie", 0.5F, JsonModels.location("lo_darkoakzombie"), root -> new JsonModel(root, "lo_darkoakzombie"));
+        r.kind("frigid_skeleton", 0.5F, JsonModels.location("lo_coldskeleton"), root -> new JsonModel(root, "lo_coldskeleton"));
+        r.kind("frigid_zombie", 0.5F, JsonModels.location("lo_coldzombie"), root -> new JsonModel(root, "lo_coldzombie"));
+        r.kind("miner_skeleton", 0.5F, JsonModels.location("lo_minerskeleton"), root -> new JsonModel(root, "lo_minerskeleton"));
+        r.kind("miner_zombie", 0.5F, JsonModels.location("lo_minerzombie"), root -> new JsonModel(root, "lo_minerzombie"));
+        r.kind("savannah_skeleton", 0.5F, JsonModels.location("lo_savannahskeleton"), root -> new JsonModel(root, "lo_savannahskeleton"));
+        r.kind("savannah_zombie", 0.5F, JsonModels.location("lo_savannahzombie"), root -> new JsonModel(root, "lo_savannahzombie"));
+        r.kind("sunken_skeleton", 0.5F, JsonModels.location("lo_sunken"), root -> new JsonModel(root, "lo_sunken"));
+        r.kind("swamp_skeleton", 0.5F, JsonModels.location("lo_swampskeleton"), root -> new JsonModel(root, "lo_swampskeleton"));
+        r.kind("swamp_zombie", 0.5F, JsonModels.location("lo_swampzombie"), root -> new JsonModel(root, "lo_swampzombie"));
     }
 }

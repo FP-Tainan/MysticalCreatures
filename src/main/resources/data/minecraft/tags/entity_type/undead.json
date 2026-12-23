@@ -4,6 +4,13 @@
     "mysticalcreatures:shadow",
     "mysticalcreatures:bogged_shadow",
     "mysticalcreatures:pumpkin_minion",
-    "mysticalcreatures:scarecrow_minion"
+    "mysticalcreatures:scarecrow_minion",
+    "mysticalcreatures:auburn_zombie",
+    "mysticalcreatures:cherry_zombie",
+    "mysticalcreatures:dark_oak_zombie",
+    "mysticalcreatures:frigid_zombie",
+    "mysticalcreatures:miner_zombie",
+    "mysticalcreatures:savannah_zombie",
+    "mysticalcreatures:swamp_zombie"
   ]
 }

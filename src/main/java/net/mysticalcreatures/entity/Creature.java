@@ -397,7 +397,9 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
     }
 
     public static AttributeSupplier.Builder attributes(Kind kind) {
-        return Monster.createMonsterAttributes()
+        AttributeSupplier.Builder builder = Monster.createMonsterAttributes();
+        if (kind.undead == Kind.Undead.ZOMBIE) builder.add(Attributes.SPAWN_REINFORCEMENTS_CHANCE);
+        return builder
                 .add(Attributes.MAX_HEALTH, kind.health)
                 .add(Attributes.ATTACK_DAMAGE, kind.damage)
                 .add(Attributes.MOVEMENT_SPEED, kind.speed)
@@ -1016,6 +1018,7 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
             case VILLAGE -> ground && (!natural || !level.getEntitiesOfClass(Villager.class, new AABB(pos).inflate(64.0)).isEmpty());
             case SHADE -> ground && (anyLight || level.getBrightness(LightLayer.BLOCK, pos) == 0 && level.getBrightness(LightLayer.SKY, pos) <= 7
                     && !level.getBlockState(pos).is(net.minecraft.world.level.block.Blocks.CAVE_AIR));
+            case UNLIT -> ground && (anyLight || level.getBrightness(LightLayer.BLOCK, pos) == 0);
         };
     }
 

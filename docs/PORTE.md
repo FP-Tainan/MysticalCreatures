@@ -1,6 +1,6 @@
 # Porte das criaturas para o 26.4
 
-O Mystical Creatures junta 89 criaturas de 11 mods (lista em `lista-criaturas.md`) numa entidade só, `Creature`,
+O Mystical Creatures junta 120 criaturas de 12 mods (lista em `lista-criaturas.md`) numa entidade só, `Creature`,
 guiada pelos dados de cada `Kind` (lista em `Kinds.java`). Este arquivo diz de onde vem cada uma, o que já está pronto,
 o que falta e em que ordem o trabalho vai.
 
@@ -14,7 +14,10 @@ O resumo que importa está aqui.
 **100% (560 de 560 pontos)** da lista de 89 criaturas. A fatia 11 trouxe as quatro estruturas: o acampamento orc, a
 estátua dos gnomos, o acampamento dos homens-lagarto e o acampamento goblin.
 
-**Na conta geral, 31% (638 de 2086).** A fatia 12 terminou os 9 mods já portados: o espantalho do Legendary, as 7 feras
+**Na conta geral, 34% (704 de 2086).** A fatia 13 trouxe os 16 mortos-vivos do Luminous Overworld (66 pontos): o Oco, os 7
+esqueletos e os 7 zumbis de bioma e o esqueleto submerso das praias.
+
+Antes da fatia 13: **31% (638 de 2086).** A fatia 12 terminou os 9 mods já portados: o espantalho do Legendary, as 7 feras
 que faltavam do Luminous Beasts (com os dois filhotes de fênix, que viraram criaturas próprias e somaram 4 pontos à
 conta, que foi de 2082 para 2086) e os 5 goblins da taverna e da caravana do Goblins Tyranny (o droblin, o bardo, o
 taverneiro, o mercador e os gobs bêbados), com a taverna de volta no acampamento goblin e a caravana.
@@ -105,7 +108,7 @@ Se uma peça sair (por exemplo, se a licença não deixar portar os discos), ela
 | 10b | **Extras**: os 5 homens-lagarto do tral (disfarce, mulher-lagarto que cura, choca e vende a espada, escopeta e pá do engenheiro, os quatro golpes, a cauda e o elmo do bruto) e o elfo da floresta (arqueiro, bando que marcha, trocas, Arco Élfico), com os itens deles | 12 + 22 + 3 | feita |
 | 11 | **Estruturas**: acampamento orc, acampamento goblin, estátua dos gnomos e acampamento dos homens-lagarto (com o estandarte e o porta-estandarte); aí sai o spawn provisório | 16 | feita |
 | 12 | **Restos dos mods já portados**: fênix (com os filhotes), serpentes, reis cogumelo e Sombra domada (Luminous Beasts), o espantalho do Legendary e o droblin, o bardo, o taverneiro, o bêbado e o mercador dos goblins, com a taverna e a caravana de volta | 78 | feita |
-| 13 | **Luminous Overworld**: o Hollow e os 15 zumbis e esqueletos de bioma | 66 | a fazer |
+| 13 | **Luminous Overworld**: o Oco e os 15 zumbis e esqueletos de bioma | 66 | feita |
 | 14 | **Dwarfs Tyranny**: a facção dos anões e os esqueletos | 3 + 64 | a fazer |
 | 15 | **Mo'Creatures**: wyvern, mantícora, espectros, ent, lobisomem, escorpião, ogros e golens | 88 | a fazer |
 | 16 | **Fangs n' Claws**: hobgoblins, ciclope, golens, owlbear, verme roxo, goblins, imp e mímico | 92 | a fazer |
@@ -520,6 +523,41 @@ Goblins da taverna e da caravana do Goblins Tyranny:
 - **Caravana.** Igual à do original (14 biomas, espaçamento 30, separação 15); o mapa do baú (2%) aponta para o
   acampamento goblin. O `goblins_spot` (casa, ruína, tenda e torre) ficou fora.
 
+## O que a fatia 13 decidiu (23/12/2026, pode ser revisto)
+
+- **Refeitos sobre a criatura do mod.** No original cada um estende o zumbi ou o esqueleto do jogo. Aqui a classe
+  `Undead` refaz o que eles herdam, para continuar tudo guiado pelos dados do `Kind`: arco, fuga do sol e do lobo e
+  virada em errante na neve fofa (esqueletos); aldeões, portas, reforço no difícil, líder, aldeão zumbi e virada em
+  afogado (zumbis). A queima ao sol, a pancada sagrada e o veneno que não pega vêm das etiquetas do jogo.
+- **Braços que sobem.** O modelo do original traz os dois pares de braços, e a textura esconde um. No primeiro alvo a
+  textura troca para a de mira e **não volta mais**, como no original; aqui isso fica gravado.
+- **Dois tiros.** Cinco esqueletos (Oco, da floresta escura, gélido, da savana e submerso) atiram no original uma flecha
+  simples a cada 2,5 s, a até 10 blocos, sem som e sem olhar a dificuldade; os outros quatro usam o arco do jogo.
+- **Submerso.** O golpe e o tiro dele têm a mesma prioridade, e o que entra primeiro fica até o alvo morrer. Quase sempre
+  é o tiro, como no original.
+- **Nascem sem luz de bloco nenhuma**, com chão embaixo, nos biomas, pesos e grupos do original. Os mineiros ficam nos
+  biomas de caverna e usam capacete de ferro, que os protege do sol até gastar.
+- **Saque.** O esqueleto da floresta escura não tinha tabela no original e usa a do outonal. O gélido tinha a tabela com
+  outro nome (`frost_bitten_skeleton`) e por isso não soltava nada; aqui solta.
+- **Fora:** a troca de zumbis da savana (o procedimento está vazio no original), pisar em ovo de tartaruga, a abóbora de
+  Halloween, os filhotes (o original os descarta), a lança e o enregelamento, que são novidades do 26. Os lobos não os
+  caçam por conta própria (no jogo eles procuram pela classe do esqueleto), mas os esqueletos fogem dos lobos.
+- O Oco e o submerso não têm animação de ataque no original e continuam sem.
+
+## Licenças dos mods de origem (lidas em 23/12/2026)
+
+O `fabric.mod.json` diz "porte particular, sem distribuição", mas o repositório no GitHub é **público**, então as texturas,
+os modelos e os sons ficam à vista de qualquer um. O que cada mod declara no próprio jar:
+
+| licença | mods |
+|---|---|
+| todos os direitos reservados | Luminous Beasts, Luminous Overworld, The Orcs, Imps & Demons, Creep & Crop, Goblins Tyranny, Dwarfs Tyranny, Gnyfty Gnomes, Mythic Mounts, Enderman Overhaul, Exotic Birds, Sea Dwellers, Bee Queen, Realistic Spider, Spider Overhaul |
+| própria do autor | Mowzie's Mobs |
+| não declara | Mo'Creatures, Primitive Mobs, Familiar Fauna, tral, Rich's Races: Wood Elves |
+| livre (MIT, LGPL, GPL, AFL) | Legendary Creatures, Ghosts, Fangs n' Claws, Ice and Fire, Alex's Mobs, Saint's Dragons, Thalassophobia, Creatures and Beasts, Ribbits, Snuffles |
+
+Fechar o repositório ou pedir permissão aos autores é decisão sua; o porte não muda por causa disso.
+
 ## Inventário
 
 Legenda do tamanho do comportamento: **P** pequeno, **M** médio, **G** grande (ver a conta). "Fazer" é o que falta além
@@ -570,6 +608,30 @@ peso 1 a 3, grupo 1.
 | crimson_mushlin_king | Crimson Mushlin King | cospe esporos (infecção) quando ferido; floresta carmesim | G |
 | warped_mushlin_king | Warped Mushlin King | igual, infecção distorcida e náusea; floresta distorcida | M |
 | tamed_shadow | Tamed Shadow | a Sombra do chocalho de osso, bola sem Escuridão | P |
+
+### Luminous Overworld (NeoForge 1.21.1, MCreator + GeckoLib; zumbi e esqueleto do jogo) — 16 (feitas na fatia 13)
+
+As feras que ele repete do Luminous Beasts ficam como estão; só entra o que é dele. Todas têm 25 de vida, 2 de armadura e
+0,22 de velocidade; os esqueletos batem 4 e os zumbis 3.
+
+| criatura | original | comportamento (feito) | tam. |
+|---|---|---|---|
+| hollow | HollowEntity | molde do esqueleto; flecha simples, a até 10 blocos | M |
+| auburn_skeleton | AuburnSkeletonEntity | arco do jogo | P |
+| auburn_zombie | AuburnZombieEntity | zumbi do jogo | P |
+| cherry_skeleton | CherrySkeletonEntity | arco do jogo | P |
+| cherry_zombie | CherryZombieEntity | zumbi do jogo | P |
+| dark_oak_skeleton | DarkOakSkeletonEntity | flecha simples | P |
+| dark_oak_zombie | DarkOakZombieEntity | zumbi do jogo; boia | P |
+| frigid_skeleton | FrigidSkeletonEntity | flecha simples | P |
+| frigid_zombie | FrigidZombieEntity | zumbi do jogo | P |
+| miner_skeleton | MinerSkeletonEntity | arco do jogo; capacete de ferro, só em caverna | P |
+| miner_zombie | MinerZombieEntity | zumbi do jogo; capacete de ferro, só em caverna | P |
+| savannah_skeleton | SavannahSkeletonEntity | flecha simples | P |
+| savannah_zombie | SavannahZombieEntity | zumbi do jogo | P |
+| swamp_skeleton | SwampSkeletonEntity | arco do jogo | P |
+| swamp_zombie | SwampZombieEntity | zumbi do jogo; boia | P |
+| sunken_skeleton | SunkenSkeletonEntity | 3 cores; flecha simples ou soco de perto | P |
 
 ### The Orcs (Fabric 1.20, GeckoLib; `PathfinderMob`) — 4
 
@@ -721,7 +783,7 @@ com a textura do original. Sem saque (o original só soltava o que ela levava).
 
 ## Provas
 
-- `MobAttributesGameTest`: todo goal tem o atributo que lê; todas as 89 pensam sem derrubar o servidor (o grobô pode se
+- `MobAttributesGameTest`: todo goal tem o atributo que lê; todas as criaturas pensam sem derrubar o servidor (o grobô pode se
   explodir, se a cauda do bruto o acertar).
 - `CreatureDataGameTest`: tipo, ovo, saque, nomes e texturas de cada criatura; saque no formato do 26.4; todo spawn
   natural cai em algum bioma.
@@ -833,5 +895,12 @@ com a textura do original. Sem saque (o original só soltava o que ela levava).
   `tavern_drunk` e `tavern_barrels`.
 - `TavernClientTest` (cliente): fotos do droblin atirando, do bardo na onda, do taverneiro acenando, do mercador, dos
   três bêbados (bebendo e dormindo), do chapéu num suporte e dos blocos novos.
+- `OverworldUndeadGameTest`: os números, o equipamento e as etiquetas dos 16; o primeiro alvo sobe os braços da mesma cor,
+  e eles ficam gravados; o arco atira e, sem ele, vem o soco; a flecha simples sai a cada 50 ticks; o submerso bate só de
+  perto; o sol queima o esqueleto e o zumbi e poupa o mineiro de capacete; a neve fofa vira errante e a água vira
+  afogado; não nasce ao lado de uma tocha; some no 20º tick da morte; no difícil, o aldeão morto pelo zumbi vira aldeão
+  zumbi e o zumbi ferido chama outro. Rodam nos lotes `undead_night`, `undead_day` e `undead_hard`.
+- `OverworldUndeadClientTest` (cliente): fotos dos 16 em fileiras, os esqueletos calmos e mirando, com as três cores do
+  submerso.
 
 Filtros: `./gradlew runGameTest -PtestesServidor=MobAttributes` e `./gradlew runClientGameTest -PtestesCliente=Showcase`.

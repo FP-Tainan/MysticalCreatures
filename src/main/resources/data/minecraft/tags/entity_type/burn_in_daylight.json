@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    "mysticalcreatures:hollow",
+    "mysticalcreatures:auburn_skeleton",
+    "mysticalcreatures:cherry_skeleton",
+    "mysticalcreatures:dark_oak_skeleton",
+    "mysticalcreatures:frigid_skeleton",
+    "mysticalcreatures:miner_skeleton",
+    "mysticalcreatures:savannah_skeleton",
+    "mysticalcreatures:sunken_skeleton",
+    "mysticalcreatures:swamp_skeleton",
+    "mysticalcreatures:auburn_zombie",
+    "mysticalcreatures:cherry_zombie",
+    "mysticalcreatures:dark_oak_zombie",
+    "mysticalcreatures:frigid_zombie",
+    "mysticalcreatures:miner_zombie",
+    "mysticalcreatures:savannah_zombie",
+    "mysticalcreatures:swamp_zombie"
+  ]
+}

@@ -20,6 +20,7 @@
       "net.mysticalcreatures.test.LuminousBossesGameTest",
       "net.mysticalcreatures.test.MobAttributesGameTest",
       "net.mysticalcreatures.test.MountsGameTest",
+      "net.mysticalcreatures.test.OverworldUndeadGameTest",
       "net.mysticalcreatures.test.PetsGameTest",
       "net.mysticalcreatures.test.TavernGameTest"
     ],
@@ -32,6 +33,7 @@
       "net.mysticalcreatures.test.LuminousClientTest",
       "net.mysticalcreatures.test.LuminousBossesClientTest",
       "net.mysticalcreatures.test.MountsClientTest",
+      "net.mysticalcreatures.test.OverworldUndeadClientTest",
       "net.mysticalcreatures.test.PetsClientTest",
       "net.mysticalcreatures.test.RareBeastsClientTest",
       "net.mysticalcreatures.test.ShowcaseClientTest",
