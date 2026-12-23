@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:glow_lichen",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "mysticalcreatures:chests/dwarf_village/blacksmith_pot",
+          "weight": 1
+        }
+      ]
+    }
+  ],
+  "random_sequence": "mysticalcreatures:chests/dwarf_village/abandoned_blacksmith_pot"
+}

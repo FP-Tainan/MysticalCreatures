@@ -245,7 +245,12 @@ public final class Kind {
      * tempo do Legendary Creatures (que o cão soma à investida e à mordida de raiz), a fuga dos fogos-fátuos e as feras do
      * Luminous Beasts (golpe em área com atraso e fases por vida).
      */
-    public enum Brain { GENERIC, MCREATOR, ORC, LEGENDARY, HOUND, WISP, LUMINOUS, PET, GOBLIN, MOUNT, LIZARD, ELF, UNDEAD }
+    public enum Brain { GENERIC, MCREATOR, ORC, LEGENDARY, HOUND, WISP, LUMINOUS, PET, GOBLIN, MOUNT, LIZARD, ELF, UNDEAD, DWARF, SKELETON_DWARF, GOLEM_MOLE }
+
+    /** O ofício dos anões do Dwarfs Tyranny; o mesmo vale para os vivos e para os esqueletos. */
+    public enum Dwarf { NONE, KING, GUARD, BLACKSMITH, VILLAGER, INNKEEPER, JEWELER }
+
+    public Dwarf dwarf = Dwarf.NONE;
 
     /**
      * Os mortos-vivos do Luminous Overworld: no original são o zumbi e o esqueleto do jogo com outra cara, e herdam deles
@@ -809,6 +814,27 @@ public final class Kind {
         this.brain = Brain.LIZARD;
         this.lizard = lizard;
         return this;
+    }
+
+    /** Anão vivo do Dwarfs Tyranny: não some, não dá XP nem saque. */
+    Kind dwarf(Dwarf dwarf) {
+        this.brain = Brain.DWARF;
+        this.dwarf = dwarf;
+        return this.xp(0).persistent();
+    }
+
+    /** Anão esqueleto do Dwarfs Tyranny: monstro, mas fora da conta dos monstros do mapa, como no original. */
+    Kind skeletonDwarf(Dwarf dwarf) {
+        this.brain = Brain.SKELETON_DWARF;
+        this.dwarf = dwarf;
+        this.enemy = true;
+        return this.xp(0).persistent().group(MobCategory.CREATURE)
+                .sounds(net.minecraft.sounds.SoundEvents.SKELETON_AMBIENT, net.minecraft.sounds.SoundEvents.SKELETON_HURT, net.minecraft.sounds.SoundEvents.SKELETON_DEATH);
+    }
+
+    Kind golemMole() {
+        this.brain = Brain.GOLEM_MOLE;
+        return this.xp(0).persistent();
     }
 
     /** Zumbi do Luminous Overworld: o zumbi do jogo com o golpe curto (1,0×) e as metas do molde do MCreator. */

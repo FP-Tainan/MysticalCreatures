@@ -32,7 +32,7 @@ import net.mysticalcreatures.entity.BeastBall;
  * ele gravaria por cima um GeneratedKinds.java com os números estimados pelo tamanho do modelo.
  */
 final class Kinds {
-    static final List<String> SOUND_EVENTS = List.of("goblin.ambient", "goblin.sleep", "goblin.hurt", "goblin.death", "goblin_raider.ambient", "goblin_raider.sleep", "goblin_raider.hurt", "goblin_raider.death", "goblin_engineer.ambient", "goblin_engineer.sleep", "goblin_engineer.hurt", "goblin_engineer.death", "goblin_runt.ambient", "goblin_runt.sleep", "goblin_runt.hurt", "goblin_runt.death", "cave_goblin.hurt", "cave_goblin.death", "cave_goblin.step", "goblin_knight.ambient", "goblin_knight.sleep", "goblin_knight.hurt", "goblin_knight.death", "goblin_champion.ambient", "goblin_champion.sleep", "goblin_champion.hurt", "goblin_champion.death", "goblin_leader.ambient", "goblin_leader.sleep", "goblin_leader.hurt", "goblin_leader.death", "goblin_shaman.ambient", "goblin_shaman.hurt", "goblin_shaman.death", "goblin_blacksmith.hurt", "goblin_blacksmith.death", "goblin_engineeress.ambient", "goblin_engineeress.hurt", "goblin_engineeress.death", "glitteron.ambient", "glitteron.death", "chubby_glitteron.ambient", "goblins.crafting", "goblins.warrior_attack", "goblins.shaman_heal", "goblins.shaman_fire_charge", "goblins.shaman_fire_spell", "goblins.shaman_poison", "goblins.blacksmith_no", "corpse_eater.ambient", "corpse_eater.hurt", "corpse_eater.death", "forest_mojo.ambient", "forest_mojo.hurt", "forest_mojo.death", "desert_mojo.ambient", "desert_mojo.hurt", "desert_mojo.death", "hound.ambient", "hound.hurt", "hound.death", "corpse_eater.spawn", "corpse_eater.attack", "corpse_eater.attack_hit", "corpse_eater.step", "forest_mojo.spawn", "forest_mojo.attack_hit", "forest_mojo.step", "desert_mojo.spawn", "desert_mojo.attack_hit", "desert_mojo.step", "hound.attack_hit", "hound.root", "hound.step", "wisp.ambient", "wisp.death", "nether_wisp.ambient", "nether_wisp.death", "ender_wisp.ambient", "ender_wisp.death", "ghost.ambient", "ghost.hurt", "ghost.death", "small_ghost.ambient", "small_ghost.hurt", "small_ghost.death", "kodama.ambient", "kodama.rattle", "griffon.ambient", "griffon.hurt", "griffon.death", "dragon.ambient", "dragon.hurt", "dragon.death", "firebird.ambient", "firebird.hurt", "firebird.death", "courier_bird.ambient", "courier_bird.hurt", "courier_bird.death", "nether_bat.ambient", "nether_bat.hurt", "nether_bat.death", "giant_moth.ambient", "giant_moth.hurt", "giant_moth.death", "colelytra.ambient", "colelytra.hurt", "colelytra.death", "nightmare.ambient", "nightmare.hurt", "nightmare.death", "dire_wolf.ambient", "dire_wolf.hurt", "dire_wolf.death", "acencia.ambient", "acencia.hurt", "acencia.death", "riding_lizard.ambient", "riding_lizard.hurt", "riding_lizard.death", "ground_lizard.ambient", "ground_lizard.hurt", "ground_lizard.death", "nudibranch.ambient", "nudibranch.hurt", "nudibranch.death", "archelon.ambient", "archelon.hurt", "archelon.death", "griffon.angry", "dragon.angry", "firebird.angry", "courier_bird.angry", "nether_bat.angry", "giant_moth.angry", "colelytra.angry", "nightmare.angry", "dire_wolf.angry", "acencia.angry", "riding_lizard.angry", "ground_lizard.angry", "nudibranch.angry", "archelon.angry", "mounts.wing_whir", "mounts.fire", "mounts.staff_links", "mounts.staff_teleports", "mounts.staff_fails", "mounts.feather_drops", "the_furnace.hurt", "the_furnace.step", "the_furnace.slam", "soul_furnace.hurt", "soul_furnace.step", "soul_furnace.slam", "lizard.ambient", "lizard.hurt", "lizard.death", "lizard_warrior.ambient", "lizard_warrior.hurt", "lizard_warrior.death", "lizard_engineer.ambient", "lizard_engineer.hurt", "lizard_engineer.death", "lizard_engineer.step", "lizard_brute.ambient", "lizard_brute.hurt", "lizard_brute.death", "lizard_brute.step", "lizard_woman.ambient", "lizard_woman.hurt", "lizard_woman.death", "lizards.shot", "lizards.dig", "lizards.rumble", "field_scarecrow.spawn", "field_scarecrow.death", "field_scarecrow.step", "field_scarecrow.attack_hit", "phoenix.scream", "goblin_bard.hurt", "goblin_bartender.ambient", "goblin_merchant.ambient", "goblin_merchant.hurt", "goblin_merchant.death", "goblin_merchant.vanish", "drunk_goblin_runt.ambient", "drunk_goblin_runt.hurt", "goblins.buy_liquor", "goblins.mushroom_landing");
+    static final List<String> SOUND_EVENTS = List.of("goblin.ambient", "goblin.sleep", "goblin.hurt", "goblin.death", "goblin_raider.ambient", "goblin_raider.sleep", "goblin_raider.hurt", "goblin_raider.death", "goblin_engineer.ambient", "goblin_engineer.sleep", "goblin_engineer.hurt", "goblin_engineer.death", "goblin_runt.ambient", "goblin_runt.sleep", "goblin_runt.hurt", "goblin_runt.death", "cave_goblin.hurt", "cave_goblin.death", "cave_goblin.step", "goblin_knight.ambient", "goblin_knight.sleep", "goblin_knight.hurt", "goblin_knight.death", "goblin_champion.ambient", "goblin_champion.sleep", "goblin_champion.hurt", "goblin_champion.death", "goblin_leader.ambient", "goblin_leader.sleep", "goblin_leader.hurt", "goblin_leader.death", "goblin_shaman.ambient", "goblin_shaman.hurt", "goblin_shaman.death", "goblin_blacksmith.hurt", "goblin_blacksmith.death", "goblin_engineeress.ambient", "goblin_engineeress.hurt", "goblin_engineeress.death", "glitteron.ambient", "glitteron.death", "chubby_glitteron.ambient", "goblins.crafting", "goblins.warrior_attack", "goblins.shaman_heal", "goblins.shaman_fire_charge", "goblins.shaman_fire_spell", "goblins.shaman_poison", "goblins.blacksmith_no", "corpse_eater.ambient", "corpse_eater.hurt", "corpse_eater.death", "forest_mojo.ambient", "forest_mojo.hurt", "forest_mojo.death", "desert_mojo.ambient", "desert_mojo.hurt", "desert_mojo.death", "hound.ambient", "hound.hurt", "hound.death", "corpse_eater.spawn", "corpse_eater.attack", "corpse_eater.attack_hit", "corpse_eater.step", "forest_mojo.spawn", "forest_mojo.attack_hit", "forest_mojo.step", "desert_mojo.spawn", "desert_mojo.attack_hit", "desert_mojo.step", "hound.attack_hit", "hound.root", "hound.step", "wisp.ambient", "wisp.death", "nether_wisp.ambient", "nether_wisp.death", "ender_wisp.ambient", "ender_wisp.death", "ghost.ambient", "ghost.hurt", "ghost.death", "small_ghost.ambient", "small_ghost.hurt", "small_ghost.death", "kodama.ambient", "kodama.rattle", "griffon.ambient", "griffon.hurt", "griffon.death", "dragon.ambient", "dragon.hurt", "dragon.death", "firebird.ambient", "firebird.hurt", "firebird.death", "courier_bird.ambient", "courier_bird.hurt", "courier_bird.death", "nether_bat.ambient", "nether_bat.hurt", "nether_bat.death", "giant_moth.ambient", "giant_moth.hurt", "giant_moth.death", "colelytra.ambient", "colelytra.hurt", "colelytra.death", "nightmare.ambient", "nightmare.hurt", "nightmare.death", "dire_wolf.ambient", "dire_wolf.hurt", "dire_wolf.death", "acencia.ambient", "acencia.hurt", "acencia.death", "riding_lizard.ambient", "riding_lizard.hurt", "riding_lizard.death", "ground_lizard.ambient", "ground_lizard.hurt", "ground_lizard.death", "nudibranch.ambient", "nudibranch.hurt", "nudibranch.death", "archelon.ambient", "archelon.hurt", "archelon.death", "griffon.angry", "dragon.angry", "firebird.angry", "courier_bird.angry", "nether_bat.angry", "giant_moth.angry", "colelytra.angry", "nightmare.angry", "dire_wolf.angry", "acencia.angry", "riding_lizard.angry", "ground_lizard.angry", "nudibranch.angry", "archelon.angry", "mounts.wing_whir", "mounts.fire", "mounts.staff_links", "mounts.staff_teleports", "mounts.staff_fails", "mounts.feather_drops", "the_furnace.hurt", "the_furnace.step", "the_furnace.slam", "soul_furnace.hurt", "soul_furnace.step", "soul_furnace.slam", "lizard.ambient", "lizard.hurt", "lizard.death", "lizard_warrior.ambient", "lizard_warrior.hurt", "lizard_warrior.death", "lizard_engineer.ambient", "lizard_engineer.hurt", "lizard_engineer.death", "lizard_engineer.step", "lizard_brute.ambient", "lizard_brute.hurt", "lizard_brute.death", "lizard_brute.step", "lizard_woman.ambient", "lizard_woman.hurt", "lizard_woman.death", "lizards.shot", "lizards.dig", "lizards.rumble", "field_scarecrow.spawn", "field_scarecrow.death", "field_scarecrow.step", "field_scarecrow.attack_hit", "phoenix.scream", "goblin_bard.hurt", "goblin_bartender.ambient", "goblin_merchant.ambient", "goblin_merchant.hurt", "goblin_merchant.death", "goblin_merchant.vanish", "drunk_goblin_runt.ambient", "drunk_goblin_runt.hurt", "goblins.buy_liquor", "goblins.mushroom_landing", "dwarfs.ambient", "dwarfs.hurt", "dwarfs.death", "dwarfs.no", "dwarfs.aggressive", "dwarfs.drum");
 
     private Kinds() {}
 
@@ -461,6 +461,32 @@ final class Kinds {
                 .armor(2).follow(32).rule(UNLIT).zombie().floats().stares(6.0F)
                 .sounds(SoundEvents.ZOMBIE_AMBIENT, SoundEvents.ZOMBIE_HURT, SoundEvents.ZOMBIE_DEATH).step(SoundEvents.MUD_BRICKS.stepSound().orElseThrow().value());
 
+        // ---- Dwarfs Tyranny (fatia 14): os anões das vilas subterrâneas, os esqueletos das abandonadas e o golem toupeira.
+        // Caixa a 90%, como no original; ninguém nasce sozinho, a não ser a patrulha do rei esqueleto (DwarfPatrols)
+        new Kind("dwarf_king", 0.54, 1.5, 80, 12, 0.2, NEUTRAL, Kind.NONE, 0, 1, 1, "dwarf/king_black", "dwarf/king_blond", "dwarf/king_red", "dwarf/king_white")
+                .armor(10).knockback(0.45).punch(0.8).follow(20).dwarf(Kind.Dwarf.KING);
+        new Kind("dwarf_guard", 0.54, 1.5, 40, 7, 0.2, NEUTRAL, Kind.NONE, 0, 1, 1, dwarfs("guard"))
+                .armor(6).knockback(0.3).punch(0.5).follow(16).dwarf(Kind.Dwarf.GUARD);
+        new Kind("dwarf_blacksmith", 0.54, 1.5, 20, 5, 0.2, PASSIVE, Kind.NONE, 0, 1, 1, dwarfs("blacksmith")).follow(16).dwarf(Kind.Dwarf.BLACKSMITH);
+        new Kind("dwarf_villager", 0.54, 1.5, 20, 5, 0.2, PASSIVE, Kind.NONE, 0, 1, 1, dwarfs("villager")).weights(dwarfWeights()).follow(16).dwarf(Kind.Dwarf.VILLAGER);
+        new Kind("dwarf_innkeeper", 0.54, 1.5, 20, 5, 0.2, PASSIVE, Kind.NONE, 0, 1, 1, "dwarf/innkeeper_black", "dwarf/innkeeper_blond", "dwarf/innkeeper_red", "dwarf/innkeeper_white").follow(16).dwarf(Kind.Dwarf.INNKEEPER);
+        new Kind("dwarf_jeweler", 0.54, 1.5, 20, 5, 0.2, PASSIVE, Kind.NONE, 0, 1, 1, "dwarf/jeweler_black", "dwarf/jeweler_blond", "dwarf/jeweler_red", "dwarf/jeweler_white").follow(16).dwarf(Kind.Dwarf.JEWELER);
+        new Kind("skeleton_dwarf_king", 0.54, 1.53, 64, 9.6, 0.2, HOSTILE, Kind.NONE, 0, 1, 1, "skeleton_dwarf_king")
+                .armor(8).knockback(0.45).punch(0.8).follow(20).skeletonDwarf(Kind.Dwarf.KING).step(SoundEvents.SKELETON_STEP);
+        new Kind("skeleton_dwarf_guard", 0.54, 1.53, 32, 5.6, 0.2, HOSTILE, Kind.NONE, 0, 1, 1, "skeleton_dwarf_guard")
+                .armor(4.8).knockback(0.3).punch(0.5).follow(16).skeletonDwarf(Kind.Dwarf.GUARD).step(SoundEvents.SKELETON_STEP);
+        new Kind("skeleton_dwarf_blacksmith", 0.54, 1.62, 16, 4, 0.2, HOSTILE, Kind.NONE, 0, 1, 1, "skeleton_dwarf_blacksmith").follow(16)
+                .skeletonDwarf(Kind.Dwarf.BLACKSMITH).step(SoundEvents.SKELETON_STEP);
+        new Kind("skeleton_dwarf_villager", 0.54, 1.35, 16, 4, 0.2, HOSTILE, Kind.NONE, 0, 1, 1, "skeleton_dwarf_villager").punch(0.25).follow(16)
+                .skeletonDwarf(Kind.Dwarf.VILLAGER).step(SoundEvents.SKELETON_STEP);
+        new Kind("skeleton_dwarf_innkeeper", 0.54, 1.62, 16, 4, 0.2, HOSTILE, Kind.NONE, 0, 1, 1, "skeleton_dwarf_innkeeper").follow(16)
+                .skeletonDwarf(Kind.Dwarf.INNKEEPER).step(SoundEvents.SKELETON_STEP);
+        // o joalheiro só foge; o passo dele é o do chão
+        new Kind("skeleton_dwarf_jeweler", 0.54, 1.35, 16, 4, 0.2, HOSTILE, Kind.NONE, 0, 1, 1, "skeleton_dwarf_jeweler").punch(0.25).follow(16)
+                .skeletonDwarf(Kind.Dwarf.JEWELER);
+        new Kind("golem_mole", 0.6, 1.0, 20, 3, 0.2, PASSIVE, Kind.NONE, 0, 1, 1, "golem_mole", "golem_mole_gold").weights(1, 0).follow(16).golemMole()
+                .sounds(null, SoundEvents.GENERIC_HURT, SoundEvents.GENERIC_DEATH);
+
         // ---- Ghosts: nenhum ataca; fantasma e kodama só de noite
         new Kind("ghost", 0.6, 0.6, 20, 0, 0.3, PASSIVE, Kind.NONE, 5, 1, 2, "ghost")
                 .tags(BiomeTags.IS_FOREST).rule(NIGHT).flies().fireImmune().glows("ghost")
@@ -542,6 +568,27 @@ final class Kinds {
     private static final Item[] FISH = {Items.SALMON, Items.COD, Items.TROPICAL_FISH, Items.PUFFERFISH};
     private static final Item[] MEATS = {Items.RABBIT, Items.CHICKEN, Items.MUTTON, Items.BEEF, Items.PORKCHOP, Items.EGG};
     private static final Item[] SCAVENGE = {Items.EGG, Items.ROTTEN_FLESH, Items.SPIDER_EYE};
+
+    private static final String[] HAIR = {"black", "blond", "red", "white"};
+
+    /** As texturas dos anões: 4 rostos por 4 roupas por 4 cabelos no aldeão (e os 4 de nome próprio), 4 rostos por 4 cabelos nos outros. */
+    private static String[] dwarfs(String who) {
+        java.util.List<String> names = new java.util.ArrayList<>();
+        for (int face = 1; face <= 4; face++) {
+            for (int clothes = 1; clothes <= (who.equals("villager") ? 4 : 1); clothes++) {
+                for (String hair : HAIR) names.add("dwarf/" + who + "_" + face + (who.equals("villager") ? "_" + clothes : "") + "_" + hair);
+            }
+        }
+        if (who.equals("villager")) for (String name : java.util.List.of("wario", "sir_color", "lubo", "fuze")) names.add("dwarf/villager_" + name);
+        return names.toArray(String[]::new);
+    }
+
+    /** Os quatro de nome próprio não são sorteados. */
+    private static int[] dwarfWeights() {
+        int[] weights = new int[68];
+        java.util.Arrays.fill(weights, 0, 64, 1);
+        return weights;
+    }
 
     private static Predicate<ItemStack> items(Item[]... groups) {
         Set<Item> set = new HashSet<>();

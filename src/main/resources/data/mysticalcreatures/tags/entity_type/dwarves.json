@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "mysticalcreatures:dwarf_king",
+    "mysticalcreatures:dwarf_guard",
+    "mysticalcreatures:dwarf_blacksmith",
+    "mysticalcreatures:dwarf_villager",
+    "mysticalcreatures:dwarf_innkeeper",
+    "mysticalcreatures:dwarf_jeweler"
+  ]
+}

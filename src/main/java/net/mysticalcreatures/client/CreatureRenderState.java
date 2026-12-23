@@ -38,6 +38,10 @@ public class CreatureRenderState extends LivingEntityRenderState {
     public int armorTint = -1;
     /** Camadas por cima da textura (os desenhos da colelytra), na ordem. */
     public final java.util.List<Identifier> overlays = new java.util.ArrayList<>();
+    /** O pavio do barril do estalajadeiro esqueleto, de 0 a 1. */
+    public float fuse;
+    /** A gema que o anão aldeão quer, sobre a cabeça dele. */
+    public final net.minecraft.client.renderer.item.ItemStackRenderState requestItem = new net.minecraft.client.renderer.item.ItemStackRenderState();
     /** O estandarte dos homens-lagarto nas costas (no espaço da sela); a escala acompanha a altura do bicho. */
     public boolean banner;
     public float bannerScale = 1.0F;

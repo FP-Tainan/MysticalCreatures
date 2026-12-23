@@ -40,6 +40,25 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
         this.addLayer(new ItemLayer(this));
         if (kind.mount != null) this.addLayer(new MountLayer(this));
         if (kind.lizard != Kind.Lizard.NONE) this.addLayer(new BannerLayer(this, context));
+        if (kind.brain == Kind.Brain.SKELETON_DWARF && kind.dwarf == Kind.Dwarf.INNKEEPER) this.addLayer(new BarrelLayer(this));
+    }
+
+    /** O barril do estalajadeiro esqueleto pisca de branco enquanto o pavio queima. */
+    static final class BarrelLayer extends net.minecraft.client.renderer.entity.layers.RenderLayer<CreatureRenderState, EntityModel<CreatureRenderState>> {
+        BarrelLayer(net.minecraft.client.renderer.entity.RenderLayerParent<CreatureRenderState, EntityModel<CreatureRenderState>> parent) {
+            super(parent);
+        }
+
+        @Override
+        public void submit(PoseStack poseStack, SubmitNodeCollector collector, int light, CreatureRenderState state, float yRot, float xRot) {
+            if (state.fuse <= 0.0F || (int) (state.fuse * 10.0F) % 2 == 0 || !(this.getParentModel() instanceof JsonModel model) || model.barrelPath().isEmpty() || state.texture == null) return;
+            poseStack.pushPose();
+            model.root().translateAndRotate(poseStack);
+            for (net.minecraft.client.model.geom.ModelPart part : model.barrelPath().subList(0, model.barrelPath().size() - 1)) part.translateAndRotate(poseStack);
+            collector.order(1).submitModelPart(model.barrelPath().getLast(), poseStack, net.minecraft.client.renderer.rendertype.RenderTypes.entityCutout(state.texture), light,
+                    net.minecraft.client.renderer.texture.OverlayTexture.pack(Math.clamp(state.fuse, 0.5F, 1.0F), false), null);
+            poseStack.popPose();
+        }
     }
 
     /** O modelo que a variante usa. */
@@ -140,6 +159,9 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
         net.minecraft.world.item.ItemStack held = entity.getMainHandItem();
         // o esqueleto e o zumbi do Luminous não mostram o que seguram: o arco já é parte do modelo
         if (entity.kind().brain == net.mysticalcreatures.Kind.Brain.UNDEAD) held = net.minecraft.world.item.ItemStack.EMPTY;
+        this.extractDwarf(entity, state);
+        // o presente (ou a gema que ele come) fica na mão no lugar da ferramenta
+        if (entity instanceof net.mysticalcreatures.entity.Dwarf dwarf && !dwarf.gift().isEmpty()) held = dwarf.gift();
         state.converting = entity instanceof net.mysticalcreatures.entity.Undead undead && undead.isConverting();
         state.holding = !held.isEmpty();
         state.aiming = entity.isAggressive() && this.modelFor(state.variant) instanceof JsonModel aim && aim.bowBone();
@@ -157,6 +179,11 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
         state.attackProgress = entity.attackProgress(partialTick);
         state.actionRole = entity.action().role;
         state.actionSeconds = entity.actionSeconds(partialTick);
+        // o esqueleto sai do chão no primeiro segundo de vida
+        if (entity instanceof net.mysticalcreatures.entity.SkeletonDwarf skeleton && skeleton.isRising()) {
+            state.actionRole = "spawn";
+            state.actionSeconds = (skeleton.tickCount + partialTick) / 20.0F;
+        }
         state.hurtSeconds = entity.hurtTime > 0 ? (10 - entity.hurtTime + partialTick) * 0.05F : -1.0F;
         // a fera que tem animação de morte toca ela no lugar da queda de lado do jogo
         state.deathSeconds = 0.0F;
@@ -178,6 +205,21 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
     @Override
     protected boolean isShaking(CreatureRenderState state) {
         return super.isShaking(state) || state.converting;
+    }
+
+    /** Os anões: a gema que o aldeão pede, o pavio do estalajadeiro, a saída do chão e o golem adormecido ou desligado. */
+    private void extractDwarf(Creature entity, CreatureRenderState state) {
+        state.fuse = 0.0F;
+        state.requestItem.clear();
+        if (entity instanceof net.mysticalcreatures.entity.Dwarf dwarf && !dwarf.request().isEmpty() && !dwarf.isInSittingPose() && !state.isInvisible) {
+            this.itemModelResolver.updateForLiving(state.requestItem, dwarf.request(), net.minecraft.world.item.ItemDisplayContext.GROUND, entity);
+        }
+        if (entity instanceof net.mysticalcreatures.entity.SkeletonDwarf skeleton) state.fuse = skeleton.fuse() / (float) net.mysticalcreatures.entity.SkeletonDwarf.FUSE_TICKS;
+        if (entity instanceof net.mysticalcreatures.entity.GolemMole golem) {
+            state.sleeping = golem.isOff() && !golem.isTame();
+            state.sitting = golem.isOff() && golem.isTame();
+            state.running = state.walkAnimationSpeed > 0.7F;
+        }
     }
 
     /** Os pedaços de montaria: arreios, baú, armadura, sono, as cores da colelytra, o fogo do pesadelo e o brilho. */
@@ -269,6 +311,13 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
     public void submit(CreatureRenderState state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
         this.model = this.modelFor(state.variant);
         super.submit(state, poseStack, collector, camera);
+        if (state.requestItem.isEmpty()) return;
+        // a gema que ele quer flutua sobre a cabeça, virada para quem olha
+        poseStack.pushPose();
+        poseStack.translate(0.0F, state.boundingBoxHeight + 0.35F + (float) Math.sin(state.ageInTicks * 0.1F) * 0.05F, 0.0F);
+        poseStack.rotate(camera.orientation);
+        state.requestItem.submit(poseStack, collector, net.minecraft.util.LightCoordsUtil.FULL_BRIGHT, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, state.outlineColor);
+        poseStack.popPose();
     }
 
     @Override

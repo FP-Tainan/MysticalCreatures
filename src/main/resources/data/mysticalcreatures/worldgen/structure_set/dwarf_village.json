@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "mysticalcreatures:dwarf_village",
+      "weight": 2
+    },
+    {
+      "structure": "mysticalcreatures:abandoned_dwarf_village",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 1891645366,
+    "spacing": 18,
+    "separation": 10
+  }
+}

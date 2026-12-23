@@ -34,6 +34,12 @@ public class JsonModel extends EntityModel<CreatureRenderState> {
     private final List<ModelPart> saddle = new ArrayList<>(), chests = new ArrayList<>(), armor = new ArrayList<>();
     /** O clarão do cano (o engenheiro lagarto), visível só no tiro. */
     private final List<ModelPart> muzzle = new ArrayList<>();
+    /** Anões: o passo pela distância (0 = pelo relógio), as ações somadas à pose e as que entram e saem devagar. */
+    private final float stride;
+    private final java.util.Set<String> overlays;
+    private final Map<String, Float> lengths = new HashMap<>();
+    /** O caminho até o barril do estalajadeiro esqueleto, que incha com o pavio; vazio = não há. */
+    private final List<ModelPart> barrelPath;
 
     private record Limb(ModelPart part, float phase) {}
 
@@ -47,6 +53,9 @@ public class JsonModel extends EntityModel<CreatureRenderState> {
             this.animations.put(entry.getKey(), entry.getValue().bake(root));
         }
         this.attackLength = JsonModels.animationLength(name, "attack");
+        this.stride = JsonModels.stride(name);
+        this.overlays = JsonModels.overlays(name);
+        for (String role : this.animations.keySet()) this.lengths.put(role, JsonModels.animationLength(name, role));
         String headName = JsonModels.head(name);
         ModelPart found = null;
         if (headName != null) {
@@ -63,6 +72,7 @@ public class JsonModel extends EntityModel<CreatureRenderState> {
         this.bowBone = !parts.containsKey("item") && parts.containsKey("bow");
         this.itemPath = path(parts, parents, this.bowBone ? "bow" : "item");
         this.hatPath = path(parts, parents, "glow_1");
+        this.barrelPath = path(parts, parents, "Barrel");
         this.mushroomRed = parts.get("mushroom_red");
         this.mushroomBrown = parts.get("mushroom_brown");
         this.rightArm = parts.get("right_arm");
@@ -121,6 +131,61 @@ public class JsonModel extends EntityModel<CreatureRenderState> {
         return this.hatPath;
     }
 
+    /** As partes até o barril (os estalajadeiros anões). */
+    public List<ModelPart> barrelPath() {
+        return this.barrelPath;
+    }
+
+    private static float smooth(float t) {
+        float x = Math.clamp(t, 0.0F, 1.0F);
+        return x * x * (3.0F - 2.0F * x);
+    }
+
+    /** Quanto da pose é da ação: as pausas e as conversas entram e saem em 8 ticks, sentar entra em 4 e levantar sai em 4. */
+    private float actionWeight(String role, float seconds) {
+        float ticks = seconds * 20.0F, left = this.lengths.getOrDefault(role, 0.0F) * 20.0F - ticks;
+        if (role.startsWith("break") || role.startsWith("talk")) return smooth(ticks / 8.0F) * smooth(left / 8.0F);
+        if (role.equals("sit_down")) return smooth(ticks / 4.0F);
+        return role.equals("sit_up") ? smooth(left / 4.0F) : 1.0F;
+    }
+
+    /**
+     * A pose dos anões, como no controlador do original: parado sempre toca e o andar soma por cima pela distância; as
+     * pausas, a conversa, o sentar e a saída do chão tomam a pose toda, aos poucos; o golpe e os gestos somam por cima.
+     */
+    private void animateSteps(CreatureRenderState state) {
+        KeyframeAnimation action = state.actionRole.isEmpty() ? null : this.animations.get(state.actionRole);
+        boolean over = this.overlays.contains(state.actionRole);
+        float whole = action != null && !over ? this.actionWeight(state.actionRole, state.actionSeconds) : 0.0F;
+        long age = (long) (state.ageInTicks * 50.0F);
+        float base = 1.0F - whole;
+        if (base > 0.0F) {
+            KeyframeAnimation sit = state.sitting ? this.animations.get("sit") : null;
+            if (sit != null) {
+                sit.apply(age, base);
+            } else {
+                KeyframeAnimation idle = this.animations.get("idle"), walk = this.animations.get("walk"), run = this.animations.get("run");
+                if (idle != null) idle.apply(age, base);
+                if (walk != null) walk.apply((long) (state.walkAnimationPos * this.stride * 50.0F), Math.min(state.walkAnimationSpeed * this.stride, 1.0F) * base);
+                if (run != null && (state.running || state.displayFireAnimation)) run.apply(age, base);
+            }
+        }
+        if (action != null) action.apply((long) (state.actionSeconds * 1000.0F), over ? 1.0F : whole);
+        KeyframeAnimation attack = this.animations.get("attack");
+        if (attack != null && state.attackProgress >= 0.0F && whole == 0.0F) attack.apply((long) (state.attackProgress * this.attackLength * 1000.0F), 1.0F);
+        if (this.head != null && !state.actionRole.equals("spawn")) {
+            this.head.yRot += state.yRot * (float) (Math.PI / 180.0) * base;
+            this.head.xRot += state.xRot * (float) (Math.PI / 180.0) * base;
+        }
+        if (state.fuse > 0.0F && !this.barrelPath.isEmpty()) {
+            // o barril incha como o creeper
+            ModelPart barrel = this.barrelPath.getLast();
+            float p = state.fuse, wobble = 1.0F + (float) Math.sin(p * 100.0F) * p * 0.01F, swell = p * p * p * p;
+            barrel.xScale = barrel.zScale = (1.0F + 0.4F * swell) * wobble;
+            barrel.yScale = (1.0F + 0.1F * swell) / wobble;
+        }
+    }
+
     /** O modelo tem esta animação ("death", "change"...). */
     public boolean hasAnimation(String role) {
         return this.animations.containsKey(role);
@@ -142,6 +207,10 @@ public class JsonModel extends EntityModel<CreatureRenderState> {
         KeyframeAnimation death = state.deathSeconds > 0.0F ? this.animations.get("death") : null;
         if (death != null) {
             death.apply((long) (state.deathSeconds * 1000.0F), 1.0F);
+            return;
+        }
+        if (this.stride > 0.0F) {
+            this.animateSteps(state);
             return;
         }
         // ação com animação própria (rugido, tiro, arremesso, golpe dos orcs): toca só ela, pelo tempo dela, como o

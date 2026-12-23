@@ -1486,5 +1486,51 @@
       "mysticalcreatures:gob/landing_3"
     ],
     "subtitle": "subtitles.mysticalcreatures.goblins.mushroom_landing"
+  },
+  "entity.dwarfs.ambient": {
+    "sounds": [
+      "mysticalcreatures:dwf/dwarf_idle_1",
+      "mysticalcreatures:dwf/dwarf_idle_2",
+      "mysticalcreatures:dwf/dwarf_idle_3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.dwarf_ambient"
+  },
+  "entity.dwarfs.hurt": {
+    "sounds": [
+      "mysticalcreatures:dwf/dwarf_hurt_1",
+      "mysticalcreatures:dwf/dwarf_hurt_2",
+      "mysticalcreatures:dwf/dwarf_hurt_3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.dwarf_hurt"
+  },
+  "entity.dwarfs.death": {
+    "sounds": [
+      "mysticalcreatures:dwf/dwarf_death_1",
+      "mysticalcreatures:dwf/dwarf_death_2",
+      "mysticalcreatures:dwf/dwarf_death_3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.dwarf_death"
+  },
+  "entity.dwarfs.no": {
+    "sounds": [
+      "mysticalcreatures:dwf/dwarf_no_1",
+      "mysticalcreatures:dwf/dwarf_no_2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.dwarf_no"
+  },
+  "entity.dwarfs.aggressive": {
+    "sounds": [
+      "mysticalcreatures:dwf/dwarf_aggressive_1",
+      "mysticalcreatures:dwf/dwarf_aggressive_2",
+      "mysticalcreatures:dwf/dwarf_aggressive_3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.dwarf_aggressive"
+  },
+  "entity.dwarfs.drum": {
+    "sounds": [
+      "mysticalcreatures:dwf/colony_drum_1",
+      "mysticalcreatures:dwf/colony_drum_2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.colony_drum"
   }
 }

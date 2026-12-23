@@ -3,6 +3,8 @@
   "values": [
     "mysticalcreatures:purple_loincloth",
     "mysticalcreatures:blue_loincloth",
-    "mysticalcreatures:red_loincloth"
+    "mysticalcreatures:red_loincloth",
+    "mysticalcreatures:dwarf_chestplate",
+    "mysticalcreatures:rusty_dwarf_chestplate"
   ]
 }

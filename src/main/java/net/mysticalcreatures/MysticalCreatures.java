@@ -66,6 +66,7 @@ public final class MysticalCreatures implements ModInitializer {
         net.mysticalcreatures.entity.Goblins.register();
         net.mysticalcreatures.entity.Lizards.register();
         net.mysticalcreatures.world.CampStructure.register();
+        net.mysticalcreatures.world.DwarfVillageStructure.register();
         net.mysticalcreatures.world.NestFeature.register();
         net.mysticalcreatures.world.GnomeFarmProcessor.register();
         net.mysticalcreatures.world.ContainerLootProcessor.register();
@@ -73,6 +74,7 @@ public final class MysticalCreatures implements ModInitializer {
         net.mysticalcreatures.item.ModItems.register();
         net.mysticalcreatures.block.ModBlocks.register();
         net.mysticalcreatures.block.GoblinCampBlocks.register();
+        net.mysticalcreatures.entity.Dwarfs.register();
         // o totem na mão de um fantasma salva o dono da morte, antes do totem do próprio jogador
         net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.ALLOW_DEATH.register((entity, source, amount) ->
                 !(entity instanceof net.minecraft.server.level.ServerPlayer player) || !net.mysticalcreatures.entity.Pets.saveWithGhostTotem(player));
@@ -87,6 +89,10 @@ public final class MysticalCreatures implements ModInitializer {
                     : kind.brain == Kind.Brain.ELF ? net.mysticalcreatures.entity.WoodElf::new
                     // o zumbi e o esqueleto do Luminous Overworld refazem os do jogo
                     : kind.brain == Kind.Brain.UNDEAD ? net.mysticalcreatures.entity.Undead::new
+                    // os anões do Dwarfs Tyranny, os vivos, os esqueletos e o golem deles
+                    : kind.brain == Kind.Brain.DWARF ? net.mysticalcreatures.entity.Dwarf::new
+                    : kind.brain == Kind.Brain.SKELETON_DWARF ? net.mysticalcreatures.entity.SkeletonDwarf::new
+                    : kind.brain == Kind.Brain.GOLEM_MOLE ? net.mysticalcreatures.entity.GolemMole::new
                     // o taverneiro e o mercador goblins vendem pela tela de troca do jogo
                     : kind.goblin == Kind.Goblin.BARTENDER || kind.goblin == Kind.Goblin.MERCHANT ? net.mysticalcreatures.entity.GoblinTrader::new : Creature::new;
             EntityType.Builder<Creature> builder = EntityType.Builder.<Creature>of(factory, kind.category())
@@ -108,6 +114,8 @@ public final class MysticalCreatures implements ModInitializer {
             ResourceKey<Item> eggKey = ResourceKey.create(Registries.ITEM, id(kind.id + "_spawn_egg"));
             SPAWN_EGGS.put(kind, Registry.register(BuiltInRegistries.ITEM, eggKey, new SpawnEggItem(new Item.Properties().setId(eggKey).spawns(type))));
         }
+
+        net.mysticalcreatures.entity.SkeletonDwarf.registerPatrols();
 
         Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, ResourceKey.create(Registries.CREATIVE_MODE_TAB, id("main")),
                 FabricCreativeModeTab.builder()

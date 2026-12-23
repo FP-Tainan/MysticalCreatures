@@ -1,4 +1,4 @@
-# Mystical Creatures: lista de criaturas (120)
+# Mystical Creatures: lista de criaturas (133)
 
 | id | Nome | Nome em inglês |
 |---|---|---|
@@ -92,6 +92,19 @@
 | swamp_skeleton | Esqueleto do pântano | Swamp Skeleton |
 | swamp_zombie | Zumbi do pântano | Swamp Zombie |
 | sunken_skeleton | Esqueleto submerso | Sunken |
+| dwarf_king | Rei anão | Dwarf King |
+| dwarf_guard | Guarda anão | Dwarf Guard |
+| dwarf_blacksmith | Ferreiro anão | Dwarf Blacksmith |
+| dwarf_villager | Aldeão anão | Dwarf Villager |
+| dwarf_innkeeper | Estalajadeiro anão | Dwarf Innkeeper |
+| dwarf_jeweler | Joalheiro anão | Dwarf Jeweler |
+| skeleton_dwarf_king | Rei anão esqueleto | Skeleton Dwarf King |
+| skeleton_dwarf_guard | Guarda anão esqueleto | Skeleton Dwarf Guard |
+| skeleton_dwarf_blacksmith | Ferreiro anão esqueleto | Skeleton Dwarf Blacksmith |
+| skeleton_dwarf_villager | Aldeão anão esqueleto | Skeleton Dwarf Villager |
+| skeleton_dwarf_innkeeper | Estalajadeiro anão esqueleto | Skeleton Dwarf Innkeeper |
+| skeleton_dwarf_jeweler | Joalheiro anão esqueleto | Skeleton Dwarf Jeweler |
+| golem_mole | Golem toupeira | Golem Mole |
 | field_scarecrow | Espantalho | Scarecrow |
 | wisp | Fogo-fátuo | Wisp |
 | nether_wisp | Fogo-fátuo do Nether | Nether Wisp |

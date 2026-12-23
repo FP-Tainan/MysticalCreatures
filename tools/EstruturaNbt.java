@@ -24,7 +24,9 @@ import java.util.zip.GZIPOutputStream;
  *     troca todo texto igual a uma chave do mapa (linhas "velho=novo"; # comenta): ids de bloco da paleta, ids de
  *     entidade, tabelas de saque, pools de jigsaw. Um texto que sobrar com um espaço de nomes da lista "proibidos"
  *     (linha "proibido=theorcs") faz a troca falhar, para nada do mod original passar sem querer. Uma linha
- *     "tira=Chave" apaga essa chave de todo mapa do molde (o lixo do NeoForge nas entidades, a vida gravada).
+ *     "tira=Chave" apaga essa chave de todo mapa do molde (o lixo do NeoForge nas entidades, a vida gravada). Uma linha
+ *     "estado=mod:*_lamp[face=ceiling] > minecraft:lantern[hanging=true]" troca o bloco da paleta com o estado: vale a
+ *     primeira que casa (nome com *, e as propriedades pedidas), e "facing=@" copia o valor do bloco original.
  * java tools/EstruturaNbt.java textos &lt;espaço&gt; &lt;molde.nbt&gt;...
  *     os textos com aquele espaço de nomes ("goblins_tyranny:"), com a contagem, somando os moldes: a base do mapa
  * </pre>
@@ -226,17 +228,19 @@ public class EstruturaNbt {
         Map<String, String> map = new LinkedHashMap<>();
         List<String> forbidden = new ArrayList<>();
         List<String> drop = new ArrayList<>();
+        List<StateRule> states = new ArrayList<>();
         for (String line : Files.readAllLines(mapFile, StandardCharsets.UTF_8)) {
             line = line.strip();
             if (line.isEmpty() || line.startsWith("#")) continue;
             String[] sides = line.split("=", 2);
             if (sides[0].strip().equals("proibido")) forbidden.add(sides[1].strip() + ":");
             else if (sides[0].strip().equals("tira")) drop.add(sides[1].strip());
+            else if (sides[0].strip().equals("estado")) states.add(StateRule.parse(sides[1]));
             else map.put(sides[0].strip(), sides[1].strip());
         }
         Tag root = read(in);
         int[] changed = {0};
-        Tag result = rewrite(root, map, drop, changed);
+        Tag result = rewrite(root, map, drop, states, changed);
         List<String> left = new ArrayList<>();
         collect(result, forbidden, left);
         if (!left.isEmpty()) throw new IllegalStateException(in.getFileName() + ": sobrou do mod original " + left);
@@ -245,7 +249,41 @@ public class EstruturaNbt {
         System.out.println(in.getFileName() + " -> " + out.getFileName() + ": " + changed[0] + " trocas");
     }
 
-    static Tag rewrite(Tag tag, Map<String, String> map, List<String> drop, int[] changed) {
+    /** Uma linha "estado": o bloco (com *) e as propriedades que pede, e o bloco e as propriedades que põe. */
+    record StateRule(String name, Map<String, String> needs, String to, Map<String, String> sets) {
+        static StateRule parse(String line) {
+            String[] sides = line.split(">", 2);
+            return new StateRule(name(sides[0]).replace(".", "\\.").replace("*", ".*"), properties(sides[0]), name(sides[1]), properties(sides[1]));
+        }
+
+        private static String name(String side) {
+            return side.strip().split("\\[", 2)[0];
+        }
+
+        private static Map<String, String> properties(String side) {
+            Map<String, String> properties = new LinkedHashMap<>();
+            String[] parts = side.strip().split("\\[", 2);
+            if (parts.length == 2) for (String pair : parts[1].replace("]", "").split(",")) properties.put(pair.split("=")[0].strip(), pair.split("=")[1].strip());
+            return properties;
+        }
+
+        /** O estado novo, ou null se a regra não serve para este. */
+        Tag apply(Map<String, Tag> state) {
+            Map<String, Tag> old = state.containsKey("Properties") ? compound(state.get("Properties")) : Map.of();
+            if (!((String) state.get("Name").value).matches(this.name)) return null;
+            for (Map.Entry<String, String> need : this.needs.entrySet()) {
+                if (!old.containsKey(need.getKey()) || !need.getValue().equals(old.get(need.getKey()).value)) return null;
+            }
+            Map<String, Tag> properties = new LinkedHashMap<>();
+            this.sets.forEach((key, value) -> properties.put(key, value.equals("@") ? old.get(key) : new Tag(8, value)));
+            Map<String, Tag> result = new LinkedHashMap<>();
+            result.put("Name", new Tag(8, this.to));
+            if (!properties.isEmpty()) result.put("Properties", new Tag(10, properties));
+            return new Tag(10, result);
+        }
+    }
+
+    static Tag rewrite(Tag tag, Map<String, String> map, List<String> drop, List<StateRule> states, int[] changed) {
         return switch (tag.type) {
             case 8 -> {
                 String value = (String) tag.value;
@@ -257,14 +295,22 @@ public class EstruturaNbt {
             case 9 -> {
                 ListTag list = (ListTag) tag.value;
                 List<Tag> items = new ArrayList<>();
-                for (Tag item : list.items) items.add(rewrite(item, map, drop, changed));
+                for (Tag item : list.items) items.add(rewrite(item, map, drop, states, changed));
                 yield new Tag(9, new ListTag(list.elementType, items));
             }
             case 10 -> {
+                if (compound(tag).get("Name") instanceof Tag name && name.type == 8) {
+                    for (StateRule rule : states) {
+                        Tag state = rule.apply(compound(tag));
+                        if (state == null) continue;
+                        changed[0]++;
+                        yield state;
+                    }
+                }
                 Map<String, Tag> copy = new LinkedHashMap<>();
                 compound(tag).forEach((k, v) -> {
                     if (drop.contains(k)) changed[0]++;
-                    else copy.put(k, rewrite(v, map, drop, changed));
+                    else copy.put(k, rewrite(v, map, drop, states, changed));
                 });
                 yield new Tag(10, copy);
             }

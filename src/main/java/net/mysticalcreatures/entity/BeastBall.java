@@ -56,7 +56,9 @@ public class BeastBall extends ThrowableBallProjectile {
         /** A bola de cura do droblin (fatia 12): sem queda, atravessa tudo e só pega no dono dele (Regeneração III por 5 s). */
         HEALING(Items.SLIME_BALL, 0, 0),
         /** As bolas de fogo do barril ardente: dano 5, 5 s de fogo, e põem fogo onde caem. */
-        BARREL_FIRE(Items.FIRE_CHARGE, 5, 0);
+        BARREL_FIRE(Items.FIRE_CHARGE, 5, 0),
+        /** A pedra que o guarda anão joga em quem ele não alcança (fatia 14): dano 1 e empurrão. */
+        ROCK(Items.COBBLESTONE, 1, 1);
 
         final Item item;
         final int damage;

@@ -1,0 +1,54 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bone",
+          "modifier": [
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "mysticalcreatures:rusty_dwarf_helmet",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "mysticalcreatures:rusty_dwarf_chestplate",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "mysticalcreatures:rusty_dwarf_leggings",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "mysticalcreatures:rusty_dwarf_boots",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 20
+        }
+      ]
+    }
+  ],
+  "random_sequence": "mysticalcreatures:entities/skeleton_dwarf_guard"
+}

@@ -47,6 +47,10 @@ public final class ModBlocks {
     public static Block LIZARD_BANNER;
     public static BlockEntityType<LizardBannerBlockEntity> LIZARD_BANNER_ENTITY;
 
+    /** O ovo de cada anão (fatia 14), pelo id do anão que choca dele. */
+    public static final Map<String, DwarfEggBlock> DWARF_EGGS = new LinkedHashMap<>();
+    public static Block COLONY_DRUM;
+
     private ModBlocks() {}
 
     public static void register() {
@@ -107,6 +111,21 @@ public final class ModBlocks {
                         Component.translatable("tooltip.mysticalcreatures.lizard_banner").withStyle(ChatFormatting.GRAY)))));
         LIZARD_BANNER_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, MysticalCreatures.id("lizard_banner"),
                 new BlockEntityType<>(LizardBannerBlockEntity::new, Set.of(LIZARD_BANNER)));
+        registerDwarfs();
+    }
+
+    /** O tambor e os ovos do Dwarfs Tyranny, registrados depois das gemas para a aba criativa sair na ordem. */
+    static void registerDwarfs() {
+        for (String dwarf : List.of("villager", "blacksmith", "guard", "innkeeper", "jeweler", "king")) {
+            BlockBehaviour.Properties properties = BlockBehaviour.Properties.of().strength(0.5F).lightLevel(state -> 1).randomTicks().noOcclusion()
+                    .sound(BlockSoundSets.STONE).isRedstoneConductor((state, level, pos) -> false).pushReaction(PushReaction.POPPED);
+            DWARF_EGGS.put("dwarf_" + dwarf, registerWithItem("dwarf_" + dwarf + "_egg", p -> new DwarfEggBlock("dwarf_" + dwarf, p), properties,
+                    new Item.Properties().component(DataComponents.LORE, net.mysticalcreatures.item.DwarfItems.lore("dwarf_egg"))));
+        }
+        COLONY_DRUM = registerWithItem("colony_drum", ColonyDrumBlock::new,
+                BlockBehaviour.Properties.of().mapColor(net.minecraft.world.level.material.MapColor.TERRACOTTA_GRAY).strength(1.5F, 6.0F).sound(BlockSoundSets.TUFF)
+                        .requiresCorrectToolForDrops().noOcclusion().instrument(net.minecraft.world.level.block.state.properties.NoteBlockInstrument.BASEDRUM).isRedstoneConductor((state, level, pos) -> false),
+                new Item.Properties().component(DataComponents.LORE, net.mysticalcreatures.item.DwarfItems.lore("colony_drum", "colony_drum.2")));
     }
 
     private static void egg(String creature, String id, boolean phoenix) {

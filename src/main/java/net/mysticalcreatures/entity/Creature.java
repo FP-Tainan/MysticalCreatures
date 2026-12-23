@@ -53,7 +53,7 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
     private static final EntityDataAccessor<Integer> VARIANT = SynchedEntityData.defineId(Creature.class, EntityDataSerializers.INT);
     /** Textura que tapa a da variante por um tempo (a cara de fôlego do yeti); -1 = a da variante. */
     private static final EntityDataAccessor<Integer> SKIN = SynchedEntityData.defineId(Creature.class, EntityDataSerializers.INT);
-    /** Ação em curso nos 6 bits de baixo; o resto conta as trocas, para o cliente ver de novo a mesma ação. */
+    /** Ação em curso nos 8 bits de baixo; o resto conta as trocas, para o cliente ver de novo a mesma ação. */
     private static final EntityDataAccessor<Integer> ACTION = SynchedEntityData.defineId(Creature.class, EntityDataSerializers.INT);
     /** O dono de quem foi domada; vazio = selvagem. */
     private static final EntityDataAccessor<java.util.Optional<net.minecraft.world.entity.EntityReference<LivingEntity>>> OWNER =
@@ -85,7 +85,12 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
         /** O rugido da serpente do mar (fatia 12). */
         THRASH("thrash"),
         /** O bardo goblin (a onda), o taverneiro (o aceno e o susto) e os gobs bêbados (o gole). */
-        SHOCKWAVE("shockwave"), HELLO("hello"), FLINCH("hurt"), DRINK("drink");
+        SHOCKWAVE("shockwave"), HELLO("hello"), FLINCH("hurt"), DRINK("drink"),
+        /** Os anões (fatia 14): as pausas de quem está à toa, a conversa, o sentar e os gestos da reputação. */
+        BREAK1("break1"), BREAK2("break2"), BREAK3("break3"), BREAK4("break4"), BREAK5("break5"), TALK_A("talk_a"), TALK_B("talk_b"),
+        SIT_DOWN("sit_down"), SIT_UP("sit_up"), WAVE("wave"), GIFT("gift"), EAT("eat"), SPIT("spit"), NO("no"),
+        /** A pancada no chão dos reis anões e a invocação do rei esqueleto; o golem toupeira cavando e recolhendo. */
+        SMASH("smash"), SUMMON("summon"), MINE("mine"), COLLECT("collect");
 
         public final String role;
 
@@ -672,14 +677,14 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
     }
 
     public Action action() {
-        int index = this.entityData.get(ACTION) & 63;
+        int index = this.entityData.get(ACTION) & 255;
         return index < Action.values().length ? Action.values()[index] : Action.NONE;
     }
 
     /** Começa uma ação; repetir a mesma também recomeça a animação. */
     public void setAction(Action action) {
-        int count = (this.entityData.get(ACTION) >>> 6) + 1;
-        this.entityData.set(ACTION, (count & 0xFFFFFF) << 6 | action.ordinal());
+        int count = (this.entityData.get(ACTION) >>> 8) + 1;
+        this.entityData.set(ACTION, (count & 0x7FFFFF) << 8 | action.ordinal());
         this.actionStart = this.tickCount;
     }
 

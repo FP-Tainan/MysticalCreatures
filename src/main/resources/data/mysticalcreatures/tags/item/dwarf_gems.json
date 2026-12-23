@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "#mysticalcreatures:dwarf_gems/uncommon",
+    "#mysticalcreatures:dwarf_gems/rare",
+    "#mysticalcreatures:dwarf_gems/epic"
+  ]
+}

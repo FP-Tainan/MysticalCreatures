@@ -1,0 +1,104 @@
+{
+  "texW": 64,
+  "texH": 64,
+  "scale": 1,
+  "parts": [
+    {
+      "name": "right_leg",
+      "pos": [
+        -1.9,
+        12,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "cubes": []
+    },
+    {
+      "name": "right_legging_r1",
+      "pos": [
+        -2.1,
+        -0.5,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0.3927
+      ],
+      "cubes": [
+        {
+          "uv": [
+            0,
+            33
+          ],
+          "inflate": 0.6,
+          "mirror": true,
+          "from": [
+            0,
+            0.5,
+            -2
+          ],
+          "size": [
+            3,
+            3,
+            4
+          ]
+        }
+      ],
+      "parent": "right_leg"
+    },
+    {
+      "name": "left_leg",
+      "pos": [
+        1.9,
+        12,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "cubes": []
+    },
+    {
+      "name": "left_legging_r1",
+      "pos": [
+        2.1,
+        -0.5,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        -0.3927
+      ],
+      "cubes": [
+        {
+          "uv": [
+            0,
+            33
+          ],
+          "inflate": 0.6,
+          "mirror": false,
+          "from": [
+            -3,
+            0.5,
+            -2
+          ],
+          "size": [
+            3,
+            3,
+            4
+          ]
+        }
+      ],
+      "parent": "left_leg"
+    }
+  ],
+  "anims": {}
+}

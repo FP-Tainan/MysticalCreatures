@@ -42,6 +42,7 @@ public final class ModItems {
         LegendaryItems.register();
         RareBeastItems.register();
         TavernItems.register();
+        DwarfItems.register();
     }
 
     private static Item disc(String song) {

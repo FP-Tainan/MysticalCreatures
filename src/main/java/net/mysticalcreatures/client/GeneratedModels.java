@@ -109,6 +109,19 @@ final class GeneratedModels {
         r.layer(JsonModels.location("lo_sunken"), () -> JsonModels.layer("lo_sunken"));
         r.layer(JsonModels.location("lo_swampskeleton"), () -> JsonModels.layer("lo_swampskeleton"));
         r.layer(JsonModels.location("lo_swampzombie"), () -> JsonModels.layer("lo_swampzombie"));
+        r.layer(JsonModels.location("dwf_king"), () -> JsonModels.layer("dwf_king"));
+        r.layer(JsonModels.location("dwf_guard"), () -> JsonModels.layer("dwf_guard"));
+        r.layer(JsonModels.location("dwf_blacksmith"), () -> JsonModels.layer("dwf_blacksmith"));
+        r.layer(JsonModels.location("dwf_villager"), () -> JsonModels.layer("dwf_villager"));
+        r.layer(JsonModels.location("dwf_innkeeper"), () -> JsonModels.layer("dwf_innkeeper"));
+        r.layer(JsonModels.location("dwf_jeweler"), () -> JsonModels.layer("dwf_jeweler"));
+        r.layer(JsonModels.location("dwf_skeleton_king"), () -> JsonModels.layer("dwf_skeleton_king"));
+        r.layer(JsonModels.location("dwf_skeleton_guard"), () -> JsonModels.layer("dwf_skeleton_guard"));
+        r.layer(JsonModels.location("dwf_skeleton_blacksmith"), () -> JsonModels.layer("dwf_skeleton_blacksmith"));
+        r.layer(JsonModels.location("dwf_skeleton_villager"), () -> JsonModels.layer("dwf_skeleton_villager"));
+        r.layer(JsonModels.location("dwf_skeleton_innkeeper"), () -> JsonModels.layer("dwf_skeleton_innkeeper"));
+        r.layer(JsonModels.location("dwf_skeleton_jeweler"), () -> JsonModels.layer("dwf_skeleton_jeweler"));
+        r.layer(JsonModels.location("dwf_golem_mole"), () -> JsonModels.layer("dwf_golem_mole"));
         r.kind("yeti", 0.66F, JsonModels.location("lb_yeti"), root -> new JsonModel(root, "lb_yeti"));
         r.kind("arid_yeti", 0.66F, JsonModels.location("lb_yeti"), root -> new JsonModel(root, "lb_yeti"));
         r.kind("tree_ent", 0.66F, JsonModels.location("lb_treeent"), root -> new JsonModel(root, "lb_treeent"));
@@ -231,5 +244,19 @@ final class GeneratedModels {
         r.kind("sunken_skeleton", 0.5F, JsonModels.location("lo_sunken"), root -> new JsonModel(root, "lo_sunken"));
         r.kind("swamp_skeleton", 0.5F, JsonModels.location("lo_swampskeleton"), root -> new JsonModel(root, "lo_swampskeleton"));
         r.kind("swamp_zombie", 0.5F, JsonModels.location("lo_swampzombie"), root -> new JsonModel(root, "lo_swampzombie"));
+        // os anões do Dwarfs Tyranny (fatia 14): a sombra de 0,5 dos originais
+        r.kind("dwarf_king", 0.5F, JsonModels.location("dwf_king"), root -> new JsonModel(root, "dwf_king"));
+        r.kind("dwarf_guard", 0.5F, JsonModels.location("dwf_guard"), root -> new JsonModel(root, "dwf_guard"));
+        r.kind("dwarf_blacksmith", 0.5F, JsonModels.location("dwf_blacksmith"), root -> new JsonModel(root, "dwf_blacksmith"));
+        r.kind("dwarf_villager", 0.5F, JsonModels.location("dwf_villager"), root -> new JsonModel(root, "dwf_villager"));
+        r.kind("dwarf_innkeeper", 0.5F, JsonModels.location("dwf_innkeeper"), root -> new JsonModel(root, "dwf_innkeeper"));
+        r.kind("dwarf_jeweler", 0.5F, JsonModels.location("dwf_jeweler"), root -> new JsonModel(root, "dwf_jeweler"));
+        r.kind("skeleton_dwarf_king", 0.5F, JsonModels.location("dwf_skeleton_king"), root -> new JsonModel(root, "dwf_skeleton_king"));
+        r.kind("skeleton_dwarf_guard", 0.5F, JsonModels.location("dwf_skeleton_guard"), root -> new JsonModel(root, "dwf_skeleton_guard"));
+        r.kind("skeleton_dwarf_blacksmith", 0.5F, JsonModels.location("dwf_skeleton_blacksmith"), root -> new JsonModel(root, "dwf_skeleton_blacksmith"));
+        r.kind("skeleton_dwarf_villager", 0.5F, JsonModels.location("dwf_skeleton_villager"), root -> new JsonModel(root, "dwf_skeleton_villager"));
+        r.kind("skeleton_dwarf_innkeeper", 0.5F, JsonModels.location("dwf_skeleton_innkeeper"), root -> new JsonModel(root, "dwf_skeleton_innkeeper"));
+        r.kind("skeleton_dwarf_jeweler", 0.5F, JsonModels.location("dwf_skeleton_jeweler"), root -> new JsonModel(root, "dwf_skeleton_jeweler"));
+        r.kind("golem_mole", 0.5F, JsonModels.location("dwf_golem_mole"), root -> new JsonModel(root, "dwf_golem_mole"));
     }
 }

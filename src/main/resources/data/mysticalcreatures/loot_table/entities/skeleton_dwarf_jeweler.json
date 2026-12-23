@@ -1,0 +1,145 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bone",
+          "modifier": [
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "mysticalcreatures:pink_nyral",
+          "weight": 24
+        },
+        {
+          "type": "minecraft:item",
+          "name": "mysticalcreatures:green_nyral",
+          "weight": 24
+        },
+        {
+          "type": "minecraft:item",
+          "name": "mysticalcreatures:purple_nyral",
+          "weight": 24
+        },
+        {
+          "type": "minecraft:item",
+          "name": "mysticalcreatures:black_nyral",
+          "weight": 24
+        },
+        {
+          "type": "minecraft:item",
+          "name": "mysticalcreatures:red_nyral",
+          "weight": 24
+        },
+        {
+          "type": "minecraft:item",
+          "name": "mysticalcreatures:orange_nyral",
+          "weight": 24
+        },
+        {
+          "type": "minecraft:item",
+          "name": "mysticalcreatures:blue_nyral",
+          "weight": 24
+        },
+        {
+          "type": "minecraft:item",
+          "name": "mysticalcreatures:white_nyral",
+          "weight": 24
+        },
+        {
+          "type": "minecraft:item",
+          "name": "mysticalcreatures:yellow_nyral",
+          "weight": 24
+        },
+        {
+          "type": "minecraft:item",
+          "name": "mysticalcreatures:cyan_nyral",
+          "weight": 24
+        },
+        {
+          "type": "minecraft:item",
+          "name": "mysticalcreatures:eldraz",
+          "weight": 15
+        },
+        {
+          "type": "minecraft:item",
+          "name": "mysticalcreatures:kataraz",
+          "weight": 15
+        },
+        {
+          "type": "minecraft:item",
+          "name": "mysticalcreatures:toniraz",
+          "weight": 15
+        },
+        {
+          "type": "minecraft:item",
+          "name": "mysticalcreatures:cacaillouxe",
+          "weight": 15
+        },
+        {
+          "type": "minecraft:item",
+          "name": "mysticalcreatures:retraz",
+          "weight": 15
+        },
+        {
+          "type": "minecraft:item",
+          "name": "mysticalcreatures:paraz",
+          "weight": 15
+        },
+        {
+          "type": "minecraft:item",
+          "name": "mysticalcreatures:coraz",
+          "weight": 15
+        },
+        {
+          "type": "minecraft:item",
+          "name": "mysticalcreatures:ferraz",
+          "weight": 15
+        },
+        {
+          "type": "minecraft:item",
+          "name": "mysticalcreatures:lumite",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "mysticalcreatures:gravialite",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "mysticalcreatures:nitrolite",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "mysticalcreatures:teminite",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "mysticalcreatures:golden_cacaillouxe",
+          "weight": 8
+        }
+      ]
+    }
+  ],
+  "random_sequence": "mysticalcreatures:entities/skeleton_dwarf_jeweler"
+}

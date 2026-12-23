@@ -200,6 +200,23 @@ public final class JsonModels {
         return result;
     }
 
+    /**
+     * O passo dos modelos que andam pela distância e não pelo tempo ({@code "stride"}, o fator do animateWalk do jogo);
+     * 0 = a animação de andar toca pelo relógio.
+     */
+    static float stride(String name) {
+        JsonObject data = data(name);
+        return data.has("stride") ? data.get("stride").getAsFloat() : 0.0F;
+    }
+
+    /** As ações que se somam à pose de andar ou parado, sem tomar o corpo todo ({@code "overlay"}). */
+    static java.util.Set<String> overlays(String name) {
+        java.util.Set<String> roles = new java.util.HashSet<>();
+        JsonObject data = data(name);
+        if (data.has("overlay")) for (JsonElement role : data.getAsJsonArray("overlay")) roles.add(role.getAsString());
+        return roles;
+    }
+
     static float animationLength(String name, String role) {
         JsonObject anims = data(name).getAsJsonObject("anims");
         return anims.has(role) ? anims.getAsJsonObject(role).get("length").getAsFloat() : 0.0F;

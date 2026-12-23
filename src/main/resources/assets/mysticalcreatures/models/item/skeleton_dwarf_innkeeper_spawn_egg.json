@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "mysticalcreatures:item/skeleton_dwarf_innkeeper_spawn_egg"
+  }
+}

@@ -1,6 +1,6 @@
 # Porte das criaturas para o 26.4
 
-O Mystical Creatures junta 120 criaturas de 12 mods (lista em `lista-criaturas.md`) numa entidade só, `Creature`,
+O Mystical Creatures junta 133 criaturas de 13 mods (lista em `lista-criaturas.md`) numa entidade só, `Creature`,
 guiada pelos dados de cada `Kind` (lista em `Kinds.java`). Este arquivo diz de onde vem cada uma, o que já está pronto,
 o que falta e em que ordem o trabalho vai.
 
@@ -14,7 +14,10 @@ O resumo que importa está aqui.
 **100% (560 de 560 pontos)** da lista de 89 criaturas. A fatia 11 trouxe as quatro estruturas: o acampamento orc, a
 estátua dos gnomos, o acampamento dos homens-lagarto e o acampamento goblin.
 
-**Na conta geral, 34% (704 de 2086).** A fatia 13 trouxe os 16 mortos-vivos do Luminous Overworld (66 pontos): o Oco, os 7
+**Na conta geral, 37% (771 de 2086).** A fatia 14 trouxe o Dwarfs Tyranny (67 pontos): os 6 anões com reputação, loja,
+missões e patrulha, os 6 anões esqueletos, o golem toupeira e as duas vilas subterrâneas.
+
+Antes da fatia 14: **34% (704 de 2086).** A fatia 13 trouxe os 16 mortos-vivos do Luminous Overworld (66 pontos): o Oco, os 7
 esqueletos e os 7 zumbis de bioma e o esqueleto submerso das praias.
 
 Antes da fatia 13: **31% (638 de 2086).** A fatia 12 terminou os 9 mods já portados: o espantalho do Legendary, as 7 feras
@@ -109,7 +112,7 @@ Se uma peça sair (por exemplo, se a licença não deixar portar os discos), ela
 | 11 | **Estruturas**: acampamento orc, acampamento goblin, estátua dos gnomos e acampamento dos homens-lagarto (com o estandarte e o porta-estandarte); aí sai o spawn provisório | 16 | feita |
 | 12 | **Restos dos mods já portados**: fênix (com os filhotes), serpentes, reis cogumelo e Sombra domada (Luminous Beasts), o espantalho do Legendary e o droblin, o bardo, o taverneiro, o bêbado e o mercador dos goblins, com a taverna e a caravana de volta | 78 | feita |
 | 13 | **Luminous Overworld**: o Oco e os 15 zumbis e esqueletos de bioma | 66 | feita |
-| 14 | **Dwarfs Tyranny**: a facção dos anões e os esqueletos | 3 + 64 | a fazer |
+| 14 | **Dwarfs Tyranny**: a facção dos anões (reputação, gemas, loja, missões, alarme e patrulha), os esqueletos, o golem toupeira e as vilas subterrâneas | 3 + 64 | feita |
 | 15 | **Mo'Creatures**: wyvern, mantícora, espectros, ent, lobisomem, escorpião, ogros e golens | 88 | a fazer |
 | 16 | **Fangs n' Claws**: hobgoblins, ciclope, golens, owlbear, verme roxo, goblins, imp e mímico | 92 | a fazer |
 | 17 | **Primitive Mobs, parte 1**: o Trollager e metade dos médios | 83 | a fazer |
@@ -544,6 +547,32 @@ Goblins da taverna e da caravana do Goblins Tyranny:
   caçam por conta própria (no jogo eles procuram pela classe do esqueleto), mas os esqueletos fogem dos lobos.
 - O Oco e o submerso não têm animação de ataque no original e continuam sem.
 
+## O que a fatia 14 decidiu (23/12/2026, pode ser revisto)
+
+- **O mithril fica fora.** Ele puxaria um sistema inteiro (minério, gás, canos, forno, gravação, infusão). Nas trocas,
+  missões e saques, a barra vira **diamante**, a pepita vira **esmeralda**, a espada de mithril vira a de netherita e o
+  musgo de mithril vira bloco de musgo. A loja não vende o que é desse sistema; as pedras de estimação viram 1 esmeralda, e
+  o disco dele, o Relic do jogo.
+- **Reputação.** Vai de -5 a 5 e fica gravada no jogador. No original há uma barra fixa na tela; aqui a mudança aparece por
+  cima da barra de itens e o número está na loja e no quadro de missões.
+- **Telas do jogo.** Loja e missões usam o baú do jogo, com o que cada casa faz escrito no item, em vez das telas
+  próprias do original. A tela do golem é a do original.
+- **Ferir e matar.** Levar um anão à metade da vida custa 1 ponto, e matá-lo, mais 1; ferir o rei leva a reputação ao
+  fundo. O morto deixa um ovo se quem o matou ainda tem zero ou mais depois da primeira perda, e volta como esqueleto se
+  tem -4 ou menos, como no original. Os vivos e o golem não soltam nada, também como lá.
+- **Golem toupeira.** Montado com bloco de diamante (no original, de mithril) e abóbora esculpida por cima. A runa gasta
+  vira 1 quartzo. Com os nomes dos autores do original (Chaosjuju, Paraste, Caillouxe) ele fica dourado, como lá.
+- **Vilas.** Os 58 moldes são os do original, com os nossos ids e os blocos do mithril trocados: as lanternas viram a do
+  jogo (as azuladas, a de alma), os potes, o pote decorado, o carpete de musgo de mithril, o de musgo, o boneco de treino, o
+  suporte de armadura. O pote do jogo guarda uma pilha só; onde o saque original dava duas coisas, sai uma das duas.
+- **Caverna.** O original escava um salão em volta da vila; a `DwarfCavern` foi refeita com a mesma margem (32), altura
+  (24) e folga de rocha em cima (10). Ela não nasce onde cortaria uma cidade ancestral ou uma câmara de desafio.
+- **Anões e golem não são monstros.** No original entram na cota de monstros; aqui na de criaturas, para não sumirem nem
+  tirarem o lugar dos monstros. Os esqueletos continuam monstros.
+- **Simplificado:** a tática de guarda de se esconder atrás de paredes e de cercar o alvo, o encontro da patrulha e a
+  busca de casa (pela caixa da casa, e não bloco a bloco). O cuspe virou partículas, e o tambor toca sem vibrar.
+- **Fora:** o corte de inteligência a distância (o jogo já faz o dele) e a cabeça do golem que segue o bloco minerado.
+
 ## Licenças dos mods de origem (lidas em 23/12/2026)
 
 O `fabric.mod.json` diz "porte particular, sem distribuição", mas o repositório no GitHub é **público**, então as texturas,
@@ -632,6 +661,26 @@ As feras que ele repete do Luminous Beasts ficam como estão; só entra o que é
 | swamp_skeleton | SwampSkeletonEntity | arco do jogo | P |
 | swamp_zombie | SwampZombieEntity | zumbi do jogo; boia | P |
 | sunken_skeleton | SunkenSkeletonEntity | 3 cores; flecha simples ou soco de perto | P |
+
+### Dwarfs Tyranny (NeoForge 1.21.1, MCreator + GeckoLib) — 13 (feitas na fatia 14)
+
+Todos andam a 0,2. Os esqueletos têm 80% dos números dos vivos.
+
+| criatura | original | comportamento (feito) | tam. |
+|---|---|---|---|
+| dwarf_king | DwarfKingEntity | 80 de vida, 12 de dano; soco no chão, missões, líder da patrulha | G |
+| dwarf_guard | DwarfGuardEntity | 40 de vida, 7 de dano; caça monstros e odiados, pedra em quem não alcança | G |
+| dwarf_blacksmith | DwarfBlacksmithEntity | loja de runas e armaduras; trabalha na forja | M |
+| dwarf_villager | DwarfVillagerEntity | pede gema, conversa, leva o alarme ao tambor; 68 aparências | M |
+| dwarf_innkeeper | DwarfInnkeeperEntity | loja de comida, corantes e materiais | P |
+| dwarf_jeweler | DwarfJewelerEntity | loja de gemas; pede gema | P |
+| skeleton_dwarf_king | SkeletonDwarfKingEntity | na metade da vida chama 2 guardas e se fortalece; ronda noturna | G |
+| skeleton_dwarf_guard | SkeletonDwarfGuardEntity | segue o rei ou o dono da coroa | M |
+| skeleton_dwarf_blacksmith | SkeletonDwarfBlacksmithEntity | arremessa o martelo | M |
+| skeleton_dwarf_villager | SkeletonDwarfVillagerEntity | corpo a corpo | P |
+| skeleton_dwarf_innkeeper | SkeletonDwarfInnkeeperEntity | acende o barril e explode | M |
+| skeleton_dwarf_jeweler | SkeletonDwarfJewelerEntity | só foge | P |
+| golem_mole | GolemMoleEntity | do jogador; runas de minerar, coletar e lutar, 12 casas | G |
 
 ### The Orcs (Fabric 1.20, GeckoLib; `PathfinderMob`) — 4
 
@@ -770,7 +819,7 @@ com a textura do original. Sem saque (o original só soltava o que ela levava).
 - `tools/ConverteSaque.java` + `tools/saques.txt`: converte as tabelas de saque originais para o formato do 26.4.
   Rodar na raiz: `java -cp <gson.jar> tools/ConverteSaque.java tools/saques.txt`.
 - `tools/port.js`: gerou modelos, texturas e sons. **Não rodar de novo** (apagaria os dados e as tabelas da fatia 1).
-  Ele precisa de Node, que não está instalado.
+  Ele precisa de Node.
 - `tools/Porte.java`: o conversor de modelos (`modelo`), o gerador de ovos (`ovo`) e o recorte do primeiro quadro de
   textura animada (`quadro`), refeitos em Java a partir do port.js, com o mesmo resultado. Rodar na raiz:
   `java -cp <gson.jar> tools/Porte.java modelo <geo.json> <animation.json> <saída.json> [escala] [papel=animação]`.
@@ -779,7 +828,10 @@ com a textura do original. Sem saque (o original só soltava o que ela levava).
   baús com tabela de saque, geradores e entidades; `troca` muda ids por um mapa (`velho=novo`) e falha se sobrar
   algum id de um mod proibido (`proibido=<mod>`); a linha `tira=<chave>` apaga essa chave em todo o molde (os dados do
   NeoForge e de outros mods nos bichos). `textos <mod> <arq.nbt...>` conta os textos que citam o mod, para montar o
-  mapa. Rodar na raiz: `java tools/EstruturaNbt.java mostra <arq.nbt>`.
+  mapa. A linha `estado=<bloco>[prop=valor] > <bloco>[prop=valor]` troca o bloco junto com o estado (`*` vale qualquer
+  trecho do nome, e `prop=@` copia o valor antigo). Rodar na raiz: `java tools/EstruturaNbt.java mostra <arq.nbt>`.
+- `tools/ModeloJava.js`: lê o modelo e a animação do GeckoLib escritos em Java (o caso do Dwarfs Tyranny) e gera o JSON que
+  o mod usa. Precisa de Node.
 
 ## Provas
 
@@ -902,5 +954,20 @@ com a textura do original. Sem saque (o original só soltava o que ela levava).
   zumbi e o zumbi ferido chama outro. Rodam nos lotes `undead_night`, `undead_day` e `undead_hard`.
 - `OverworldUndeadClientTest` (cliente): fotos dos 16 em fileiras, os esqueletos calmos e mirando, com as três cores do
   submerso.
+
+- `DwarfsGameTest`: os números e o equipamento das 13, as 23 gemas e as 85 missões só com ids que existem; reputação presa
+  entre -5 e 5; a gema pedida vale reputação e volta como recompensa; a loja cobra, entrega, não vende fiado, não deixa
+  tirar da vitrine e recusa o malvisto; aceitar, abandonar e cumprir missão; o ferido senta e se cura; dois anões
+  conversam; o morto deixa o ovo ou volta como esqueleto; cada ovo choca o anão dele; o guarda só ataca monstro e odiado; o
+  soco do rei no chão; o mensageiro soa o alarme; o tambor reúne; a patrulha segue e defende o rei; os esqueletos saem do
+  chão antes de lutar; martelo, barril e fuga; o rei esqueleto chama 2 guardas uma vez só; a coroa quebrada; a ronda some de
+  dia; o golem é montado dormindo, acorda, minera, junta, luta e desliga. Rodam nos lotes `dwarfs*`.
+- `DwarfVillagesGameTest`: os 58 moldes só citam ids, saques e conjuntos que existem, com os moradores contados; num
+  gerador com o relevo do jogo, 24 de 36 lugares servem, sempre com as 19 peças dentro da caverna e 10 blocos de rocha em
+  cima; no mundo raso não nascem. Rodam no lote `dwarf_villages`.
+- `DwarfsClientTest` (cliente): fotos dos vivos e dos esqueletos (saindo do chão, parados e agindo), das aparências, da
+  gema pedida, dos golens, dos ovos, do tambor, das duas armaduras e das telas da loja, das missões e do golem.
+- `DwarfVillagesClientTest` (cliente): num mundo comum de semente fixa, acha a vila e a abandonada mais próximas, vai até a
+  praça de cada uma, conta os moradores e tira fotos.
 
 Filtros: `./gradlew runGameTest -PtestesServidor=MobAttributes` e `./gradlew runClientGameTest -PtestesCliente=Showcase`.

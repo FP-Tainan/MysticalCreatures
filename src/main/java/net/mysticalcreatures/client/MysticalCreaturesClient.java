@@ -97,6 +97,18 @@ public final class MysticalCreaturesClient implements ClientModInitializer {
         net.minecraft.client.gui.screens.MenuScreens.ScreenConstructor<net.mysticalcreatures.entity.PackMenu, PackScreen> chubby = (menu, inventory, title) -> new PackScreen(menu, inventory, title);
         net.minecraft.core.Registry.register(BuiltInClientRegistries.MENU_SCREEN, net.minecraft.core.registries.BuiltInRegistries.MENU.getKey(net.mysticalcreatures.entity.PackMenu.GLITTERON), glitteron);
         net.minecraft.core.Registry.register(BuiltInClientRegistries.MENU_SCREEN, net.minecraft.core.registries.BuiltInRegistries.MENU.getKey(net.mysticalcreatures.entity.PackMenu.CHUBBY), chubby);
+        // os anões (fatia 14): o martelo no ar, as duas armaduras deles (as quatro peças do mesmo modelo) e a tela do golem
+        registrar.layer(JsonModels.location(DwarfHammerRenderer.MODEL), () -> JsonModels.layer(DwarfHammerRenderer.MODEL));
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, net.mysticalcreatures.entity.Dwarfs.HAMMER, DwarfHammerRenderer::new);
+        String[] pieces = {"head", "chest", "legs", "feet"};
+        net.minecraft.world.entity.EquipmentSlot[] slots = {net.minecraft.world.entity.EquipmentSlot.HEAD, net.minecraft.world.entity.EquipmentSlot.CHEST,
+                net.minecraft.world.entity.EquipmentSlot.LEGS, net.minecraft.world.entity.EquipmentSlot.FEET};
+        for (int i = 0; i < pieces.length; i++) {
+            ModelArmorRenderer.registerGeo("armor_dwarf_" + pieces[i], "dwarf_armor", slots[i], net.mysticalcreatures.item.DwarfItems.ARMOR.get(i));
+            ModelArmorRenderer.registerGeo("armor_dwarf_" + pieces[i], "rusty_dwarf_armor", slots[i], net.mysticalcreatures.item.DwarfItems.RUSTY_ARMOR.get(i));
+        }
+        net.minecraft.client.gui.screens.MenuScreens.ScreenConstructor<net.mysticalcreatures.entity.GolemMenu, GolemScreen> golem = GolemScreen::new;
+        net.minecraft.core.Registry.register(BuiltInClientRegistries.MENU_SCREEN, net.minecraft.core.registries.BuiltInRegistries.MENU.getKey(net.mysticalcreatures.entity.GolemMenu.TYPE), golem);
         // o menu das montarias
         net.minecraft.client.gui.screens.MenuScreens.ScreenConstructor<net.mysticalcreatures.entity.MountMenu, MountScreen> mount = MountScreen::new;
         net.minecraft.core.Registry.register(BuiltInClientRegistries.MENU_SCREEN, net.minecraft.core.registries.BuiltInRegistries.MENU.getKey(net.mysticalcreatures.entity.MountMenu.TYPE), mount);

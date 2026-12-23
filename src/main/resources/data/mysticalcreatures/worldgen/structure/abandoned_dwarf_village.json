@@ -1,0 +1,25 @@
+{
+  "type": "mysticalcreatures:dwarf_village",
+  "biomes": "#mysticalcreatures:has_structure/dwarf_village",
+  "step": "top_layer_modification",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {
+    "monster": {
+      "bounding_box": "full",
+      "spawns": []
+    }
+  },
+  "start_pool": "mysticalcreatures:dwarf_village/abandoned_village",
+  "start_height": {
+    "type": "minecraft:trapezoid",
+    "min_inclusive": {
+      "absolute": -32
+    },
+    "max_inclusive": {
+      "absolute": -20
+    }
+  },
+  "cave_margin": 32,
+  "cave_height": 24,
+  "surface_clearance": 10
+}

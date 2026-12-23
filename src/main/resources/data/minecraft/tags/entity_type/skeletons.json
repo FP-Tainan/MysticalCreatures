@@ -9,6 +9,12 @@
     "mysticalcreatures:miner_skeleton",
     "mysticalcreatures:savannah_skeleton",
     "mysticalcreatures:sunken_skeleton",
-    "mysticalcreatures:swamp_skeleton"
+    "mysticalcreatures:swamp_skeleton",
+    "mysticalcreatures:skeleton_dwarf_king",
+    "mysticalcreatures:skeleton_dwarf_guard",
+    "mysticalcreatures:skeleton_dwarf_blacksmith",
+    "mysticalcreatures:skeleton_dwarf_villager",
+    "mysticalcreatures:skeleton_dwarf_innkeeper",
+    "mysticalcreatures:skeleton_dwarf_jeweler"
   ]
 }
