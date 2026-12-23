@@ -45,6 +45,8 @@ public class CreatureRenderState extends LivingEntityRenderState {
     public final net.mysticalcreatures.entity.moc.MocLook moc = new net.mysticalcreatures.entity.moc.MocLook();
     /** O que as do Fangs n' Claws contam ao modelo delas, os itens nos ossos, a semente da inclinação dos peixes e a cor do pasto. */
     public final net.mysticalcreatures.entity.fangs.FangLook fangs = new net.mysticalcreatures.entity.fangs.FangLook();
+    /** O que as do Primitive Mobs contam ao desenho; os itens delas também vão em {@link #boneItems}. */
+    public final net.mysticalcreatures.entity.prim.PrimLook prim = new net.mysticalcreatures.entity.prim.PrimLook();
     public final java.util.Map<String, net.minecraft.client.renderer.item.ItemStackRenderState> boneItems = new java.util.LinkedHashMap<>();
     public long itemSeed;
     public int grassTint = -1;

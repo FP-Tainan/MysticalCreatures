@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "mysticalcreatures:item/bewitched_tome_spawn_egg"
+  }
+}

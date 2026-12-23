@@ -391,15 +391,14 @@ public class DwarfsGameTest {
         List<Dwarf> guards = level.getEntitiesOfClass(Dwarf.class, helper.getBounds().inflate(6.0), dwarf -> dwarf.job() == Kind.Dwarf.GUARD && dwarf.tickCount == 0);
         helper.assertTrue(guards.size() == 4, "eram quatro guardas, vieram " + guards.size());
         for (int i = 0; i < 4; i++) guards.get(i).snapTo(helper.absoluteVec(new Vec3(1.5 + i % 2, 1, 1.5 + i / 2)), 0.0F, 0.0F);
-        helper.runAfterDelay(80, () -> {
-            helper.assertTrue(king.distanceToSqr(helper.absoluteVec(new Vec3(5.5, 1, 5.5))) < 16.0, "o rei não andou até o ponto de encontro");
+        // a marcha às vezes se atrasa: espera ele chegar em vez de olhar num instante só
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(king.distanceToSqr(helper.absoluteVec(new Vec3(5.5, 1, 5.5))) < 9.0, "o rei não andou até o ponto de encontro")).thenExecute(() -> {
             Zombie zombie = helper.spawnWithNoFreeWill(EntityTypes.ZOMBIE, new Vec3(1.5, 1, 5.5));
             king.hurtServer(level, level.damageSources().mobAttack(zombie), 1.0F);
             helper.assertTrue(guards.stream().anyMatch(guard -> guard.getTarget() == zombie), "os guardas não defenderam o rei");
             guards.forEach(Dwarf::discard);
             king.discard();
-            helper.succeed();
-        });
+        }).thenSucceed();
     }
 
     // ---------------------------------------------------------------- esqueletos

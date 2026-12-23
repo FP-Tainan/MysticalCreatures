@@ -2402,5 +2402,81 @@
       "mysticalcreatures:fangs/purple_worm/small_dig"
     ],
     "subtitle": "subtitles.mysticalcreatures.worm_hide"
+  },
+  "entity.prim.troll_idle": {
+    "sounds": [
+      "mysticalcreatures:prim/trollager/idle"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.prim.troll_hit": {
+    "sounds": [
+      "mysticalcreatures:prim/trollager/hit"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.prim.troll_death": {
+    "sounds": [
+      "mysticalcreatures:prim/trollager/death"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.prim.troll_attack": {
+    "sounds": [
+      "mysticalcreatures:prim/trollager/attack"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.troll_attack"
+  },
+  "entity.prim.harpy_idle": {
+    "sounds": [
+      "mysticalcreatures:prim/harpy/idle"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.prim.harpy_hurt": {
+    "sounds": [
+      "mysticalcreatures:prim/harpy/hurt"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.prim.brain_slime_charge": {
+    "sounds": [
+      "mysticalcreatures:prim/brainslime/slimecharge"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.brain_slime_charge"
+  },
+  "entity.prim.flame_spewer_idle": {
+    "sounds": [
+      "mysticalcreatures:prim/flamespewer/idle"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.prim.void_eye_idle": {
+    "sounds": [
+      "mysticalcreatures:prim/voideye/idle"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.prim.mother_spider_screech": {
+    "sounds": [
+      "mysticalcreatures:prim/motherspider/spiderscreech"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mother_spider_screech"
+  },
+  "entity.prim.grove_sprite_idle": {
+    "sounds": [
+      "mysticalcreatures:prim/grovesprite/idle1",
+      "mysticalcreatures:prim/grovesprite/idle2",
+      "mysticalcreatures:prim/grovesprite/idle3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.prim.grove_sprite_thanks": {
+    "sounds": [
+      "mysticalcreatures:prim/grovesprite/thanks1",
+      "mysticalcreatures:prim/grovesprite/thanks2",
+      "mysticalcreatures:prim/grovesprite/thanks3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.grove_sprite_thanks"
   }
 }

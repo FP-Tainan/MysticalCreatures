@@ -1,6 +1,6 @@
 # Porte das criaturas para o 26.4
 
-O Mystical Creatures junta 162 criaturas de 15 mods (lista em `lista-criaturas.md`) numa entidade só, `Creature`,
+O Mystical Creatures junta 185 criaturas de 16 mods (lista em `lista-criaturas.md`) numa entidade só, `Creature`,
 guiada pelos dados de cada `Kind` (lista em `Kinds.java`). Este arquivo diz de onde vem cada uma, o que já está pronto,
 o que falta e em que ordem o trabalho vai.
 
@@ -14,7 +14,11 @@ O resumo que importa está aqui.
 **100% (560 de 560 pontos)** da lista de 89 criaturas. A fatia 11 trouxe as quatro estruturas: o acampamento orc, a
 estátua dos gnomos, o acampamento dos homens-lagarto e o acampamento goblin.
 
-**Na conta geral, 46% (951 de 2086).** A fatia 16 trouxe o Fangs n' Claws (92 pontos): os hobgoblins e o
+**Na conta geral, 53% (1079 de 2048).** A fatia 18 trouxe, junto com a 17, o Primitive Mobs (128 pontos): as 23
+criaturas dele, do Trollager ao espírito do bosque, com a maça goblin, os ovos misteriosos, a seiva maravilhosa, o orbe e
+os baús marcados. A conta caiu de 2086 para 2048, porque 8 das 31 criaturas contadas não têm código no original.
+
+Antes da fatia 17: **46% (951 de 2048; eram 2086).** A fatia 16 trouxe o Fangs n' Claws (92 pontos): os hobgoblins e o
 ciclope das cavernas, os golens de terra e de gelo, o goblin ladrão e o dardeiro, o imp alado, o urso-coruja e o da
 neve, o morcego maligno, o fantasma de fogo, o mímico, a planta carnívora e o verme roxo, com os forcados, a
 zarabatana, as armaduras de coruja e os seis efeitos deles.
@@ -124,8 +128,8 @@ Se uma peça sair (por exemplo, se a licença não deixar portar os discos), ela
 | 14 | **Dwarfs Tyranny**: a facção dos anões (reputação, gemas, loja, missões, alarme e patrulha), os esqueletos, o golem toupeira e as vilas subterrâneas | 3 + 64 | feita |
 | 15 | **Mo'Creatures**: serpe (12 tipos, montaria), mantícora, escorpião, espectros, ent, lobisomem, ogros e golens, com ovos, essências, armaduras de quitina e o Covil das Serpes | 88 | feita |
 | 16 | **Fangs n' Claws**: hobgoblins e ciclope, golens de terra e de gelo, goblin ladrão e dardeiro, imp, ursos-coruja (domáveis, voam), morcego, fantasma de fogo, mímico, planta carnívora e o verme roxo, com os itens e efeitos deles | 92 | feita |
-| 17 | **Primitive Mobs, parte 1**: o Trollager e metade dos médios | 83 | a fazer |
-| 18 | **Primitive Mobs, parte 2**: os outros médios e os pequenos | 83 | a fazer |
+| 17 | **Primitive Mobs, parte 1**: o Trollager, a harpia, os goblins, as gosmas, a lava, os feitiços, o espreitador, o mímico, o colosso e o olho do vazio | 64 | feita |
+| 18 | **Primitive Mobs, parte 2**: as aranhas, os três creepers, o esqueleto, os mercadores, o lagarto e o espírito do bosque, com os itens e os baús marcados | 64 | feita |
 | 19 | **Mowzie's Mobs, parte 1**: os 4 chefes, a naga, os ataques e as máscaras | 4 + 40 | a fazer |
 | 20 | **Mowzie's Mobs, parte 2**: foliaath, grottol, lantern, bluff, a tribo umvuthana e o elokosa | 48 | a fazer |
 | 21 | **Ice and Fire, parte 1**: a base dos dragões, os 3 dragões e o Black Frost; anfíptero, hipogrifo e hipocampo | 10 + 54 | a fazer |
@@ -143,7 +147,7 @@ Se uma peça sair (por exemplo, se a licença não deixar portar os discos), ela
 
 O creepling vai inteiro na fatia 7, porque o que falta nele é quase todo a parte domada.
 
-As fatias 12 a 32 (plano de 20/12/2026) contam sobre os 2082 pontos da conta geral; ao fim de cada uma, ela fica
+As fatias 12 a 32 (plano de 20/12/2026) contam sobre os pontos da conta geral (2082 no plano, 2048 desde a fatia 18); ao fim de cada uma, ela fica
 em 30, 34, 37, 41, 45, 49, 53, 56, 58, 61, 65, 69, 73, 78, 81, 84, 87, 90, 94, 97 e 100%. Os pontos são a
 estimativa do pente fino; o levantamento de cada mod acerta o número antes da fatia dele. A ordem começa pelo que
 já tem base (os restos dos 9 mods, os anões ao lado dos goblins), põe o Ice and Fire depois que a montaria e o voo
@@ -632,6 +636,30 @@ Goblins da taverna e da caravana do Goblins Tyranny:
   escorpião, lanterna vil, bloco fantasma, os encantamentos e as conquistas: nenhum deles é preciso para as 15. A garra
   pesada cai do hobgoblin, mas ainda não serve para nada, porque o que se fazia com ela está nesse grupo.
 
+## O que as fatias 17 e 18 decidiram (23/12/2026, pode ser revisto)
+
+- **23 criaturas, e não 31.** O pente fino tinha contado oito que não têm código no jar (veja `docs/PENTE-FINO.md`): a conta
+  geral caiu de 2086 para 2048. O camaleão e o dodô são animais de verdade e ficaram fora, com a tinta e a armadura de
+  camuflagem, que são do camaleão.
+- **Nomes.** O goblin virou `primitive_goblin` e o mímico, `primitive_mimic`: os nomes curtos já eram de outros mods. Em
+  português, para não confundir com os outros: goblin da maça e mímico do baú.
+- **Nascimento.** Os pesos do original eram de uma lista só dele (MultiMob); somados aos monstros do jogo, ficaram em cerca de um
+  quarto. O mineiro perdido conta como bicho de ambiente e some se ninguém o achar, até ser salvo.
+- **Domadas** (gosma do tesouro, aranha filhote, creepers dos ovos): mão vazia senta e levanta. A aranha crescida leva o dono
+  com a mão vazia; agachado, ela senta. O filhote sem dono e sem mãe segue solto.
+- **Harpia.** Agachar não solta a presa: ela larga a 20 blocos, ferida ou com teto em cima.
+- **Colosso flamejante.** A voz tem o tom fixo em 0,5, bem grave.
+- **Creeper filhote** é desenhado na metade do tamanho, como a caixa dele. No original o desenho era o do adulto.
+- **Baús marcados.** Um em cada 25 pedaços de mundo tenta pôr, até a altura 40, um baú que guarda mímico, armadilha ou
+  tesouro. O orbe do mímico num baú vazio faz um mímico certo; no criativo, bater com o orbe marca uma surpresa. Depois de
+  aberto, a marca some. O mímico olha para onde o baú olhava e usa a textura do baú do jogo, também a de Natal.
+- **Mercadores.** Agachado, o clique não abre a loja. As últimas mercadorias de cada lista também são sorteadas (no original, um
+  erro as deixava de fora). O homem-ovelha foge também do piglin zumbificado.
+- **Espírito do bosque.** Aduba e planta em lugares sorteados, para o bosque se espalhar; plantar depende de `mobGriefing`.
+  Ele tem a muda de toda árvore do jogo, até a do álamo, e a cor da árvore em que nasceu.
+- **Ferramenta assombrada** criada de mãos vazias sorteia uma ferramenta em vez de sumir; a que perde a sua, some.
+- **Maça goblin** aceita encantamento de espada. As aranhas contam como artrópodes (Ruína dos Artrópodes).
+
 ## Licenças dos mods de origem (lidas em 23/12/2026)
 
 O `fabric.mod.json` diz "porte particular, sem distribuição", mas o repositório no GitHub é **público**, então as texturas,
@@ -773,6 +801,29 @@ Todos andam a 0,2. Os esqueletos têm 80% dos números dos vivos.
 | mimic | MimicEntity | 1 em 20 baús de masmorra e estrutura; mastiga quem abre e guarda o tesouro | M |
 | carnivorous_plant | CarnivorousPlantEntity | escondida, brota com algo vivo a 3 blocos; o broto é armadilha e, alimentado, vira a planta | M |
 | purple_worm | PurpleWormEntity | chefe de 300 de vida e 12 blocos: sai do chão, sete partes que se ferem, mordida, garra, braços, salva e, na segunda fase, sopro de ácido | G |
+
+### Primitive Mobs (Forge 1.12.2, modelos em Java) — 23 (feitas nas fatias 17 e 18)
+
+| criatura | original | comportamento (feito) | tam. |
+|---|---|---|---|
+| trollager | EntityTrollager | pancada, martelada que abre buraco e arremesso do chão; o sol o vira pedra, que só picareta fere; às vezes traz um goblin montado | G |
+| primitive_goblin | EntityGoblin | bando de três com a maça que gasta a armadura | M |
+| harpy | EntityHarpy | agarra, sobe 20 blocos e larga | M |
+| brain_slime | EntityBrainSlime | senta na cabeça e suga; capacete segura; de barriga cheia, cresce | M |
+| treasure_slime | EntityTreasureSlime | leva um item dentro e tem a cor dele; vazia, se doma com bola de gosma | P |
+| flame_spewer | EntityFlameSpewer | na lava, carrega e solta nove cuspes; aceso, nada o fere; no seco, agoniza | M |
+| haunted_tool | EntityHauntedTool | a vida, o dano e a velocidade são os da ferramenta, que cai gasta | M |
+| bewitched_tome | EntityBewitchedTome | persegue o jogador flutuando e escala paredes | M |
+| lily_lurker | EntityLilyLurker | disfarçado de vitória-régia; morde quem chega perto | M |
+| primitive_mimic | EntityMimic | sai dos baús marcados; um em dez dos de surpresa vem de pavio aceso | M |
+| blazing_juggernaut | EntityBlazingJuggernaut | investe voando | M |
+| void_eye | EntityVoidEye | um raio atravessa paredes; no fim, dano, cegueira, fadiga e fome | M |
+| mother_spider, baby_spider | EntityMotherSpider, EntityBabySpider | a mãe carrega e vinga os filhotes; o filhote domado cresce em cinco olhos fermentados e vira montaria | M, P |
+| rocket_creeper, festive_creeper, support_creeper | EntityRocketCreeper, EntityFestiveCreeper, EntitySupportCreeper | voa e explode ao cair; atira dinamite; fortalece os monstros e carrega os creepers | P, P, P |
+| skeleton_warrior | EntitySkeletonWarrior | arco de longe, espada de perto; a flecha enfraquece | P |
+| lost_miner, traveling_merchant, sheepman | EntityLostMiner, EntityTravelingMerchant, EntitySheepman | lojas com níveis; o mineiro segue o jogador até a luz do dia; o homem-ovelha se tosquia | M, M, M |
+| filch_lizard | EntityFilchLizard | furta coisas brilhantes do chão e do bolso e foge em pé | M |
+| grovesprite | EntityGroveSprite | cuida da sua árvore, dá seiva por farinha de osso; queimado, vira brasa | M |
 
 ### The Orcs (Fabric 1.20, GeckoLib; `PathfinderMob`) — 4
 
@@ -1080,5 +1131,12 @@ com a textura do original. Sem saque (o original só soltava o que ela levava).
   armaduras. Rodam nos lotes `fangs*`.
 - `FangClientTest` (cliente): fotos das 15 paradas, atacando, dormindo e voando, dos itens na mão, das armaduras e dos
   efeitos; e confere que os ossos do verme calculados no servidor caem onde o modelo é desenhado.
+
+- `PrimGameTest`: os números e os saques das 23 e o que elas lembram depois de gravadas; o troll vira pedra ao sol, arremessa,
+  bate e martela; a maça gasta a armadura; a harpia sobe e larga; as duas gosmas; a rajada do cuspidor; a ferramenta e as vidas
+  dela; o disfarce do espreitador; o raio do olho; o tomo e o colosso; os baús marcados e o pavio; a mãe vinga os filhotes e o
+  filhote vira montaria; os três creepers, o raio e os ovos atirados; o esqueleto troca de arma; as três lojas; o lagarto furta; o
+  espírito planta, dá seiva e queima. Rodam nos lotes `prim*`.
+- `PrimClientTest` (cliente): fotos das 23 nos seus estados, do raio, das garupas, dos arremessos, dos itens e da maça na mão.
 
 Filtros: `./gradlew runGameTest -PtestesServidor=MobAttributes` e `./gradlew runClientGameTest -PtestesCliente=Showcase`.

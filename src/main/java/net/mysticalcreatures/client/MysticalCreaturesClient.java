@@ -18,14 +18,14 @@ import net.mysticalcreatures.Kind;
 
 public final class MysticalCreaturesClient implements ClientModInitializer {
     /** Por onde {@link GeneratedModels} registra as camadas de modelo e liga cada criatura ao seu modelo. */
-    static final class Registrar {
+    public static final class Registrar {
         private final Set<ModelLayerLocation> layers = new HashSet<>();
 
-        void layer(ModelLayerLocation location, Supplier<LayerDefinition> definition) {
+        public void layer(ModelLayerLocation location, Supplier<LayerDefinition> definition) {
             if (this.layers.add(location)) ModelLayerRegistry.registerModelLayer(location, definition::get);
         }
 
-        void kind(String id, float shadow, ModelLayerLocation layer, Function<ModelPart, ? extends EntityModel<CreatureRenderState>> factory) {
+        public void kind(String id, float shadow, ModelLayerLocation layer, Function<ModelPart, ? extends EntityModel<CreatureRenderState>> factory) {
             Kind kind = Kind.byId(id);
             EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, kind.type(), context -> new CreatureRenderer(context, kind, List.of(factory.apply(context.bakeLayer(layer))), shadow));
         }
@@ -161,6 +161,7 @@ public final class MysticalCreaturesClient implements ClientModInitializer {
         net.minecraft.client.gui.screens.MenuScreens.ScreenConstructor<net.mysticalcreatures.entity.GolemMenu, GolemScreen> golem = GolemScreen::new;
         net.minecraft.core.Registry.register(BuiltInClientRegistries.MENU_SCREEN, net.minecraft.core.registries.BuiltInRegistries.MENU.getKey(net.mysticalcreatures.entity.GolemMenu.TYPE), golem);
         fangs();
+        net.mysticalcreatures.client.prim.PrimRenderers.register(registrar);
         // o menu das montarias
         net.minecraft.client.gui.screens.MenuScreens.ScreenConstructor<net.mysticalcreatures.entity.MountMenu, MountScreen> mount = MountScreen::new;
         net.minecraft.core.Registry.register(BuiltInClientRegistries.MENU_SCREEN, net.minecraft.core.registries.BuiltInRegistries.MENU.getKey(net.mysticalcreatures.entity.MountMenu.TYPE), mount);

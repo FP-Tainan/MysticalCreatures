@@ -222,7 +222,11 @@ As 83 de hoje continuam em `lista-criaturas.md`. Abaixo, só as que entram agora
 | imp | Imp | M | outro imp |
 | mimic | Mimic | M |  |
 
-### Primitive Mobs: 31 criaturas, 166 pontos
+### Primitive Mobs: 31 criaturas, 166 pontos (o jar só tem 23, 128 pontos)
+
+**Corrigido em 23/12/2026, na fatia 18.** Das 31, 8 não têm código no jar 1.2.3a: só sobraram texturas, sons ou nomes.
+São `oregolem`, `summoner`, `wizard`, `minion`, `blazecow`, `enderchicken`, `sheeper` e `sheepmansmith` (38 pontos). Não há o
+que portar delas, e a conta geral foi de 2086 para 2048.
 
 | id original | nome | tam. | nota |
 |---|---|---|---|

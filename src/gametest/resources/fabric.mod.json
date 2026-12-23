@@ -26,6 +26,7 @@
       "net.mysticalcreatures.test.MountsGameTest",
       "net.mysticalcreatures.test.OverworldUndeadGameTest",
       "net.mysticalcreatures.test.PetsGameTest",
+      "net.mysticalcreatures.test.PrimGameTest",
       "net.mysticalcreatures.test.TavernGameTest"
     ],
     "fabric-client-gametest": [
@@ -43,6 +44,7 @@
       "net.mysticalcreatures.test.DwarfVillagesClientTest",
       "net.mysticalcreatures.test.OverworldUndeadClientTest",
       "net.mysticalcreatures.test.PetsClientTest",
+      "net.mysticalcreatures.test.PrimClientTest",
       "net.mysticalcreatures.test.RareBeastsClientTest",
       "net.mysticalcreatures.test.ShowcaseClientTest",
       "net.mysticalcreatures.test.StructuresClientTest",

@@ -1013,6 +1013,7 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
             if (kind.chance < 1.0F && random.nextFloat() >= kind.chance) return false;
             if (kind.moonPhase >= 0 && level.environmentAttributes().getValue(EnvironmentAttributes.MOON_PHASE, Vec3.atCenterOf(pos)).index() != kind.moonPhase) return false;
             if (kind.brain == Kind.Brain.FANGS && !net.mysticalcreatures.entity.fangs.FangCreature.mayBeBorn(kind, type, level, pos)) return false;
+            if (kind.brain == Kind.Brain.PRIMITIVE && !net.mysticalcreatures.entity.prim.PrimCreature.mayBeBorn(kind, type, level, pos)) return false;
             if (kind.cap > 0 && level.getEntities(type, new AABB(pos).inflate(Kind.CAP_RADIUS), e -> true).size() >= kind.cap) return false;
         }
         boolean anyLight = EntitySpawnReason.ignoresLightRequirements(reason);
@@ -1021,6 +1022,7 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
         return switch (kind.spawnRule) {
             case DARK -> Monster.checkMonsterSpawnRules(type, level, reason, pos, random);
             case WATER -> level.getFluidState(pos).is(net.minecraft.tags.FluidTags.WATER) && pos.getY() <= level.getSeaLevel();
+            case LAVA -> level.getFluidState(pos).is(net.minecraft.tags.FluidTags.LAVA) && level.getBlockState(pos.above()).isAir();
             case GROUND -> ground;
             case SURFACE -> ground && (anyLight || level.canSeeSky(pos));
             case OPEN -> ground && (anyLight || level.getRawBrightness(pos, 0) > 8);

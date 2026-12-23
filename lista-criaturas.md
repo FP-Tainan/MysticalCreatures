@@ -1,4 +1,4 @@
-# Mystical Creatures: lista de criaturas (162)
+# Mystical Creatures: lista de criaturas (185)
 
 | id | Nome | Nome em inglês |
 |---|---|---|
@@ -134,6 +134,29 @@
 | mimic | Mímico | Mimic |
 | carnivorous_plant | Planta carnívora | Carnivorous Plant |
 | purple_worm | Verme roxo | Purple Worm |
+| trollager | Trollager | Trollager |
+| primitive_goblin | Goblin da maça | Mace Goblin |
+| harpy | Harpia | Harpy |
+| brain_slime | Slime cerebral | Brain Slime |
+| treasure_slime | Slime do tesouro | Treasure Slime |
+| flame_spewer | Cuspidor de chamas | Flame Spewer |
+| haunted_tool | Ferramenta assombrada | Haunted Tool |
+| bewitched_tome | Tomo enfeitiçado | Bewitched Tome |
+| lily_lurker | Espreitador da vitória-régia | Lily Lurker |
+| primitive_mimic | Mímico do baú | Chest Mimic |
+| blazing_juggernaut | Colosso flamejante | Blazing Juggernaut |
+| void_eye | Olho do vazio | Void Eye |
+| mother_spider | Aranha-mãe | Mother Spider |
+| baby_spider | Aranha filhote | Baby Spider |
+| rocket_creeper | Creeper foguete | Rocket Creeper |
+| festive_creeper | Creeper festeiro | Festive Creeper |
+| support_creeper | Creeper de apoio | Support Creeper |
+| skeleton_warrior | Esqueleto guerreiro | Skeleton Warrior |
+| lost_miner | Mineiro perdido | Lost Miner |
+| traveling_merchant | Mercador viajante | Traveling Merchant |
+| sheepman | Homem-ovelha | Sheepman |
+| filch_lizard | Lagarto larápio | Filch Lizard |
+| grovesprite | Espírito do bosque | Grove Sprite |
 | field_scarecrow | Espantalho | Scarecrow |
 | wisp | Fogo-fátuo | Wisp |
 | nether_wisp | Fogo-fátuo do Nether | Nether Wisp |

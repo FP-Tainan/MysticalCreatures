@@ -1,0 +1,12 @@
+{
+  "feature": "mysticalcreatures:mimic_chest",
+  "placement": [
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 25
+    },
+    {
+      "type": "minecraft:in_square"
+    }
+  ]
+}

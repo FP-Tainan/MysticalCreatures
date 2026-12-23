@@ -36,7 +36,9 @@ final class Kinds {
             // Mo'Creatures (fatia 15)
             "green_ogre.ambient", "green_ogre.hurt", "green_ogre.death", "cave_ogre.ambient", "cave_ogre.hurt", "cave_ogre.death", "fire_ogre.ambient", "fire_ogre.hurt", "fire_ogre.death", "wraith.ambient", "wraith.hurt", "wraith.death", "flame_wraith.ambient", "flame_wraith.hurt", "flame_wraith.death", "hell_rat.ambient", "hell_rat.hurt", "hell_rat.death", "mini_golem.ambient", "mini_golem.hurt", "mini_golem.death", "werewolf.ambient", "werewolf.hurt", "werewolf.death", "scorpion.ambient", "scorpion.hurt", "scorpion.death", "wyvern.ambient", "wyvern.hurt", "wyvern.death", "big_golem.ambient", "big_golem.death", "moc.destroy", "moc.golem_attach", "moc.golem_ting", "moc.golem_dying", "moc.golem_explode", "moc.golem_shoot", "moc.golem_hurt", "moc.golem_walk", "moc.golem_grunt", "moc.goat_smack", "moc.were_transform", "moc.were_human_hurt", "moc.were_human_dying", "moc.magic_appear", "moc.wyvern_wing_flap", "moc.transform", "moc.wyvern_poisoning", "moc.armor_on", "moc.armor_off", "moc.wing_flap", "moc.scorpion_sting", "moc.scorpion_claw", "moc.lion_grunt", "moc.lion_hurt", "moc.lion_death", "moc.cub_grunt", "moc.cub_hurt", "moc.cub_dying", "moc.whip",
             // Fangs n' Claws (fatia 16)
-            "hobgoblin.ambient", "hobgoblin.hurt", "hobgoblin.death", "hobgoblin.roar", "cave_cyclops.ambient", "cave_cyclops.hurt", "cave_cyclops.death", "cave_cyclops.roar", "hell_hobgoblin.ambient", "hell_hobgoblin.hurt", "hell_hobgoblin.death", "hell_hobgoblin.roar", "dirt_golem.ambient", "dirt_golem.hurt", "dirt_golem.death", "ice_golem.ambient", "ice_golem.hurt", "ice_golem.death", "purple_worm.ambient", "purple_worm.hurt", "purple_worm.death", "fang_goblin.ambient", "fang_goblin.hurt", "fang_goblin.death", "dart_goblin.ambient", "dart_goblin.hurt", "dart_goblin.death", "fang_imp.ambient", "fang_imp.hurt", "fang_imp.death", "fang_goblin.celebrate", "fangs.dart_hit", "fangs.blowgun_shoot", "fangs.fire_breath", "fangs.rock_impact", "fangs.howl", "fangs.slash", "fangs.flap", "fangs.owlbear_hurt", "fangs.owlbear_death", "fangs.cub_hurt", "fangs.cub_death", "fangs.mimic_open", "fangs.mimic_death", "fangs.plant_open", "fangs.plant_close", "fangs.plant_bite", "fangs.worm_claw", "fangs.worm_bite", "fangs.worm_split", "fangs.worm_volley", "fangs.worm_breath", "fangs.worm_emerge", "fangs.worm_hide", "fangs.acid_splash", "fangs.acid_puddle", "fangs.arm_emerge", "fangs.arm_dig");
+            "hobgoblin.ambient", "hobgoblin.hurt", "hobgoblin.death", "hobgoblin.roar", "cave_cyclops.ambient", "cave_cyclops.hurt", "cave_cyclops.death", "cave_cyclops.roar", "hell_hobgoblin.ambient", "hell_hobgoblin.hurt", "hell_hobgoblin.death", "hell_hobgoblin.roar", "dirt_golem.ambient", "dirt_golem.hurt", "dirt_golem.death", "ice_golem.ambient", "ice_golem.hurt", "ice_golem.death", "purple_worm.ambient", "purple_worm.hurt", "purple_worm.death", "fang_goblin.ambient", "fang_goblin.hurt", "fang_goblin.death", "dart_goblin.ambient", "dart_goblin.hurt", "dart_goblin.death", "fang_imp.ambient", "fang_imp.hurt", "fang_imp.death", "fang_goblin.celebrate", "fangs.dart_hit", "fangs.blowgun_shoot", "fangs.fire_breath", "fangs.rock_impact", "fangs.howl", "fangs.slash", "fangs.flap", "fangs.owlbear_hurt", "fangs.owlbear_death", "fangs.cub_hurt", "fangs.cub_death", "fangs.mimic_open", "fangs.mimic_death", "fangs.plant_open", "fangs.plant_close", "fangs.plant_bite", "fangs.worm_claw", "fangs.worm_bite", "fangs.worm_split", "fangs.worm_volley", "fangs.worm_breath", "fangs.worm_emerge", "fangs.worm_hide", "fangs.acid_splash", "fangs.acid_puddle", "fangs.arm_emerge", "fangs.arm_dig",
+            // Primitive Mobs (fatias 17 e 18)
+            "prim.troll_idle", "prim.troll_hit", "prim.troll_death", "prim.troll_attack", "prim.harpy_idle", "prim.harpy_hurt", "prim.brain_slime_charge", "prim.flame_spewer_idle", "prim.void_eye_idle", "prim.mother_spider_screech", "prim.grove_sprite_idle", "prim.grove_sprite_thanks");
 
     private Kinds() {}
 
@@ -541,6 +543,35 @@ final class Kinds {
                 .rule(GROUND).lootByVariant().fang(Kind.Fang.PLANT);
         new Kind("purple_worm", 3.0, 5.0, 300, 16, 0.0, HOSTILE, Kind.NONE, 0, 1, 1, "fangs/purple_worm").armor(20).knockback(1).follow(100).xp(50).fireImmune().persistent().death(40)
                 .glows("fangs/purple_worm").fang(Kind.Fang.WORM);
+
+        // ---- Primitive Mobs (fatias 17 e 18): cada espécie tem a sua classe. Os pesos do MultiMob eram de uma lista só dele;
+        // aqui, somados aos monstros do jogo, valem um quarto
+        new Kind("trollager", 2.25, 3.0, 50, 8, 0.23, HOSTILE, Kind.OVERWORLD, 7, 1, 1, "prim/troll").knockback(1).follow(40).xp(5).rule(UNLIT).maxY(200).prim(Kind.Prim.TROLLAGER);
+        new Kind("primitive_goblin", 0.6, 1.95, 20, 3, 0.23, HOSTILE, Kind.OVERWORLD, 12, 3, 3, "prim/goblin").follow(35).xp(5).prim(Kind.Prim.GOBLIN);
+        new Kind("harpy", 0.8, 1.0, 20, 3, 0.2, HOSTILE, Kind.OVERWORLD, 25, 1, 3, "prim/harpy").xp(5).rule(OPEN).minY(100).flies().prim(Kind.Prim.HARPY);
+        new Kind("brain_slime", 0.52, 0.52, 1, 1, 0.3, HOSTILE, Kind.SHORES, 20, 1, 2, "prim/brain_slime").rule(GROUND).prim(Kind.Prim.BRAIN_SLIME);
+        new Kind("treasure_slime", 0.52, 0.52, 1, 1, 0.3, HOSTILE, Kind.OVERWORLD, 5, 1, 1, "prim/treasure_slime").chance(0.5F).prim(Kind.Prim.TREASURE_SLIME);
+        new Kind("flame_spewer", 1.0, 1.25, 20, 6, 0.23, HOSTILE, Kind.join(Kind.OVERWORLD, Kind.NETHER), 25, 1, 1, "prim/flame_spewer").follow(48).xp(5).rule(LAVA).maxY(63).fireImmune().prim(Kind.Prim.FLAME_SPEWER);
+        new Kind("haunted_tool", 0.6, 1.0, 20, 2, 0.25, HOSTILE, Kind.OVERWORLD, 17, 1, 1, "prim/haunted_tool").follow(40).xp(5).prim(Kind.Prim.HAUNTED_TOOL);
+        new Kind("bewitched_tome", 0.5, 1.0, 20, 2, 0.23, HOSTILE, Kind.OVERWORLD, 10, 1, 1, "prim/bewitched_tome").follow(40).xp(5).maxY(44).prim(Kind.Prim.TOME);
+        new Kind("lily_lurker", 0.5, 0.5, 20, 4, 1.0, HOSTILE, Kind.SWAMPS, 25, 1, 1, "prim/lily_lurker").follow(30).xp(5).rule(WATER).swims().prim(Kind.Prim.LILY_LURKER);
+        // só sai dos baús marcados (world/MimicChests)
+        new Kind("primitive_mimic", 0.9, 0.9, 40, 7, 0.4, HOSTILE, Kind.NONE, 0, 1, 1, "prim/mimic").armor(10).knockback(0.8).follow(40).xp(5).prim(Kind.Prim.MIMIC);
+        new Kind("blazing_juggernaut", 0.6, 1.95, 20, 5, 0.23, HOSTILE, Kind.NETHER, 3, 1, 1, "prim/blazing_juggernaut").follow(48).xp(10).rule(GROUND).fireImmune().prim(Kind.Prim.JUGGERNAUT);
+        new Kind("void_eye", 0.6, 0.6, 15, 5, 0.3, HOSTILE, Kind.join(Kind.OVERWORLD, Kind.END), 3, 1, 1, "prim/void_eye").follow(30).xp(5).maxY(20).flies().prim(Kind.Prim.VOID_EYE);
+        new Kind("mother_spider", 1.4, 0.9, 30, 4, 0.3, HOSTILE, Kind.OVERWORLD, 10, 1, 1, "prim/mother_spider").xp(5).prim(Kind.Prim.MOTHER_SPIDER);
+        // nasce com a mãe ou do ovo atirado
+        new Kind("baby_spider", 0.5, 0.3, 8, 2, 0.3, NEUTRAL, Kind.NONE, 0, 1, 1, "prim/baby_spider").xp(1).prim(Kind.Prim.BABY_SPIDER);
+        new Kind("rocket_creeper", 0.6, 1.7, 20, 2, 0.35, HOSTILE, Kind.OVERWORLD, 12, 1, 1, "prim/rocket_creeper").xp(5).minY(50).prim(Kind.Prim.ROCKET_CREEPER);
+        new Kind("festive_creeper", 0.6, 1.7, 20, 2, 0.35, HOSTILE, Kind.join(Kind.OVERWORLD, Kind.NETHER), 3, 1, 1, "prim/festive_creeper").xp(5).fireImmune().prim(Kind.Prim.FESTIVE_CREEPER);
+        new Kind("support_creeper", 0.6, 1.7, 20, 2, 0.25, HOSTILE, Kind.OVERWORLD, 7, 1, 1, "prim/support_creeper").xp(5).prim(Kind.Prim.SUPPORT_CREEPER);
+        new Kind("skeleton_warrior", 0.6, 1.99, 25, 2, 0.25, HOSTILE, Kind.OVERWORLD, 25, 3, 3, "prim/skeleton_warrior").xp(5).burnsInSun().prim(Kind.Prim.SKELETON_WARRIOR);
+        // assustado, some se ninguém o achar; por isso conta com os bichos de ambiente, e não com os animais
+        new Kind("lost_miner", 0.6, 1.95, 20, 0, 0.5, PASSIVE, Kind.OVERWORLD, 1, 1, 1, "prim/lost_miner").group(net.minecraft.world.entity.MobCategory.AMBIENT).rule(CAVE).minY(20).maxY(50).chance(0.2F).prim(Kind.Prim.LOST_MINER);
+        new Kind("traveling_merchant", 0.6, 1.95, 20, 0, 0.5, PASSIVE, Kind.OVERWORLD, 6, 1, 1, "prim/traveling_merchant").rule(OPEN).minY(21).chance(1.0F / 30.0F).prim(Kind.Prim.MERCHANT);
+        new Kind("sheepman", 0.6, 1.95, 20, 0, 0.5, PASSIVE, Kind.NETHER, 10, 1, 2, "prim/sheepman").rule(GROUND).prim(Kind.Prim.SHEEPMAN);
+        new Kind("filch_lizard", 0.6, 0.3, 8, 0, 0.25, PASSIVE, Kind.join(Kind.DESERTS, Kind.SHORES), 6, 1, 2, "prim/filch_lizard").tags(BiomeTags.IS_BADLANDS).rule(OPEN).prim(Kind.Prim.FILCH_LIZARD);
+        new Kind("grovesprite", 0.5, 1.0, 20, 3, 0.23, NEUTRAL, Kind.FORESTS, 25, 1, 2, "prim/grove_log").follow(40).xp(3).rule(OPEN).prim(Kind.Prim.GROVE_SPRITE);
 
         // ---- Ghosts: nenhum ataca; fantasma e kodama só de noite
         new Kind("ghost", 0.6, 0.6, 20, 0, 0.3, PASSIVE, Kind.NONE, 5, 1, 2, "ghost")

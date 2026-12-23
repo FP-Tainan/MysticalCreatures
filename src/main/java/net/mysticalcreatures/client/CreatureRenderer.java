@@ -22,6 +22,7 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
     /** Um modelo por variante; quando a criatura tem um só, a lista tem um. */
     private final List<EntityModel<CreatureRenderState>> models;
     private final boolean swims;
+    private final Kind.Prim prim;
     private final float alpha;
     /** As texturas que as criaturas do Mo'Creatures pedem pelo nome. */
     private final java.util.Map<String, Identifier> named = new java.util.HashMap<>();
@@ -44,6 +45,8 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
         if (kind.lizard != Kind.Lizard.NONE) this.addLayer(new BannerLayer(this, context));
         if (kind.brain == Kind.Brain.SKELETON_DWARF && kind.dwarf == Kind.Dwarf.INNKEEPER) this.addLayer(new BarrelLayer(this));
         if (kind.moc == Kind.Moc.BIG_GOLEM) this.addLayer(new SwirlLayer(this));
+        this.prim = kind.prim;
+        if (kind.brain == Kind.Brain.PRIMITIVE) this.addLayer(new net.mysticalcreatures.client.prim.PrimLayer(this, context, kind.prim));
         if (kind.brain == Kind.Brain.FANGS) this.addLayer(new net.mysticalcreatures.client.fangs.FangLayer(this));
     }
 
@@ -146,6 +149,8 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
     @Override
     protected int getModelTint(CreatureRenderState state) {
         if (state.moc.alpha < 1.0F || state.moc.shade < 1.0F) return net.minecraft.util.ARGB.colorFromFloat(state.moc.alpha, state.moc.shade, state.moc.shade, state.moc.shade);
+        // o espírito do bosque tem a cor da casca da árvore dele
+        if (this.prim == Kind.Prim.GROVE_SPRITE) return state.prim.tint;
         float alpha = this.alpha * state.fangs.alpha;
         return alpha < 1.0F ? net.minecraft.util.ARGB.white(alpha) : -1;
     }
@@ -177,6 +182,10 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
         // o creepling só brilha domado
         state.glow = entity.kind().glowsTame && !entity.isTame() ? null : this.glows[skin];
         if (entity instanceof net.mysticalcreatures.entity.fangs.FangCreature fang) this.extractFang(fang, state, partialTick);
+        if (entity instanceof net.mysticalcreatures.entity.prim.PrimCreature creature) {
+            net.mysticalcreatures.client.prim.PrimRenderers.extract(creature, state, this.itemModelResolver, partialTick);
+            if (!state.prim.texture.isEmpty()) state.texture = this.named(state.prim.texture);
+        }
         state.flying = entity.isFlying();
         state.aquatic = this.swims;
         state.running = entity.isAggressive();
@@ -253,6 +262,9 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
     @Override
     protected net.minecraft.world.phys.AABB getBoundingBoxForCulling(Creature entity, float partialTick) {
         net.minecraft.world.phys.AABB box = super.getBoundingBoxForCulling(entity, partialTick);
+        // o raio do olho do vazio vai até a presa, e as varas do colosso giram em volta dele
+        if (this.prim == Kind.Prim.VOID_EYE) return box.inflate(16.0);
+        if (this.prim != Kind.Prim.NONE) return box.inflate(1.0);
         return entity.kind().fang == Kind.Fang.WORM ? box.inflate(12.0) : entity.kind().brain == Kind.Brain.FANGS ? box.inflate(2.0) : box;
     }
 
@@ -260,6 +272,7 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
     @Override
     protected void scale(CreatureRenderState state, PoseStack poseStack) {
         super.scale(state, poseStack);
+        if (this.prim != Kind.Prim.NONE) net.mysticalcreatures.client.prim.PrimRenderers.scale(this.prim, state, poseStack);
         if (state.fangs.spin != 0.0F) poseStack.rotateDegrees(com.mojang.math.Axis.YP, state.fangs.spin);
         if (state.fangs.size != 1.0F) poseStack.scale(state.fangs.size, state.fangs.size, state.fangs.size);
         net.mysticalcreatures.entity.moc.MocLook look = state.moc;
@@ -273,6 +286,24 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
             poseStack.translate(-1.5F, -0.5F, -2.5F);
         }
         if (look.lift != 0.0F) poseStack.translate(0.0F, look.lift, 0.0F);
+    }
+
+    /** O creeper pisca de branco antes de explodir. */
+    @Override
+    protected float getWhiteOverlayProgress(CreatureRenderState state) {
+        return net.mysticalcreatures.client.prim.PrimRenderers.flash(state.prim);
+    }
+
+    /** A aranha morre de barriga para cima. */
+    @Override
+    protected float getFlipDegrees() {
+        return this.prim == Kind.Prim.MOTHER_SPIDER || this.prim == Kind.Prim.BABY_SPIDER ? 180.0F : super.getFlipDegrees();
+    }
+
+    /** A sombra da gosma acompanha o tamanho dela. */
+    @Override
+    protected float getShadowRadius(CreatureRenderState state) {
+        return super.getShadowRadius(state) * (this.prim == Kind.Prim.BRAIN_SLIME || this.prim == Kind.Prim.TREASURE_SLIME ? state.prim.width : 1.0F);
     }
 
     @Override
@@ -386,6 +417,7 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
         // o lobisomem tem dois modelos: o lobo e a gente
         this.model = state.moc.human ? this.models.getLast() : this.modelFor(state.moc.texture.isEmpty() ? state.variant : 0);
         super.submit(state, poseStack, collector, camera);
+        if (this.prim == Kind.Prim.VOID_EYE) net.mysticalcreatures.client.prim.PrimRenderers.beam(state, poseStack, collector);
         if (state.requestItem.isEmpty()) return;
         // a gema que ele quer flutua sobre a cabeça, virada para quem olha
         poseStack.pushPose();
