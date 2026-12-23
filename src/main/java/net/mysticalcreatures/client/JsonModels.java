@@ -42,7 +42,7 @@ public final class JsonModels {
         return new ModelLayerLocation(MysticalCreatures.id(name), "main");
     }
 
-    static JsonObject data(String name) {
+    public static JsonObject data(String name) {
         return CACHE.computeIfAbsent(name, n -> {
             String path = "/assets/mysticalcreatures/models_entity/" + n + ".json";
             try (InputStream in = JsonModels.class.getResourceAsStream(path)) {

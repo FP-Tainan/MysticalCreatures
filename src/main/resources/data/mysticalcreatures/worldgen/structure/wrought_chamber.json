@@ -1,0 +1,10 @@
+{
+  "type": "mysticalcreatures:mowz_lair",
+  "biomes": "#mysticalcreatures:has_structure/wrought_chamber",
+  "spawn_overrides": {},
+  "step": "underground_structures",
+  "shape": "chamber",
+  "template": "mysticalcreatures:mowz/wrought_chamber",
+  "min_y": 20,
+  "max_y": 50
+}

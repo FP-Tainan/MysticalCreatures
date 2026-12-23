@@ -250,7 +250,7 @@ public final class Kind {
      * tempo do Legendary Creatures (que o cão soma à investida e à mordida de raiz), a fuga dos fogos-fátuos e as feras do
      * Luminous Beasts (golpe em área com atraso e fases por vida).
      */
-    public enum Brain { GENERIC, MCREATOR, ORC, LEGENDARY, HOUND, WISP, LUMINOUS, PET, GOBLIN, MOUNT, LIZARD, ELF, UNDEAD, DWARF, SKELETON_DWARF, GOLEM_MOLE, MOC, FANGS, PRIMITIVE }
+    public enum Brain { GENERIC, MCREATOR, ORC, LEGENDARY, HOUND, WISP, LUMINOUS, PET, GOBLIN, MOUNT, LIZARD, ELF, UNDEAD, DWARF, SKELETON_DWARF, GOLEM_MOLE, MOC, FANGS, PRIMITIVE, MOWZIE }
 
     /** As espécies do Mo'Creatures; cada uma tem a sua classe ({@link net.mysticalcreatures.entity.moc.MocCreature#factory}). */
     public enum Moc { NONE, GREEN_OGRE, CAVE_OGRE, FIRE_OGRE, WRAITH, FLAME_WRAITH, HELL_RAT, MINI_GOLEM, BIG_GOLEM, SILVER_SKELETON, ENT, WEREWOLF, WYVERN, MANTICORE, SCORPION }
@@ -262,6 +262,11 @@ public final class Kind {
         ROCKET_CREEPER, FESTIVE_CREEPER, SUPPORT_CREEPER, SKELETON_WARRIOR, LOST_MINER, MERCHANT, SHEEPMAN, FILCH_LIZARD, GROVE_SPRITE }
 
     public Prim prim = Prim.NONE;
+
+    /** As espécies do Mowzie's Mobs (fatias 19 e 20); cada uma tem a sua classe ({@link net.mysticalcreatures.entity.mowz.MowzieCreature#factory}). */
+    public enum Mowz { NONE, NAUT, FROSTMAW }
+
+    public Mowz mowz = Mowz.NONE;
 
     /** As espécies do Fangs n' Claws; cada uma tem a sua classe ({@link net.mysticalcreatures.entity.fangs.FangCreature#factory}). */
     public enum Fang { NONE, HOBGOBLIN, CYCLOPS, HELL_HOBGOBLIN, DIRT_GOLEM, ICE_GOLEM, GOBLIN, DART_GOBLIN, IMP, OWLBEAR, SHRIKE, EVIL_BAT, FIRE_GHOST, MIMIC, PLANT, WORM }
@@ -403,6 +408,12 @@ public final class Kind {
     Kind prim(Prim prim) {
         this.brain = Brain.PRIMITIVE;
         this.prim = prim;
+        return this;
+    }
+
+    Kind mowz(Mowz mowz) {
+        this.brain = Brain.MOWZIE;
+        this.mowz = mowz;
         return this;
     }
 

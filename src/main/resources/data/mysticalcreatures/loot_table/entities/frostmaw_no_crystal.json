@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "mysticalcreatures:music_disc_petiole"
+        }
+      ],
+      "condition": {
+        "type": "minecraft:weather_check",
+        "raining": true
+      }
+    }
+  ],
+  "random_sequence": "mysticalcreatures:entities/frostmaw_no_crystal"
+}

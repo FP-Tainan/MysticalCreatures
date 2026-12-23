@@ -66,6 +66,7 @@ public final class MysticalCreatures implements ModInitializer {
         net.mysticalcreatures.entity.Goblins.register();
         net.mysticalcreatures.entity.Lizards.register();
         net.mysticalcreatures.world.CampStructure.register();
+        net.mysticalcreatures.world.MowzLair.register();
         net.mysticalcreatures.world.DwarfVillageStructure.register();
         net.mysticalcreatures.world.NestFeature.register();
         net.mysticalcreatures.world.GnomeFarmProcessor.register();
@@ -79,6 +80,7 @@ public final class MysticalCreatures implements ModInitializer {
         net.mysticalcreatures.entity.moc.MocEntities.register();
         net.mysticalcreatures.entity.fangs.FangEntities.register();
         net.mysticalcreatures.entity.prim.PrimEntities.register();
+        net.mysticalcreatures.entity.mowz.MowzEntities.register();
         net.minecraft.core.Registry.register(BuiltInRegistries.FEATURE_TYPE, id("wyvern_tree"), net.mysticalcreatures.world.WyvernTreeFeature.CODEC);
         // o totem na mão de um fantasma salva o dono da morte, antes do totem do próprio jogador
         net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.ALLOW_DEATH.register((entity, source, amount) ->
@@ -102,6 +104,7 @@ public final class MysticalCreatures implements ModInitializer {
                     : kind.brain == Kind.Brain.MOC ? net.mysticalcreatures.entity.moc.MocCreature.factory(kind.moc)
                     : kind.brain == Kind.Brain.FANGS ? net.mysticalcreatures.entity.fangs.FangCreature.factory(kind.fang)
                     : kind.brain == Kind.Brain.PRIMITIVE ? net.mysticalcreatures.entity.prim.PrimCreature.factory(kind.prim)
+                    : kind.brain == Kind.Brain.MOWZIE ? net.mysticalcreatures.entity.mowz.MowzieCreature.factory(kind.mowz)
                     // o taverneiro e o mercador goblins vendem pela tela de troca do jogo
                     : kind.goblin == Kind.Goblin.BARTENDER || kind.goblin == Kind.Goblin.MERCHANT ? net.mysticalcreatures.entity.GoblinTrader::new : Creature::new;
             EntityType.Builder<Creature> builder = EntityType.Builder.<Creature>of(factory, kind.category())

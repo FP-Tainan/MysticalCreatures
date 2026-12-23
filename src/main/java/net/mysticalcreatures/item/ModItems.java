@@ -46,6 +46,7 @@ public final class ModItems {
         MocItems.register();
         FangItems.register();
         PrimItems.register();
+        MowzItems.register();
     }
 
     private static Item disc(String song) {

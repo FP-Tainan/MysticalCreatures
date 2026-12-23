@@ -124,13 +124,22 @@ public final class FangEffects {
 
     /** Soma frio; quem chega ao limite fica preso no gelo. */
     public static void frost(LivingEntity target, int ticks) {
+        frost(target, ticks, FROZEN_TICKS);
+    }
+
+    /** O mesmo, preso por tantos ticks (o gelo do Frostmaw solta na metade do tempo). */
+    public static void frost(LivingEntity target, int ticks, int stuck) {
         if (target.hasEffect(FROZEN) || !target.canFreeze()) return;
-        if (target.getTicksFrozen() + ticks >= target.getTicksRequiredToFreeze()) freeze(target);
+        if (target.getTicksFrozen() + ticks >= target.getTicksRequiredToFreeze()) freeze(target, stuck);
         else target.setTicksFrozen(target.getTicksFrozen() + ticks);
     }
 
     public static void freeze(LivingEntity target) {
-        target.addEffect(new MobEffectInstance(FROZEN, FROZEN_TICKS, 0, false, false));
+        freeze(target, FROZEN_TICKS);
+    }
+
+    public static void freeze(LivingEntity target, int stuck) {
+        target.addEffect(new MobEffectInstance(FROZEN, stuck, 0, false, false));
         target.setTicksFrozen(0);
     }
 

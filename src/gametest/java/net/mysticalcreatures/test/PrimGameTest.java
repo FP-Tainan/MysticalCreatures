@@ -313,25 +313,32 @@ public class PrimGameTest {
         helper.succeedWhen(() -> helper.assertTrue(bear.getHealth() == 20.0F, "o bloco tira 10, e a vida é " + bear.getHealth()));
     }
 
-    @GameTest(environment = NIGHT, maxTicks = 100)
+    /** Uma em cada quatro investidas começa pela martelada: a prova espera a pancada sair. */
+    @GameTest(environment = NIGHT, maxTicks = 600)
     public void trollSwingsAndSmashes(GameTestHelper helper) {
         room(helper);
         Trollager troll = born(helper, "trollager", 2.2, 2.2);
         Mob bear = dummy(helper, 4.6, 4.6);
         troll.setTarget(bear);
         Set<Integer> seen = new HashSet<>();
-        helper.onEachTick(() -> seen.add(troll.state()));
-        helper.runAfterDelay(35, () -> {
+        float[] lowest = {30.0F};
+        helper.onEachTick(() -> {
+            // o urso não morre antes da hora, e o que conta é a pancada, não a martelada
+            if (troll.state() != Trollager.SWING && troll.state() != Trollager.SWING_END) bear.setHealth(30.0F);
+            else lowest[0] = Math.min(lowest[0], bear.getHealth());
+            seen.add(troll.state());
+        });
+        helper.startSequence().thenWaitUntil(() -> {
             helper.assertTrue(seen.contains(Trollager.SWING) && seen.contains(Trollager.SWING_END), "gestos: " + seen);
-            helper.assertTrue(bear.getHealth() <= 22.0F, "a pancada tira 8, e a vida é " + bear.getHealth());
+            helper.assertTrue(lowest[0] <= 22.0F, "a pancada tira 8, e a vida é " + lowest[0]);
+        }).thenExecute(() -> {
             troll.removeFreeWill();
             bear.setHealth(30.0F);
             bear.damageCooldownTime = 0;
             face(troll, bear);
             call(troll, "smash", helper.getLevel());
             helper.assertTrue(bear.getHealth() < 30.0F, "a martelada não feriu");
-            helper.succeed();
-        });
+        }).thenSucceed();
     }
 
     @GameTest(environment = CALM)

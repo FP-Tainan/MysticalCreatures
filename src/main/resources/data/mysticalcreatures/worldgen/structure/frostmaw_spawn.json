@@ -1,0 +1,11 @@
+{
+  "type": "mysticalcreatures:mowz_lair",
+  "biomes": "#mysticalcreatures:has_structure/frostmaw_spawn",
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin",
+  "shape": "open",
+  "template": "mysticalcreatures:mowz/frostmaw_spawn",
+  "min_y": 50,
+  "max_y": 100
+}

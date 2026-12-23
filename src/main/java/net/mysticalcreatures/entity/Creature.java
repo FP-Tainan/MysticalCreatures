@@ -1014,6 +1014,7 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
             if (kind.moonPhase >= 0 && level.environmentAttributes().getValue(EnvironmentAttributes.MOON_PHASE, Vec3.atCenterOf(pos)).index() != kind.moonPhase) return false;
             if (kind.brain == Kind.Brain.FANGS && !net.mysticalcreatures.entity.fangs.FangCreature.mayBeBorn(kind, type, level, pos)) return false;
             if (kind.brain == Kind.Brain.PRIMITIVE && !net.mysticalcreatures.entity.prim.PrimCreature.mayBeBorn(kind, type, level, pos)) return false;
+            if (kind.brain == Kind.Brain.MOWZIE && !net.mysticalcreatures.entity.mowz.MowzieCreature.mayBeBorn(kind, type, level, pos)) return false;
             if (kind.cap > 0 && level.getEntities(type, new AABB(pos).inflate(Kind.CAP_RADIUS), e -> true).size() >= kind.cap) return false;
         }
         boolean anyLight = EntitySpawnReason.ignoresLightRequirements(reason);

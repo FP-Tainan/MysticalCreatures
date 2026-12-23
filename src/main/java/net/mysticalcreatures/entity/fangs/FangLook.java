@@ -44,7 +44,7 @@ public final class FangLook {
     /** A tinta do pasto do bioma na camada de grama. */
     public boolean biomeGrass;
 
-    void reset() {
+    public void reset() {
         this.texture = this.pose = "";
         this.overlays.clear();
         this.bones.clear();

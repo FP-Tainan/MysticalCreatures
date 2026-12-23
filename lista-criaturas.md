@@ -1,4 +1,4 @@
-# Mystical Creatures: lista de criaturas (185)
+# Mystical Creatures: lista de criaturas (187)
 
 | id | Nome | Nome em inglês |
 |---|---|---|
@@ -157,6 +157,8 @@
 | sheepman | Homem-ovelha | Sheepman |
 | filch_lizard | Lagarto larápio | Filch Lizard |
 | grovesprite | Espírito do bosque | Grove Sprite |
+| ferrous_wroughtnaut | Forjonauta Férreo | Ferrous Wroughtnaut |
+| frostmaw | Congedíbula | Frostmaw |
 | field_scarecrow | Espantalho | Scarecrow |
 | wisp | Fogo-fátuo | Wisp |
 | nether_wisp | Fogo-fátuo do Nether | Nether Wisp |

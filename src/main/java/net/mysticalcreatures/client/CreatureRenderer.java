@@ -23,6 +23,7 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
     private final List<EntityModel<CreatureRenderState>> models;
     private final boolean swims;
     private final Kind.Prim prim;
+    private final Kind.Mowz mowz;
     private final float alpha;
     /** As texturas que as criaturas do Mo'Creatures pedem pelo nome. */
     private final java.util.Map<String, Identifier> named = new java.util.HashMap<>();
@@ -46,6 +47,8 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
         if (kind.brain == Kind.Brain.SKELETON_DWARF && kind.dwarf == Kind.Dwarf.INNKEEPER) this.addLayer(new BarrelLayer(this));
         if (kind.moc == Kind.Moc.BIG_GOLEM) this.addLayer(new SwirlLayer(this));
         this.prim = kind.prim;
+        this.mowz = kind.mowz;
+        if (kind.brain == Kind.Brain.MOWZIE) net.mysticalcreatures.client.mowz.MowzRenderers.layers(this, context, kind.mowz);
         if (kind.brain == Kind.Brain.PRIMITIVE) this.addLayer(new net.mysticalcreatures.client.prim.PrimLayer(this, context, kind.prim));
         if (kind.brain == Kind.Brain.FANGS) this.addLayer(new net.mysticalcreatures.client.fangs.FangLayer(this));
     }
@@ -145,19 +148,23 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
         }
     }
 
+    public void addMowzLayer(net.mysticalcreatures.client.mowz.MowzLayer layer) {
+        this.addLayer(layer);
+    }
+
     /** O corpo translúcido dos fantasmas. */
     @Override
     protected int getModelTint(CreatureRenderState state) {
         if (state.moc.alpha < 1.0F || state.moc.shade < 1.0F) return net.minecraft.util.ARGB.colorFromFloat(state.moc.alpha, state.moc.shade, state.moc.shade, state.moc.shade);
         // o espírito do bosque tem a cor da casca da árvore dele
         if (this.prim == Kind.Prim.GROVE_SPRITE) return state.prim.tint;
-        float alpha = this.alpha * state.fangs.alpha;
+        float alpha = this.alpha * state.fangs.alpha * state.mowz.alpha;
         return alpha < 1.0F ? net.minecraft.util.ARGB.white(alpha) : -1;
     }
 
     @Override
     protected net.minecraft.client.renderer.rendertype.@org.jspecify.annotations.Nullable RenderType getRenderType(CreatureRenderState state, boolean bodyVisible, boolean forceTransparent, boolean glowing) {
-        if ((this.alpha < 1.0F || state.moc.alpha < 1.0F || state.fangs.alpha < 1.0F) && bodyVisible) return net.minecraft.client.renderer.rendertype.RenderTypes.entityTranslucent(this.getTextureLocation(state));
+        if ((this.alpha < 1.0F || state.moc.alpha < 1.0F || state.fangs.alpha < 1.0F || state.mowz.alpha < 1.0F) && bodyVisible) return net.minecraft.client.renderer.rendertype.RenderTypes.entityTranslucent(this.getTextureLocation(state));
         return super.getRenderType(state, bodyVisible, forceTransparent, glowing);
     }
 
@@ -185,6 +192,10 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
         if (entity instanceof net.mysticalcreatures.entity.prim.PrimCreature creature) {
             net.mysticalcreatures.client.prim.PrimRenderers.extract(creature, state, this.itemModelResolver, partialTick);
             if (!state.prim.texture.isEmpty()) state.texture = this.named(state.prim.texture);
+        }
+        if (entity instanceof net.mysticalcreatures.entity.mowz.MowzieCreature creature) {
+            net.mysticalcreatures.client.mowz.MowzRenderers.extract(creature, state, this.itemModelResolver, partialTick);
+            if (!state.mowz.texture.isEmpty()) state.texture = this.named(state.mowz.texture);
         }
         state.flying = entity.isFlying();
         state.aquatic = this.swims;
@@ -265,6 +276,8 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
         // o raio do olho do vazio vai até a presa, e as varas do colosso giram em volta dele
         if (this.prim == Kind.Prim.VOID_EYE) return box.inflate(16.0);
         if (this.prim != Kind.Prim.NONE) return box.inflate(1.0);
+        // o machado, as asas e a cauda passam da caixa
+        if (this.mowz != Kind.Mowz.NONE) return box.inflate(4.0);
         return entity.kind().fang == Kind.Fang.WORM ? box.inflate(12.0) : entity.kind().brain == Kind.Brain.FANGS ? box.inflate(2.0) : box;
     }
 

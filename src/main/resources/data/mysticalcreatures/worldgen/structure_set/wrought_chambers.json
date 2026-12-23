@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "mysticalcreatures:wrought_chamber",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spread_type": "triangular",
+    "spacing": 15,
+    "separation": 5,
+    "salt": 23217347
+  }
+}

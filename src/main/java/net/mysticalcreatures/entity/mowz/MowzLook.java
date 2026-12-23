@@ -1,0 +1,31 @@
+package net.mysticalcreatures.entity.mowz;
+
+/** O que o desenho das criaturas do Mowzie's Mobs precisa saber de cada uma, preenchido por ela mesma a cada quadro ({@link MowzieCreature#look}). */
+public final class MowzLook {
+    /** A animação em curso, em que tick ela está e a fração até o próximo. */
+    public MowzAnim anim = MowzAnim.NONE;
+    public int tick;
+    public float partial;
+    /** Acordado (os chefes dormem até alguém chegar perto). */
+    public boolean active = true;
+    /** Uma escolha da criatura: o lado do golpe, o cristal na mão, a planta aberta... */
+    public boolean side, flag;
+    /** Contas próprias de cada uma: o passo do Wroughtnaut, a altura das patas... */
+    public final float[] values = new float[8];
+    /** A textura no lugar da variante, em {@code textures/entity}; vazio = a da variante. */
+    public String texture = "";
+    public float alpha = 1.0F;
+    /** Os olhos acesos. */
+    public boolean glow = true;
+
+    void reset() {
+        this.anim = MowzAnim.NONE;
+        this.tick = 0;
+        this.partial = 0.0F;
+        this.active = this.glow = true;
+        this.side = this.flag = false;
+        java.util.Arrays.fill(this.values, 0.0F);
+        this.texture = "";
+        this.alpha = 1.0F;
+    }
+}

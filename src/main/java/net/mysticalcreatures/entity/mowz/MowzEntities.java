@@ -1,0 +1,37 @@
+package net.mysticalcreatures.entity.mowz;
+
+import java.util.function.UnaryOperator;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+import net.mysticalcreatures.MysticalCreatures;
+
+/** O que as criaturas do Mowzie's Mobs põem no mundo além delas. */
+public final class MowzEntities {
+    public static EntityType<PopBlock> POP_BLOCK;
+    public static EntityType<BlockSwap> BLOCK_SWAP;
+    public static EntityType<IceBreath> ICE_BREATH;
+    public static EntityType<IceBall> ICE_BALL;
+    public static EntityType<AxeAttack> AXE_ATTACK;
+
+    private MowzEntities() {}
+
+    public static void register() {
+        Puff.register();
+        Shake.register();
+        POP_BLOCK = add("pop_block", PopBlock::new, 1.0F, 1.0F, type -> type.clientTrackingRange(6).updateInterval(2).noSave());
+        BLOCK_SWAP = add("block_swap", BlockSwap::new, 0.1F, 0.1F, type -> type.clientTrackingRange(0));
+        ICE_BREATH = add("ice_breath", IceBreath::new, 0.0F, 0.0F, type -> type.clientTrackingRange(8).updateInterval(1).noSave());
+        ICE_BALL = add("ice_ball", IceBall::new, 0.5F, 0.5F, type -> type.clientTrackingRange(8).updateInterval(1).noSave());
+        AXE_ATTACK = add("axe_attack", AxeAttack::new, 1.0F, 1.0F, type -> type.clientTrackingRange(8).updateInterval(1).noSave());
+    }
+
+    private static <T extends Entity> EntityType<T> add(String id, EntityType.EntityFactory<T> factory, float width, float height, UnaryOperator<EntityType.Builder<T>> more) {
+        ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, MysticalCreatures.id(id));
+        return Registry.register(BuiltInRegistries.ENTITY_TYPE, key, more.apply(EntityType.Builder.of(factory, MobCategory.MISC).sized(width, height)).build(key));
+    }
+}

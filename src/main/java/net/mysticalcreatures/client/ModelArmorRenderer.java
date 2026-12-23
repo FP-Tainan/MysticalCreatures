@@ -51,11 +51,16 @@ public final class ModelArmorRenderer implements ArmorRenderer {
 
     /** Registra a camada (tela 64×64) e o desenho do item. */
     static void register(String name, String texture, Consumer<PartDefinition> head, ItemLike item) {
+        register(name, texture, 64, head, item);
+    }
+
+    /** O mesmo, com outra altura de tela. */
+    public static void register(String name, String texture, int height, Consumer<PartDefinition> head, ItemLike item) {
         ModelLayerLocation layer = new ModelLayerLocation(MysticalCreatures.id(name), "main");
         ModelLayerRegistry.registerModelLayer(layer, () -> {
             MeshDefinition mesh = new MeshDefinition();
             head.accept(mesh.getRoot().addOrReplaceChild("head", CubeListBuilder.create(), PartPose.ZERO));
-            return LayerDefinition.create(mesh, 64, 64);
+            return LayerDefinition.create(mesh, 64, height);
         });
         Identifier location = MysticalCreatures.id("textures/entity/equipment/" + texture + ".png");
         ArmorRenderer.register(context -> new ModelArmorRenderer(context.bakeLayer(layer), location, EquipmentSlot.HEAD), item);

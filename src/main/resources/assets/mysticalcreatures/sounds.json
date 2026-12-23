@@ -2478,5 +2478,324 @@
       "mysticalcreatures:prim/grovesprite/thanks3"
     ],
     "subtitle": "subtitles.mysticalcreatures.grove_sprite_thanks"
+  },
+  "entity.mowz.wroughtnaut.whoosh": {
+    "sounds": [
+      "mysticalcreatures:mowz/wroughtnaut/whoosh"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.wroughtnaut.whoosh"
+  },
+  "entity.mowz.wroughtnaut.creak": {
+    "sounds": [
+      "mysticalcreatures:mowz/wroughtnaut/creak"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.wroughtnaut.creak"
+  },
+  "entity.mowz.wroughtnaut.grunt1": {
+    "sounds": [
+      "mysticalcreatures:mowz/wroughtnaut/grunt1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.wroughtnaut.grunt"
+  },
+  "entity.mowz.wroughtnaut.grunt2": {
+    "sounds": [
+      "mysticalcreatures:mowz/wroughtnaut/grunt2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.wroughtnaut.grunt"
+  },
+  "entity.mowz.wroughtnaut.grunt3": {
+    "sounds": [
+      "mysticalcreatures:mowz/wroughtnaut/grunt3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.wroughtnaut.grunt"
+  },
+  "entity.mowz.wroughtnaut.hurt1": {
+    "sounds": [
+      "mysticalcreatures:mowz/wroughtnaut/hurt1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.wroughtnaut.hurt"
+  },
+  "entity.mowz.wroughtnaut.pre_swing1": {
+    "sounds": [
+      "mysticalcreatures:mowz/wroughtnaut/pre_swing1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.wroughtnaut.pre_swing"
+  },
+  "entity.mowz.wroughtnaut.pre_swing2": {
+    "sounds": [
+      "mysticalcreatures:mowz/wroughtnaut/pre_swing2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.wroughtnaut.pre_swing"
+  },
+  "entity.mowz.wroughtnaut.pre_swing3": {
+    "sounds": [
+      "mysticalcreatures:mowz/wroughtnaut/pre_swing3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.wroughtnaut.pre_swing"
+  },
+  "entity.mowz.wroughtnaut.pull1": {
+    "sounds": [
+      "mysticalcreatures:mowz/wroughtnaut/pull1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.wroughtnaut.pull"
+  },
+  "entity.mowz.wroughtnaut.pull2": {
+    "sounds": [
+      "mysticalcreatures:mowz/wroughtnaut/pull2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.wroughtnaut.pull"
+  },
+  "entity.mowz.wroughtnaut.pull3": {
+    "sounds": [
+      "mysticalcreatures:mowz/wroughtnaut/pull3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.wroughtnaut.pull"
+  },
+  "entity.mowz.wroughtnaut.pull4": {
+    "sounds": [
+      "mysticalcreatures:mowz/wroughtnaut/pull4"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.wroughtnaut.pull"
+  },
+  "entity.mowz.wroughtnaut.pull5": {
+    "sounds": [
+      "mysticalcreatures:mowz/wroughtnaut/pull5"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.wroughtnaut.pull"
+  },
+  "entity.mowz.wroughtnaut.pull6": {
+    "sounds": [
+      "mysticalcreatures:mowz/wroughtnaut/pull6"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.wroughtnaut.pull"
+  },
+  "entity.mowz.wroughtnaut.release1": {
+    "sounds": [
+      "mysticalcreatures:mowz/wroughtnaut/release1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.wroughtnaut.release"
+  },
+  "entity.mowz.wroughtnaut.release2": {
+    "sounds": [
+      "mysticalcreatures:mowz/wroughtnaut/release2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.wroughtnaut.release"
+  },
+  "entity.mowz.wroughtnaut.scream": {
+    "sounds": [
+      "mysticalcreatures:mowz/wroughtnaut/scream"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.wroughtnaut.scream"
+  },
+  "entity.mowz.wroughtnaut.shout1": {
+    "sounds": [
+      "mysticalcreatures:mowz/wroughtnaut/shout1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.wroughtnaut.shout"
+  },
+  "entity.mowz.wroughtnaut.shout2": {
+    "sounds": [
+      "mysticalcreatures:mowz/wroughtnaut/shout2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.wroughtnaut.shout"
+  },
+  "entity.mowz.wroughtnaut.shout3": {
+    "sounds": [
+      "mysticalcreatures:mowz/wroughtnaut/shout3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.wroughtnaut.shout"
+  },
+  "entity.mowz.wroughtnaut.ambient": {
+    "sounds": [
+      "mysticalcreatures:mowz/wroughtnaut/grunt1",
+      "mysticalcreatures:mowz/wroughtnaut/grunt2",
+      "mysticalcreatures:mowz/wroughtnaut/shout1",
+      "mysticalcreatures:mowz/wroughtnaut/shout2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.wroughtnaut.grunt"
+  },
+  "entity.mowz.wroughtnaut.swing1": {
+    "sounds": [
+      "mysticalcreatures:mowz/wroughtnaut/swing1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.wroughtnaut.swing"
+  },
+  "entity.mowz.wroughtnaut.swing2": {
+    "sounds": [
+      "mysticalcreatures:mowz/wroughtnaut/swing2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.wroughtnaut.swing"
+  },
+  "entity.mowz.wroughtnaut.swing3": {
+    "sounds": [
+      "mysticalcreatures:mowz/wroughtnaut/swing3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.wroughtnaut.swing"
+  },
+  "entity.mowz.wroughtnaut.step": {
+    "sounds": [
+      "minecraft:mob/zombie/metal1",
+      "minecraft:mob/zombie/metal2",
+      "minecraft:mob/zombie/metal3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.wroughtnaut.footstep"
+  },
+  "entity.mowz.wroughtnaut.undamaged": {
+    "sounds": [
+      "minecraft:random/anvil_land"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.clink"
+  },
+  "entity.mowz.wroughtnaut.axe_land": {
+    "sounds": [
+      "minecraft:random/anvil_land"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.wroughtnaut.axe_clang"
+  },
+  "entity.mowz.wroughtnaut.axe_hit": {
+    "sounds": [
+      "minecraft:random/anvil_land"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.wroughtnaut.axe_clang"
+  },
+  "entity.mowz.frostmaw.roar": {
+    "sounds": [
+      "mysticalcreatures:mowz/frostmaw/roar"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.frostmaw.roar"
+  },
+  "entity.mowz.frostmaw.whoosh": {
+    "sounds": [
+      "mysticalcreatures:mowz/frostmaw/whoosh"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.frostmaw.whoosh"
+  },
+  "entity.mowz.frostmaw.icebreath": {
+    "sounds": [
+      "mysticalcreatures:mowz/frostmaw/icebreath"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.frostmaw.icebreath"
+  },
+  "entity.mowz.frostmaw.icebreathstart": {
+    "sounds": [
+      "mysticalcreatures:mowz/frostmaw/icebreathstart"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.frostmaw.icebreath.start"
+  },
+  "entity.mowz.frostmaw.iceballcharge": {
+    "sounds": [
+      "mysticalcreatures:mowz/frostmaw/iceballcharge"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.frostmaw.iceball.charge"
+  },
+  "entity.mowz.frostmaw.iceballshoot": {
+    "sounds": [
+      "mysticalcreatures:mowz/frostmaw/iceballshoot"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.frostmaw.iceball.shoot"
+  },
+  "entity.mowz.frostmaw.step": {
+    "sounds": [
+      "mysticalcreatures:mowz/frostmaw/step"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.frostmaw.footstep"
+  },
+  "entity.mowz.frostmaw.land": {
+    "sounds": [
+      "mysticalcreatures:mowz/frostmaw/land"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.frostmaw.land"
+  },
+  "entity.mowz.frostmaw.attack1": {
+    "sounds": [
+      "mysticalcreatures:mowz/frostmaw/attack1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.frostmaw.attack"
+  },
+  "entity.mowz.frostmaw.attack2": {
+    "sounds": [
+      "mysticalcreatures:mowz/frostmaw/attack2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.frostmaw.attack"
+  },
+  "entity.mowz.frostmaw.attack3": {
+    "sounds": [
+      "mysticalcreatures:mowz/frostmaw/attack3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.frostmaw.attack"
+  },
+  "entity.mowz.frostmaw.attack4": {
+    "sounds": [
+      "mysticalcreatures:mowz/frostmaw/attack4"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.frostmaw.attack"
+  },
+  "entity.mowz.frostmaw.die": {
+    "sounds": [
+      "mysticalcreatures:mowz/frostmaw/die"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.frostmaw.die"
+  },
+  "entity.mowz.frostmaw.breath1": {
+    "sounds": [
+      "mysticalcreatures:mowz/frostmaw/breath"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.frostmaw.breath"
+  },
+  "entity.mowz.frostmaw.breath2": {
+    "sounds": [
+      "mysticalcreatures:mowz/frostmaw/breath2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.frostmaw.breath"
+  },
+  "entity.mowz.frostmaw.living1": {
+    "sounds": [
+      "mysticalcreatures:mowz/frostmaw/living1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.frostmaw.growl"
+  },
+  "entity.mowz.frostmaw.living2": {
+    "sounds": [
+      "mysticalcreatures:mowz/frostmaw/living2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.frostmaw.growl"
+  },
+  "entity.mowz.frostmaw.wakeup": {
+    "sounds": [
+      "mysticalcreatures:mowz/frostmaw/wakeup"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.frostmaw.wakeup"
+  },
+  "entity.mowz.frostmaw.frozencrash": {
+    "sounds": [
+      "mysticalcreatures:mowz/frostmaw/icecrash"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.ice.crash"
+  },
+  "entity.mowz.music.petiole": {
+    "sounds": [
+      "mysticalcreatures:mowz/music/petiole"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.petiole"
+  },
+  "entity.mowz.music.ferrous_wroughtnaut_theme": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:mowz/music/ferrous_wroughtnaut",
+        "stream": true,
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.ferrous_wroughtnaut_theme"
+  },
+  "entity.mowz.music.frostmaw_theme": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:mowz/music/frostmaw",
+        "stream": true,
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.frostmaw_theme"
   }
 }
