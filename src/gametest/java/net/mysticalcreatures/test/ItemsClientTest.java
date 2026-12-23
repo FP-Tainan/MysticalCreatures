@@ -61,27 +61,27 @@ public class ItemsClientTest implements FabricClientGameTest {
             });
             context.runOnClient(minecraft -> { if (!minecraft.gui.hud.isHidden()) minecraft.gui.hud.toggle(); });
 
-            // os 21 troféus numa parede de pedra, 7 por fileira
+            // os 27 troféus numa parede de pedra, 9 por fileira
             List<BlockPos> trophies = new ArrayList<>();
             server.runOnServer(s -> {
                 ServerLevel level = s.overworld();
-                wall(level, -11, 11, Y, Y + 6, 5);
+                wall(level, -14, 14, Y, Y + 6, 5);
                 int i = 0;
                 for (Map.Entry<String, Block> trophy : ModBlocks.TROPHIES.entrySet()) {
-                    BlockPos pos = new BlockPos(-9 + (i % 7) * 3, Y + 4 - (i / 7) * 2, 4);
+                    BlockPos pos = new BlockPos(-12 + (i % 9) * 3, Y + 4 - (i / 9) * 2, 4);
                     level.setBlock(pos, trophy.getValue().defaultBlockState().setValue(TrophyBlock.FACING, Direction.NORTH), Block.UPDATE_CLIENTS);
                     trophies.add(pos);
                     i++;
                 }
             });
-            server.runCommand("tp @a 0.0 " + (Y + 3.0) + " -7.0 0 5");
+            server.runCommand("tp @a 0.0 " + (Y + 3.0) + " -10.0 0 5");
             context.waitTicks(20);
             int seen = context.computeOnClient(minecraft -> {
                 int count = 0;
                 for (BlockPos pos : trophies) if (minecraft.level.getBlockState(pos).getBlock() instanceof TrophyBlock) count++;
                 return count;
             });
-            if (seen != 21) throw new AssertionError("o cliente vê " + seen + " troféus em vez de 21");
+            if (seen != 27) throw new AssertionError("o cliente vê " + seen + " troféus em vez de 27");
             context.takeScreenshot("itens10_trofeus");
             server.runOnServer(s -> wall(s.overworld(), -11, 11, Y, Y + 6, 4, Blocks.AIR));
             server.runOnServer(s -> wall(s.overworld(), -11, 11, Y, Y + 6, 5, Blocks.AIR));

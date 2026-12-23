@@ -143,9 +143,9 @@ public class Porte {
         part.addProperty("name", name);
         if (parentBone != null) {
             double[] q = vec(parentBone.get("pivot"));
-            part.add("pos", array(-p[0] + q[0], q[1] - p[1], p[2] - q[2]));
+            part.add("pos", array(p[0] - q[0], q[1] - p[1], p[2] - q[2]));
         } else {
-            part.add("pos", array(-p[0], 24 - p[1], p[2]));
+            part.add("pos", array(p[0], 24 - p[1], p[2]));
         }
         part.add("rot", rad(b.get("rotation")));
         JsonArray cubes = new JsonArray();
@@ -156,7 +156,7 @@ public class Porte {
         if (list == null) return;
         for (int i = 0; i < list.size(); i++) {
             JsonObject c = list.get(i).getAsJsonObject();
-            // UV por face não existe nos modelos do jogo: usa o canto da face norte como se fosse UV de caixa
+            // para quem só entende UV de caixa, o canto da face norte; o jogo usa "faces", logo abaixo
             JsonArray uv = new JsonArray();
             JsonElement rawUv = c.get("uv");
             JsonElement uvs = null;
@@ -182,23 +182,29 @@ public class Porte {
             cube.add("uv", uv);
             cube.addProperty("inflate", number(inflate));
             cube.addProperty("mirror", mirror);
-            // a UV por face vai junto ("faces": face -> [u, v, largura, altura]); quem quiser (as armaduras) refaz as faces com ela
+            // a UV por face ("faces": face -> [u, v, largura, altura]), com que o JsonModels.bake refaz as faces do cubo
             if (rawUv != null && rawUv.isJsonObject()) {
                 JsonObject faces = new JsonObject();
                 for (Map.Entry<String, JsonElement> face : rawUv.getAsJsonObject().entrySet()) {
                     JsonObject f = face.getValue().getAsJsonObject();
                     double[] at0 = vec(f.get("uv")), size0 = vec(f.get("uv_size"));
+                    if (f.has("uv_rotation") && f.get("uv_rotation").getAsInt() == 180) {
+                        for (int k = 0; k < 2; k++) {
+                            at0[k] += size0[k];
+                            size0[k] = -size0[k];
+                        }
+                    }
                     faces.add(face.getKey(), array(at0[0], at0[1], size0[0], size0[1]));
                 }
                 cube.add("faces", faces);
             }
-            cube.add("from", array(-(o[0] + s[0]) + at[0], at[1] - (o[1] + s[1]), o[2] - at[2]));
+            cube.add("from", array(o[0] - at[0], at[1] - (o[1] + s[1]), o[2] - at[2]));
             cube.add("size", array(s[0], s[1], s[2]));
             if (rotated) {
                 JsonObject sub = new JsonObject();
                 sub.addProperty("name", name + "__c" + i);
                 sub.addProperty("parent", name);
-                sub.add("pos", array(-at[0] + p[0], p[1] - at[1], at[2] - p[2]));
+                sub.add("pos", array(at[0] - p[0], p[1] - at[1], at[2] - p[2]));
                 sub.add("rot", rad(c.get("rotation")));
                 JsonArray one = new JsonArray();
                 one.add(cube);
@@ -210,10 +216,14 @@ public class Porte {
         }
     }
 
-    /** Rotação do Bedrock para a do jogo: o eixo X fica, Y e Z invertem (o modelo é virado 180 graus em torno de Z). */
+    /**
+     * Rotação do Bedrock para a do jogo: a mesma, nos três eixos. O arquivo guarda o X trocado (o GeckoLib o inverte ao ler, e as
+     * rotações em X e Y com ele) e o jogo desenha o modelo virado 180 graus em torno de Z; as duas coisas juntas só viram o Y.
+     * Até a fatia 15 o X saía invertido, e os modelos do GeckoLib apareciam espelhados.
+     */
     private static JsonArray rad(JsonElement rotation) {
         double[] d = vec(rotation);
-        return array(fixed(d[0] * Math.PI / 180, 5), fixed(-d[1] * Math.PI / 180, 5), fixed(-d[2] * Math.PI / 180, 5));
+        return array(fixed(d[0] * Math.PI / 180, 5), fixed(d[1] * Math.PI / 180, 5), fixed(d[2] * Math.PI / 180, 5));
     }
 
     private static void convertAnim(JsonObject all, JsonObject model, String role, String shortName) {
@@ -247,8 +257,8 @@ public class Porte {
             for (Map.Entry<String, JsonElement> bone : source.entrySet()) {
                 if (!partNames.contains(bone.getKey())) continue;
                 JsonObject ch = bone.getValue().getAsJsonObject(), o = new JsonObject();
-                if (ch.has("rotation")) o.add("rot", channel(ch.get("rotation"), length, v -> new double[] {v[0], -v[1], -v[2]}));
-                if (ch.has("position")) o.add("pos", channel(ch.get("position"), length, v -> new double[] {-v[0], v[1], v[2]}));
+                if (ch.has("rotation")) o.add("rot", channel(ch.get("rotation"), length, v -> v));
+                if (ch.has("position")) o.add("pos", channel(ch.get("position"), length, v -> v));
                 if (ch.has("scale")) o.add("scale", channel(ch.get("scale"), length, v -> v));
                 for (Map.Entry<String, JsonElement> list : o.entrySet()) {
                     for (JsonElement f : list.getValue().getAsJsonArray()) length = Math.max(length, f.getAsJsonArray().get(0).getAsDouble());

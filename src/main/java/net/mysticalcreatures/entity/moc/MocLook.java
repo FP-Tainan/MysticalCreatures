@@ -16,9 +16,9 @@ public final class MocLook {
     /** A armadura da serpe: 0 nenhuma, 1 ferro, 2 ouro, 3 diamante. */
     public int armor;
     /** Tamanho do desenho, quanto ele desce (em blocos, no espaço do modelo), a inclinação e o tombo em graus. */
-    public float size, lift, pitch, roll;
+    public float size = 1.0F, lift, pitch, roll;
     /** Transparência e clareza da cor (1 = normal). */
-    public float alpha, shade;
+    public float alpha = 1.0F, shade = 1.0F;
     /** O golem: a textura do brilho que corre por ele, o bloco de cada um dos 23 lugares e as poses do peito e dos braços. */
     public String effect = "";
     public int[] cubes = new int[0];

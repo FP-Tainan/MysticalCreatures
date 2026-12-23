@@ -47,7 +47,11 @@ public class JsonModel extends EntityModel<CreatureRenderState> {
     private static final Pattern LEFT = Pattern.compile("left|(^|_)l(_|$)|_l\\d*$|^l[A-Z]");
     private static final Pattern FRONT = Pattern.compile("front|arm|fore|hand");
 
-    public JsonModel(ModelPart root, String name) {
+    public JsonModel(ModelPart layer, String name) {
+        this(name, JsonModels.hasFaces(name) ? JsonModels.bake(name) : layer);
+    }
+
+    private JsonModel(String name, ModelPart root) {
         super(root);
         for (Map.Entry<String, AnimationDefinition> entry : JsonModels.animations(name).entrySet()) {
             this.animations.put(entry.getKey(), entry.getValue().bake(root));

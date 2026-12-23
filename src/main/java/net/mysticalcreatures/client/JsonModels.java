@@ -77,10 +77,18 @@ public final class JsonModels {
         return scale == 1.0F ? layer : layer.apply(MeshTransformer.scaling(scale));
     }
 
+    /** Algum cubo tem UV por face, que a camada do jogo não sabe guardar. */
+    static boolean hasFaces(String name) {
+        for (JsonElement part : data(name).getAsJsonArray("parts")) {
+            for (JsonElement cube : part.getAsJsonObject().getAsJsonArray("cubes")) if (cube.getAsJsonObject().has("faces")) return true;
+        }
+        return false;
+    }
+
     /**
      * Monta o modelo direto em peças (sem camada registrada), respeitando a UV por face dos cubos que a têm ("faces"):
-     * só as faces descritas aparecem, cada uma com a sua região da textura. Serve às armaduras GeckoLib (a tanga e as
-     * orelhas dos goblins), que desenham planos e abas com UV por face.
+     * só as faces descritas aparecem, cada uma com a sua região da textura. Serve às armaduras GeckoLib e a todo bicho cujo
+     * modelo tem cubos assim (os orcs, quase todos os goblins, os do Fangs n' Claws).
      */
     public static ModelPart bake(String name) {
         JsonObject data = data(name);
@@ -103,7 +111,15 @@ public final class JsonModels {
         }
         Map<String, ModelPart> top = new LinkedHashMap<>();
         for (String root : roots) top.put(root, part(root, cubes, poses, children));
-        return new ModelPart(List.of(), top);
+        ModelPart whole = new ModelPart(List.of(), top);
+        // o tamanho, como o MeshTransformer.scaling da camada: a partir dos pés
+        float scale = data.get("scale").getAsFloat();
+        if (scale != 1.0F) {
+            PartPose pose = PartPose.ZERO.scaled(scale).translated(0.0F, 24.016F * (1.0F - scale), 0.0F);
+            whole.setInitialPose(pose);
+            whole.loadPose(pose);
+        }
+        return whole;
     }
 
     private static ModelPart part(String name, Map<String, List<ModelPart.Cube>> cubes, Map<String, PartPose> poses, Map<String, List<String>> children) {
@@ -164,7 +180,7 @@ public final class JsonModels {
     }
 
     /** Nome de cada parte -> nome do pai (ou "" na raiz), na ordem do arquivo. */
-    static Map<String, String> partTree(String name) {
+    public static Map<String, String> partTree(String name) {
         Map<String, String> tree = new LinkedHashMap<>();
         for (JsonElement element : data(name).getAsJsonArray("parts")) {
             JsonObject part = element.getAsJsonObject();
@@ -174,7 +190,7 @@ public final class JsonModels {
     }
 
     /** Cada peça do modelo pelo nome, esteja onde estiver na hierarquia. */
-    static Map<String, ModelPart> parts(ModelPart root, String name) {
+    public static Map<String, ModelPart> parts(ModelPart root, String name) {
         Map<String, ModelPart> byName = new LinkedHashMap<>();
         for (ModelPart part : root.getAllParts()) {
             for (String partName : partTree(name).keySet()) if (part.hasChild(partName)) byName.put(partName, part.getChild(partName));
@@ -183,7 +199,7 @@ public final class JsonModels {
     }
 
     /** Papel ("idle", "swim", "walk", "attack"...) -> animação. */
-    static Map<String, AnimationDefinition> animations(String name) {
+    public static Map<String, AnimationDefinition> animations(String name) {
         Map<String, AnimationDefinition> result = new LinkedHashMap<>();
         for (Map.Entry<String, JsonElement> entry : data(name).getAsJsonObject("anims").entrySet()) {
             JsonObject anim = entry.getValue().getAsJsonObject();
