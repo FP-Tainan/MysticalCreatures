@@ -1,4 +1,4 @@
-# Mystical Creatures: lista de criaturas (133)
+# Mystical Creatures: lista de criaturas (147)
 
 | id | Nome | Nome em inglês |
 |---|---|---|
@@ -105,6 +105,20 @@
 | skeleton_dwarf_innkeeper | Estalajadeiro anão esqueleto | Skeleton Dwarf Innkeeper |
 | skeleton_dwarf_jeweler | Joalheiro anão esqueleto | Skeleton Dwarf Jeweler |
 | golem_mole | Golem toupeira | Golem Mole |
+| green_ogre | Ogro verde | Green Ogre |
+| cave_ogre | Ogro das cavernas | Cave Ogre |
+| fire_ogre | Ogro de fogo | Fire Ogre |
+| wraith | Espectro | Wraith |
+| flame_wraith | Espectro flamejante | Flame Wraith |
+| hell_rat | Rato infernal | Hell Rat |
+| mini_golem | Mini golem | Mini Golem |
+| silver_skeleton | Esqueleto de prata | Silver Skeleton |
+| werewolf | Lobisomem | Werewolf |
+| big_golem | Golem gigante | Big Golem |
+| ent | Ent ancião | Elder Ent |
+| manticore | Mantícora | Manticore |
+| scorpion | Escorpião gigante | Giant Scorpion |
+| wyvern | Serpe | Wyvern |
 | field_scarecrow | Espantalho | Scarecrow |
 | wisp | Fogo-fátuo | Wisp |
 | nether_wisp | Fogo-fátuo do Nether | Nether Wisp |

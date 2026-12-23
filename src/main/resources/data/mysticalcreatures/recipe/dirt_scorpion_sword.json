@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "minecraft:diamond_sword",
+    "mysticalcreatures:dirt_scorpion_sting",
+    "mysticalcreatures:dirt_scorpion_sting",
+    "mysticalcreatures:dirt_scorpion_sting"
+  ],
+  "result": {
+    "id": "mysticalcreatures:dirt_scorpion_sword"
+  }
+}

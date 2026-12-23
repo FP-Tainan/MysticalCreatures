@@ -1,0 +1,11 @@
+{
+  "type": "mysticalcreatures:wyvern_lair",
+  "generator": {
+    "type": "minecraft:noise",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "mysticalcreatures:wyvern_lair"
+    },
+    "settings": "mysticalcreatures:wyvern_lair"
+  }
+}

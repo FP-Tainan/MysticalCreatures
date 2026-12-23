@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "mysticalcreatures:block/wyvern_tall_grass"
+  }
+}

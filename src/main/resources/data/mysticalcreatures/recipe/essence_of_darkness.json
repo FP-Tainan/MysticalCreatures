@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "X": "minecraft:ender_pearl",
+    "Y": "mysticalcreatures:heart_of_darkness",
+    "Z": "minecraft:glass_bottle"
+  },
+  "pattern": [
+    "X",
+    "Y",
+    "Z"
+  ],
+  "result": {
+    "id": "mysticalcreatures:essence_of_darkness"
+  }
+}

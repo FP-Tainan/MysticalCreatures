@@ -43,6 +43,7 @@ public final class ModItems {
         RareBeastItems.register();
         TavernItems.register();
         DwarfItems.register();
+        MocItems.register();
     }
 
     private static Item disc(String song) {

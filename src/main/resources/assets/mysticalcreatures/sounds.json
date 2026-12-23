@@ -1532,5 +1532,422 @@
       "mysticalcreatures:dwf/colony_drum_2"
     ],
     "subtitle": "subtitles.mysticalcreatures.colony_drum"
+  },
+  "entity.green_ogre.ambient": {
+    "sounds": [
+      "mysticalcreatures:moc/ogre1",
+      "mysticalcreatures:moc/ogre2",
+      "mysticalcreatures:moc/ogre3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.green_ogre.hurt": {
+    "sounds": [
+      "mysticalcreatures:moc/ogrehurt"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.green_ogre.death": {
+    "sounds": [
+      "mysticalcreatures:moc/ogredying"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.cave_ogre.ambient": {
+    "sounds": [
+      "mysticalcreatures:moc/ogre1",
+      "mysticalcreatures:moc/ogre2",
+      "mysticalcreatures:moc/ogre3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.cave_ogre.hurt": {
+    "sounds": [
+      "mysticalcreatures:moc/ogrehurt"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.cave_ogre.death": {
+    "sounds": [
+      "mysticalcreatures:moc/ogredying"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.fire_ogre.ambient": {
+    "sounds": [
+      "mysticalcreatures:moc/ogre1",
+      "mysticalcreatures:moc/ogre2",
+      "mysticalcreatures:moc/ogre3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.fire_ogre.hurt": {
+    "sounds": [
+      "mysticalcreatures:moc/ogrehurt"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.fire_ogre.death": {
+    "sounds": [
+      "mysticalcreatures:moc/ogredying"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.wraith.ambient": {
+    "sounds": [
+      "mysticalcreatures:moc/wraith1",
+      "mysticalcreatures:moc/wraith2",
+      "mysticalcreatures:moc/wraith3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.wraith.hurt": {
+    "sounds": [
+      "mysticalcreatures:moc/wraithhurt1",
+      "mysticalcreatures:moc/wraithhurt2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.wraith.death": {
+    "sounds": [
+      "mysticalcreatures:moc/wraithdying1",
+      "mysticalcreatures:moc/wraithdying2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.flame_wraith.ambient": {
+    "sounds": [
+      "mysticalcreatures:moc/wraith1",
+      "mysticalcreatures:moc/wraith2",
+      "mysticalcreatures:moc/wraith3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.flame_wraith.hurt": {
+    "sounds": [
+      "mysticalcreatures:moc/wraithhurt1",
+      "mysticalcreatures:moc/wraithhurt2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.flame_wraith.death": {
+    "sounds": [
+      "mysticalcreatures:moc/wraithdying1",
+      "mysticalcreatures:moc/wraithdying2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.hell_rat.ambient": {
+    "sounds": [
+      "mysticalcreatures:moc/ratgrunt1",
+      "mysticalcreatures:moc/ratgrunt2",
+      "mysticalcreatures:moc/ratgrunt3",
+      "mysticalcreatures:moc/ratgrunt4"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.hell_rat.hurt": {
+    "sounds": [
+      "mysticalcreatures:moc/rathurt1",
+      "mysticalcreatures:moc/rathurt2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.hell_rat.death": {
+    "sounds": [
+      "mysticalcreatures:moc/ratdying"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.mini_golem.ambient": {
+    "sounds": [
+      "mysticalcreatures:moc/golemgrunt1",
+      "mysticalcreatures:moc/golemgrunt2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.mini_golem.hurt": {
+    "sounds": [
+      "mysticalcreatures:moc/golemhurt"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.mini_golem.death": {
+    "sounds": [
+      "mysticalcreatures:moc/golemdying"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.werewolf.ambient": {
+    "sounds": [
+      "mysticalcreatures:moc/werewolfgrunt1",
+      "mysticalcreatures:moc/werewolfgrunt2",
+      "mysticalcreatures:moc/werewolfgrunt3",
+      "mysticalcreatures:moc/werewolfgrunt4"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.werewolf.hurt": {
+    "sounds": [
+      "mysticalcreatures:moc/werewolfhurt1",
+      "mysticalcreatures:moc/werewolfhurt2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.werewolf.death": {
+    "sounds": [
+      "mysticalcreatures:moc/werewolfdying1",
+      "mysticalcreatures:moc/werewolfdying2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.scorpion.ambient": {
+    "sounds": [
+      "mysticalcreatures:moc/scorpiongrunt1",
+      "mysticalcreatures:moc/scorpiongrunt2",
+      "mysticalcreatures:moc/scorpiongrunt3",
+      "mysticalcreatures:moc/scorpiongrunt4"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.scorpion.hurt": {
+    "sounds": [
+      "mysticalcreatures:moc/scorpionhurt"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.scorpion.death": {
+    "sounds": [
+      "mysticalcreatures:moc/scorpiondying"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.wyvern.ambient": {
+    "sounds": [
+      "mysticalcreatures:moc/wyverngrunt1",
+      "mysticalcreatures:moc/wyverngrunt2",
+      "mysticalcreatures:moc/wyverngrunt3",
+      "mysticalcreatures:moc/wyverngrunt4",
+      "mysticalcreatures:moc/wyverngrunt5"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.wyvern.hurt": {
+    "sounds": [
+      "mysticalcreatures:moc/wyvernhurt1",
+      "mysticalcreatures:moc/wyvernhurt2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.wyvern.death": {
+    "sounds": [
+      "mysticalcreatures:moc/wyverndying"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.big_golem.ambient": {
+    "sounds": [
+      "mysticalcreatures:moc/golemgrunt1",
+      "mysticalcreatures:moc/golemgrunt2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.big_golem.death": {
+    "sounds": [
+      "mysticalcreatures:moc/golemdying"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.moc.destroy": {
+    "sounds": [
+      "mysticalcreatures:moc/destroy"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.slam"
+  },
+  "entity.moc.golem_attach": {
+    "sounds": [
+      "mysticalcreatures:moc/golemattach"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.golem_attach"
+  },
+  "entity.moc.golem_ting": {
+    "sounds": [
+      "mysticalcreatures:moc/turtlehurt"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.golem_ting"
+  },
+  "entity.moc.golem_dying": {
+    "sounds": [
+      "mysticalcreatures:moc/golemdying"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.golem_dying"
+  },
+  "entity.moc.golem_explode": {
+    "sounds": [
+      "mysticalcreatures:moc/golemexplode"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.golem_explode"
+  },
+  "entity.moc.golem_shoot": {
+    "sounds": [
+      "mysticalcreatures:moc/golemshoot1",
+      "mysticalcreatures:moc/golemshoot2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.golem_shoot"
+  },
+  "entity.moc.golem_hurt": {
+    "sounds": [
+      "mysticalcreatures:moc/golemhurt"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.moc.golem_walk": {
+    "sounds": [
+      "mysticalcreatures:moc/golemwalk"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.step"
+  },
+  "entity.moc.golem_grunt": {
+    "sounds": [
+      "mysticalcreatures:moc/golemgrunt1",
+      "mysticalcreatures:moc/golemgrunt2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.moc.goat_smack": {
+    "sounds": [
+      "mysticalcreatures:moc/goatsmack"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.attack"
+  },
+  "entity.moc.were_transform": {
+    "sounds": [
+      "mysticalcreatures:moc/weretransform1",
+      "mysticalcreatures:moc/weretransform2",
+      "mysticalcreatures:moc/weretransform3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.were_transform"
+  },
+  "entity.moc.were_human_hurt": {
+    "sounds": [
+      "mysticalcreatures:moc/werehumanhurt1",
+      "mysticalcreatures:moc/werehumanhurt2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.moc.were_human_dying": {
+    "sounds": [
+      "mysticalcreatures:moc/werehumandying1",
+      "mysticalcreatures:moc/werehumandying2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.moc.magic_appear": {
+    "sounds": [
+      "mysticalcreatures:moc/appearmagic"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.magic_appear"
+  },
+  "entity.moc.wyvern_wing_flap": {
+    "sounds": [
+      "mysticalcreatures:moc/wyvernwingflap"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.wing_flap"
+  },
+  "entity.moc.transform": {
+    "sounds": [
+      "mysticalcreatures:moc/transform"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.moc_transform"
+  },
+  "entity.moc.wyvern_poisoning": {
+    "sounds": [
+      "mysticalcreatures:moc/wyvernpoisoning"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.wyvern_poisoning"
+  },
+  "entity.moc.armor_on": {
+    "sounds": [
+      "mysticalcreatures:moc/armorput"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.armor_on"
+  },
+  "entity.moc.armor_off": {
+    "sounds": [
+      "mysticalcreatures:moc/armoroff"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.armor_off"
+  },
+  "entity.moc.wing_flap": {
+    "sounds": [
+      "mysticalcreatures:moc/wingflap"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.wing_flap"
+  },
+  "entity.moc.scorpion_sting": {
+    "sounds": [
+      "mysticalcreatures:moc/scorpionsting1",
+      "mysticalcreatures:moc/scorpionsting2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.scorpion_sting"
+  },
+  "entity.moc.scorpion_claw": {
+    "sounds": [
+      "mysticalcreatures:moc/scorpionclaw"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.scorpion_claw"
+  },
+  "entity.moc.lion_grunt": {
+    "sounds": [
+      "mysticalcreatures:moc/liongrunt1",
+      "mysticalcreatures:moc/liongrunt2",
+      "mysticalcreatures:moc/liongrunt3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.moc.lion_hurt": {
+    "sounds": [
+      "mysticalcreatures:moc/lionhurt1",
+      "mysticalcreatures:moc/lionhurt2",
+      "mysticalcreatures:moc/lionhurt3",
+      "mysticalcreatures:moc/lionhurt4"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.moc.lion_death": {
+    "sounds": [
+      "mysticalcreatures:moc/liondeath"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.moc.cub_grunt": {
+    "sounds": [
+      "mysticalcreatures:moc/cubgrunt1",
+      "mysticalcreatures:moc/cubgrunt2",
+      "mysticalcreatures:moc/cubgrunt3",
+      "mysticalcreatures:moc/cubgrunt4",
+      "mysticalcreatures:moc/cubgrunt5"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ambient"
+  },
+  "entity.moc.cub_hurt": {
+    "sounds": [
+      "mysticalcreatures:moc/cubhurt1",
+      "mysticalcreatures:moc/cubhurt2",
+      "mysticalcreatures:moc/cubhurt3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.hurt"
+  },
+  "entity.moc.cub_dying": {
+    "sounds": [
+      "mysticalcreatures:moc/cubdying"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.death"
+  },
+  "entity.moc.whip": {
+    "sounds": [
+      "mysticalcreatures:moc/whip"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.whip"
   }
 }

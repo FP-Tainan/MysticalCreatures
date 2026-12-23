@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "mysticalcreatures:block/wyvern_log_top",
+    "side": "mysticalcreatures:block/wyvern_log"
+  }
+}

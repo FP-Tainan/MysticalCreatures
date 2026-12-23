@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "X": "minecraft:rotten_flesh",
+    "Y": "mysticalcreatures:heart_of_undead",
+    "Z": "minecraft:glass_bottle"
+  },
+  "pattern": [
+    "X",
+    "Y",
+    "Z"
+  ],
+  "result": {
+    "id": "mysticalcreatures:essence_of_undead"
+  }
+}

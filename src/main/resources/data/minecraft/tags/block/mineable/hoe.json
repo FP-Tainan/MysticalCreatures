@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "mysticalcreatures:scarecrow_trophy"
+    "mysticalcreatures:scarecrow_trophy",
+    "mysticalcreatures:wyvern_leaves"
   ]
 }

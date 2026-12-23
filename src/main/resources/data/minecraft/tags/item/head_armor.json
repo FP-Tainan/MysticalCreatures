@@ -8,6 +8,10 @@
     "mysticalcreatures:fake_goblin_ears",
     "mysticalcreatures:lizard_head",
     "mysticalcreatures:dwarf_helmet",
-    "mysticalcreatures:rusty_dwarf_helmet"
+    "mysticalcreatures:rusty_dwarf_helmet",
+    "mysticalcreatures:dirt_scorpion_helmet",
+    "mysticalcreatures:cave_scorpion_helmet",
+    "mysticalcreatures:nether_scorpion_helmet",
+    "mysticalcreatures:frost_scorpion_helmet"
   ]
 }

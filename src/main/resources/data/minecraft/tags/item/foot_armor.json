@@ -2,6 +2,10 @@
   "replace": false,
   "values": [
     "mysticalcreatures:dwarf_boots",
-    "mysticalcreatures:rusty_dwarf_boots"
+    "mysticalcreatures:rusty_dwarf_boots",
+    "mysticalcreatures:dirt_scorpion_boots",
+    "mysticalcreatures:cave_scorpion_boots",
+    "mysticalcreatures:nether_scorpion_boots",
+    "mysticalcreatures:frost_scorpion_boots"
   ]
 }

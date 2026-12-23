@@ -27,6 +27,8 @@
     "mysticalcreatures:hut_logs_slab",
     "mysticalcreatures:hut_logs_wall",
     "mysticalcreatures:hut_logs",
-    "mysticalcreatures:coin_barrel"
+    "mysticalcreatures:coin_barrel",
+    "mysticalcreatures:wyvern_log",
+    "mysticalcreatures:wyvern_planks"
   ]
 }

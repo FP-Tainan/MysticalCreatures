@@ -1,6 +1,6 @@
 # Porte das criaturas para o 26.4
 
-O Mystical Creatures junta 133 criaturas de 13 mods (lista em `lista-criaturas.md`) numa entidade só, `Creature`,
+O Mystical Creatures junta 147 criaturas de 14 mods (lista em `lista-criaturas.md`) numa entidade só, `Creature`,
 guiada pelos dados de cada `Kind` (lista em `Kinds.java`). Este arquivo diz de onde vem cada uma, o que já está pronto,
 o que falta e em que ordem o trabalho vai.
 
@@ -14,7 +14,11 @@ O resumo que importa está aqui.
 **100% (560 de 560 pontos)** da lista de 89 criaturas. A fatia 11 trouxe as quatro estruturas: o acampamento orc, a
 estátua dos gnomos, o acampamento dos homens-lagarto e o acampamento goblin.
 
-**Na conta geral, 37% (771 de 2086).** A fatia 14 trouxe o Dwarfs Tyranny (67 pontos): os 6 anões com reputação, loja,
+**Na conta geral, 41% (859 de 2086).** A fatia 15 trouxe o Mo'Creatures (88 pontos): os três ogros, os dois
+espectros, o rato infernal, o esqueleto de prata, o lobisomem, o minigolem e o golem gigante, o ent, a mantícora, o
+escorpião e a serpe, com os ovos, as essências, as armaduras de quitina e o Covil das Serpes.
+
+Antes da fatia 15: **37% (771 de 2086).** A fatia 14 trouxe o Dwarfs Tyranny (67 pontos): os 6 anões com reputação, loja,
 missões e patrulha, os 6 anões esqueletos, o golem toupeira e as duas vilas subterrâneas.
 
 Antes da fatia 14: **34% (704 de 2086).** A fatia 13 trouxe os 16 mortos-vivos do Luminous Overworld (66 pontos): o Oco, os 7
@@ -113,7 +117,7 @@ Se uma peça sair (por exemplo, se a licença não deixar portar os discos), ela
 | 12 | **Restos dos mods já portados**: fênix (com os filhotes), serpentes, reis cogumelo e Sombra domada (Luminous Beasts), o espantalho do Legendary e o droblin, o bardo, o taverneiro, o bêbado e o mercador dos goblins, com a taverna e a caravana de volta | 78 | feita |
 | 13 | **Luminous Overworld**: o Oco e os 15 zumbis e esqueletos de bioma | 66 | feita |
 | 14 | **Dwarfs Tyranny**: a facção dos anões (reputação, gemas, loja, missões, alarme e patrulha), os esqueletos, o golem toupeira e as vilas subterrâneas | 3 + 64 | feita |
-| 15 | **Mo'Creatures**: wyvern, mantícora, espectros, ent, lobisomem, escorpião, ogros e golens | 88 | a fazer |
+| 15 | **Mo'Creatures**: serpe (12 tipos, montaria), mantícora, escorpião, espectros, ent, lobisomem, ogros e golens, com ovos, essências, armaduras de quitina e o Covil das Serpes | 88 | feita |
 | 16 | **Fangs n' Claws**: hobgoblins, ciclope, golens, owlbear, verme roxo, goblins, imp e mímico | 92 | a fazer |
 | 17 | **Primitive Mobs, parte 1**: o Trollager e metade dos médios | 83 | a fazer |
 | 18 | **Primitive Mobs, parte 2**: os outros médios e os pequenos | 83 | a fazer |
@@ -573,6 +577,30 @@ Goblins da taverna e da caravana do Goblins Tyranny:
   busca de casa (pela caixa da casa, e não bloco a bloco). O cuspe virou partículas, e o tambor toca sem vibrar.
 - **Fora:** o corte de inteligência a distância (o jogo já faz o dele) e a cabeça do golem que segue o bloco minerado.
 
+## O que a fatia 15 decidiu (23/12/2026, pode ser revisto)
+
+- **Uma criatura cada, mansa ou selvagem.** No original a mantícora e o escorpião mansos são espécies à parte; aqui é a
+  mesma com dono, e os números mudam ao domar.
+- **O Covil das Serpes** é uma dimensão própria feita só com dados: ilhas no céu com a grama, a terra, a rocha e as
+  árvores dele, névoa fixa e sem nascer nem pôr do sol. O portal de quartzo é construído na primeira visita do cajado, e o
+  cajado só traz de volta dali. As serpes também nascem com o terreno. O coelho, a libélula e a cobra que nasciam lá não
+  estão no porte.
+- **Voo montado.** Pular bate as asas; mergulhar é avançar olhando mais de 45° para baixo (o original usa uma tecla
+  própria). A velocidade tem teto de 1 bloco por tique, porque a conta do original dispararia.
+- **Tamanho dos filhotes.** A caixa acompanha a idade, de 10% a 100%; no original ela ficava sempre a do adulto.
+- **Armadura de cavalo na serpe** vale 5, 7 e 11 pontos (ferro, ouro e diamante), como no cavalo.
+- **Escorpião filhote** é carregado pendurado na mão, como no original; agachar o joga. O jogo de hoje não deixa um bicho
+  montar em jogador, então ele acompanha a posição.
+- **Lobisomem.** A virada dói, mas não mata mais.
+- **Golem gigante.** Aceita também as pedras e terras que o jogo ganhou depois, e a fornalha do corpo cai como fornalha
+  (no original, como fogo). Sem `mobGriefing` ele se monta com blocos baratos e não mexe no mundo.
+- **Mantícora do Nether** não queima, mas o sol tira 1 de vida da selvagem.
+- **Ovos e saques.** Ovo de mantícora em 25% e de serpe em 10% (33% da mãe); garra de felino em 25% das mantícoras, porque
+  os leões não estão no porte; corações das trevas e dos mortos-vivos em 10% do espectro e do esqueleto de prata, porque
+  os cavalos hostis, que os davam, ficaram fora. O "bloco de fogo" que caía virou bola de fogo.
+- **Fora:** amuletos, medalhão, pergaminhos, cajado de teleporte, larvas e os blocos do covil dos ogros (o original não os
+  usa em nada que as 14 precisem). A receita do cajado com chifre de unicórnio também; ele sai da essência da luz.
+
 ## Licenças dos mods de origem (lidas em 23/12/2026)
 
 O `fabric.mod.json` diz "porte particular, sem distribuição", mas o repositório no GitHub é **público**, então as texturas,
@@ -681,6 +709,22 @@ Todos andam a 0,2. Os esqueletos têm 80% dos números dos vivos.
 | skeleton_dwarf_innkeeper | SkeletonDwarfInnkeeperEntity | acende o barril e explode | M |
 | skeleton_dwarf_jeweler | SkeletonDwarfJewelerEntity | só foge | P |
 | golem_mole | GolemMoleEntity | do jogador; runas de minerar, coletar e lutar, 12 casas | G |
+
+### Mo'Creatures (Forge 1.12, modelos em Java) — 14 (feitas na fatia 15)
+
+| criatura | original | comportamento (feito) | tam. |
+|---|---|---|---|
+| green_ogre, cave_ogre, fire_ogre | MoCEntityGreenOgre, CaveOgre, FireOgre | uma ou duas cabeças; a pancada no chão racha os blocos fracos (o de fogo incendeia); só caçam no escuro | M, M, M |
+| wraith, flame_wraith | MoCEntityWraith, FlameWraith | pairam entre 3 e 10 blocos; o de fogo incendeia e definha ao sol | M, M |
+| hell_rat | MoCEntityHellRat | escala; chama a matilha | P |
+| mini_golem | MoCEntityMiniGolem | arranca um bloco, ergue e arremessa | P |
+| silver_skeleton | MoCEntitySilverSkeleton | corre com alvo, duas espadas | M |
+| werewolf | MoCEntityWerewolf | gente de dia, lobo à noite; só prata fere de verdade; o de fogo incendeia | G |
+| big_golem | MoCEntityGolem | monta-se com 23 blocos do mundo, atira os braços, só se fere de peito aberto, explode | G |
+| ent | MoCEntityEnt | só machado e fogo o ferem; planta flores e mudas, atrai bichos pequenos | M |
+| manticore | MoCEntityManticore, PetManticore | 4 tipos pelo bioma, ferroada de fogo, lentidão ou veneno; mansa: sela, baú de 18, voo, fantasma | G |
+| scorpion | MoCEntityScorpion, PetScorpion | 5 tipos; mãe com filhotes, carregado na mão, montaria que pula, essências | M |
+| wyvern | MoCEntityWyvern | 12 tipos; mansa: sela, baú, armadura, voo, transformação da mãe pelas essências, fantasma | G |
 
 ### The Orcs (Fabric 1.20, GeckoLib; `PathfinderMob`) — 4
 
@@ -832,6 +876,8 @@ com a textura do original. Sem saque (o original só soltava o que ela levava).
   trecho do nome, e `prop=@` copia o valor antigo). Rodar na raiz: `java tools/EstruturaNbt.java mostra <arq.nbt>`.
 - `tools/ModeloJava.js`: lê o modelo e a animação do GeckoLib escritos em Java (o caso do Dwarfs Tyranny) e gera o JSON que
   o mod usa. Precisa de Node.
+- `tools/ModelRendererJava.js`: lê os modelos antigos em Java (`ModelRenderer`, até a 1.12, o caso do Mo'Creatures) e gera
+  o mesmo JSON; as poses são refeitas à mão em `client/moc`. Precisa de Node.
 
 ## Provas
 
@@ -969,5 +1015,14 @@ com a textura do original. Sem saque (o original só soltava o que ela levava).
   gema pedida, dos golens, dos ovos, do tambor, das duas armaduras e das telas da loja, das missões e do golem.
 - `DwarfVillagesClientTest` (cliente): num mundo comum de semente fixa, acha a vila e a abandonada mais próximas, vai até a
   praça de cada uma, conta os moradores e tira fotos.
+
+- `MocGameTest`: os números das 14 e de cada tipo de serpe; a pancada do ogro fere, racha terra e poupa ogros e
+  obsidiana; só prata fere o lobo e a virada à noite não mata; o minigolem ergue e acerta a pedra; o golem gigante se
+  monta, ignora o golpe de peito fechado, leva até 5 com ele aberto e explode; o ent só teme machado e fogo; a matilha de
+  ratos; o espectro sobe; a serpe obedece só ao dono, veste sela, baú e armadura, volta igual do disco e larga tudo ao
+  morrer; a essência muda a mãe e tira ovo da comum; os três ovos chocam mansos; a mãe escorpião solta filhotes; os saques
+  de cada tipo; as armaduras, espadas e ferrões; o chicote. Rodam nos lotes `moc*`.
+- `MocClientTest` (cliente): fotos das 14 em cada textura e estado, dos itens, dos blocos e das armaduras; o voo na serpe
+  com as teclas do jogador; e a viagem ao Covil, com o chão, as árvores e as serpes de lá, e a volta só pelo portal.
 
 Filtros: `./gradlew runGameTest -PtestesServidor=MobAttributes` e `./gradlew runClientGameTest -PtestesCliente=Showcase`.

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "type": "minecraft:survives_explosion"
+          },
+          "name": "mysticalcreatures:wyvern_log"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "mysticalcreatures:blocks/wyvern_log"
+}

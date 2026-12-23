@@ -2,6 +2,10 @@
   "replace": false,
   "values": [
     "mysticalcreatures:dwarf_leggings",
-    "mysticalcreatures:rusty_dwarf_leggings"
+    "mysticalcreatures:rusty_dwarf_leggings",
+    "mysticalcreatures:dirt_scorpion_leggings",
+    "mysticalcreatures:cave_scorpion_leggings",
+    "mysticalcreatures:nether_scorpion_leggings",
+    "mysticalcreatures:frost_scorpion_leggings"
   ]
 }

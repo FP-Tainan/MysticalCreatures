@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    "mysticalcreatures:wyvern_log"
+  ],
+  "result": {
+    "id": "mysticalcreatures:wyvern_planks",
+    "count": 4
+  }
+}

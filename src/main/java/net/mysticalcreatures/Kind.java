@@ -80,8 +80,11 @@ public final class Kind {
     public static final List<ResourceKey<Biome>> WILDS = join(FORESTS, PLAINS, TAIGAS, MOUNTAINS);
     public static final List<ResourceKey<Biome>> OVERWORLD = join(FORESTS, DARK, PLAINS, SNOWY, TAIGAS, DESERTS, SWAMPS, JUNGLES, MOUNTAINS);
 
+    /** O mundo comum sem os biomas de neve (os ogros do Mo'Creatures). */
+    public static final List<ResourceKey<Biome>> TEMPERATE = join(FORESTS, DARK, PLAINS, TAIGAS, DESERTS, SWAMPS, JUNGLES, MOUNTAINS);
+
     @SafeVarargs
-    private static List<ResourceKey<Biome>> join(List<ResourceKey<Biome>>... lists) {
+    static List<ResourceKey<Biome>> join(List<ResourceKey<Biome>>... lists) {
         List<ResourceKey<Biome>> all = new ArrayList<>();
         for (List<ResourceKey<Biome>> list : lists) all.addAll(list);
         return List.copyOf(all);
@@ -245,7 +248,12 @@ public final class Kind {
      * tempo do Legendary Creatures (que o cão soma à investida e à mordida de raiz), a fuga dos fogos-fátuos e as feras do
      * Luminous Beasts (golpe em área com atraso e fases por vida).
      */
-    public enum Brain { GENERIC, MCREATOR, ORC, LEGENDARY, HOUND, WISP, LUMINOUS, PET, GOBLIN, MOUNT, LIZARD, ELF, UNDEAD, DWARF, SKELETON_DWARF, GOLEM_MOLE }
+    public enum Brain { GENERIC, MCREATOR, ORC, LEGENDARY, HOUND, WISP, LUMINOUS, PET, GOBLIN, MOUNT, LIZARD, ELF, UNDEAD, DWARF, SKELETON_DWARF, GOLEM_MOLE, MOC }
+
+    /** As espécies do Mo'Creatures; cada uma tem a sua classe ({@link net.mysticalcreatures.entity.moc.MocCreature#factory}). */
+    public enum Moc { NONE, GREEN_OGRE, CAVE_OGRE, FIRE_OGRE, WRAITH, FLAME_WRAITH, HELL_RAT, MINI_GOLEM, BIG_GOLEM, SILVER_SKELETON, ENT, WEREWOLF, WYVERN, MANTICORE, SCORPION }
+
+    public Moc moc = Moc.NONE;
 
     /** O ofício dos anões do Dwarfs Tyranny; o mesmo vale para os vivos e para os esqueletos. */
     public enum Dwarf { NONE, KING, GUARD, BLACKSMITH, VILLAGER, INNKEEPER, JEWELER }
@@ -370,6 +378,12 @@ public final class Kind {
 
     Kind brain(Brain brain) {
         this.brain = brain;
+        return this;
+    }
+
+    Kind moc(Moc moc) {
+        this.brain = Brain.MOC;
+        this.moc = moc;
         return this;
     }
 

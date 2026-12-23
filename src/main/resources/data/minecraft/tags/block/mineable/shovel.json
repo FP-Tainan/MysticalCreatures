@@ -3,6 +3,8 @@
   "values": [
     "mysticalcreatures:bogged_bone_stalker_trophy",
     "mysticalcreatures:podzol_path",
-    "mysticalcreatures:goblin_podzol"
+    "mysticalcreatures:goblin_podzol",
+    "mysticalcreatures:wyvern_dirt",
+    "mysticalcreatures:wyvern_grass_block"
   ]
 }

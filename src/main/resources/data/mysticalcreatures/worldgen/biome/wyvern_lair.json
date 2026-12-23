@@ -1,0 +1,39 @@
+{
+  "attributes": {
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {}
+      },
+      "modifier": "overlay"
+    }
+  },
+  "carvers": [],
+  "downfall": 0.8,
+  "effects": {
+    "water_color": "#3f76e4"
+  },
+  "features": [
+    [],
+    [
+      "mysticalcreatures:wyvern_water_lake",
+      "mysticalcreatures:wyvern_lava_lake"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "mysticalcreatures:wyvern_tree",
+      "mysticalcreatures:wyvern_tall_grass",
+      "mysticalcreatures:wyvern_brown_mushroom",
+      "mysticalcreatures:wyvern_red_mushroom",
+      "mysticalcreatures:wyvern_vines"
+    ]
+  ],
+  "has_precipitation": false,
+  "temperature": 0.8
+}

@@ -30,6 +30,16 @@ public final class MysticalCreaturesClient implements ClientModInitializer {
             EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, kind.type(), context -> new CreatureRenderer(context, kind, List.of(factory.apply(context.bakeLayer(layer))), shadow));
         }
 
+        /** Criatura que troca de modelo pelo estado (o lobisomem): todos vão ao desenho, que escolhe. */
+        void kind(String id, float shadow, List<ModelLayerLocation> layers, List<Function<ModelPart, ? extends EntityModel<CreatureRenderState>>> factories) {
+            Kind kind = Kind.byId(id);
+            EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, kind.type(), context -> {
+                List<EntityModel<CreatureRenderState>> baked = new ArrayList<>();
+                for (int i = 0; i < layers.size(); i++) baked.add(factories.get(i).apply(context.bakeLayer(layers.get(i))));
+                return new CreatureRenderer(context, kind, baked, shadow);
+            });
+        }
+
         /** Criatura com um modelo por variante, na ordem das variantes (como o kodama e os gobs no original). */
         void kind(String id, float shadow, String... models) {
             Kind kind = Kind.byId(id);
@@ -87,6 +97,10 @@ public final class MysticalCreaturesClient implements ClientModInitializer {
         // os corvos que o espantalho do Legendary solta ao nascer e ao morrer
         net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry.getInstance().register(net.mysticalcreatures.Legendary.CROWS, CrowParticle.Provider::new);
         // a bolsa do fogo-fátuo não é uma criatura: tem desenho próprio
+        // o bloco que os golens arremessam e o ovo que choca, do Mo'Creatures
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, net.mysticalcreatures.entity.moc.MocEntities.ROCK, net.mysticalcreatures.client.moc.RockRenderer::new);
+        registrar.layer(net.mysticalcreatures.client.moc.EggRenderer.LAYER, net.mysticalcreatures.client.moc.EggRenderer::layer);
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, net.mysticalcreatures.entity.moc.MocEntities.EGG, net.mysticalcreatures.client.moc.EggRenderer::new);
         registrar.layer(JsonModels.location(PurseRenderer.MODEL), () -> JsonModels.layer(PurseRenderer.MODEL));
         EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, net.mysticalcreatures.Legendary.WISP_PURSE, PurseRenderer::new);
         EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, net.mysticalcreatures.Luminous.BEAST_BALL, net.minecraft.client.renderer.entity.ThrownItemRenderer::new);

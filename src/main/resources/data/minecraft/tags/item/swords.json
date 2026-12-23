@@ -4,6 +4,15 @@
     "mysticalcreatures:goblin_sword",
     "mysticalcreatures:goblin_axe",
     "mysticalcreatures:goblin_spear",
-    "mysticalcreatures:lizard_poisonous_sword"
+    "mysticalcreatures:lizard_poisonous_sword",
+    "mysticalcreatures:silver_sword",
+    "mysticalcreatures:dirt_scorpion_sword",
+    "mysticalcreatures:cave_scorpion_sword",
+    "mysticalcreatures:nether_scorpion_sword",
+    "mysticalcreatures:frost_scorpion_sword",
+    "mysticalcreatures:dirt_scorpion_sting",
+    "mysticalcreatures:cave_scorpion_sting",
+    "mysticalcreatures:nether_scorpion_sting",
+    "mysticalcreatures:frost_scorpion_sting"
   ]
 }

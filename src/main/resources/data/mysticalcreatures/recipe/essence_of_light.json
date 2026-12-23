@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "X": "mysticalcreatures:essence_of_undead",
+    "Y": "mysticalcreatures:essence_of_fire",
+    "Z": "mysticalcreatures:essence_of_darkness"
+  },
+  "pattern": [
+    "X",
+    "Y",
+    "Z"
+  ],
+  "result": {
+    "id": "mysticalcreatures:essence_of_light"
+  }
+}

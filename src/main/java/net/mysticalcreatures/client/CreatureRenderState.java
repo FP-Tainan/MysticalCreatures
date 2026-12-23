@@ -41,6 +41,8 @@ public class CreatureRenderState extends LivingEntityRenderState {
     /** O pavio do barril do estalajadeiro esqueleto, de 0 a 1. */
     public float fuse;
     /** A gema que o anão aldeão quer, sobre a cabeça dele. */
+    /** O que as criaturas do Mo'Creatures contam ao modelo delas. */
+    public final net.mysticalcreatures.entity.moc.MocLook moc = new net.mysticalcreatures.entity.moc.MocLook();
     public final net.minecraft.client.renderer.item.ItemStackRenderState requestItem = new net.minecraft.client.renderer.item.ItemStackRenderState();
     /** O estandarte dos homens-lagarto nas costas (no espaço da sela); a escala acompanha a altura do bicho. */
     public boolean banner;

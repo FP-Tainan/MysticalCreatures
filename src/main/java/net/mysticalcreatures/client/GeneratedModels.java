@@ -258,5 +258,24 @@ final class GeneratedModels {
         r.kind("skeleton_dwarf_innkeeper", 0.5F, JsonModels.location("dwf_skeleton_innkeeper"), root -> new JsonModel(root, "dwf_skeleton_innkeeper"));
         r.kind("skeleton_dwarf_jeweler", 0.5F, JsonModels.location("dwf_skeleton_jeweler"), root -> new JsonModel(root, "dwf_skeleton_jeweler"));
         r.kind("golem_mole", 0.5F, JsonModels.location("dwf_golem_mole"), root -> new JsonModel(root, "dwf_golem_mole"));
+        // as criaturas do Mo'Creatures (fatia 15): os modelos dele se mexem por código
+        for (String name : new String[] {"moc_ogre", "moc_hell_rat", "moc_mini_golem", "moc_silver_skeleton", "moc_werewolf", "moc_ent", "moc_manticore", "moc_scorpion", "moc_wyvern"}) r.layer(JsonModels.location(name), () -> JsonModels.layer(name));
+        r.layer(JsonModels.location("moc_wraith"), net.mysticalcreatures.client.moc.WraithModel::layer);
+        r.layer(JsonModels.location("moc_big_golem"), net.mysticalcreatures.client.moc.GolemModel::layer);
+        r.layer(JsonModels.location("moc_were_human"), net.mysticalcreatures.client.moc.HumanModel::layer);
+        r.kind("green_ogre", 0.6F, JsonModels.location("moc_ogre"), net.mysticalcreatures.client.moc.OgreModel::new);
+        r.kind("cave_ogre", 0.6F, JsonModels.location("moc_ogre"), net.mysticalcreatures.client.moc.OgreModel::new);
+        r.kind("fire_ogre", 0.6F, JsonModels.location("moc_ogre"), net.mysticalcreatures.client.moc.OgreModel::new);
+        r.kind("wraith", 0.5F, JsonModels.location("moc_wraith"), net.mysticalcreatures.client.moc.WraithModel::new);
+        r.kind("flame_wraith", 0.5F, JsonModels.location("moc_wraith"), net.mysticalcreatures.client.moc.WraithModel::new);
+        r.kind("hell_rat", 0.4F, JsonModels.location("moc_hell_rat"), net.mysticalcreatures.client.moc.HellRatModel::new);
+        r.kind("mini_golem", 0.5F, JsonModels.location("moc_mini_golem"), net.mysticalcreatures.client.moc.MiniGolemModel::new);
+        r.kind("silver_skeleton", 0.6F, JsonModels.location("moc_silver_skeleton"), net.mysticalcreatures.client.moc.SilverSkeletonModel::new);
+        r.kind("big_golem", 0.5F, JsonModels.location("moc_big_golem"), net.mysticalcreatures.client.moc.GolemModel::new);
+        r.kind("ent", 0.5F, JsonModels.location("moc_ent"), net.mysticalcreatures.client.moc.EntModel::new);
+        r.kind("manticore", 0.7F, JsonModels.location("moc_manticore"), net.mysticalcreatures.client.moc.ManticoreModel::new);
+        r.kind("scorpion", 0.4F, JsonModels.location("moc_scorpion"), net.mysticalcreatures.client.moc.ScorpionModel::new);
+        r.kind("wyvern", 0.5F, JsonModels.location("moc_wyvern"), net.mysticalcreatures.client.moc.WyvernModel::new);
+        r.kind("werewolf", 0.7F, java.util.List.of(JsonModels.location("moc_werewolf"), JsonModels.location("moc_were_human")), java.util.List.of(net.mysticalcreatures.client.moc.WerewolfModel::new, net.mysticalcreatures.client.moc.HumanModel::new));
     }
 }

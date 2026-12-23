@@ -23,6 +23,8 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
     private final List<EntityModel<CreatureRenderState>> models;
     private final boolean swims;
     private final float alpha;
+    /** As texturas que as criaturas do Mo'Creatures pedem pelo nome. */
+    private final java.util.Map<String, Identifier> named = new java.util.HashMap<>();
     // o item que aparece na mão vazia; a pilha nasce no primeiro desenho (os componentes dos itens ainda não existem aqui)
     private final net.minecraft.world.item.@org.jspecify.annotations.Nullable Item shownItem;
     private net.minecraft.world.item.ItemStack shownStack = net.minecraft.world.item.ItemStack.EMPTY;
@@ -41,6 +43,27 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
         if (kind.mount != null) this.addLayer(new MountLayer(this));
         if (kind.lizard != Kind.Lizard.NONE) this.addLayer(new BannerLayer(this, context));
         if (kind.brain == Kind.Brain.SKELETON_DWARF && kind.dwarf == Kind.Dwarf.INNKEEPER) this.addLayer(new BarrelLayer(this));
+        if (kind.moc == Kind.Moc.BIG_GOLEM) this.addLayer(new SwirlLayer(this));
+    }
+
+    private Identifier named(String texture) {
+        return this.named.computeIfAbsent(texture, name -> MysticalCreatures.id("textures/entity/" + name + ".png"));
+    }
+
+    /** A energia que corre pelo golem de pedras, na cor do estado dele. */
+    static final class SwirlLayer extends net.minecraft.client.renderer.entity.layers.RenderLayer<CreatureRenderState, EntityModel<CreatureRenderState>> {
+        SwirlLayer(net.minecraft.client.renderer.entity.RenderLayerParent<CreatureRenderState, EntityModel<CreatureRenderState>> parent) {
+            super(parent);
+        }
+
+        @Override
+        public void submit(PoseStack poseStack, SubmitNodeCollector collector, int light, CreatureRenderState state, float yRot, float xRot) {
+            if (state.moc.effect.isEmpty() || state.isInvisible) return;
+            float flow = state.ageInTicks * 0.01F % 1.0F;
+            collector.order(1).submitModel(this.getParentModel(), state, poseStack,
+                    net.minecraft.client.renderer.rendertype.RenderTypes.energySwirl(MysticalCreatures.id("textures/entity/" + state.moc.effect + ".png"), flow, flow), light,
+                    net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, 0xFF808080, null, state.outlineColor);
+        }
     }
 
     /** O barril do estalajadeiro esqueleto pisca de branco enquanto o pavio queima. */
@@ -121,12 +144,13 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
     /** O corpo translúcido dos fantasmas. */
     @Override
     protected int getModelTint(CreatureRenderState state) {
+        if (state.moc.alpha < 1.0F || state.moc.shade < 1.0F) return net.minecraft.util.ARGB.colorFromFloat(state.moc.alpha, state.moc.shade, state.moc.shade, state.moc.shade);
         return this.alpha < 1.0F ? net.minecraft.util.ARGB.white(this.alpha) : -1;
     }
 
     @Override
     protected net.minecraft.client.renderer.rendertype.@org.jspecify.annotations.Nullable RenderType getRenderType(CreatureRenderState state, boolean bodyVisible, boolean forceTransparent, boolean glowing) {
-        if (this.alpha < 1.0F && bodyVisible) return net.minecraft.client.renderer.rendertype.RenderTypes.entityTranslucent(this.getTextureLocation(state));
+        if ((this.alpha < 1.0F || state.moc.alpha < 1.0F) && bodyVisible) return net.minecraft.client.renderer.rendertype.RenderTypes.entityTranslucent(this.getTextureLocation(state));
         return super.getRenderType(state, bodyVisible, forceTransparent, glowing);
     }
 
@@ -144,6 +168,10 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
         state.texture = this.textures[skin];
         // o bruto lagarto perde o elmo na metade da vida (volta se ele se curar, como no original)
         if (entity.kind().lizard == net.mysticalcreatures.Kind.Lizard.BRUTE && entity.getHealth() <= entity.getMaxHealth() / 2.0F) state.texture = this.bare[skin];
+        if (entity instanceof net.mysticalcreatures.entity.moc.MocCreature moc) {
+            moc.look(state.moc, partialTick);
+            state.texture = this.named(state.moc.texture);
+        }
         // o creepling só brilha domado
         state.glow = entity.kind().glowsTame && !entity.isTame() ? null : this.glows[skin];
         state.flying = entity.isFlying();
@@ -202,9 +230,26 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
         state.bannerScale = entity.kind().height / 3.0F;
     }
 
+    /** As criaturas do Mo'Creatures: a parede que escalam, a inclinação, o tombo, o tamanho e o quanto descem, na ordem do original. */
+    @Override
+    protected void scale(CreatureRenderState state, PoseStack poseStack) {
+        super.scale(state, poseStack);
+        net.mysticalcreatures.entity.moc.MocLook look = state.moc;
+        if (look.climbing) poseStack.rotateDegrees(com.mojang.math.Axis.XP, -90.0F);
+        if (look.pitch != 0.0F) poseStack.rotateDegrees(com.mojang.math.Axis.XP, -look.pitch);
+        if (look.roll != 0.0F) poseStack.rotateDegrees(com.mojang.math.Axis.ZP, -look.roll);
+        if (look.size != 1.0F) poseStack.scale(look.size, look.size, look.size);
+        if (look.carried) {
+            // o filhote pendurado na mão do dono
+            poseStack.rotateDegrees(com.mojang.math.Axis.XP, 90.0F);
+            poseStack.translate(-1.5F, -0.5F, -2.5F);
+        }
+        if (look.lift != 0.0F) poseStack.translate(0.0F, look.lift, 0.0F);
+    }
+
     @Override
     protected boolean isShaking(CreatureRenderState state) {
-        return super.isShaking(state) || state.converting;
+        return super.isShaking(state) || state.converting || state.moc.shaking;
     }
 
     /** Os anões: a gema que o aldeão pede, o pavio do estalajadeiro, a saída do chão e o golem adormecido ou desligado. */
@@ -309,7 +354,8 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
     /** Troca o modelo pelo da variante antes de desenhar: o desenho do jogo e as camadas usam o modelo do renderizador. */
     @Override
     public void submit(CreatureRenderState state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
-        this.model = this.modelFor(state.variant);
+        // o lobisomem tem dois modelos: o lobo e a gente
+        this.model = state.moc.human ? this.models.getLast() : this.modelFor(state.moc.texture.isEmpty() ? state.variant : 0);
         super.submit(state, poseStack, collector, camera);
         if (state.requestItem.isEmpty()) return;
         // a gema que ele quer flutua sobre a cabeça, virada para quem olha

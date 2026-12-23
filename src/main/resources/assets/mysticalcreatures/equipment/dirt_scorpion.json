@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "mysticalcreatures:dirt_scorpion"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "mysticalcreatures:dirt_scorpion"
+      }
+    ]
+  }
+}

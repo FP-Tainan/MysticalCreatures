@@ -450,17 +450,17 @@ public class DwarfsGameTest {
         helper.succeedWhen(() -> helper.assertTrue(keeper.isRemoved() && target.getHealth() < 500.0F, "não explodiu"));
     }
 
-    @GameTest(environment = SKELETONS, maxTicks = 120)
+    @GameTest(environment = SKELETONS, maxTicks = 240)
     public void skeletonJewelerOnlyFlees(GameTestHelper helper) {
         room(helper);
         SkeletonDwarf jeweler = born(helper, "skeleton_dwarf_jeweler", 3.5, 3.5);
         ServerPlayer player = guest(helper, 2.0, 2.0, 0.0);
         jeweler.hurtServer(helper.getLevel(), helper.getLevel().damageSources().playerAttack(player), 1.0F);
-        helper.runAfterDelay(80, () -> {
-            helper.assertTrue(jeweler.getTarget() == null, "quis lutar");
-            helper.assertTrue(jeweler.distanceToSqr(player) > 6.0, "não fugiu");
+        helper.onEachTick(() -> helper.assertTrue(jeweler.getTarget() == null, "quis lutar"));
+        // o ponto de fuga é sorteado, e na sala fechada pode demorar a sair um que sirva
+        helper.succeedWhen(() -> {
+            helper.assertTrue(jeweler.distanceToSqr(player) > 8.0, "não fugiu");
             leave(player);
-            helper.succeed();
         });
     }
 

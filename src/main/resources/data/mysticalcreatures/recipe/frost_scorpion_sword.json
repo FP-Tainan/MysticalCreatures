@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "minecraft:diamond_sword",
+    "mysticalcreatures:frost_scorpion_sting",
+    "mysticalcreatures:frost_scorpion_sting",
+    "mysticalcreatures:frost_scorpion_sting"
+  ],
+  "result": {
+    "id": "mysticalcreatures:frost_scorpion_sword"
+  }
+}
