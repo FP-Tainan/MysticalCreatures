@@ -4916,5 +4916,193 @@
       }
     ],
     "subtitle": "subtitles.mysticalcreatures.ice.gorgon_turn_stone"
+  },
+  "entity.ice.stymphalian_bird_idle": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/stymphalian_bird/idle_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/stymphalian_bird/idle_1",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/stymphalian_bird/idle_2",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.stymphalian_bird_idle"
+  },
+  "entity.ice.stymphalian_bird_attack": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/stymphalian_bird/attack",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.stymphalian_bird_attack"
+  },
+  "entity.ice.stymphalian_bird_hurt": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/stymphalian_bird/hurt_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/stymphalian_bird/hurt_1",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.stymphalian_bird_hurt"
+  },
+  "entity.ice.stymphalian_bird_die": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/stymphalian_bird/die",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.stymphalian_bird_die"
+  },
+  "entity.ice.naga_attack": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/naga/idle",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.naga_attack"
+  },
+  "entity.ice.naga_idle": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/naga/idle",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.naga_idle"
+  },
+  "entity.ice.naga_hurt": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/naga/hurt_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/naga/hurt_1",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.naga_hurt"
+  },
+  "entity.ice.naga_die": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/naga/die",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.naga_die"
+  },
+  "entity.ice.mermaid_idle": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/mermaid/idle_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/mermaid/idle_1",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/mermaid/idle_2",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/mermaid/idle_3",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/mermaid/idle_4",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.mermaid_idle"
+  },
+  "entity.ice.mermaid_hurt": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/mermaid/hurt_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/mermaid/hurt_1",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.mermaid_hurt"
+  },
+  "entity.ice.mermaid_die": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/mermaid/die",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.mermaid_die"
+  },
+  "entity.ice.siren_song": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/effects/siren_song",
+        "volume": 0.2
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.siren_song"
+  },
+  "entity.ice.gorgon_idle": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/gorgon/idle_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/gorgon/idle_1",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.gorgon_idle"
+  },
+  "entity.ice.gorgon_hurt": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/gorgon/hurt_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/gorgon/hurt_1",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.gorgon_hurt"
+  },
+  "entity.ice.gorgon_die": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/gorgon/die",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.gorgon_die"
+  },
+  "entity.ice.gorgon_attack": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/gorgon/attack",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.gorgon_attack"
   }
 }

@@ -15,6 +15,8 @@ public record TintParticle(ParticleType<TintParticle> type, int tint) implements
     public static final ParticleType<TintParticle> PIXIE_DUST = type(false);
     /** O fantasma que passa na cara de quem joga; o número é a cor dele. */
     public static final ParticleType<TintParticle> GHOST_SCARE = type(true);
+    /** O rosto da sereia na vista de quem ela enfeitiçou; o número é o cabelo dela. */
+    public static final ParticleType<TintParticle> SIREN_FACE = type(true);
 
     private static ParticleType<TintParticle> type(boolean always) {
         // o tipo entra em cada partícula, e só existe depois de criado
@@ -28,6 +30,7 @@ public record TintParticle(ParticleType<TintParticle> type, int tint) implements
     static void register() {
         Registry.register(BuiltInRegistries.PARTICLE_TYPE, MysticalCreatures.id("pixie_dust"), PIXIE_DUST);
         Registry.register(BuiltInRegistries.PARTICLE_TYPE, MysticalCreatures.id("ghost_scare"), GHOST_SCARE);
+        Registry.register(BuiltInRegistries.PARTICLE_TYPE, MysticalCreatures.id("siren_face"), SIREN_FACE);
     }
 
     @Override

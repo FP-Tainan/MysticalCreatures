@@ -26,10 +26,13 @@ import net.mysticalcreatures.entity.ice.Dragon;
 import net.mysticalcreatures.entity.ice.DragonLook;
 import net.mysticalcreatures.entity.ice.Element;
 import net.mysticalcreatures.entity.ice.Ghost;
+import net.mysticalcreatures.entity.ice.Gorgon;
 import net.mysticalcreatures.entity.ice.IceCreature;
 import net.mysticalcreatures.entity.ice.IceEntities;
 import net.mysticalcreatures.entity.ice.IceMenu;
 import net.mysticalcreatures.entity.ice.Pixie;
+import net.mysticalcreatures.entity.ice.Siren;
+import net.mysticalcreatures.entity.mowz.MowzAnim;
 
 /** O desenho das criaturas do Ice and Fire, a tela do inventário delas e as teclas de quem monta. */
 public final class IceRenderers {
@@ -66,7 +69,7 @@ public final class IceRenderers {
             case HIPPOGRYPH -> renderer.addMowzLayer(new IceLayer(renderer, "hippogryph_gear"));
             case HIPPOCAMPUS -> renderer.addMowzLayer(new IceLayer(renderer, "hippocampus_gear"));
             case FIRE_DRAGON, ICE_DRAGON, LIGHTNING_DRAGON -> renderer.addMowzLayer(new DragonLayer(renderer, context, Element.of(species)));
-            case TROLL, GHOST, PIXIE -> renderer.addMowzLayer(new BeastLayer(renderer, species));
+            case TROLL, GHOST, PIXIE, GORGON -> renderer.addMowzLayer(new BeastLayer(renderer, species));
             default -> { }
         }
     }
@@ -86,6 +89,10 @@ public final class IceRenderers {
             state.mowz.texture = "ice/cockatrice_" + (cockatrice.isHen() ? 1 : 0) + (state.ice.baby ? "_chick" : "");
             // o filhote tem modelo e medida próprios
             state.ageScale = 1.0F;
+        } else if (entity instanceof Gorgon) {
+            state.mowz.texture = entity.isDeadOrDying() ? "ice/gorgon_dead" : entity.anim() == MowzAnim.GORGON_SCARE ? "ice/gorgon_active" : "ice/gorgon";
+        } else if (entity instanceof Siren siren) {
+            state.mowz.texture = "ice/siren_" + Math.floorMod(siren.getVariant(), 3) + (siren.isAggressive() ? "_aggressive" : "");
         } else if (state.ice.blink) state.mowz.texture = entity.kind().variants.get(Math.floorMod(entity.getVariant(), entity.kind().variants.size())) + "_blink";
         if (entity instanceof Pixie pixie) items.updateForLiving(state.boneItems.computeIfAbsent(BeastLayer.HELD, key -> new ItemStackRenderState()), pixie.getMainHandItem(), ItemDisplayContext.FIXED, pixie);
         // o fantasma se vê no escuro como de dia
@@ -116,10 +123,13 @@ public final class IceRenderers {
             case HIPPOGRYPH -> 1.2F;
             case AMPHITHERE -> 2.0F;
             case PIXIE -> 0.55F;
+            case GORGON -> 0.85F;
+            case STYMPHALIAN_BIRD -> 0.75F;
             case COCKATRICE -> state.ice.baby ? 0.5F : 1.0F;
             default -> 1.0F;
         } * state.ice.size;
         if (size != 1.0F) poseStack.scale(size, size, size);
+        if (species == Kind.Ice.SIREN) poseStack.translate(0.0F, 0.0F, -0.5F);
         if (species == Kind.Ice.PIXIE && state.sitting) poseStack.translate(0.0F, 0.5F, 0.0F);
     }
 }

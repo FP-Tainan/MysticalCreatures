@@ -19,8 +19,11 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.ChestRenderer;
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.client.renderer.blockentity.state.ChestRenderState;
+import net.minecraft.client.renderer.entity.ArrowRenderer;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
+import net.minecraft.client.renderer.entity.state.ArrowRenderState;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
@@ -45,6 +48,7 @@ import net.mysticalcreatures.client.CreatureRenderState;
 import net.mysticalcreatures.client.JsonModels;
 import net.mysticalcreatures.client.MysticalCreaturesClient;
 import net.mysticalcreatures.entity.ice.IceEntities;
+import net.mysticalcreatures.entity.ice.StymphalianFeather;
 import org.joml.Vector3fc;
 import org.jspecify.annotations.Nullable;
 
@@ -53,17 +57,38 @@ final class BeastRenderers {
     private BeastRenderers() {}
 
     static void register(MysticalCreaturesClient.Registrar r) {
-        for (String name : new String[] {"troll", "ghost", "pixie", "cockatrice", "cockatrice_chick", "pixie_house", "cyclops", "stymphalian_bird", "sea_serpent", "hydra_head"}) r.layer(JsonModels.location("ice_" + name), () -> JsonModels.layer("ice_" + name));
+        for (String name : new String[] {"troll", "ghost", "pixie", "cockatrice", "cockatrice_chick", "pixie_house", "gorgon", "siren", "gorgon_head", "gorgon_head_active", "cyclops", "stymphalian_bird", "sea_serpent", "hydra_head"}) r.layer(JsonModels.location("ice_" + name), () -> JsonModels.layer("ice_" + name));
         r.kind("troll", 0.9F, JsonModels.location("ice_troll"), TrollModel::new);
         r.kind("graveyard_ghost", 0.0F, JsonModels.location("ice_ghost"), GhostModel::new);
         r.kind("pixie", 0.2F, JsonModels.location("ice_pixie"), PixieModel::new);
         r.kind("cockatrice", 0.6F, List.of(JsonModels.location("ice_cockatrice"), JsonModels.location("ice_cockatrice_chick")), List.of(CockatriceModel::new, CockatriceChickModel::new));
+        r.kind("gorgon", 0.4F, JsonModels.location("ice_gorgon"), GorgonModel::new);
+        r.kind("siren", 0.8F, JsonModels.location("ice_siren"), SirenModel::new);
+        r.kind("stymphalian_bird", 0.6F, JsonModels.location("ice_stymphalian_bird"), StymphalianBirdModel::new);
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, IceEntities.STYMPHALIAN_FEATHER, FeatherRenderer::new);
         EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, IceEntities.STONE_STATUE, StatueRenderer::new);
         EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, IceEntities.THROWN_EGG, ThrownItemRenderer::new);
         Registry.register(BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, MysticalCreatures.id("beast_item"), BeastItem.Unbaked.MAP_CODEC);
         Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(PixieBlocks.KEEPER), (BlockEntityRendererProvider<PixieKeeper, KeeperRenderer.State>) KeeperRenderer::new);
         Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(GraveyardBlocks.HAUNTED_CHEST), (BlockEntityRendererProvider<GraveyardBlocks.HauntedChest, ChestRenderState>) GhostChestRenderer::new);
         BeastParticles.register();
+        SirenSpell.register();
+    }
+
+    private static final class FeatherRenderer extends ArrowRenderer<StymphalianFeather, ArrowRenderState> {
+        FeatherRenderer(EntityRendererProvider.Context context) {
+            super(context);
+        }
+
+        @Override
+        public ArrowRenderState createRenderState() {
+            return new ArrowRenderState();
+        }
+
+        @Override
+        protected Identifier getTextureLocation(ArrowRenderState state) {
+            return IceRenderers.texture("stymphalian_feather");
+        }
     }
 
     /** O raio do olhar da cocatriz, como o do guardião, com a textura dela. */

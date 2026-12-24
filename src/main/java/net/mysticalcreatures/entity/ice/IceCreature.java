@@ -42,6 +42,9 @@ public abstract class IceCreature extends MowzieCreature {
             case GHOST -> Ghost::new;
             case PIXIE -> Pixie::new;
             case COCKATRICE -> Cockatrice::new;
+            case GORGON -> Gorgon::new;
+            case SIREN -> Siren::new;
+            case STYMPHALIAN_BIRD -> StymphalianBird::new;
             default -> throw new IllegalArgumentException("sem espécie");
         };
     }
@@ -125,18 +128,6 @@ public abstract class IceCreature extends MowzieCreature {
 
     /** Quem o cavaleiro tem na mira a até {@code reach} blocos: a caixa de cada um conta com mais dois de folga. */
     protected final @Nullable LivingEntity sought(Player rider, double reach) {
-        Vec3 eye = rider.getEyePosition(), way = rider.getViewVector(1.0F).scale(reach), end = eye.add(way);
-        LivingEntity best = null;
-        double near = reach;
-        for (LivingEntity other : this.level().getEntitiesOfClass(LivingEntity.class, rider.getBoundingBox().expandTowards(way).inflate(1.0),
-                e -> e != this && e != rider && e.isAlive() && e.isPickable() && !this.isAlliedTo(e) && e.getRootVehicle() != this)) {
-            AABB box = other.getBoundingBox().inflate(other.getPickRadius() + 2.0);
-            double far = box.contains(eye) ? 0.0 : box.clip(eye, end).map(eye::distanceTo).orElse(Double.MAX_VALUE);
-            if (far <= near) {
-                best = other;
-                near = far;
-            }
-        }
-        return best;
+        return Gaze.aimed(rider, reach, 2.0, other -> other != this && !this.isAlliedTo(other) && other.getRootVehicle() != this);
     }
 }

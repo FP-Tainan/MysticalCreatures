@@ -25,6 +25,10 @@ import net.mysticalcreatures.block.GraveyardBlocks;
 import net.mysticalcreatures.block.PixieBlocks;
 import net.mysticalcreatures.block.PixieKeeper;
 import net.mysticalcreatures.entity.ice.*;
+import net.mysticalcreatures.entity.ice.IceEntities;
+import net.mysticalcreatures.entity.ice.Siren;
+import net.mysticalcreatures.entity.ice.StymphalianFeather;
+import net.mysticalcreatures.entity.ice.TintParticle;
 import net.mysticalcreatures.entity.mowz.MowzAnim;
 import net.mysticalcreatures.entity.mowz.MowzieCreature;
 import net.mysticalcreatures.item.BeastItems;
@@ -37,6 +41,7 @@ public class BeastClientTest extends IceClientTest {
     protected void photos(ClientGameTestContext context, TestServerContext server) {
         server.runCommand("time set 6000");
         this.wanderers(context, server);
+        this.maidens(context, server);
         this.statues(context, server);
         this.homes(context, server);
         this.skulls(context, server);
@@ -44,6 +49,7 @@ public class BeastClientTest extends IceClientTest {
         this.chest(context, server, 108, "mowz_fera_itens_2");
         this.fly(server, false);
         server.runCommand("tp @a 0 " + Y + " 0 0 5");
+        this.held(context, server, "fera_cabeca", BeastItems.GORGON_HEAD, null, player -> player.startUsingItem(InteractionHand.MAIN_HAND));
         this.held(context, server, "fera_arma", BeastItems.TROLL_WEAPONS.get(Troll.Weapon.AXE), BeastItems.BLINDFOLD, player -> {});
         this.held(context, server, "fera_casa", PixieBlocks.HOUSES.get(1).asItem(), BeastItems.EARPLUGS, player -> {});
     }
@@ -80,6 +86,63 @@ public class BeastClientTest extends IceClientTest {
             call(one, "mark", 16 << 10, true);
             one.getEntityData().set(seen(), bear.getId());
         });
+    }
+
+    private static BiConsumer<MowzieCreature, ServerLevel> marked(int variant, int mark, int song) {
+        return color(variant).andThen((mob, level) -> {
+            call(mob, "mark", mark, true);
+            mob.setOnGround(true);
+            if (mob instanceof Siren siren) siren.setSong(song);
+        });
+    }
+
+    /** A górgona viva e a decapitada, a sereia cantando, nadando e furiosa, e a ave no chão e no ar. */
+    private void maidens(ClientGameTestContext context, TestServerContext server) {
+        String gorgon = "gorgon", siren = "siren", bird = "stymphalian_bird";
+        MowzAnim none = MowzAnim.NONE;
+        this.row(context, server, "fera_gorgona", 2.0, 5.5, List.of(pose(gorgon, none, 0, 215, color(0)), pose(gorgon, MowzAnim.GORGON_SCARE, 14, 180, color(0)), pose(gorgon, MowzAnim.GORGON_HIT, 5, 145, color(0))));
+        this.effect(context, server, "fera_gorgona_morta", 5.0, 1.2, 60, level -> {
+            for (int i = 0; i < 2; i++) ((LivingEntity) spawn(level, Kind.byId("gorgon").type(), 1.2 - i * 2.4, i == 0 ? 215.0F : 145.0F)).setHealth(0.0F);
+        });
+        BiConsumer<MowzieCreature, ServerLevel> angry = (mob, level) -> mob.setAggressive(true);
+        this.row(context, server, "fera_sereia_1", 2.6, 6.0, List.of(pose(siren, none, 0, 215, marked(0, 16, 0)), pose(siren, none, 0, 180, marked(1, 16, 1)), pose(siren, none, 0, 145, marked(2, 16, 2))));
+        this.row(context, server, "fera_sereia_2", 2.6, 6.0, List.of(pose(siren, none, 0, 215, floating(0, 0.8).andThen((mob, level) -> call(mob, "mark", 32, true))), pose(siren, MowzAnim.SIREN_BITE, 6, 215, angry), pose(siren, MowzAnim.SIREN_PULL, 6, 145, color(1).andThen(angry))));
+        BiConsumer<MowzieCreature, ServerLevel> flying = floating(0, 1.2).andThen((mob, level) -> call(mob, "mark", 16, true));
+        this.row(context, server, "fera_ave", 2.4, 7.0, List.of(pose(bird, none, 0, 215, marked(0, 0, 0)), pose(bird, none, 0, 215, flying), pose(bird, MowzAnim.STYMPHALIAN_SHOOT_ARROWS, 8, 180, flying), pose(bird, MowzAnim.STYMPHALIAN_PECK, 7, 145, marked(0, 0, 0)), pose(bird, MowzAnim.STYMPHALIAN_SPEAK, 5, 145, marked(0, 0, 0))));
+        this.effect(context, server, "fera_penas", 3.0, 1.0, 6, level -> {
+            for (int i = 0; i < 3; i++) {
+                StymphalianFeather feather = new StymphalianFeather(IceEntities.STYMPHALIAN_FEATHER, level);
+                feather.setNoGravity(true);
+                feather.setPos(1.0 - i, Y + 0.7, 1.0);
+                feather.shoot(i - 1.0, 0.2, 0.6, 0.01F, 0.0F);
+                level.addFreshEntity(feather);
+            }
+        });
+        // o canto só pega quem joga de verdade
+        server.runCommand("gamemode survival @a");
+        server.runCommand("tp @a 0 " + Y + " -14 0 0");
+        server.runOnServer(s -> {
+            Siren singer = spawn(s.overworld(), Kind.byId(siren).type(), 0.0, 180.0F);
+            singer.setNoAi(false);
+            singer.removeFreeWill();
+        });
+        context.waitTicks(40);
+        context.takeScreenshot("mowz_fera_canto_1");
+        context.runOnClient(game -> {
+            if (Siren.charmer(game.player) == null) throw new AssertionError("a sereia não enfeitiçou quem joga");
+            game.level.addParticle(new TintParticle(TintParticle.SIREN_FACE, 1), game.player.getX(), game.player.getY(), game.player.getZ(), 0.0, 0.0, 0.0);
+        });
+        context.waitTicks(14);
+        context.takeScreenshot("mowz_fera_canto_2");
+        server.runCommand("gamemode creative @a");
+        this.clear(context, server);
+        this.fly(server, true);
+        for (int i = 0; i < 2; i++) {
+            context.runOnClient(game -> game.level.addParticle(new TintParticle(TintParticle.GHOST_SCARE, 1), game.player.getX(), game.player.getY(), game.player.getZ(), 0.0, 0.0, 0.0));
+            context.waitTicks(6 + i * 3);
+            context.takeScreenshot("mowz_fera_susto_" + (i + 1));
+            context.waitTicks(20);
+        }
     }
 
     @SuppressWarnings("unchecked")

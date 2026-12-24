@@ -232,9 +232,14 @@ public abstract class MowzieCreature extends Creature {
         else if (!name.isEmpty()) this.dropFromLootTable(level, source, playerKilled, ResourceKey.create(Registries.LOOT_TABLE, MysticalCreatures.id("entities/" + name)));
     }
 
+    /** Mesmo demorando a cair, larga o saque na hora em que morre. */
+    protected boolean dropsAtOnce() {
+        return false;
+    }
+
     @Override
     protected void dropAllDeathLoot(ServerLevel level, DamageSource source) {
-        if (this.deathTicks() <= 0) {
+        if (this.deathTicks() <= 0 || this.dropsAtOnce()) {
             super.dropAllDeathLoot(level, source);
             return;
         }

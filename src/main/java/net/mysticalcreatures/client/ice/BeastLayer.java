@@ -18,6 +18,7 @@ import net.mysticalcreatures.Kind;
 import net.mysticalcreatures.client.CreatureRenderState;
 import net.mysticalcreatures.entity.ice.IceLook;
 import net.mysticalcreatures.entity.ice.Troll;
+import net.mysticalcreatures.entity.mowz.MowzAnim;
 
 /** O que as criaturas da fatia 22 levam por cima do corpo: a arma e os olhos do troll, o brilho e o furto da pixie, a lista de compras do fantasma. */
 final class BeastLayer extends RenderLayer<CreatureRenderState, EntityModel<CreatureRenderState>> {
@@ -53,6 +54,9 @@ final class BeastLayer extends RenderLayer<CreatureRenderState, EntityModel<Crea
             }
             case GHOST -> {
                 if (look.paper) paper(poseStack, collector, state);
+            }
+            case GORGON -> {
+                if (state.mowz.anim == MowzAnim.GORGON_SCARE || state.mowz.anim == MowzAnim.GORGON_HIT) this.glow("gorgon_eyes", poseStack, collector, light, state);
             }
             default -> { }
         }

@@ -1,4 +1,4 @@
-# Mystical Creatures: lista de criaturas (209)
+# Mystical Creatures: lista de criaturas (212)
 
 | id | Nome | Nome em inglês |
 |---|---|---|
@@ -178,6 +178,9 @@
 | graveyard_ghost | Fantasma do Cemitério | Graveyard Ghost |
 | pixie | Pixie | Pixie |
 | cockatrice | Cocatriz | Cockatrice |
+| gorgon | Górgona | Gorgon |
+| siren | Sereia | Siren |
+| stymphalian_bird | Ave Estinfália | Stymphalian Bird |
 | elokosa_howler | Elokosa Uivante | Elokosa Howler |
 | elokosa | Elokosa | Elokosa |
 | sculptor | Tongbi, o Escultor | Tongbi, the Sculptor |

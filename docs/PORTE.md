@@ -1,6 +1,6 @@
 # Porte das criaturas para o 26.4
 
-O Mystical Creatures junta 209 criaturas de 18 mods (lista em `lista-criaturas.md`) numa entidade só, `Creature`,
+O Mystical Creatures junta 212 criaturas de 18 mods (lista em `lista-criaturas.md`) numa entidade só, `Creature`,
 guiada pelos dados de cada `Kind` (lista em `Kinds.java`). Este arquivo diz de onde vem cada uma, o que já está pronto,
 o que falta e em que ordem o trabalho vai.
 
@@ -14,8 +14,8 @@ O resumo que importa está aqui.
 **100% (560 de 560 pontos)** da lista de 89 criaturas. A fatia 11 trouxe as quatro estruturas: o acampamento orc, a
 estátua dos gnomos, o acampamento dos homens-lagarto e o acampamento goblin.
 
-**Na conta geral, 61% (1251 de 2040).** A fatia 22 está pela metade: vieram o troll, o fantasma do cemitério, a pixie e a
-cocatriz (24 pontos), com a estátua de pedra, as armas do troll, o baú e a terra do cemitério, as casas e o jarro da pixie.
+**Na conta geral, 62% (1269 de 2040).** A fatia 22 passou da metade: vieram o troll, o fantasma do cemitério, a pixie, a cocatriz,
+a górgona, a sereia e a ave estinfália (42 pontos), com a cabeça que petrifica, o canto que puxa quem ouve, a estátua de pedra, as armas do troll, o baú e a terra do cemitério, as casas e o jarro da pixie.
 
 Antes da fatia 22: **60% (1227 de 2040).** A fatia 21 trouxe a primeira parte do Ice and Fire (56 pontos): os dragões de fogo,
 de gelo e de raio, com tudo o que vem com eles (ovo, crescimento, montaria, sopro, armadura, chifre, flauta, crânio, sangue e
@@ -145,7 +145,7 @@ Se uma peça sair (por exemplo, se a licença não deixar portar os discos), ela
 | 19 | **Mowzie's Mobs, parte 1**: o Forjonauta, a Congedíbula, o Umvuthi, o Escultor e a Naga, com os ataques, as máscaras e as quatro estruturas | 4 + 40 | feita |
 | 20 | **Mowzie's Mobs, parte 2**: a Foliata, o Grutáceo, o Lanterno, o Rochedo, a tribo umvuthana e a Elokosa | 48 | feita |
 | 21 | **Ice and Fire, parte 1**: a base dos dragões e os 3 dragões; anfíptero, hipogrifo e hipocampo | 10 + 46 | feita |
-| 22 | **Ice and Fire, parte 2**: serpente marinha, hidra, ciclope, verme da morte, górgona, sereia, cocatriz, ave estinfália, pixie, troll e fantasma | 74 | em andamento (24 feitos) |
+| 22 | **Ice and Fire, parte 2**: serpente marinha, hidra, ciclope, verme da morte, górgona, sereia, cocatriz, ave estinfália, pixie, troll e fantasma | 74 | em andamento (42 feitos) |
 | 23 | **Ice and Fire, parte 3**: a colônia dos myrmex e as 7 criaturas do pavor | 4 + 82 | a fazer |
 | 24 | **Saint's Dragons**: os 9 dragões, a mercadora e o Moop | 6 + 82 | a fazer |
 | 25 | **Mar**: Thalassophobia e o dragão do oceano e o mermorph do Sea Dwellers | 100 | a fazer |
@@ -741,10 +741,19 @@ Goblins da taverna e da caravana do Goblins Tyranny:
   cabeça do jogador, a um fio do alcance; aqui ela alcança.
 - **Cocatriz.** Vai até onde a presa a veja quando o caminho está livre (o teste do original estava ao contrário). Quem mexe com uma galinha
   arranja briga com as cocatrizes de perto, e quem mexe com um aldeão, com os anfípteros.
+- **Górgona.** Petrifica quem cruza o olhar com o dela a até quinze blocos; quem está cego, vendado ou de costas escapa, e com esses ela
+  luta de perto. Persegue qualquer criatura, como no original. O jogador morre e deixa a própria estátua, a não ser que um totem o salve.
+  A cabeça serve uma vez.
+- **Sereia.** O feitiço fica preso a cada ouvinte e cede a outra sereia; o do jogador só ele recebe. Um só caminho de andar e nadar, no
+  lugar dos dois que o original trocava a todo momento. A vista avermelhada usa as mesmas cores do original, descontada a saturação que
+  o jogo hoje tem fixa.
+- **Ave estinfália.** A prova da linha de visão do original estava ao contrário (só atirava através de paredes), e a do voo também; aqui
+  as duas estão certas. Quem mata uma passa a ser temido pelo bando inteiro.
+- **Aparições na tela.** A do fantasma e a da sereia contam com a câmera do jogo de hoje, que olha para o outro lado.
 - **Estátua.** Fica com a textura da própria criatura, preenchida de pedra; no original era uma pedra lisa esticada. O troll usa a
   textura de pedra que o autor fez para ele.
 - **Onde moram.** A vila das pixies, o cemitério e as outras moradas entram no fim da fatia; até lá, a pixie e o fantasma vêm do ovo, do
-  jarro e dos blocos do cemitério.
+  jarro e dos blocos do cemitério, e a górgona, a sereia e a ave estinfália, do ovo.
 
 ## Licenças dos mods de origem (lidas em 23/12/2026)
 
@@ -927,7 +936,7 @@ Todos andam a 0,2. Os esqueletos têm 80% dos números dos vivos.
 | bluff | EntityBluff | espreita como pedra; pancada, fenda e voo aonde não se anda | M |
 | elokosa, elokosa_howler | EntityElokosa, EntityElokosaHowler | de dia cochila e foge; à noite cerca, salta, se agarra a paredes e copas; a Uivante chama o bando | G |
 
-### Ice and Fire (Forge 1.20.1, Citadel e modelos em poses) — 30 (6 feitas na fatia 21, 4 na 22)
+### Ice and Fire (Forge 1.20.1, Citadel e modelos em poses) — 30 (6 feitas na fatia 21, 7 na 22)
 
 | criatura | original | comportamento (feito) | tam. |
 |---|---|---|---|
@@ -938,6 +947,9 @@ Todos andam a 0,2. Os esqueletos têm 80% dos números dos vivos.
 | graveyard_ghost | EntityGhost | atravessa paredes, assusta e investe; some de dia; o do baú guarda um tesouro | M |
 | pixie | EntityPixie | rouba da mochila, larga pó com efeito, mora em casas e no jarro; domada com bolo | M |
 | cockatrice | EntityCockatrice | o olhar definha a presa; galo, galinha e pintinho; nasce de ovo podre; domada por quem aguenta o olhar dela | M |
+| gorgon | EntityGorgon | o olhar petrifica; de perto, veneno; a cabeça cai na hora e petrifica de novo | M |
+| siren | EntitySiren | canta em três poses e puxa quem ouve; nada, sobe na margem; três cabelos e o rosto furioso | M |
+| stymphalian_bird | EntityStymphalianBird | bando com líder; atira penas em voo e bica de perto; teme quem matou uma delas | M |
 | hippocampus | EntityHippocampus | come alga da mão e fica de quem a deu; de sela, nada depressa e deixa o dono respirar debaixo d'água | M |
 
 ### The Orcs (Fabric 1.20, GeckoLib; `PathfinderMob`) — 4

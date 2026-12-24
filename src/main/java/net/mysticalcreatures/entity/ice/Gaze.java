@@ -1,5 +1,6 @@
 package net.mysticalcreatures.entity.ice;
 
+import java.util.function.Predicate;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.effect.MobEffects;
@@ -8,6 +9,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.mysticalcreatures.MysticalCreatures;
@@ -44,6 +46,22 @@ public final class Gaze {
     static Vec3 inFrontOf(LivingEntity prey, double radius, float turn) {
         double yaw = Math.toRadians(prey.getYHeadRot() + turn);
         return new Vec3(prey.getX() - Math.sin(yaw) * radius, prey.getY(), prey.getZ() + Math.cos(yaw) * radius);
+    }
+
+    /** Quem ele tem na mira a até {@code reach} blocos, com tanta folga em volta da caixa de cada um; parede não conta, como no original. */
+    public static @Nullable LivingEntity aimed(LivingEntity looker, double reach, double slack, Predicate<LivingEntity> fit) {
+        Vec3 eye = looker.getEyePosition(), way = looker.getViewVector(1.0F).scale(reach), end = eye.add(way);
+        LivingEntity best = null;
+        double near = reach;
+        for (LivingEntity other : looker.level().getEntitiesOfClass(LivingEntity.class, looker.getBoundingBox().expandTowards(way).inflate(1.0), e -> e != looker && e.isAlive() && e.isPickable() && fit.test(e))) {
+            AABB box = other.getBoundingBox().inflate(other.getPickRadius() + slack);
+            double far = box.contains(eye) ? 0.0 : box.clip(eye, end).map(eye::distanceTo).orElse(Double.MAX_VALUE);
+            if (far <= near) {
+                best = other;
+                near = far;
+            }
+        }
+        return best;
     }
 
     /** Há parede entre os olhos dele e o ponto. */

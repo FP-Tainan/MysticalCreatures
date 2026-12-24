@@ -41,6 +41,7 @@ import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemUseAnimation;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ProjectileItem;
 import net.minecraft.world.item.ToolMaterial;
@@ -61,7 +62,9 @@ import net.minecraft.world.phys.Vec3;
 import net.mysticalcreatures.Kind;
 import net.mysticalcreatures.MysticalCreatures;
 import net.mysticalcreatures.entity.ice.Cockatrice;
+import net.mysticalcreatures.entity.ice.Gaze;
 import net.mysticalcreatures.entity.ice.IceMount;
+import net.mysticalcreatures.entity.ice.Stone;
 import net.mysticalcreatures.entity.ice.StoneStatue;
 import net.mysticalcreatures.entity.ice.ThrownEgg;
 import net.mysticalcreatures.entity.ice.Troll;
@@ -71,7 +74,7 @@ public final class BeastItems {
     /** Os couros do troll, na ordem das raças dele. */
     public static final List<Item> TROLL_LEATHERS = new java.util.ArrayList<>();
     public static final Map<Troll.Weapon, Item> TROLL_WEAPONS = new EnumMap<>(Troll.Weapon.class);
-    public static Item TROLL_TUSK, SAPPHIRE_GEM, ECTOPLASM, GHOST_INGOT, PIXIE_DUST, PIXIE_WINGS, WITHERBONE, COCKATRICE_EYE, ROTTEN_EGG, STONE_STATUE, BLINDFOLD, EARPLUGS;
+    public static Item TROLL_TUSK, SAPPHIRE_GEM, ECTOPLASM, GHOST_INGOT, PIXIE_DUST, PIXIE_WINGS, WITHERBONE, COCKATRICE_EYE, ROTTEN_EGG, STONE_STATUE, BLINDFOLD, EARPLUGS, GORGON_HEAD, SIREN_TEAR, STYMPHALIAN_FEATHER;
     /** Quem está na estátua, e o tamanho dela. */
     public static DataComponentType<Captive> CAPTIVE;
     /** Uma em tantas botadas, a galinha bota também um ovo podre. */
@@ -110,6 +113,9 @@ public final class BeastItems {
         STONE_STATUE = IceItems.register("stone_statue", Statue::new, new Item.Properties().stacksTo(1));
         BLINDFOLD = IceItems.register("blindfold", Blindfold::new, helmet("blindfold").repairable(Items.STRING));
         EARPLUGS = IceItems.register("earplugs", Item::new, helmet("earplugs").repairable(Items.OAK_BUTTON));
+        GORGON_HEAD = IceItems.register("gorgon_head", GorgonHead::new, lore(new Item.Properties().stacksTo(1), "gorgon_head"));
+        SIREN_TEAR = plain("siren_tear");
+        STYMPHALIAN_FEATHER = plain("stymphalian_bird_feather");
         LootTableEvents.MODIFY.register((key, table, source, registries) -> {
             if (key.equals(BuiltInLootTables.CHICKEN_LAY)) table.withPool(LootPool.lootPool().when(LootItemRandomChanceCondition.randomChance(1.0F / ROTTEN)).add(LootItem.lootTableItem(ROTTEN_EGG)));
         });
@@ -188,6 +194,39 @@ public final class BeastItems {
         @Override
         public void inventoryTick(ItemStack stack, ServerLevel level, Entity owner, @org.jspecify.annotations.Nullable EquipmentSlot slot) {
             if (slot == EquipmentSlot.HEAD && owner instanceof LivingEntity body) body.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 50, 0, false, false));
+        }
+    }
+
+    /** Erguida e solta, petrifica quem estiver na mira a até trinta e dois blocos, uma vez só. */
+    private static final class GorgonHead extends Item {
+        GorgonHead(Properties properties) {
+            super(properties);
+        }
+
+        @Override
+        public int getUseDuration(ItemStack stack, LivingEntity user) {
+            return 72000;
+        }
+
+        @Override
+        public ItemUseAnimation getUseAnimation(ItemStack stack) {
+            return ItemUseAnimation.BOW;
+        }
+
+        @Override
+        public InteractionResult use(Level level, Player player, InteractionHand hand) {
+            player.startUsingItem(hand);
+            return InteractionResult.CONSUME;
+        }
+
+        @Override
+        public boolean releaseUsing(ItemStack stack, Level level, LivingEntity user, int left) {
+            if (!(level instanceof ServerLevel server)) return false;
+            LivingEntity aimed = Gaze.aimed(user, 32.0, 0.0, Stone::canTurn);
+            if (aimed == null) return false;
+            Stone.petrify(server, aimed, user);
+            stack.consume(1, user);
+            return true;
         }
     }
 
