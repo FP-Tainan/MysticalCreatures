@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "mysticalcreatures:block/clawed_log_1",
+        "weight": 2
+      },
+      {
+        "model": "mysticalcreatures:block/clawed_log_2"
+      }
+    ]
+  }
+}

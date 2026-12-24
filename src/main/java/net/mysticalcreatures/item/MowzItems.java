@@ -36,7 +36,7 @@ public final class MowzItems {
 
     private MowzItems() {}
 
-    private static <T extends Item> T register(String id, Function<Item.Properties, T> factory, Item.Properties properties) {
+    static <T extends Item> T register(String id, Function<Item.Properties, T> factory, Item.Properties properties) {
         T item = ModItems.register(id, factory, properties);
         ALL.add(item);
         return item;
@@ -53,6 +53,7 @@ public final class MowzItems {
                 .component(DataComponents.LORE, DwarfItems.lore("ice_crystal", "ice_crystal_recharge")));
         MUSIC_DISC_PETIOLE = register("music_disc_petiole", Item::new, new Item.Properties().stacksTo(1).rarity(Rarity.RARE)
                 .jukeboxPlayable(ResourceKey.create(Registries.JUKEBOX_SONG, MysticalCreatures.id("petiole"))));
+        TribeItems.register();
     }
 
     /** Com o golpe carregado, o botão direito varre um arco largo; agachado, racha o chão. */

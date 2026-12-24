@@ -17,6 +17,14 @@ public final class MowzLook {
     public float alpha = 1.0F;
     /** Os olhos acesos. */
     public boolean glow = true;
+    // só para os modelos do GeckoLib
+    /** A pose de fundo, a animação do golpe no lugar do nome dela, e as que nunca param (a máscara tremendo, o piscar). */
+    public String pose = "", clip = "";
+    public final java.util.List<String> loops = new java.util.ArrayList<>();
+    /** A máscara no rosto. */
+    public String mask = "";
+    /** O sol no lugar da cabeça, a luz da proteção em volta, e a cabeça que segue o olhar. */
+    public boolean sun, sunblock, headLook;
 
     void reset() {
         this.anim = MowzAnim.NONE;
@@ -27,5 +35,8 @@ public final class MowzLook {
         java.util.Arrays.fill(this.values, 0.0F);
         this.texture = "";
         this.alpha = 1.0F;
+        this.pose = this.clip = this.mask = "";
+        this.loops.clear();
+        this.sun = this.sunblock = this.headLook = false;
     }
 }

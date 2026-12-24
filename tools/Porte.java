@@ -274,7 +274,19 @@ public class Porte {
         model.getAsJsonObject("anims").add(role, anim);
     }
 
-    /** Canal de animação: [[t, x, y, z, catmull(0|1)], ...]. */
+    private static final List<String> EASINGS = List.of("sine", "quad", "cubic", "quart", "quint", "expo", "circ", "back", "elastic");
+
+    /** A curva do GeckoLib em número (ver Easing no mod): 0 reta, 1 catmull-rom, 2 + família * 3 + (entrando, saindo, as duas). */
+    private static int easing(String name) {
+        String n = name.toLowerCase();
+        if (n.equals("step")) return 100;
+        int way = n.startsWith("easeinout") ? 2 : n.startsWith("easein") ? 0 : n.startsWith("easeout") ? 1 : -1;
+        int family = way < 0 ? -1 : EASINGS.indexOf(n.substring(way == 2 ? 9 : way == 1 ? 7 : 6));
+        if (family < 0 && !n.equals("linear")) System.err.println("curva desconhecida: " + name);
+        return family < 0 ? 0 : 2 + family * 3 + way;
+    }
+
+    /** Canal de animação: [[t, x, y, z, curva, força da curva], ...]; a curva vale do quadro de antes até este. */
     private static JsonArray channel(JsonElement value, double length, UnaryOperator<double[]> map) {
         List<double[]> frames = new ArrayList<>();
         if (value.isJsonObject()) {
@@ -286,18 +298,34 @@ public class Porte {
             }
             sorted.sort(Map.Entry.comparingByKey());
             if (sorted.isEmpty() && keys.has("vector")) return channel(keys.get("vector"), length, map);
+            JsonElement before = null;
+            double last = 0;
             for (Map.Entry<Double, JsonElement> key : sorted) {
-                double t = key.getKey();
+                double t = key.getKey(), arg = 1;
                 JsonElement raw = key.getValue(), v = raw;
                 int smooth = 0;
                 if (raw.isJsonObject()) {
                     JsonObject r = raw.getAsJsonObject();
                     v = r.has("post") ? r.get("post") : r.has("vector") ? r.get("vector") : r.get("pre");
                     if (r.has("lerp_mode") && r.get("lerp_mode").getAsString().equals("catmullrom")) smooth = 1;
+                    if (r.has("easing")) smooth = easing(r.get("easing").getAsString());
+                    if (r.has("easingArgs") && !r.getAsJsonArray("easingArgs").isEmpty()) arg = r.getAsJsonArray("easingArgs").get(0).getAsDouble();
                 }
                 if (v != null && v.isJsonObject() && v.getAsJsonObject().has("vector")) v = v.getAsJsonObject().get("vector");
+                // entre dois quadros com expressão, o valor treme: amostra a 20 por segundo
+                if (before != null && v != null && (isExpression(before) || isExpression(v))) {
+                    long steps = Math.round((t - last) * 20);
+                    for (int i = 1; i < steps; i++) {
+                        double at = last + (t - last) * i / steps, k = (double) i / steps;
+                        double[] a = map.apply(vector(before, at)), b = map.apply(vector(v, at));
+                        frames.add(new double[] {fixed(at, 4), a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k, 0});
+                    }
+                    smooth = 0;
+                }
+                before = v;
+                last = t;
                 double[] m = map.apply(vector(v, t));
-                frames.add(new double[] {fixed(t, 4), m[0], m[1], m[2], smooth});
+                frames.add(smooth > 1 && arg != 1 ? new double[] {fixed(t, 4), m[0], m[1], m[2], smooth, arg} : new double[] {fixed(t, 4), m[0], m[1], m[2], smooth});
             }
         } else if (isExpression(value)) {
             // expressão contínua: amostra a 20 quadros por segundo

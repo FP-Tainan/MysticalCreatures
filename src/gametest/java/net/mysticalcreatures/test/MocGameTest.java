@@ -209,12 +209,13 @@ public class MocGameTest {
         });
     }
 
-    @GameTest(environment = NIGHT, maxTicks = 600)
+    /** O bloco que ele ergue é sorteado em volta dos pés: no meio da sala, quase todo sorteio cai em chão de pedra. */
+    @GameTest(environment = NIGHT, maxTicks = 1200)
     public void miniGolemThrowsRocks(GameTestHelper helper) {
         room(helper);
         for (int x = 1; x < 7; x++) for (int z = 1; z < 7; z++) helper.setBlock(new BlockPos(x, 0, z), Blocks.COBBLESTONE);
         for (int x = 1; x < 7; x++) for (int z = 1; z < 7; z++) helper.setBlock(new BlockPos(x, -1, z), Blocks.OBSIDIAN);
-        Creature golem = born(helper, "mini_golem", 1.5, 1.5);
+        Creature golem = born(helper, "mini_golem", 3.5, 3.5);
         golem.removeFreeWill();
         Mob pig = helper.spawnWithNoFreeWill(EntityTypes.PIG, new BlockPos(6, 1, 6));
         pig.setSilent(true);

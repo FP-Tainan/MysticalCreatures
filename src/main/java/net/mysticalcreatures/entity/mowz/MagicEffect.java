@@ -60,6 +60,23 @@ public abstract class MagicEffect extends Entity {
         return false;
     }
 
+    /** O povo do sol, que não se queima nos poderes do chefe dele. */
+    protected static boolean tribe(Entity other) {
+        return other instanceof Umvuthi || other instanceof Umvuthana;
+    }
+
+    protected final boolean burns(@Nullable LivingEntity caster, Entity other) {
+        return other != caster && !(caster instanceof Umvuthi && tribe(other));
+    }
+
+    /** Duas dores num golpe só: a da magia e a do fogo, sem a pausa entre elas; devolve se o fogo pegou. */
+    protected final boolean scorch(ServerLevel level, Entity target, float blow, float fire) {
+        boolean first = target.hurtServer(level, this.damageSources().mobProjectile(this, this.caster()), blow);
+        if (!(target instanceof LivingEntity living)) return false;
+        if (first) living.damageCooldownTime = 0;
+        return first && target.hurtServer(level, this.damageSources().onFire(), fire);
+    }
+
     protected final void sound(String event, float volume, float pitch) {
         SoundEvent sound = MysticalCreatures.sound("mowz." + event);
         if (sound != null) this.playSound(sound, volume, pitch);

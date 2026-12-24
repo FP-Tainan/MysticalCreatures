@@ -13,6 +13,8 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.Mth;
 import net.minecraft.world.BossEvent;
@@ -42,6 +44,7 @@ public abstract class MowzieCreature extends Creature {
     private static final EntityDataAccessor<Integer> MARKS = SynchedEntityData.defineId(MowzieCreature.class, EntityDataSerializers.INT);
     /** As marcas que o cliente precisa ver; daqui para cima cada criatura tem as suas. */
     protected static final int ACTIVE = 1, SIDE = 2, FLAG = 4, MUSIC = 8, OWN = 16;
+    private static final int SUNBLOCKED = 1 << 20;
     private MowzAnim anim = MowzAnim.NONE;
     private int animTick;
     private final @Nullable ServerBossEvent bar;
@@ -61,13 +64,16 @@ public abstract class MowzieCreature extends Creature {
         return switch (species) {
             case NAUT -> Wroughtnaut::new;
             case FROSTMAW -> Frostmaw::new;
-            case NONE -> throw new IllegalArgumentException("sem espécie");
+            case UMVUTHANA, CRANE, RAPTOR -> Umvuthana::new;
+            case UMVUTHI -> Umvuthi::new;
+            case NONE, ELOKOSA -> throw new IllegalArgumentException("sem espécie");
         };
     }
 
     /** O que cada espécie exige do lugar além da regra de luz, só para nascer sozinha no mundo. */
     public static boolean mayBeBorn(Kind kind, EntityType<Creature> type, ServerLevelAccessor level, BlockPos pos) {
         return switch (kind.mowz) {
+            case RAPTOR -> pos.getY() >= 60 && Umvuthana.alone(level, pos);
             default -> true;
         };
     }
@@ -135,7 +141,10 @@ public abstract class MowzieCreature extends Creature {
         super.tick();
         if (this.isRemoved()) return;
         ServerLevel level = this.level() instanceof ServerLevel server ? server : null;
-        if (level != null) this.tickBar();
+        if (level != null) {
+            this.tickBar();
+            this.mark(SUNBLOCKED, this.hasEffect(MowzEffects.SUNBLOCK));
+        }
         if (FangEffects.helpless(this)) return;
         if (this.anim != MowzAnim.NONE && (level != null || this.animTick < this.anim.ticks)) {
             MowzAnim now = this.anim;
@@ -189,6 +198,18 @@ public abstract class MowzieCreature extends Creature {
         super.die(source);
         MowzAnim death = this.deathAnim();
         if (death != null && this.isDeadOrDying() && this.anim != death) this.animate(death);
+    }
+
+    /** A tabela de saque deste corpo; nada = a da espécie, vazio = nenhuma. */
+    protected @Nullable String lootName() {
+        return null;
+    }
+
+    @Override
+    protected void dropFromLootTable(ServerLevel level, DamageSource source, boolean playerKilled) {
+        String name = this.lootName();
+        if (name == null || !this.getLootTable().equals(this.getType().getDefaultLootTable())) super.dropFromLootTable(level, source, playerKilled);
+        else if (!name.isEmpty()) this.dropFromLootTable(level, source, playerKilled, ResourceKey.create(Registries.LOOT_TABLE, MysticalCreatures.id("entities/" + name)));
     }
 
     @Override
@@ -365,6 +386,7 @@ public abstract class MowzieCreature extends Creature {
         look.active = this.marked(ACTIVE);
         look.side = this.marked(SIDE);
         look.flag = this.marked(FLAG);
+        look.sunblock = this.marked(SUNBLOCKED);
     }
 
     /** Segura o andar e o olhar enquanto a animação toma o corpo. */

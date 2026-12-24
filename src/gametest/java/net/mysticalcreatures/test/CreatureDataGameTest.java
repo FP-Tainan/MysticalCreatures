@@ -32,7 +32,7 @@ public class CreatureDataGameTest {
             if (kind.type() == null || !BuiltInRegistries.ENTITY_TYPE.getKey(kind.type()).equals(MysticalCreatures.id(kind.id))) faltas.add(kind.id + ": tipo");
             if (!MysticalCreatures.SPAWN_EGGS.containsKey(kind)) faltas.add(kind.id + ": ovo");
             // quem solta conforme a textura tem uma tabela por variante, e só elas
-            for (String tabela : kind.lootByVariant ? kind.variants : List.of(kind.id)) {
+            for (String tabela : kind.lootByVariant ? kind.variants : lootOf(kind)) {
                 if (loot.get(ResourceKey.create(Registries.LOOT_TABLE, MysticalCreatures.id("entities/" + tabela))).isEmpty()) faltas.add(kind.id + ": saque " + tabela);
             }
             for (String chave : List.of("entity.mysticalcreatures." + kind.id, "item.mysticalcreatures." + kind.id + "_spawn_egg")) {
@@ -45,7 +45,7 @@ public class CreatureDataGameTest {
             }
             if (!existe("textures/item/" + kind.id + "_spawn_egg.png")) faltas.add(kind.id + ": desenho do ovo");
         }
-        if (Kind.all().size() != 187) faltas.add("eram 185 criaturas, há " + Kind.all().size());
+        if (Kind.all().size() != 191) faltas.add("eram 191 criaturas, há " + Kind.all().size());
         if (!faltas.isEmpty()) helper.fail("faltando: " + String.join("; ", faltas));
         helper.succeed();
     }
@@ -59,7 +59,7 @@ public class CreatureDataGameTest {
     public void lootTablesUseTheCurrentFormat(GameTestHelper helper) {
         List<String> erros = new ArrayList<>();
         for (Kind kind : Kind.all()) {
-            for (String tabela : kind.lootByVariant ? kind.variants : List.of(kind.id)) {
+            for (String tabela : kind.lootByVariant ? kind.variants : lootOf(kind)) {
                 String caminho = "/data/mysticalcreatures/loot_table/entities/" + tabela + ".json";
                 try (InputStream in = CreatureDataGameTest.class.getResourceAsStream(caminho)) {
                     if (in == null) erros.add(tabela + ": não existe");
@@ -108,6 +108,16 @@ public class CreatureDataGameTest {
         if (objeto.has("condition") && !objeto.get("condition").isJsonObject()) erros.add(tabela + ": \"condition\" que não é objeto");
         if (objeto.has("min") && objeto.has("max") && !objeto.has("type")) erros.add(tabela + ": {min, max} sem tipo");
         for (var campo : objeto.entrySet()) formatoAntigo(campo.getValue(), tabela, erros);
+    }
+
+    /** Na tribo Umvuthana o saque é o da máscara que cada um usa. */
+    private static List<String> lootOf(Kind kind) {
+        return switch (kind.mowz) {
+            case UMVUTHANA -> List.of("umvuthana_fear", "umvuthana_rage", "umvuthana_bliss", "umvuthana_misery");
+            case RAPTOR -> List.of("umvuthana_fury");
+            case CRANE -> List.of("umvuthana_faith");
+            default -> List.of(kind.id);
+        };
     }
 
     private static boolean existe(String caminho) {

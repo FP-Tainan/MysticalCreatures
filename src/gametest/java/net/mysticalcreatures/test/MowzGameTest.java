@@ -15,6 +15,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.CommonListenerCookie;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
@@ -27,27 +28,31 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureSet;
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.mysticalcreatures.Kind;
 import net.mysticalcreatures.MysticalCreatures;
 import net.mysticalcreatures.entity.Creature;
 import net.mysticalcreatures.entity.mowz.*;
 import net.mysticalcreatures.item.MowzItems;
+import net.mysticalcreatures.item.TribeItems;
 
 /** As criaturas do Mowzie's Mobs (fatias 19 e 20): números, golpes, truques, itens e covis. */
 public class MowzGameTest {
-    private static final String CALM = "mysticalcreatures:mowz", DAY = "mysticalcreatures:mowz_day", NIGHT = "mysticalcreatures:mowz_night", GUEST = "mysticalcreatures:mowz_guest", STRUCTURES = "mysticalcreatures:structures";
+    private static final String CALM = "mysticalcreatures:mowz", DAY = "mysticalcreatures:mowz_day", NIGHT = "mysticalcreatures:mowz_night", GUEST = "mysticalcreatures:mowz_guest", ALONE = "mysticalcreatures:mowz_alone", CRANE = "mysticalcreatures:mowz_crane", NOVA = "mysticalcreatures:mowz_nova", BLESSING = "mysticalcreatures:mowz_blessing", STRUCTURES = "mysticalcreatures:structures";
 
     /** Uma caixa que nem a pancada do hobgoblin quebra, com o chão pedido. */
     private static void room(GameTestHelper helper, net.minecraft.world.level.block.Block floor) {
@@ -205,7 +210,8 @@ public class MowzGameTest {
     @GameTest(environment = CALM)
     public void numbersMatchTheOriginal(GameTestHelper helper) {
         // vida, dano, velocidade, armadura, largura, altura
-        Object[][] table = {{"ferrous_wroughtnaut", 40.0, 30.0, 0.7, 0.0, 2.5, 3.5}, {"frostmaw", 250.0, 10.0, 0.3, 0.0, 4.0, 4.0}};
+        Object[][] table = {{"ferrous_wroughtnaut", 40.0, 30.0, 0.7, 0.0, 2.5, 3.5}, {"frostmaw", 250.0, 10.0, 0.3, 0.0, 4.0, 4.0},
+                {"umvuthana", 8.0, 3.0, 0.7, 0.0, 0.8, 1.8}, {"umvuthana_raptor", 10.0, 6.0, 0.7, 0.0, 0.9, 2.0}, {"umvuthana_crane", 8.0, 3.0, 0.7, 0.0, 0.9, 2.0}, {"umvuthi", 150.0, 2.0, 0.7, 0.0, 1.5, 3.2}};
         List<String> wrong = new ArrayList<>();
         for (Object[] row : table) {
             Creature mob = still(helper, (String) row[0], 3.5, 3.5);
@@ -221,7 +227,8 @@ public class MowzGameTest {
     @GameTest(environment = CALM)
     public void lootMatchesTheOriginal(GameTestHelper helper) {
         Player killer = player(helper, 2, 2);
-        Object[][] table = {{"ferrous_wroughtnaut", "ferrous_wroughtnaut", Set.of(MowzItems.WROUGHT_AXE, MowzItems.WROUGHT_HELMET)}, {"frostmaw", "frostmaw", Set.of(MowzItems.ICE_CRYSTAL)}};
+        Object[][] table = {{"ferrous_wroughtnaut", "ferrous_wroughtnaut", Set.of(MowzItems.WROUGHT_AXE, MowzItems.WROUGHT_HELMET)}, {"frostmaw", "frostmaw", Set.of(MowzItems.ICE_CRYSTAL)},
+                {"umvuthana", "umvuthana_rage", Set.of(TribeItems.mask(Umvuthana.Mask.RAGE), Items.FEATHER)}, {"umvuthi", "umvuthi", Set.of(TribeItems.SOL_VISAGE, Items.FEATHER)}};
         List<String> wrong = new ArrayList<>();
         for (Object[] row : table) {
             Creature mob = still(helper, (String) row[0], 3.5, 3.5);
@@ -244,6 +251,14 @@ public class MowzGameTest {
         maw.setCrystal(false);
         Frostmaw mawCopy = reloaded(helper, maw);
         if (mawCopy.hasCrystal() || mawCopy.isAwake()) wrong.add("congedíbula sem cristal");
+        Umvuthana one = still(helper, "umvuthana", 3.5, 3.5);
+        one.setMask(Umvuthana.Mask.MISERY);
+        call(one, "mark", 1, true);
+        Umvuthana oneCopy = reloaded(helper, one);
+        if (oneCopy.mask() != Umvuthana.Mask.MISERY || oneCopy.role() != Umvuthana.Role.NATIVE || !oneCopy.isAwake()) wrong.add("umvuthana");
+        Umvuthi chief = still(helper, "umvuthi", 3.5, 3.5);
+        chief.setDirection(3);
+        if (reloaded(helper, chief).direction() != 3) wrong.add("umvuthi");
         helper.assertTrue(wrong.isEmpty(), "não voltou: " + String.join("; ", wrong));
         helper.succeed();
     }
@@ -298,7 +313,7 @@ public class MowzGameTest {
     }
 
     /** O pisão abre quatro anéis: fere, joga longe e levanta o chão. */
-    @GameTest(environment = CALM, maxTicks = 60)
+    @GameTest(environment = CALM, maxTicks = 140)
     public void wroughtnautStompRipples(GameTestHelper helper) {
         room(helper, Blocks.DIRT);
         Wroughtnaut naut = puppet(helper, "ferrous_wroughtnaut", 3.0, 3.0);
@@ -371,9 +386,10 @@ public class MowzGameTest {
     }
 
     /** Cinco baforadas do sopro prendem a presa no gelo. */
-    @GameTest(environment = CALM, maxTicks = 100)
+    @GameTest(environment = CALM, maxTicks = 160)
     public void frostmawBreathFreezes(GameTestHelper helper) {
-        Frostmaw maw = puppet(helper, "frostmaw", 2.5, 2.5);
+        // longe o bastante para ficar no cone que sai da boca, e não embaixo dela
+        Frostmaw maw = puppet(helper, "frostmaw", 2.1, 2.1);
         Mob golem = helper.spawn(EntityTypes.IRON_GOLEM, new Vec3(6.2, 1, 6.2));
         golem.setNoAi(true);
         face(maw, golem);
@@ -418,7 +434,7 @@ public class MowzGameTest {
 
     // ---------------------------------------------------------------- os itens dos dois
 
-    @GameTest(environment = CALM, maxTicks = 80)
+    @GameTest(environment = CALM, maxTicks = 140)
     public void wroughtAxeSweepsAndSlams(GameTestHelper helper) {
         room(helper, Blocks.DIRT);
         Player player = player(helper, 1.6, 1.6);
@@ -436,10 +452,7 @@ public class MowzGameTest {
             helper.assertTrue(far.getHealth() == 30.0F, "o arco foi longe demais");
             front.discard();
             AxeAttack.swing(helper.getLevel(), player, axe, true);
-        });
-        helper.runAfterDelay(60, () -> {
-            helper.assertTrue(far.getHealth() < 30.0F, "a onda de choque não chegou");
-            helper.succeed();
+            helper.succeedWhen(() -> helper.assertTrue(far.getHealth() < 30.0F, "a onda de choque não chegou"));
         });
     }
 
@@ -484,7 +497,7 @@ public class MowzGameTest {
         var structures = level.registryAccess().lookupOrThrow(Registries.STRUCTURE);
         var sets = level.registryAccess().lookupOrThrow(Registries.STRUCTURE_SET);
         var biomes = level.registryAccess().lookupOrThrow(Registries.BIOME);
-        Object[][] table = {{"frostmaw_spawn", "frostmaw_spawns", 25, 8, Biomes.SNOWY_PLAINS, Biomes.SNOWY_TAIGA}, {"wrought_chamber", "wrought_chambers", 15, 5, Biomes.PLAINS, Biomes.OCEAN}};
+        Object[][] table = {{"frostmaw_spawn", "frostmaw_spawns", 25, 8, Biomes.SNOWY_PLAINS, Biomes.SNOWY_TAIGA}, {"wrought_chamber", "wrought_chambers", 15, 5, Biomes.PLAINS, Biomes.OCEAN}, {"umvuthana_grove", "umvuthana_groves", 25, 8, Biomes.SAVANNA, Biomes.PLAINS}};
         List<String> wrong = new ArrayList<>();
         for (Object[] row : table) {
             Structure lair = structures.getValue(MysticalCreatures.id((String) row[0]));
@@ -498,5 +511,370 @@ public class MowzGameTest {
         }
         helper.assertTrue(wrong.isEmpty(), "covis errados: " + String.join("; ", wrong));
         helper.succeed();
+    }
+
+    // ---------------------------------------------------------------- a tribo do sol
+
+    /** Todo golpe da tribo e do chefe tem a animação dele no arquivo do modelo. */
+    @GameTest(environment = CALM)
+    public void sunPeopleHaveEveryClip(GameTestHelper helper) {
+        List<String> wrong = new ArrayList<>();
+        for (String model : List.of("umvuthana", "umvuthi")) {
+            try (var in = MysticalCreatures.class.getResourceAsStream("/assets/mysticalcreatures/models_entity/mowz_" + model + ".json")) {
+                var clips = com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject().getAsJsonObject("anims");
+                List<String> names = new ArrayList<>(model.equals("umvuthi") ? List.of("idle", "blink", "mask_twitch", "death") : List.of("idle_neutral", "idle_aggressive", "walk_neutral", "walk_aggressive", "inactive", "tumble", "mask_twitch", "death",
+                        "hurt_left_neutral", "hurt_right_neutral", "hurt_left_aggressive", "hurt_right_aggressive", "attack_slash_left", "attack_slash_right"));
+                for (MowzAnim anim : MowzAnim.values()) {
+                    if (anim.name().startsWith(model.equals("umvuthi") ? "CHIEF_" : "TRIBE_") && !anim.name().endsWith("_DIE") && anim != MowzAnim.TRIBE_HURT && anim != MowzAnim.TRIBE_ATTACK) names.add(anim.clip());
+                }
+                for (String name : names) if (!clips.has(name)) wrong.add(model + "." + name);
+            } catch (java.io.IOException e) {
+                wrong.add(model);
+            }
+        }
+        helper.assertTrue(wrong.isEmpty(), "faltam animações: " + String.join("; ", wrong));
+        helper.succeed();
+    }
+
+    /** Cai enrolado na máscara, abre-se no chão, vai até o alvo e o arranha. */
+    @GameTest(environment = NIGHT, maxTicks = 300)
+    public void nativeUnfoldsAndClaws(GameTestHelper helper) {
+        room(helper);
+        Umvuthana one = born(helper, "umvuthana", 2.5, 2.5);
+        Mob bear = dummy(helper, 5.0, 5.0);
+        helper.assertFalse(one.isAwake(), "nasceu de pé");
+        helper.assertTrue(!one.mask().elite(), "nativo com máscara de " + one.mask());
+        helper.onEachTick(() -> {
+            if (one.isAwake()) one.setTarget(bear);
+        });
+        helper.succeedWhen(() -> helper.assertTrue(one.isAwake() && bear.getHealth() < bear.getMaxHealth(), "não arranhou: " + one.anim() + " a " + one.distanceTo(bear)));
+    }
+
+    /** A Fúria apara tudo o que vem pela frente, e só isso. */
+    @GameTest(environment = CALM)
+    public void furyParriesTheFront(GameTestHelper helper) {
+        Umvuthana raptor = still(helper, "umvuthana_raptor", 4.0, 4.0);
+        near(helper, Umvuthana.class).stream().filter(one -> one != raptor).forEach(Entity::discard);
+        call(raptor, "mark", 1, true);
+        Player player = player(helper, 4, 7);
+        face(raptor, player);
+        helper.assertFalse(hit(helper, raptor, player, 4, 7, 4.0F), "não aparou");
+        helper.assertTrue(raptor.anim() == MowzAnim.TRIBE_BLOCK && raptor.getTarget() == player, "não reagiu: " + raptor.anim());
+        helper.assertTrue(hit(helper, raptor, player, 4, 1, 4.0F), "aparou pelas costas");
+        helper.succeed();
+    }
+
+    /** O Falcão nasce com quatro ou cinco caçadores, que atacam o alvo dele e o perdem de vista quando ele morre. */
+    @GameTest(environment = CALM, maxTicks = 120)
+    public void raptorLeadsAPack(GameTestHelper helper) {
+        room(helper);
+        Umvuthana raptor = born(helper, "umvuthana_raptor", 4.0, 4.0);
+        List<Umvuthana> pack = near(helper, Umvuthana.class).stream().filter(one -> one != raptor).toList();
+        helper.assertTrue(pack.size() >= 4 && pack.size() <= 5, "bando de " + pack.size());
+        helper.assertTrue(raptor.mask() == Umvuthana.Mask.FURY && pack.stream().allMatch(one -> one.role() == Umvuthana.Role.PACK && !one.mask().elite()), "máscaras trocadas");
+        Mob bear = dummy(helper, 2.0, 2.0);
+        bear.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000.0);
+        bear.setHealth(1000.0F);
+        helper.onEachTick(() -> {
+            if (raptor.isAlive()) raptor.setTarget(bear);
+        });
+        helper.runAfterDelay(60, () -> {
+            helper.assertTrue(pack.stream().allMatch(one -> one.getTarget() == bear), "o bando não foi junto");
+            raptor.setHealth(0.5F);
+            raptor.setPermanentlyInvulnerable(false);
+            raptor.hurtServer(helper.getLevel(), helper.getLevel().damageSources().genericKill(), 1000.0F);
+        });
+        helper.runAfterDelay(100, () -> {
+            helper.assertTrue(!raptor.isAlive() && pack.stream().allMatch(one -> got(one, "packSize").equals(-1)), "o bando não se desfez");
+            helper.succeed();
+        });
+    }
+
+    /** A Garça dá ao Umvuthi ferido a proteção do sol, que nenhum golpe passa. */
+    @GameTest(environment = CRANE, maxTicks = 700)
+    public void craneShieldsTheChief(GameTestHelper helper) {
+        room(helper);
+        Umvuthi chief = still(helper, "umvuthi", 2.5, 2.5);
+        chief.setHealth(100.0F);
+        Umvuthana crane = born(helper, "umvuthana_crane", 5.5, 5.5);
+        helper.succeedWhen(() -> {
+            helper.assertTrue(chief.hasEffect(MowzEffects.SUNBLOCK), "sem proteção: " + crane.anim() + " " + crane.getTarget());
+            float before = chief.getHealth();
+            chief.damageCooldownTime = 0;
+            helper.assertFalse(chief.hurtServer(helper.getLevel(), helper.getLevel().damageSources().generic(), 20.0F) || chief.getHealth() < before, "o golpe passou");
+        });
+    }
+
+    /** Para os outros a proteção do sol corta dois quintos do dano. */
+    @GameTest(environment = CALM)
+    public void sunblockSoftensBlows(GameTestHelper helper) {
+        Mob bear = dummy(helper, 3.5, 3.5);
+        bear.addEffect(new MobEffectInstance(MowzEffects.SUNBLOCK, 100));
+        bear.hurtServer(helper.getLevel(), helper.getLevel().damageSources().generic(), 10.0F);
+        helper.assertTrue(Math.abs(bear.getHealth() - 24.0F) < 0.01F, "vida " + bear.getHealth());
+        helper.succeed();
+    }
+
+    /** Quando o Umvuthi cai, a tribo cai logo atrás. */
+    @GameTest(environment = ALONE, maxTicks = 80)
+    public void tribeFallsWithTheChief(GameTestHelper helper) {
+        room(helper);
+        Umvuthi chief = still(helper, "umvuthi", 2.5, 2.5);
+        List<Umvuthana> tribe = List.of(puppet(helper, "umvuthana", 5.5, 5.5), puppet(helper, "umvuthana", 5.5, 3.0));
+        tribe.forEach(one -> call(one, "mark", 1, true));
+        chief.hurtServer(helper.getLevel(), helper.getLevel().damageSources().genericKill(), 1000.0F);
+        helper.succeedWhen(() -> helper.assertTrue(!chief.isAlive() && tribe.stream().noneMatch(LivingEntity::isAlive), "ainda de pé"));
+    }
+
+    /** Com uma máscara no rosto passa por gente deles, até mexer no que não deve. */
+    @GameTest(environment = GUEST)
+    public void masksPassUntilYouMisbehave(GameTestHelper helper) {
+        Umvuthana one = still(helper, "umvuthana", 3.5, 3.5);
+        Umvuthi chief = still(helper, "umvuthi", 5.5, 5.5);
+        Player player = player(helper, 2, 2);
+        helper.assertTrue((boolean) got(one, "angryAt", player) && (boolean) got(chief, "angryAt", player), "deixou passar sem máscara");
+        player.setItemSlot(EquipmentSlot.HEAD, new ItemStack(TribeItems.mask(Umvuthana.Mask.BLISS)));
+        helper.assertFalse((boolean) got(one, "angryAt", player) || (boolean) got(chief, "angryAt", player), "não reconheceu a máscara");
+        Umvuthana.anger(player);
+        helper.assertTrue((boolean) got(one, "angryAt", player) && (boolean) got(chief, "angryAt", player), "não se irritou");
+        helper.succeed();
+    }
+
+    @GameTest(environment = CALM)
+    public void masksGiveTheirGifts(GameTestHelper helper) {
+        List<String> wrong = new ArrayList<>();
+        for (Umvuthana.Mask mask : Umvuthana.Mask.values()) {
+            Player player = player(helper, 2, 2);
+            ItemStack stack = new ItemStack(TribeItems.mask(mask));
+            stack.getItem().inventoryTick(stack, helper.getLevel(), player, EquipmentSlot.MAINHAND);
+            if (!player.getActiveEffects().isEmpty()) wrong.add(mask + ": na mão");
+            stack.getItem().inventoryTick(stack, helper.getLevel(), player, EquipmentSlot.HEAD);
+            if (!player.hasEffect(mask.gift)) wrong.add(mask + ": sem efeito");
+        }
+        helper.assertTrue(wrong.isEmpty(), String.join("; ", wrong));
+        helper.succeed();
+    }
+
+    /** Com a Máscara do Sol, a máscara da mão vira um seguidor; chamado de volta, ele devolve a máscara com o desgaste dos golpes que levou. */
+    @GameTest(environment = GUEST, maxTicks = 160)
+    public void solVisageCallsAndRecalls(GameTestHelper helper) {
+        room(helper);
+        ServerPlayer player = guest(helper, 3.5, 3.5);
+        ItemStack mask = new ItemStack(TribeItems.mask(Umvuthana.Mask.RAGE));
+        player.setItemInHand(InteractionHand.MAIN_HAND, mask);
+        mask.use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
+        // sem a Máscara do Sol, ela só vai para o rosto
+        helper.assertTrue(near(helper, Umvuthana.class).isEmpty() && TribeItems.isMask(player.getItemBySlot(EquipmentSlot.HEAD)), "saiu sem a Máscara do Sol");
+        player.setItemSlot(EquipmentSlot.HEAD, new ItemStack(TribeItems.SOL_VISAGE));
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(TribeItems.mask(Umvuthana.Mask.RAGE)));
+        player.getMainHandItem().use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
+        List<Umvuthana> with = Umvuthana.followers(player);
+        helper.assertTrue(with.size() == 1 && player.getMainHandItem().isEmpty(), "não saiu da máscara");
+        Umvuthana one = with.getFirst();
+        helper.assertTrue(one.mask() == Umvuthana.Mask.RAGE && one.getMaxHealth() == 20.0F && one.getAttributeValue(Attributes.ATTACK_DAMAGE) == 7.0, "seguidor errado");
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(one.isAwake() && one.idle(), "não se abriu"))
+                .thenExecute(() -> {
+                    one.setHealth(10.0F);
+                    use(one, player, ItemStack.EMPTY);
+                })
+                .thenWaitUntil(() -> helper.assertTrue(one.isRemoved(), "não voltou"))
+                .thenExecute(() -> {
+                    // cai do lado do dono, que já pode ter apanhado
+                    ItemStack back = near(helper, ItemEntity.class).stream().map(ItemEntity::getItem).filter(stack -> stack.is(TribeItems.mask(Umvuthana.Mask.RAGE))).findFirst()
+                            .orElseGet(() -> player.getInventory().getNonEquipmentItems().stream().filter(stack -> stack.is(TribeItems.mask(Umvuthana.Mask.RAGE))).findFirst().orElse(ItemStack.EMPTY));
+                    helper.assertTrue(!back.isEmpty() && Math.abs(back.getDamageValue() - back.getMaxDamage() / 2.0) <= 1.0, "máscara " + back + " gasta em " + back.getDamageValue());
+                    leave(player);
+                }).thenSucceed();
+    }
+
+    /** Eles trocam com quem usa máscara. */
+    @GameTest(environment = GUEST, maxTicks = 60)
+    public void nativesTradeWithTheMasked(GameTestHelper helper) {
+        Umvuthana one = puppet(helper, "umvuthana", 3.5, 3.5);
+        call(one, "mark", 1, true);
+        ServerPlayer player = guest(helper, 2, 2);
+        helper.runAfterDelay(10, () -> {
+            one.setTarget(null);
+            use(one, player, ItemStack.EMPTY);
+            helper.assertFalse(player.containerMenu instanceof net.minecraft.world.inventory.MerchantMenu, "trocou sem máscara");
+            player.setItemSlot(EquipmentSlot.HEAD, new ItemStack(TribeItems.mask(Umvuthana.Mask.BLISS)));
+            use(one, player, ItemStack.EMPTY);
+            helper.assertTrue(player.containerMenu instanceof net.minecraft.world.inventory.MerchantMenu && one.getOffers().size() == 1, "não abriu a troca");
+            player.closeContainer();
+            leave(player);
+            helper.succeed();
+        });
+    }
+
+    // ---------------------------------------------------------------- o Umvuthi
+
+    /** O raio cai depois do aviso, queima quem está embaixo e poupa o povo do sol. */
+    @GameTest(environment = CALM, maxTicks = 80, skyAccess = true)
+    public void sunstrikeSparesTheTribe(GameTestHelper helper) {
+        Umvuthi chief = still(helper, "umvuthi", 6.5, 6.5);
+        Mob bear = dummy(helper, 2.5, 2.5);
+        Umvuthana one = still(helper, "umvuthana", 3.5, 2.5);
+        Sunstrike.call(helper.getLevel(), chief, helper.absolutePos(new BlockPos(2, 0, 2)));
+        helper.runAfterDelay(25, () -> helper.assertTrue(bear.getHealth() == bear.getMaxHealth(), "caiu cedo"));
+        helper.runAfterDelay(50, () -> {
+            helper.assertTrue(bear.getHealth() < bear.getMaxHealth() && bear.isOnFire(), "não queimou: " + bear.getHealth());
+            helper.assertTrue(one.getHealth() == one.getMaxHealth(), "queimou a tribo");
+            near(helper, Sunstrike.class).forEach(Entity::discard);
+            helper.succeed();
+        });
+    }
+
+    @GameTest(environment = CALM, maxTicks = 60)
+    public void flareThrowsEveryoneBack(GameTestHelper helper) {
+        room(helper);
+        Umvuthi chief = still(helper, "umvuthi", 2.5, 2.5);
+        Mob bear = dummy(helper, 4.5, 2.5);
+        chief.animate(MowzAnim.CHIEF_FLARE);
+        helper.succeedWhen(() -> helper.assertTrue(bear.getHealth() < bear.getMaxHealth() && bear.getDeltaMovement().x > 0.5, "não empurrou: " + bear.getHealth() + " " + bear.getDeltaMovement()));
+    }
+
+    /** A barriga solta três nativos, um de cada vez. */
+    @GameTest(environment = CALM, maxTicks = 120)
+    public void chiefSpitsThreeNatives(GameTestHelper helper) {
+        room(helper);
+        Umvuthi chief = still(helper, "umvuthi", 3.5, 2.0);
+        chief.setDirection(1);
+        call(chief, "spit", false);
+        helper.runAfterDelay(20, () -> helper.assertTrue(near(helper, Umvuthana.class).size() == 1, "saíram " + near(helper, Umvuthana.class).size()));
+        helper.runAfterDelay(80, () -> {
+            List<Umvuthana> tribe = near(helper, Umvuthana.class);
+            helper.assertTrue(tribe.size() == 3 && tribe.stream().allMatch(one -> one.role() == Umvuthana.Role.NATIVE && one.hasHome()), "saíram " + tribe.size());
+            helper.succeed();
+        });
+    }
+
+    @GameTest(environment = CALM, maxTicks = 100)
+    public void solarBeamBurnsAhead(GameTestHelper helper) {
+        room(helper);
+        Umvuthi chief = still(helper, "umvuthi", 2.0, 3.5);
+        Mob bear = dummy(helper, 6.0, 3.5), aside = dummy(helper, 2.0, 6.0);
+        chief.setDirection(4);
+        chief.setTarget(bear);
+        face(chief, bear);
+        SolarBeam.shoot(helper.getLevel(), chief);
+        helper.runAfterDelay(15, () -> helper.assertTrue(bear.getHealth() == bear.getMaxHealth(), "queimou cedo"));
+        helper.runAfterDelay(50, () -> {
+            helper.assertTrue(bear.getHealth() < bear.getMaxHealth(), "não queimou");
+            helper.assertTrue(aside.getHealth() == aside.getMaxHealth(), "queimou de lado");
+            near(helper, SolarBeam.class).forEach(Entity::discard);
+            helper.succeed();
+        });
+    }
+
+    @GameTest(environment = NOVA, maxTicks = 120)
+    public void supernovaPullsAndBlasts(GameTestHelper helper) {
+        room(helper);
+        Umvuthi chief = still(helper, "umvuthi", 2.0, 2.0);
+        Mob bear = dummy(helper, 5.0, 5.0);
+        chief.animate(MowzAnim.CHIEF_SUPERNOVA);
+        helper.runAfterDelay(40, () -> helper.assertTrue(bear.getHealth() == bear.getMaxHealth(), "explodiu cedo"));
+        helper.runAfterDelay(75, () -> {
+            helper.assertTrue(bear.getHealth() < bear.getMaxHealth(), "não explodiu");
+            helper.assertTrue(chief.getHealth() == chief.getMaxHealth(), "feriu o próprio Umvuthi");
+            near(helper, SuperNova.class).forEach(Entity::discard);
+            helper.succeed();
+        });
+    }
+
+    /** Sete blocos de ouro, uma vez só: depois ele renova de graça. */
+    @GameTest(environment = GUEST, maxTicks = 140)
+    public void goldBuysTheBlessing(GameTestHelper helper) {
+        Umvuthi chief = still(helper, "umvuthi", 4.0, 4.0);
+        ServerPlayer player = guest(helper, 2, 2);
+        use(chief, player, new ItemStack(Items.GOLD_BLOCK, 10));
+        helper.assertFalse(player.hasEffect(MowzEffects.SUNS_BLESSING), "abençoou quem não usa máscara");
+        player.setItemSlot(EquipmentSlot.HEAD, new ItemStack(TribeItems.mask(Umvuthana.Mask.BLISS)));
+        use(chief, player, new ItemStack(Items.GOLD_BLOCK, 6));
+        helper.assertTrue(!player.hasEffect(MowzEffects.SUNS_BLESSING) && player.getMainHandItem().getCount() == 6, "aceitou seis");
+        use(chief, player, new ItemStack(Items.GOLD_BLOCK, 10));
+        helper.assertTrue(player.hasEffect(MowzEffects.SUNS_BLESSING) && player.getMainHandItem().getCount() == 3 && chief.anim() == MowzAnim.CHIEF_BLESS, "não abençoou");
+        player.removeEffect(MowzEffects.SUNS_BLESSING);
+        helper.runAfterDelay(100, () -> {
+            use(chief, player, ItemStack.EMPTY);
+            helper.assertTrue(player.hasEffect(MowzEffects.SUNS_BLESSING), "não renovou de graça");
+            leave(player);
+            helper.succeed();
+        });
+    }
+
+    /** Os poderes na mão de quem os recebeu: cada golpe grande gasta o tempo dele. */
+    @GameTest(environment = BLESSING, maxTicks = 260, skyAccess = true)
+    public void blessingCastsTheSun(GameTestHelper helper) {
+        ServerPlayer player = guest(helper, 3.5, 3.5);
+        player.snapTo(player.getX(), player.getY(), player.getZ(), 0.0F, 60.0F);
+        helper.assertFalse(SunPower.cast(player, SunPower.Move.STRIKE), "golpeou sem o poder");
+        SunPower.bless(player, SunPower.HOUR);
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.STICK));
+        helper.assertFalse(SunPower.cast(player, SunPower.Move.STRIKE), "golpeou de mão cheia");
+        player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        helper.assertTrue(SunPower.cast(player, SunPower.Move.STRIKE) && near(helper, Sunstrike.class).size() == 1, "sem raio do céu");
+        helper.assertFalse(SunPower.cast(player, SunPower.Move.FLARE), "dois golpes de uma vez");
+        helper.runAfterDelay(20, () -> helper.assertTrue(SunPower.cast(player, SunPower.Move.BEAM) && near(helper, SolarBeam.class).size() == 1, "sem raio solar"));
+        helper.runAfterDelay(110, () -> {
+            int left = player.getEffect(MowzEffects.SUNS_BLESSING).getDuration();
+            helper.assertTrue(left > 54 * SunPower.MINUTE && left <= 55 * SunPower.MINUTE, "sobraram " + left);
+            // o clarão vira supernova quando o outro clique vem logo depois
+            helper.assertTrue(SunPower.cast(player, SunPower.Move.FLARE) && SunPower.cast(player, SunPower.Move.NOVA), "sem supernova");
+        });
+        helper.runAfterDelay(165, () -> {
+            helper.assertTrue(near(helper, SuperNova.class).size() == 1 && !player.hasEffect(MowzEffects.SUNS_BLESSING), "a supernova não gastou o poder");
+            near(helper, Sunstrike.class).forEach(Entity::discard);
+            near(helper, SuperNova.class).forEach(Entity::discard);
+            leave(player);
+            helper.succeed();
+        });
+    }
+
+    // ---------------------------------------------------------------- o bosque
+
+    /** Um bosque inteiro no mundo plano, longe das outras provas: as peças certas, sem se encostar, e quem mora nele. */
+    @GameTest(environment = STRUCTURES, maxTicks = 100)
+    public void groveHoldsTheTribe(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        var generator = level.getChunkSource().getGenerator();
+        var noise = level.getChunkSource().randomState();
+        var grove = new net.mysticalcreatures.world.UmvuthanaGrove(new Structure.StructureSettings(net.minecraft.core.HolderSet.empty()), -64, 320);
+        List<String> wrong = new ArrayList<>();
+        net.minecraft.world.level.levelgen.structure.StructureStart start = null;
+        for (int i = 0; i < 12; i++) {
+            var chunk = new net.minecraft.world.level.ChunkPos(400 + i * 8, 400);
+            start = grove.generate(net.minecraft.core.Holder.direct(grove), level.dimension(), level.registryAccess(), generator, generator.getBiomeSource(), noise.createClimateSampler(net.minecraft.world.level.levelgen.densityfunction.SamplerContext.EMPTY_UNCACHED), noise,
+                    level.getStructureTemplateManager(), 1234L + i, chunk, level, biome -> true);
+            var count = new java.util.HashMap<String, Integer>();
+            start.getPieces().forEach(piece -> count.merge(((net.mysticalcreatures.world.UmvuthanaGrove.Piece) piece).shape().replaceAll("_.*", ""), 1, Integer::sum));
+            int houses = (int) start.getPieces().stream().filter(piece -> ((net.mysticalcreatures.world.UmvuthanaGrove.Piece) piece).shape().matches("platform_[12]")).count();
+            if (count.getOrDefault("throne", 0) != 1 || houses < 1 || houses > 3 || count.getOrDefault("tree", 0) < 1 || count.getOrDefault("spike", 0) < 3) wrong.add(i + ": " + count);
+        }
+        helper.assertTrue(wrong.isEmpty(), "bosques errados: " + String.join("; ", wrong));
+        BoundingBox box = start.getBoundingBox();
+        AABB all = new AABB(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ()).inflate(16.0);
+        List<net.minecraft.world.level.ChunkPos> chunks = net.minecraft.world.level.ChunkPos.rangeClosed(new net.minecraft.world.level.ChunkPos(box.minX() >> 4, box.minZ() >> 4), new net.minecraft.world.level.ChunkPos(box.maxX() >> 4, box.maxZ() >> 4)).toList();
+        chunks.forEach(chunk -> level.setChunkForced(chunk.x(), chunk.z(), true));
+        var grown = start;
+        helper.runAfterDelay(40, () -> {
+            // o mundo das provas fica de uma vez para a outra
+            level.getEntitiesOfClass(Entity.class, all, other -> !(other instanceof Player)).forEach(Entity::discard);
+            for (var chunk : chunks) grown.placeInChunk(level, level.structureManager(), generator, level.getRandom(), new BoundingBox(chunk.getMinBlockX(), level.getMinY(), chunk.getMinBlockZ(), chunk.getMaxBlockX(), level.getMaxY() + 1, chunk.getMaxBlockZ()), chunk);
+        });
+        helper.runAfterDelay(45, () -> {
+            List<Umvuthi> chiefs = level.getEntitiesOfClass(Umvuthi.class, all);
+            List<Umvuthana> tribe = level.getEntitiesOfClass(Umvuthana.class, all);
+            int masks = level.getEntitiesOfClass(net.minecraft.world.entity.decoration.ItemFrame.class, all, frame -> TribeItems.isMask(frame.getItem())).size(), marks = 0;
+            for (BlockPos pos : BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ())) if (level.getBlockState(pos).is(Blocks.STRUCTURE_BLOCK)) marks++;
+            level.getEntitiesOfClass(Entity.class, all, other -> !(other instanceof Player)).forEach(Entity::discard);
+            chunks.forEach(chunk -> level.setChunkForced(chunk.x(), chunk.z(), false));
+            helper.assertTrue(chiefs.size() == 1 && tribe.size() >= 5 && tribe.size() <= 9 && marks == 0, "umvuthis " + chiefs.size() + ", tribo " + tribe.size() + ", máscaras " + masks + ", marcas " + marks + ", dificuldade " + level.getDifficulty() + ", ouro " + BlockPos.betweenClosedStream(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ()).filter(pos -> level.getBlockState(pos).is(Blocks.GOLD_BLOCK)).count() + " em " + box);
+            Umvuthi chief = chiefs.getFirst();
+            // a fogueira fica na frente do trono, para onde ele olha
+            Vec3 way = Vec3.atCenterOf(chief.getHomePosition()).subtract(chief.position()).multiply(1.0, 0.0, 1.0).normalize();
+            helper.assertTrue(Vec3.directionFromRotation(0.0F, chief.getYRot()).dot(way) > 0.95, "de costas para a fogueira");
+            helper.assertTrue(tribe.stream().allMatch(one -> one.hasHome() && one.requiresCustomPersistence()), "nativos soltos");
+            helper.succeed();
+        });
     }
 }

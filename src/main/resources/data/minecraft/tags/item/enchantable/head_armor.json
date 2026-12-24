@@ -1,5 +1,12 @@
 {
   "values": [
-    "mysticalcreatures:wrought_helmet"
+    "mysticalcreatures:wrought_helmet",
+    "mysticalcreatures:umvuthana_mask_fury",
+    "mysticalcreatures:umvuthana_mask_fear",
+    "mysticalcreatures:umvuthana_mask_rage",
+    "mysticalcreatures:umvuthana_mask_bliss",
+    "mysticalcreatures:umvuthana_mask_misery",
+    "mysticalcreatures:umvuthana_mask_faith",
+    "mysticalcreatures:sol_visage"
   ]
 }

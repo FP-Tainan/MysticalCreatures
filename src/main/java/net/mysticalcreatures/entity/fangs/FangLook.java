@@ -18,6 +18,8 @@ public final class FangLook {
     public final List<Overlay> overlays = new ArrayList<>();
     /** A pose de fundo no lugar de parado, andar e correr; vazio = a de sempre. */
     public String pose = "";
+    /** As animações que nunca param, por cima da pose de fundo. */
+    public final List<String> loops = new ArrayList<>();
     /** A pose parada no último quadro (a planta já escondida). */
     public boolean poseAtEnd;
     /** Corre em vez de andar. */
@@ -47,6 +49,7 @@ public final class FangLook {
     public void reset() {
         this.texture = this.pose = "";
         this.overlays.clear();
+        this.loops.clear();
         this.bones.clear();
         this.turns.clear();
         this.items.clear();

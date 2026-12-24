@@ -148,7 +148,7 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
         }
     }
 
-    public void addMowzLayer(net.mysticalcreatures.client.mowz.MowzLayer layer) {
+    public void addMowzLayer(net.minecraft.client.renderer.entity.layers.RenderLayer<CreatureRenderState, EntityModel<CreatureRenderState>> layer) {
         this.addLayer(layer);
     }
 
@@ -230,6 +230,7 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
         state.attackProgress = entity.attackProgress(partialTick);
         state.actionRole = entity.action().role;
         state.actionSeconds = entity.actionSeconds(partialTick);
+        if (entity instanceof net.mysticalcreatures.entity.mowz.MowzieCreature) net.mysticalcreatures.client.mowz.MowzRenderers.act(state);
         // o esqueleto sai do chão no primeiro segundo de vida
         if (entity instanceof net.mysticalcreatures.entity.SkeletonDwarf skeleton && skeleton.isRising()) {
             state.actionRole = "spawn";

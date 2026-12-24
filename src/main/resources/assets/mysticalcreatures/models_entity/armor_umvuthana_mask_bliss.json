@@ -1,0 +1,38 @@
+{
+  "texW": 32, "texH": 32, "scale": 1,
+  "parts": [
+    {"name":"head","pos":[0,0,0],"rot":[0,0,0],"cubes":[]},
+    {"name":"mask","pos":[0,-4,-4],"rot":[0,0,0],"parent":"head","cubes":[]},
+    {"name":"mask__c0","parent":"mask","pos":[0,0.75,-3.5],"rot":[0,0.43633,0.08727],"cubes":[
+       {"uv":[0,0],"inflate":0,"mirror":false,"from":[-7,-5,0],"size":[7,11,2]}
+    ]},
+    {"name":"mask__c1","parent":"mask","pos":[0,0.75,-3.5],"rot":[0,0.43633,0.08727],"cubes":[
+       {"uv":[24,6],"inflate":0,"mirror":false,"from":[-5,-2,0],"size":[2,1,2]}
+    ]},
+    {"name":"mask__c2","parent":"mask","pos":[0,0.75,-3.5],"rot":[0,0.34907,0],"cubes":[
+       {"uv":[18,0],"inflate":0,"mirror":false,"from":[-6.25,5.25,1],"size":[4,5,0]}
+    ]},
+    {"name":"mask__c3","parent":"mask","pos":[-3.65167,8.5,-1.1067200000000001],"rot":[0,-2.79253,0],"cubes":[
+       {"uv":[18,0],"inflate":0,"mirror":true,"from":[-2,-2.5,-0.009979999999999656],"size":[4,5,0]}
+    ]},
+    {"name":"mask__c4","parent":"mask","pos":[0,0.75,-3.5],"rot":[0,-0.34907,0],"cubes":[
+       {"uv":[18,0],"inflate":0,"mirror":true,"from":[2.25,5.25,1],"size":[4,5,0]}
+    ]},
+    {"name":"mask__c5","parent":"mask","pos":[3.65167,8.5,-1.1067200000000001],"rot":[0,2.79253,0],"cubes":[
+       {"uv":[18,0],"inflate":0,"mirror":false,"from":[-2,-2.5,-0.009979999999999656],"size":[4,5,0]}
+    ]},
+    {"name":"mask__c6","parent":"mask","pos":[0,0.75,-3.5],"rot":[0,-0.43633,-0.08727],"cubes":[
+       {"uv":[0,0],"inflate":0,"mirror":true,"from":[0,-5,0],"size":[7,11,2]}
+    ]},
+    {"name":"mask__c7","parent":"mask","pos":[0,0.75,-3.5],"rot":[0,-0.43633,-0.08727],"cubes":[
+       {"uv":[24,6],"inflate":0,"mirror":true,"from":[3,-2,0],"size":[2,1,2]}
+    ]},
+    {"name":"mask__c8","parent":"mask","pos":[0,0.75,-3.5],"rot":[0,0.7854,0],"cubes":[
+       {"uv":[16,9],"inflate":0,"mirror":true,"from":[-2,-10,-2],"size":[4,18,4]}
+    ]},
+    {"name":"mask__c9","parent":"mask","pos":[0,0.75,-3.5],"rot":[0,0.7854,0],"cubes":[
+       {"uv":[0,13],"inflate":0,"mirror":true,"from":[-2,8,-2],"size":[4,8,4]}
+    ]}
+  ],
+  "anims": {}
+}

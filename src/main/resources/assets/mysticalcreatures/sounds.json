@@ -2797,5 +2797,280 @@
       }
     ],
     "subtitle": "subtitles.mysticalcreatures.mowz.frostmaw_theme"
+  },
+  "entity.mowz.umvuthana.die": {
+    "sounds": [
+      "mysticalcreatures:mowz/umvuthana/death"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.umvuthana.die"
+  },
+  "entity.mowz.umvuthana.hurt": {
+    "sounds": [
+      "mysticalcreatures:mowz/umvuthana/hurt1",
+      "mysticalcreatures:mowz/umvuthana/hurt2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.umvuthana.hurt"
+  },
+  "entity.mowz.umvuthana.rattle": {
+    "sounds": [
+      "mysticalcreatures:mowz/umvuthana/rattle1",
+      "mysticalcreatures:mowz/umvuthana/rattle2",
+      "mysticalcreatures:mowz/umvuthana/rattle3",
+      "mysticalcreatures:mowz/umvuthana/rattle4"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.umvuthana.rattle"
+  },
+  "entity.mowz.umvuthana.idle1": {
+    "sounds": [
+      "mysticalcreatures:mowz/umvuthana/idle1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.umvuthana.idle"
+  },
+  "entity.mowz.umvuthana.idle2": {
+    "sounds": [
+      "mysticalcreatures:mowz/umvuthana/idle2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.umvuthana.idle"
+  },
+  "entity.mowz.umvuthana.idle3": {
+    "sounds": [
+      "mysticalcreatures:mowz/umvuthana/idle3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.umvuthana.idle"
+  },
+  "entity.mowz.umvuthana.idle4": {
+    "sounds": [
+      "mysticalcreatures:mowz/umvuthana/idle4"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.umvuthana.idle"
+  },
+  "entity.mowz.umvuthana.idle5": {
+    "sounds": [
+      "mysticalcreatures:mowz/umvuthana/idle5"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.umvuthana.idle"
+  },
+  "entity.mowz.umvuthana.idle6": {
+    "sounds": [
+      "mysticalcreatures:mowz/umvuthana/idle6"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.umvuthana.idle"
+  },
+  "entity.mowz.umvuthana.idle7": {
+    "sounds": [
+      "mysticalcreatures:mowz/umvuthana/idle7"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.umvuthana.idle"
+  },
+  "entity.mowz.umvuthana.idle8": {
+    "sounds": [
+      "mysticalcreatures:mowz/umvuthana/idle8"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.umvuthana.idle"
+  },
+  "entity.mowz.umvuthana.attack1": {
+    "sounds": [
+      "mysticalcreatures:mowz/umvuthana/attack1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.umvuthana.attack"
+  },
+  "entity.mowz.umvuthana.attack2": {
+    "sounds": [
+      "mysticalcreatures:mowz/umvuthana/attack2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.umvuthana.attack"
+  },
+  "entity.mowz.umvuthana.attack3": {
+    "sounds": [
+      "mysticalcreatures:mowz/umvuthana/attack3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.umvuthana.attack"
+  },
+  "entity.mowz.umvuthana.attack_big": {
+    "sounds": [
+      "mysticalcreatures:mowz/umvuthana/attack_big"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.umvuthana.attack_big"
+  },
+  "entity.mowz.umvuthana.blowdart": {
+    "sounds": [
+      "mysticalcreatures:mowz/umvuthana/blowdart"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.umvuthana.blowdart"
+  },
+  "entity.mowz.umvuthana.inhale": {
+    "sounds": [
+      "mysticalcreatures:mowz/umvuthana/inhale"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.umvuthana.inhale"
+  },
+  "entity.mowz.umvuthana.roar": {
+    "sounds": [
+      "mysticalcreatures:mowz/umvuthana/roar"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.umvuthana.roar"
+  },
+  "entity.mowz.umvuthana.alert": {
+    "sounds": [
+      "mysticalcreatures:mowz/umvuthana/alert"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.umvuthana.alert"
+  },
+  "entity.mowz.umvuthana.emerge": {
+    "sounds": [
+      "mysticalcreatures:mowz/umvuthana/emerge"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.umvuthana.emerge"
+  },
+  "entity.mowz.umvuthana.retract": {
+    "sounds": [
+      "mysticalcreatures:mowz/umvuthana/retract"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.umvuthana.retract"
+  },
+  "entity.mowz.umvuthana.healstart1": {
+    "sounds": [
+      "mysticalcreatures:mowz/umvuthana/heal_cast1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.umvuthana.heal"
+  },
+  "entity.mowz.umvuthana.healstart2": {
+    "sounds": [
+      "mysticalcreatures:mowz/umvuthana/heal_cast2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.umvuthana.heal"
+  },
+  "entity.mowz.umvuthana.healstart3": {
+    "sounds": [
+      "mysticalcreatures:mowz/umvuthana/heal_cast3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.umvuthana.heal"
+  },
+  "entity.mowz.umvuthana.healloop": {
+    "sounds": [
+      "mysticalcreatures:mowz/umvuthana/heal_loop"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.umvuthana.heal"
+  },
+  "entity.mowz.umvuthana.teleport1": {
+    "sounds": [
+      "mysticalcreatures:mowz/umvuthana/teleport_1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.umvuthana.teleport"
+  },
+  "entity.mowz.umvuthana.teleport2": {
+    "sounds": [
+      "mysticalcreatures:mowz/umvuthana/teleport_2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.umvuthana.teleport"
+  },
+  "entity.mowz.umvuthana.teleport3": {
+    "sounds": [
+      "mysticalcreatures:mowz/umvuthana/teleport_3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.umvuthana.teleport"
+  },
+  "entity.mowz.umvuthi.belly": {
+    "sounds": [
+      "mysticalcreatures:mowz/umvuthi/belly"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.umvuthi.belly"
+  },
+  "entity.mowz.umvuthi.idle": {
+    "sounds": [
+      "mysticalcreatures:mowz/umvuthi/idle1",
+      "mysticalcreatures:mowz/umvuthi/idle2",
+      "mysticalcreatures:mowz/umvuthi/idle3",
+      "mysticalcreatures:mowz/umvuthi/idle4",
+      "mysticalcreatures:mowz/umvuthi/idle5"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.umvuthi.idle"
+  },
+  "entity.mowz.umvuthi.die": {
+    "sounds": [
+      "mysticalcreatures:mowz/umvuthi/die"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.umvuthi.die"
+  },
+  "entity.mowz.umvuthi.hurt": {
+    "sounds": [
+      "mysticalcreatures:mowz/umvuthi/hurt1",
+      "mysticalcreatures:mowz/umvuthi/hurt2",
+      "mysticalcreatures:mowz/umvuthi/hurt3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.umvuthi.hurt"
+  },
+  "entity.mowz.umvuthi.attack": {
+    "sounds": [
+      "mysticalcreatures:mowz/umvuthi/attack1",
+      "mysticalcreatures:mowz/umvuthi/attack2",
+      "mysticalcreatures:mowz/umvuthi/attack3",
+      "mysticalcreatures:mowz/umvuthi/attack4"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.umvuthi.attack"
+  },
+  "entity.mowz.umvuthi.burst": {
+    "sounds": [
+      "mysticalcreatures:mowz/umvuthi/burst"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.umvuthi.burst"
+  },
+  "entity.mowz.umvuthi.bless": {
+    "sounds": [
+      "mysticalcreatures:mowz/umvuthi/bless"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.umvuthi.bless"
+  },
+  "entity.mowz.sunstrike": {
+    "sounds": [
+      "mysticalcreatures:mowz/random/sunstrike"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.sunstrike"
+  },
+  "entity.mowz.laser": {
+    "sounds": [
+      "mysticalcreatures:mowz/laser/laser"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.laser"
+  },
+  "entity.mowz.umvuthi.roar": {
+    "sounds": [
+      "mysticalcreatures:mowz/umvuthi/roar"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.umvuthi.roar"
+  },
+  "entity.mowz.supernova.start": {
+    "sounds": [
+      "mysticalcreatures:mowz/umvuthi/supernova_start"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.umvuthi.supernova_start"
+  },
+  "entity.mowz.supernova.blackhole": {
+    "sounds": [
+      "mysticalcreatures:mowz/umvuthi/black_hole"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.umvuthi.black_hole"
+  },
+  "entity.mowz.supernova.end": {
+    "sounds": [
+      "mysticalcreatures:mowz/umvuthi/supernova_end"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.umvuthi.supernova_end"
+  },
+  "entity.mowz.misc.metal_impact": {
+    "sounds": [
+      "mysticalcreatures:mowz/misc/metal_impact"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.metal_impact"
+  },
+  "entity.mowz.music.umvuthi_theme": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:mowz/music/umvuthi",
+        "stream": true,
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.umvuthi_theme"
   }
 }

@@ -250,7 +250,7 @@ public final class JsonModels {
                         case "pos" -> KeyframeAnimations.posVec(x, y, z);
                         default -> KeyframeAnimations.scaleVec(x, y, z);
                     },
-                    k.get(4).getAsInt() == 1 ? AnimationChannel.Interpolations.CATMULLROM : AnimationChannel.Interpolations.LINEAR));
+                    Easing.of(k.get(4).getAsInt(), k.size() > 5 ? k.get(5).getAsFloat() : 1.0F)));
         }
         builder.addAnimation(bone, new AnimationChannel(target, frames.toArray(Keyframe[]::new)));
     }

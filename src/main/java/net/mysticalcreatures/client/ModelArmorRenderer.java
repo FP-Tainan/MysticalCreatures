@@ -68,7 +68,16 @@ public final class ModelArmorRenderer implements ArmorRenderer {
 
     /** Armadura GeckoLib convertida ({@code models_entity/<model>.json}), com a textura {@code textures/entity/equipment/<texture>.png}. */
     static void registerGeo(String model, String texture, EquipmentSlot slot, ItemLike item) {
-        Identifier location = MysticalCreatures.id("textures/entity/equipment/" + texture + ".png");
-        ArmorRenderer.register(context -> new ModelArmorRenderer(JsonModels.bake(model), location, slot), item);
+        registerGeo(model, "equipment/" + texture, slot, root -> {}, item);
+    }
+
+    /** O mesmo, com a textura em qualquer pasta de {@code textures/entity} e um ajuste no modelo pronto. */
+    public static void registerGeo(String model, String texture, EquipmentSlot slot, Consumer<ModelPart> adjust, ItemLike item) {
+        Identifier location = MysticalCreatures.id("textures/entity/" + texture + ".png");
+        ArmorRenderer.register(context -> {
+            ModelPart root = JsonModels.bake(model);
+            adjust.accept(root);
+            return new ModelArmorRenderer(root, location, slot);
+        }, item);
     }
 }

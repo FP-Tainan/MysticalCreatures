@@ -1,0 +1,19 @@
+{
+  "structures": [
+    {
+      "structure": "mysticalcreatures:umvuthana_grove",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spread_type": "triangular",
+    "spacing": 25,
+    "separation": 8,
+    "salt": 23311138,
+    "exclusion_zone": {
+      "other_set": "minecraft:villages",
+      "chunk_count": 7
+    }
+  }
+}

@@ -1,4 +1,4 @@
-# Mystical Creatures: lista de criaturas (187)
+# Mystical Creatures: lista de criaturas (191)
 
 | id | Nome | Nome em inglês |
 |---|---|---|
@@ -159,6 +159,10 @@
 | grovesprite | Espírito do bosque | Grove Sprite |
 | ferrous_wroughtnaut | Forjonauta Férreo | Ferrous Wroughtnaut |
 | frostmaw | Congedíbula | Frostmaw |
+| umvuthi | Umvuthi, o Pássaro do Sol | Umvuthi, the Sunbird |
+| umvuthana | Umvuthana | Umvuthana |
+| umvuthana_raptor | Falcão Umvuthana | Umvuthana Raptor |
+| umvuthana_crane | Garça Umvuthana | Umvuthana Crane |
 | field_scarecrow | Espantalho | Scarecrow |
 | wisp | Fogo-fátuo | Wisp |
 | nether_wisp | Fogo-fátuo do Nether | Nether Wisp |

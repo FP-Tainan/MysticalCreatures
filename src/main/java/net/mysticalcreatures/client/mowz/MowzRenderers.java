@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Function;
+import java.util.function.Supplier;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.Model;
 import net.minecraft.client.model.geom.ModelPart;
@@ -33,6 +34,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -47,13 +49,16 @@ import net.mysticalcreatures.client.CreatureRenderer;
 import net.mysticalcreatures.client.JsonModels;
 import net.mysticalcreatures.client.ModelArmorRenderer;
 import net.mysticalcreatures.client.MysticalCreaturesClient;
+import net.mysticalcreatures.client.fangs.FangModel;
 import net.mysticalcreatures.entity.mowz.AxeAttack;
 import net.mysticalcreatures.entity.mowz.IceBall;
 import net.mysticalcreatures.entity.mowz.MowzEntities;
 import net.mysticalcreatures.entity.mowz.MowzLook;
 import net.mysticalcreatures.entity.mowz.MowzieCreature;
 import net.mysticalcreatures.entity.mowz.PopBlock;
+import net.mysticalcreatures.entity.mowz.Umvuthana;
 import net.mysticalcreatures.item.MowzItems;
+import net.mysticalcreatures.item.TribeItems;
 
 /** O desenho das criaturas do Mowzie's Mobs e do que elas põem no mundo. */
 public final class MowzRenderers {
@@ -70,6 +75,20 @@ public final class MowzRenderers {
         for (String name : new String[] {"wroughtnaut", "frostmaw", "ice_ball", "axe"}) r.layer(JsonModels.location("mowz_" + name), () -> JsonModels.layer("mowz_" + name));
         coded(r, "ferrous_wroughtnaut", 1.0F, "mowz_wroughtnaut", WroughtnautModel::new, new MowzLayer.Extra(Set.of("eyeLeft", "eyeRight"), 1.0F, true));
         coded(r, "frostmaw", 3.5F, "mowz_frostmaw", FrostmawModel::new);
+        SunKeys.register();
+        gecko("umvuthana", 0.6F, TribeModel::new);
+        gecko("umvuthana_raptor", 0.6F, TribeModel::new);
+        gecko("umvuthana_crane", 0.6F, TribeModel::new);
+        gecko("umvuthi", 1.0F, ChiefModel::new);
+        // no rosto de gente elas são menores e ficam um dedo mais à frente
+        for (Umvuthana.Mask mask : Umvuthana.Mask.values()) {
+            String name = "umvuthana_mask_" + mask.id();
+            ModelArmorRenderer.registerGeo("armor_" + name, "equipment/" + name, EquipmentSlot.HEAD, root -> SunLayer.sized(root, 0.75F, -1.0F), TribeItems.mask(mask));
+        }
+        ModelArmorRenderer.registerGeo("armor_sol_visage", "mowz/umvuthi", EquipmentSlot.HEAD, root -> SunLayer.sized(root, 0.9F, 0.0F), TribeItems.SOL_VISAGE);
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, MowzEntities.SUNSTRIKE, SunRenderers.StrikeRenderer::new);
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, MowzEntities.SOLAR_BEAM, SunRenderers.BeamRenderer::new);
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, MowzEntities.SUPER_NOVA, SunRenderers.NovaRenderer::new);
 
         EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, MowzEntities.POP_BLOCK, PopRenderer::new);
         EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, MowzEntities.BLOCK_SWAP, NoopRenderer::new);
@@ -98,8 +117,18 @@ public final class MowzRenderers {
         r.kind(id, shadow, JsonModels.location(model), root -> factory.apply(root).drawing(apart, false));
     }
 
+    /** Os que vieram do GeckoLib trazem as animações no arquivo do modelo. */
+    private static void gecko(String id, float shadow, Supplier<? extends FangModel> factory) {
+        Kind kind = Kind.byId(id);
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, kind.type(), context -> new CreatureRenderer(context, kind, List.of(factory.get()), shadow));
+    }
+
     /** As camadas por cima do corpo; os modelos do GeckoLib têm as deles. */
     public static void layers(CreatureRenderer renderer, EntityRendererProvider.Context context, Kind.Mowz species) {
+        switch (species) {
+            case UMVUTHANA, RAPTOR, CRANE, UMVUTHI -> renderer.addMowzLayer(new SunLayer(renderer));
+            default -> { }
+        }
         Drawing drawing = DRAWINGS.get(species);
         if (drawing != null) renderer.addMowzLayer(new MowzLayer(renderer, context, drawing.model, drawing.factory, drawing.extras));
     }
@@ -117,6 +146,9 @@ public final class MowzRenderers {
         // a morte é a animação dela, e não o tombo do jogo
         if (entity.kind().deathTicks > 0) state.deathTime = 0.0F;
         for (ItemStackRenderState item : state.boneItems.values()) item.clear();
+        state.fangs.reset();
+        state.fangs.pose = look.pose;
+        state.fangs.loops.addAll(look.loops);
         switch (entity.kind().mowz) {
             case NAUT -> item(state, items, entity, "sword", new ItemStack(Items.DIAMOND_SWORD));
             case FROSTMAW -> {
@@ -125,6 +157,15 @@ public final class MowzRenderers {
             }
             default -> { }
         }
+    }
+
+    /** O golpe de agora, para os modelos do GeckoLib: a animação com o nome dele, no instante em que ele está. */
+    public static void act(CreatureRenderState state) {
+        MowzLook look = state.mowz;
+        if (look.pose.isEmpty()) return;
+        String clip = look.clip.isEmpty() ? look.anim.clip() : look.clip;
+        state.actionRole = clip.equals("die") ? "death" : clip;
+        state.actionSeconds = look.tick / 20.0F;
     }
 
     private static void item(CreatureRenderState state, ItemModelResolver items, LivingEntity entity, String part, ItemStack stack) {

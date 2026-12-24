@@ -323,6 +323,8 @@ public class PrimGameTest {
         Set<Integer> seen = new HashSet<>();
         float[] lowest = {30.0F};
         helper.onEachTick(() -> {
+            // o fim da tarde ainda o faz pedra por um instante, e aí ele larga o alvo
+            if (troll.getTarget() != bear && !troll.isNoAi()) troll.setTarget(bear);
             // o urso não morre antes da hora, e o que conta é a pancada, não a martelada
             if (troll.state() != Trollager.SWING && troll.state() != Trollager.SWING_END) bear.setHealth(30.0F);
             else lowest[0] = Math.min(lowest[0], bear.getHealth());

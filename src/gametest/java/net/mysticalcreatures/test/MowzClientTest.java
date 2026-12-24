@@ -32,7 +32,7 @@ import net.mysticalcreatures.item.MowzItems;
 
 /** As criaturas do Mowzie's Mobs no cliente: fotos dos golpes, dos efeitos e dos itens. Fotos em {@code build/run/clientGameTest/screenshots}. */
 public class MowzClientTest implements FabricClientGameTest {
-    private static final int Y = 200;
+    protected static final int Y = 200;
 
     @Override
     public void runTest(ClientGameTestContext context) {
@@ -51,13 +51,17 @@ public class MowzClientTest implements FabricClientGameTest {
             context.runOnClient(minecraft -> { if (!minecraft.gui.hud.isHidden()) minecraft.gui.hud.toggle(); });
             context.waitTicks(20);
 
-            this.bosses(context, server);
-            this.items(context, server);
+            this.photos(context, server);
         }
     }
 
+    protected void photos(ClientGameTestContext context, TestServerContext server) {
+        this.bosses(context, server);
+        this.items(context, server);
+    }
+
     /** Uma pose por criatura: a animação no tick pedido, todas fotografadas juntas. */
-    private record Pose(String id, MowzAnim anim, int tick, float yaw, BiConsumer<MowzieCreature, ServerLevel> setup) {
+    protected record Pose(String id, MowzAnim anim, int tick, float yaw, BiConsumer<MowzieCreature, ServerLevel> setup) {
         Pose(String id, MowzAnim anim, int tick, float yaw) {
             this(id, anim, tick, yaw, (mob, level) -> {});
         }
@@ -94,7 +98,7 @@ public class MowzClientTest implements FabricClientGameTest {
     }
 
     /** O item na mão, visto por dentro e por fora, no meio do uso. */
-    private void held(ClientGameTestContext context, TestServerContext server, String name, Item item, @org.jspecify.annotations.Nullable Item hat, java.util.function.Consumer<ServerPlayer> use) {
+    protected void held(ClientGameTestContext context, TestServerContext server, String name, Item item, @org.jspecify.annotations.Nullable Item hat, java.util.function.Consumer<ServerPlayer> use) {
         server.runOnServer(s -> {
             ServerPlayer player = s.getPlayerList().getPlayers().getFirst();
             player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(item));
@@ -112,7 +116,7 @@ public class MowzClientTest implements FabricClientGameTest {
         this.clear(context, server);
     }
 
-    private void row(ClientGameTestContext context, TestServerContext server, String name, double spacing, double distance, List<Pose> poses) {
+    protected void row(ClientGameTestContext context, TestServerContext server, String name, double spacing, double distance, List<Pose> poses) {
         server.runCommand("tp @a 0 " + (Y + (distance > 8 ? 2.2 : 1.2)) + " " + (1.0 - distance) + " 0 " + (distance > 8 ? 4 : 6));
         int last = poses.stream().mapToInt(Pose::tick).max().orElse(0) + 4;
         List<MowzieCreature> mobs = new ArrayList<>();
@@ -146,7 +150,16 @@ public class MowzClientTest implements FabricClientGameTest {
         this.clear(context, server);
     }
 
-    private static void call(Object target, String name, Object... args) {
+    /** Um instante de um efeito solto no mundo, visto desta distância. */
+    protected void effect(ClientGameTestContext context, TestServerContext server, String name, double distance, double high, int ticks, java.util.function.Consumer<ServerLevel> start) {
+        server.runCommand("tp @a 0 " + (Y + high) + " " + (1.0 - distance) + " 0 10");
+        server.runOnServer(s -> start.accept(s.overworld()));
+        context.waitTicks(ticks);
+        context.takeScreenshot("mowz_" + name);
+        this.clear(context, server);
+    }
+
+    protected static void call(Object target, String name, Object... args) {
         for (Class<?> type = target.getClass(); type != null; type = type.getSuperclass()) {
             for (var method : type.getDeclaredMethods()) {
                 if (!method.getName().equals(name) || method.getParameterCount() != args.length || method.isBridge()) continue;
@@ -162,13 +175,13 @@ public class MowzClientTest implements FabricClientGameTest {
         throw new AssertionError("não há " + name + " em " + target.getClass());
     }
 
-    private static void turn(Mob mob, float yaw) {
+    protected static void turn(Mob mob, float yaw) {
         mob.setYRot(yaw);
         mob.setYBodyRot(yaw);
         mob.setYHeadRot(yaw);
     }
 
-    private void fly(TestServerContext server, boolean flying) {
+    protected void fly(TestServerContext server, boolean flying) {
         server.runOnServer(s -> {
             ServerPlayer player = s.getPlayerList().getPlayers().getFirst();
             player.getAbilities().flying = flying;
@@ -176,7 +189,7 @@ public class MowzClientTest implements FabricClientGameTest {
         });
     }
 
-    private void clear(ClientGameTestContext context, TestServerContext server) {
+    protected void clear(ClientGameTestContext context, TestServerContext server) {
         server.runOnServer(s -> {
             List<Entity> all = new ArrayList<>();
             for (Entity entity : s.overworld().getAllEntities()) if (!(entity instanceof Player)) all.add(entity);

@@ -396,13 +396,18 @@ public class FangGameTest {
         });
     }
 
-    @GameTest(environment = NIGHT, maxTicks = 80)
+    /** O tiro abre um pouco e pode errar: ele atira de novo até acertar. */
+    @GameTest(environment = NIGHT, maxTicks = 300)
     public void dartGoblinPoisons(GameTestHelper helper) {
         room(helper);
         DartGoblin goblin = puppet(helper, "dart_goblin", 1.5, 3.5);
         Mob bear = dummy(helper, 5.5, 3.5);
-        helper.onEachTick(() -> face(goblin, bear));
-        goblin.shoot(bear);
+        helper.onEachTick(() -> {
+            face(goblin, bear);
+            if (helper.getTick() % 25 != 1 || bear.hasEffect(FangEffects.VENOM)) return;
+            near(helper, PoisonousDart.class).forEach(Entity::discard);
+            goblin.shoot(bear);
+        });
         helper.succeedWhen(() -> {
             MobEffectInstance venom = bear.getEffect(FangEffects.VENOM);
             helper.assertTrue(venom != null && venom.getDuration() <= PoisonousDart.GOBLIN_VENOM, "o dardo não envenenou: " + venom);

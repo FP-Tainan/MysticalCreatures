@@ -21,7 +21,7 @@ import org.jspecify.annotations.Nullable;
  * Os modelos GeckoLib do Fangs n' Claws, com a UV por face deles. Como nos dois controladores do original, a pose de fundo
  * (parado, andar, voar, dormir) nunca para, e o golpe toma só os ossos que ele mexe; por fim a cabeça segue o olhar.
  */
-public final class FangModel extends EntityModel<CreatureRenderState> {
+public class FangModel extends EntityModel<CreatureRenderState> {
     private record Clip(KeyframeAnimation animation, long length, boolean loop, Map<ModelPart, Set<AnimationChannel.Target>> channels) {
         void play(long time, boolean hold) {
             this.animation.apply(hold ? this.length : this.loop ? time : Math.min(time, this.length), 1.0F);
@@ -85,6 +85,12 @@ public final class FangModel extends EntityModel<CreatureRenderState> {
         long age = (long) (state.ageInTicks * 50.0F);
         Clip base = this.clips.get(this.pose(state));
         if (base != null) base.play(base.loop() ? age : age % Math.max(1L, base.length()), look.poseAtEnd);
+        for (String name : look.loops) {
+            Clip loop = this.clips.get(name);
+            if (loop == null) continue;
+            loop.channels().forEach(FangModel::clear);
+            loop.play(age, false);
+        }
         Clip action = state.actionRole.isEmpty() ? null : this.clips.get(state.actionRole);
         if (action != null) {
             action.channels().forEach(FangModel::clear);
@@ -120,6 +126,29 @@ public final class FangModel extends EntityModel<CreatureRenderState> {
             part.yScale *= size;
             part.zScale *= size;
         });
+        this.finish(state);
+    }
+
+    /** O que o original soma aos ossos depois das animações. */
+    protected void finish(CreatureRenderState state) {}
+
+    protected final ModelPart part(String bone) {
+        ModelPart part = this.parts.get(bone);
+        if (part == null) throw new IllegalArgumentException("sem o osso " + bone);
+        return part;
+    }
+
+    /** O osso some só neste quadro. */
+    protected final void hide(String bone) {
+        ModelPart part = this.part(bone);
+        part.visible = false;
+        this.hidden.add(part);
+    }
+
+    /** O valor que as animações guardam num osso vazio: o quanto ele saiu do lugar para o lado. */
+    protected final float control(String bone) {
+        ModelPart part = this.part(bone);
+        return part.x - part.getInitialPose().x();
     }
 
     /** O golpe não soma à pose de fundo: toma o lugar dela nos canais que mexe. */
