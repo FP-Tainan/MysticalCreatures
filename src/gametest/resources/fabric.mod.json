@@ -47,6 +47,7 @@
       "net.mysticalcreatures.test.PetsClientTest",
       "net.mysticalcreatures.test.PrimClientTest",
       "net.mysticalcreatures.test.MowzClientTest",
+      "net.mysticalcreatures.test.SculptorClientTest",
       "net.mysticalcreatures.test.TribeClientTest",
       "net.mysticalcreatures.test.WildClientTest",
       "net.mysticalcreatures.test.RareBeastsClientTest",

@@ -3609,5 +3609,249 @@
       "mysticalcreatures:mowz/misc/ground_hit1"
     ],
     "subtitle": "subtitles.mysticalcreatures.mowz.ground_hit"
+  },
+  "entity.mowz.block.gong": {
+    "sounds": [
+      "mysticalcreatures:mowz/random/gong"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.block.gong"
+  },
+  "entity.mowz.block.rakesand": {
+    "sounds": [
+      "minecraft:item/shovel/flatten1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.block.rakesand"
+  },
+  "entity.mowz.sculptor.ah": {
+    "sounds": [
+      "mysticalcreatures:mowz/sculptor/ah1",
+      "mysticalcreatures:mowz/sculptor/ah2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.sculptor.ah"
+  },
+  "entity.mowz.sculptor.greeting": {
+    "sounds": [
+      "mysticalcreatures:mowz/sculptor/greeting1",
+      "mysticalcreatures:mowz/sculptor/greeting2",
+      "mysticalcreatures:mowz/sculptor/greeting3",
+      "mysticalcreatures:mowz/sculptor/greeting4"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.sculptor.greeting"
+  },
+  "entity.mowz.sculptor.hm": {
+    "sounds": [
+      "mysticalcreatures:mowz/sculptor/hm1",
+      "mysticalcreatures:mowz/sculptor/hm2",
+      "mysticalcreatures:mowz/sculptor/hm3",
+      "mysticalcreatures:mowz/sculptor/hm4",
+      "mysticalcreatures:mowz/sculptor/hm5"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.sculptor.hm"
+  },
+  "entity.mowz.sculptor.laugh": {
+    "sounds": [
+      "mysticalcreatures:mowz/sculptor/laugh1",
+      "mysticalcreatures:mowz/sculptor/laugh2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.sculptor.laugh"
+  },
+  "entity.mowz.sculptor.test_start": {
+    "sounds": [
+      "mysticalcreatures:mowz/sculptor/test_start"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.sculptor.test_start"
+  },
+  "entity.mowz.sculptor.disappoint": {
+    "sounds": [
+      "mysticalcreatures:mowz/sculptor/disappoint1",
+      "mysticalcreatures:mowz/sculptor/disappoint2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.sculptor.disappoint"
+  },
+  "entity.mowz.sculptor.congrats": {
+    "sounds": [
+      "mysticalcreatures:mowz/sculptor/congrats"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.sculptor.congrats"
+  },
+  "entity.mowz.sculptor.death": {
+    "sounds": [
+      "mysticalcreatures:mowz/sculptor/death"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.sculptor.death"
+  },
+  "entity.mowz.sculptor.hurt": {
+    "sounds": [
+      "mysticalcreatures:mowz/sculptor/hurt1",
+      "mysticalcreatures:mowz/sculptor/hurt2",
+      "mysticalcreatures:mowz/sculptor/hurt3",
+      "mysticalcreatures:mowz/sculptor/hurt4"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.sculptor.hurt"
+  },
+  "entity.mowz.sculptor.attack": {
+    "sounds": [
+      "mysticalcreatures:mowz/sculptor/attack1",
+      "mysticalcreatures:mowz/sculptor/attack2",
+      "mysticalcreatures:mowz/sculptor/attack3",
+      "mysticalcreatures:mowz/sculptor/attack4",
+      "mysticalcreatures:mowz/sculptor/attack5",
+      "mysticalcreatures:mowz/sculptor/attack6"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.sculptor.attack"
+  },
+  "entity.mowz.sculptor.make_gauntlet": {
+    "sounds": [
+      "mysticalcreatures:mowz/sculptor/make_gauntlet"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.sculptor.make_gauntlet"
+  },
+  "entity.mowz.sculptor.make_gauntlet_effects": {
+    "sounds": [
+      "mysticalcreatures:mowz/sculptor/make_gauntlet_effects"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.sculptor.make_gauntlet_effects"
+  },
+  "entity.mowz.sculptor.make_gauntlet_piece": {
+    "sounds": [
+      "mysticalcreatures:mowz/sculptor/make_gauntlet_piece"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.sculptor.make_gauntlet_piece"
+  },
+  "entity.mowz.sculptor.disappear": {
+    "sounds": [
+      "mysticalcreatures:mowz/sculptor/disappear"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.sculptor.disappear"
+  },
+  "entity.mowz.sculptor.disappear_effects": {
+    "sounds": [
+      "mysticalcreatures:mowz/sculptor/disappear_effects"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.sculptor.disappear_effects"
+  },
+  "entity.mowz.sculptor.clap": {
+    "sounds": [
+      "mysticalcreatures:mowz/sculptor/clap1",
+      "mysticalcreatures:mowz/sculptor/clap2",
+      "mysticalcreatures:mowz/sculptor/clap3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.sculptor.clap"
+  },
+  "entity.mowz.sculptor.platform_crumble": {
+    "sounds": [
+      "mysticalcreatures:mowz/sculptor/platform_crumble"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.sculptor.platform_crumble"
+  },
+  "entity.mowz.music.sculptor_theme_intro": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:mowz/music/sculptor/intro",
+        "stream": true,
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.sculptor_theme"
+  },
+  "entity.mowz.music.sculptor_theme_level1_1": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:mowz/music/sculptor/level1_1",
+        "stream": true,
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.sculptor_theme"
+  },
+  "entity.mowz.music.sculptor_theme_level1_2": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:mowz/music/sculptor/level1_2",
+        "stream": true,
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.sculptor_theme"
+  },
+  "entity.mowz.music.sculptor_theme_level2_1": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:mowz/music/sculptor/level2_1",
+        "stream": true,
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.sculptor_theme"
+  },
+  "entity.mowz.music.sculptor_theme_level2_2": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:mowz/music/sculptor/level2_2",
+        "stream": true,
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.sculptor_theme"
+  },
+  "entity.mowz.music.sculptor_theme_transition": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:mowz/music/sculptor/transition",
+        "stream": true,
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.sculptor_theme"
+  },
+  "entity.mowz.music.sculptor_theme_level3_1": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:mowz/music/sculptor/level3_1",
+        "stream": true,
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.sculptor_theme"
+  },
+  "entity.mowz.music.sculptor_theme_level3_2": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:mowz/music/sculptor/level3_2",
+        "stream": true,
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.sculptor_theme"
+  },
+  "entity.mowz.music.sculptor_theme_ending": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:mowz/music/sculptor/ending",
+        "stream": true,
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.sculptor_theme"
+  },
+  "entity.mowz.music.sculptor_theme_outro": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:mowz/music/sculptor/outro",
+        "stream": true,
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.sculptor_theme"
+  },
+  "entity.mowz.music.sculptor_theme_combat": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:mowz/music/sculptor/combat",
+        "stream": true,
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.sculptor_theme"
   }
 }

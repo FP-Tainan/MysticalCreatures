@@ -16,6 +16,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import net.mysticalcreatures.MysticalCreatures;
 import net.mysticalcreatures.entity.mowz.MowzieCreature;
+import net.mysticalcreatures.entity.mowz.Sculptor;
 import net.mysticalcreatures.entity.mowz.Shake;
 import org.jspecify.annotations.Nullable;
 
@@ -39,6 +40,7 @@ public final class BossFeel {
 
     private static final List<Tremor> TREMORS = new ArrayList<>();
     private static @Nullable Theme theme;
+    private static @Nullable SculptorTheme sculptor;
 
     private BossFeel() {}
 
@@ -51,14 +53,24 @@ public final class BossFeel {
         if (game.level == null || game.player == null) {
             TREMORS.clear();
             theme = null;
+            sculptor = null;
             return;
         }
         if (game.isPaused()) return;
         TREMORS.removeIf(tremor -> ++tremor.age > tremor.shake.ticks() + tremor.shake.fade());
         if (theme != null && theme.isStopped()) theme = null;
-        if (theme != null && theme.boss != null) return;
+        if (sculptor != null && !sculptor.tick(game)) sculptor = null;
+        if (theme != null && theme.boss != null || sculptor != null && sculptor.isHeld()) return;
         for (Entity entity : game.level.entitiesForRendering()) {
             if (!(entity instanceof MowzieCreature boss) || !heard(boss, game.player)) continue;
+            // a do Escultor é feita de partes, que mudam com a altura de quem sobe
+            if (boss instanceof Sculptor master) {
+                if (theme != null) return;
+                if (sculptor == null) sculptor = new SculptorTheme(master, game.player);
+                else sculptor.hold(master);
+                return;
+            }
+            if (sculptor != null) return;
             // a mesma luta que voltou: a música sobe de novo de onde estava; outro chefe espera a anterior calar
             if (theme != null) {
                 if (theme.name.equals(boss.music())) theme.boss = boss;
@@ -72,8 +84,8 @@ public final class BossFeel {
         }
     }
 
-    private static boolean heard(MowzieCreature boss, Player player) {
-        return boss.playsMusic() && !boss.music().isEmpty() && !boss.isRemoved() && !player.isCreative() && !player.isSpectator() && boss.distanceTo(player) < 64.0F;
+    static boolean heard(MowzieCreature boss, Player player) {
+        return boss.playsMusic() && !boss.music().isEmpty() && !boss.isRemoved() && boss.isHeardBy(player);
     }
 
     /** Quanto a câmera sai do lugar agora: para cima, para o lado e de giro, em graus; nada = parada. */

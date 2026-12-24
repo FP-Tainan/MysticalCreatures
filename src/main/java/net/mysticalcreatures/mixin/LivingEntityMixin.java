@@ -5,7 +5,9 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.mysticalcreatures.entity.fangs.FangEffects;
+import net.mysticalcreatures.entity.mowz.EarthPower;
 import net.mysticalcreatures.entity.mowz.MowzEffects;
+import net.mysticalcreatures.item.EarthItems;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -29,6 +31,16 @@ abstract class LivingEntityMixin {
     @Inject(method = "canBeAffected", at = @At("HEAD"), cancellable = true)
     private void mysticalcreatures$refuses(MobEffectInstance effect, CallbackInfoReturnable<Boolean> result) {
         if (MowzEffects.refuses((LivingEntity) (Object) this, effect)) result.setReturnValue(false);
+    }
+
+    @Inject(method = "causeFallDamage", at = @At("HEAD"))
+    private void mysticalcreatures$sandals(double distance, float multiplier, DamageSource source, CallbackInfoReturnable<Boolean> result) {
+        EarthItems.landed((LivingEntity) (Object) this, distance);
+    }
+
+    @Inject(method = "jumpFromGround", at = @At("TAIL"))
+    private void mysticalcreatures$pillar(CallbackInfo info) {
+        EarthPower.jumped((LivingEntity) (Object) this);
     }
 
     @Inject(method = "tickEffects", at = @At("HEAD"))

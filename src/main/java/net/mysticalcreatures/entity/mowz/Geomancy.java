@@ -106,20 +106,20 @@ public abstract class Geomancy extends MagicEffect {
         level.broadcastEntityEvent(this, CRUMBLE);
         switch (this.tier()) {
             case NONE, SMALL -> {
-                this.rumble("geomancy.magicchargesmall", 0.9F);
+                this.rumble("geomancy.hitsmall", 0.9F);
                 this.rumble("geomancy.rockbreak", 1.0F);
             }
             case MEDIUM -> {
-                this.rumble("geomancy.magicchargesmall", 0.7F);
+                this.rumble("geomancy.hitsmall", 0.7F);
                 this.rumble("geomancy.breakmedium3", 1.5F);
             }
             case LARGE -> {
-                this.rumble("geomancy.bouldercharge", 1.0F);
+                this.rumble("geomancy.hitbig", 1.0F);
                 this.rumble("geomancy.breakmedium", 0.9F);
                 this.shatter(level, 15.0F, 5.0F, 2.0F);
             }
             case HUGE -> {
-                this.rumble("geomancy.bouldercharge", 0.5F);
+                this.rumble("geomancy.hitbig", 0.5F);
                 this.rumble("geomancy.breaklarge", 0.5F);
                 this.shatter(level, 20.0F, 7.0F, 2.5F);
             }
@@ -150,6 +150,11 @@ public abstract class Geomancy extends MagicEffect {
             super.handleEntityEvent(event);
             return;
         }
+        this.chips();
+    }
+
+    /** As lascas do fim. */
+    protected void chips() {
         for (int i = 0; i < 40.0F * this.getBbWidth(); i++) {
             Vec3 at = this.burst(0.7 * this.getBbWidth());
             this.level().addParticle(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK, this.block()), this.getX() + at.x, this.getY() + 0.5 + at.y + this.getBbHeight() / 2.0F, this.getZ() + at.z, at.x, at.y, at.z);

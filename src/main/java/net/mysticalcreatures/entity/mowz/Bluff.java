@@ -80,6 +80,7 @@ public class Bluff extends MowzieCreature {
             }
         }.setAlertOthers());
         this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
+        this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Sculptor.class, true, false));
     }
 
     private void fly(boolean flying) {

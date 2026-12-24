@@ -1,4 +1,4 @@
-# Mystical Creatures: lista de criaturas (198)
+# Mystical Creatures: lista de criaturas (199)
 
 | id | Nome | Nome em inglês |
 |---|---|---|
@@ -170,6 +170,7 @@
 | bluff | Rochedo | Bluff |
 | elokosa_howler | Elokosa Uivante | Elokosa Howler |
 | elokosa | Elokosa | Elokosa |
+| sculptor | Tongbi, o Escultor | Tongbi, the Sculptor |
 | field_scarecrow | Espantalho | Scarecrow |
 | wisp | Fogo-fátuo | Wisp |
 | nether_wisp | Fogo-fátuo do Nether | Nether Wisp |

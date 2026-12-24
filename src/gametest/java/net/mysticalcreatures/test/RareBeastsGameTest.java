@@ -78,6 +78,7 @@ public class RareBeastsGameTest {
         player.setGameMode(GameType.SURVIVAL);
         player.connection.handleAcceptPlayerLoad(new ServerboundPlayerLoadedPacket());
         player.snapTo(helper.absoluteVec(new Vec3(x, y, z)), 0.0F, 0.0F);
+        Guests.welcome(helper, player);
         return player;
     }
 

@@ -27,6 +27,7 @@ import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.mysticalcreatures.Kind;
 import net.mysticalcreatures.MysticalCreatures;
@@ -72,6 +73,7 @@ public abstract class MowzieCreature extends Creature {
             case NAGA -> Naga::new;
             case BLUFF -> Bluff::new;
             case ELOKOSA -> Elokosa::new;
+            case SCULPTOR -> Sculptor::new;
             case NONE -> throw new IllegalArgumentException("sem espécie");
         };
     }
@@ -84,6 +86,8 @@ public abstract class MowzieCreature extends Creature {
             case GROTTOL -> Grottol.mayBeBorn(level, pos);
             case NAGA -> Naga.mayBeBorn(level, pos);
             case ELOKOSA -> Elokosa.mayBeBorn(level, pos);
+            // no mosteiro eles não brotam em cima do Escultor
+            case BLUFF -> level.getEntitiesOfClass(Sculptor.class, new AABB(pos).inflate(8.0)).isEmpty();
             default -> true;
         };
     }
@@ -201,6 +205,11 @@ public abstract class MowzieCreature extends Creature {
         return "";
     }
 
+    /** Este jogador está perto e em condição de ouvir a música. */
+    public boolean isHeardBy(Player player) {
+        return !player.isCreative() && !player.isSpectator() && this.distanceTo(player) < 64.0F;
+    }
+
     // ---------------------------------------------------------------- morte e dor
 
     @Override
@@ -261,9 +270,31 @@ public abstract class MowzieCreature extends Creature {
         return null;
     }
 
+    /** O que a barra mostra: a vida, se ninguém disser outra coisa. */
+    protected float barProgress() {
+        return this.getHealth() / this.getMaxHealth();
+    }
+
+    protected boolean barShown() {
+        return true;
+    }
+
+    protected Component barName() {
+        return this.getDisplayName();
+    }
+
+    /** Mostra a barra a este jogador mesmo que ele ainda não o tenha visto. */
+    protected final void showBar(ServerPlayer player) {
+        if (this.bar == null) return;
+        this.unseen.remove(player);
+        this.bar.addPlayer(player);
+    }
+
     private void tickBar() {
         if (this.bar == null) return;
-        this.bar.setProgress(this.getHealth() / this.getMaxHealth());
+        this.bar.setProgress(this.barProgress());
+        this.bar.setVisible(this.barShown());
+        this.bar.setName(this.barName());
         // só aparece para quem já viu o chefe de verdade
         this.unseen.removeIf(player -> {
             if (!this.getSensing().hasLineOfSight(player)) return false;
@@ -289,7 +320,7 @@ public abstract class MowzieCreature extends Creature {
     @Override
     public void setCustomName(@Nullable Component name) {
         super.setCustomName(name);
-        if (this.bar != null) this.bar.setName(this.getDisplayName());
+        if (this.bar != null) this.bar.setName(this.barName());
     }
 
     // ---------------------------------------------------------------- golpes

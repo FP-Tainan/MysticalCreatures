@@ -97,6 +97,8 @@ public final class MowzRenderers {
         gecko("bluff", 0.5F, BluffModel::new);
         gecko("elokosa_howler", 0.9F, ElokosaModel::new);
         gecko("elokosa", 0.9F, ElokosaModel::new);
+        gecko("sculptor", 0.7F, SculptorModel::new);
+        EarthRenderers.register();
         EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, MowzEntities.FISSURE, NoopRenderer::new);
         EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, MowzEntities.CRACK, StoneRenderers.CrackRenderer::new);
         EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, MowzEntities.EARTH_SPIKE, StoneRenderers.SpikeRenderer::new);
@@ -149,6 +151,7 @@ public final class MowzRenderers {
         switch (species) {
             case UMVUTHANA, RAPTOR, CRANE, UMVUTHI -> renderer.addMowzLayer(new SunLayer(renderer));
             case ELOKOSA -> renderer.addMowzLayer(new ElokosaLayer(renderer));
+            case SCULPTOR -> renderer.addMowzLayer(new EarthRenderers.StaffLayer(renderer));
             default -> { }
         }
         Drawing drawing = DRAWINGS.get(species);
@@ -187,7 +190,7 @@ public final class MowzRenderers {
         if (look.pose.isEmpty()) return;
         String clip = look.clip.isEmpty() ? look.anim.clip() : look.clip;
         state.actionRole = clip.equals("die") ? "death" : clip;
-        state.actionSeconds = look.tick / 20.0F;
+        state.actionSeconds = (look.tick + look.partial) / 20.0F;
     }
 
     private static void item(CreatureRenderState state, ItemModelResolver items, LivingEntity entity, String part, ItemStack stack) {

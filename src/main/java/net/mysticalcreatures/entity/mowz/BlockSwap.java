@@ -48,8 +48,13 @@ public class BlockSwap extends Entity {
         super.tick();
         if (!(this.level() instanceof ServerLevel level) || --this.left > 0) return;
         // quem quebrou ou trocou o bloco no meio do caminho fica com o que fez
-        for (Swap swap : this.swaps) if (level.getBlockState(swap.pos).is(swap.now.getBlock())) level.setBlock(swap.pos, swap.before, Block.UPDATE_ALL);
-        this.discard();
+        // e o bloco espera sair de cima dele o jogador que estiver no vão
+        this.swaps.removeIf(swap -> {
+            if (!level.getEntitiesOfClass(net.minecraft.world.entity.player.Player.class, new net.minecraft.world.phys.AABB(swap.pos)).isEmpty()) return false;
+            if (level.getBlockState(swap.pos).is(swap.now.getBlock())) level.setBlock(swap.pos, swap.before, Block.UPDATE_ALL);
+            return true;
+        });
+        if (this.swaps.isEmpty()) this.discard();
     }
 
     @Override

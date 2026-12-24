@@ -27,6 +27,11 @@ public final class MowzEntities {
     public static EntityType<Fissure> FISSURE;
     public static EntityType<Fissure.Crack> CRACK;
     public static EntityType<EarthSpike> EARTH_SPIKE;
+    public static EntityType<Boulder> BOULDER;
+    public static EntityType<CourseRock> COURSE_ROCK;
+    public static EntityType<RockSling> ROCK_SLING;
+    public static EntityType<Pillar> PILLAR;
+    public static EntityType<Pillar.Piece> PILLAR_PIECE;
 
     private MowzEntities() {}
 
@@ -36,6 +41,7 @@ public final class MowzEntities {
         Shake.register();
         MowzEffects.register();
         SunPower.register();
+        EarthPower.register();
         POP_BLOCK = add("pop_block", PopBlock::new, 1.0F, 1.0F, type -> type.clientTrackingRange(6).updateInterval(2).noSave());
         BLOCK_SWAP = add("block_swap", BlockSwap::new, 0.1F, 0.1F, type -> type.clientTrackingRange(0));
         ICE_BREATH = add("ice_breath", IceBreath::new, 0.0F, 0.0F, type -> type.clientTrackingRange(8).updateInterval(1).noSave());
@@ -50,6 +56,11 @@ public final class MowzEntities {
         FISSURE = add("fissure", Fissure::new, 1.0F, 1.0F, type -> type.clientTrackingRange(8).updateInterval(1).noSave());
         CRACK = add("fissure_piece", Fissure.Crack::new, 2.0F, 0.1F, type -> type.clientTrackingRange(8).noSave());
         EARTH_SPIKE = add("earth_spike", EarthSpike::new, 1.0F, 1.0F, type -> type.clientTrackingRange(8).noSave());
+        BOULDER = add("boulder", Boulder::new, 1.0F, 1.0F, type -> type.clientTrackingRange(8).updateInterval(1).noSave());
+        COURSE_ROCK = add("course_rock", CourseRock::new, 1.0F, 1.0F, type -> type.clientTrackingRange(8).updateInterval(1).noSave());
+        ROCK_SLING = add("rock_sling", RockSling::new, 1.0F, 1.0F, type -> type.clientTrackingRange(8).updateInterval(1).noSave());
+        PILLAR = add("pillar", Pillar::new, 1.0F, 1.0F, type -> type.clientTrackingRange(8).updateInterval(1).noSave());
+        PILLAR_PIECE = add("pillar_piece", Pillar.Piece::new, 1.0F, 1.0F, type -> type.clientTrackingRange(8).noSave());
         NAGA_DART = add("naga_dart", NagaDart::new, 0.5F, 0.5F, type -> type.clientTrackingRange(4).updateInterval(20));
     }
 

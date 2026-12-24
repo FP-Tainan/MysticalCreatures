@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Set;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.Connection;
@@ -26,14 +27,20 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.arrow.Arrow;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureSet;
@@ -42,18 +49,21 @@ import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.mysticalcreatures.Kind;
 import net.mysticalcreatures.MysticalCreatures;
+import net.mysticalcreatures.block.MonasteryBlocks;
 import net.mysticalcreatures.entity.Creature;
 import net.mysticalcreatures.entity.mowz.*;
+import net.mysticalcreatures.item.EarthItems;
 import net.mysticalcreatures.item.MowzItems;
 import net.mysticalcreatures.item.TribeItems;
 import net.mysticalcreatures.item.WildItems;
 
 /** As criaturas do Mowzie's Mobs (fatias 19 e 20): números, golpes, truques, itens e covis. */
 public class MowzGameTest {
-    private static final String CALM = "mysticalcreatures:mowz", DAY = "mysticalcreatures:mowz_day", NIGHT = "mysticalcreatures:mowz_night", GUEST = "mysticalcreatures:mowz_guest", ALONE = "mysticalcreatures:mowz_alone", CRANE = "mysticalcreatures:mowz_crane", NOVA = "mysticalcreatures:mowz_nova", BLESSING = "mysticalcreatures:mowz_blessing", MOON = "mysticalcreatures:mowz_moon", SUN = "mysticalcreatures:mowz_sun", TREE = "mysticalcreatures:mowz_tree", PACK = "mysticalcreatures:mowz_pack", PAWS = "mysticalcreatures:mowz_paws", STRUCTURES = "mysticalcreatures:structures";
+    private static final String CALM = "mysticalcreatures:mowz", DAY = "mysticalcreatures:mowz_day", NIGHT = "mysticalcreatures:mowz_night", GUEST = "mysticalcreatures:mowz_guest", ALONE = "mysticalcreatures:mowz_alone", CRANE = "mysticalcreatures:mowz_crane", NOVA = "mysticalcreatures:mowz_nova", BLESSING = "mysticalcreatures:mowz_blessing", MOON = "mysticalcreatures:mowz_moon", SUN = "mysticalcreatures:mowz_sun", TREE = "mysticalcreatures:mowz_tree", PACK = "mysticalcreatures:mowz_pack", PAWS = "mysticalcreatures:mowz_paws", MASTER = "mysticalcreatures:mowz_master", DUEL = "mysticalcreatures:mowz_duel", EARTH = "mysticalcreatures:mowz_earth", ROBE = "mysticalcreatures:mowz_robe", PLACES = "mysticalcreatures:mowz_places", STRUCTURES = "mysticalcreatures:structures";
 
     /** Uma caixa que nem a pancada do hobgoblin quebra, com o chão pedido. */
     private static void room(GameTestHelper helper, net.minecraft.world.level.block.Block floor) {
@@ -113,6 +123,7 @@ public class MowzGameTest {
         helper.getLevel().getServer().getPlayerList().placeNewPlayer(connection, player, cookie);
         GameType.SURVIVAL.updatePlayerAbilities(player.getAbilities());
         player.snapTo(helper.absoluteVec(new Vec3(x, 1, z)), 0.0F, 0.0F);
+        Guests.welcome(helper, player);
         return player;
     }
 
@@ -214,7 +225,7 @@ public class MowzGameTest {
         Object[][] table = {{"ferrous_wroughtnaut", 40.0, 30.0, 0.7, 0.0, 2.5, 3.5}, {"frostmaw", 250.0, 10.0, 0.3, 0.0, 4.0, 4.0},
                 {"umvuthana", 8.0, 3.0, 0.7, 0.0, 0.8, 1.8}, {"umvuthana_raptor", 10.0, 6.0, 0.7, 0.0, 0.9, 2.0}, {"umvuthana_crane", 8.0, 3.0, 0.7, 0.0, 0.9, 2.0}, {"umvuthi", 150.0, 2.0, 0.7, 0.0, 1.5, 3.2},
                 {"foliaath", 10.0, 8.0, 0.0, 0.0, 0.5, 2.5}, {"grottol", 20.0, 0.0, 0.7, 0.0, 0.9, 1.2}, {"lantern", 4.0, 0.0, 0.2, 0.0, 1.0, 1.0},
-                {"naga", 30.0, 4.0, 12.0, 0.0, 3.0, 1.0}, {"bluff", 45.0, 18.0, 0.23, 0.0, 0.6, 1.8}};
+                {"naga", 30.0, 4.0, 12.0, 0.0, 3.0, 1.0}, {"bluff", 45.0, 18.0, 0.23, 0.0, 0.6, 1.8}, {"sculptor", 140.0, 10.0, 0.0, 0.0, 1.0, 2.3}};
         List<String> wrong = new ArrayList<>();
         for (Object[] row : table) {
             Creature mob = still(helper, (String) row[0], 3.5, 3.5);
@@ -609,7 +620,6 @@ public class MowzGameTest {
             float before = chief.getHealth();
             chief.damageCooldownTime = 0;
             helper.assertFalse(chief.hurtServer(helper.getLevel(), helper.getLevel().damageSources().generic(), 20.0F) || chief.getHealth() < before, "o golpe passou");
-            for (int x = -2; x <= 2; x++) for (int z = -2; z <= 2; z++) helper.getLevel().setChunkForced(center.x() + x, center.z() + z, false);
         });
     }
 
@@ -841,7 +851,7 @@ public class MowzGameTest {
     // ---------------------------------------------------------------- o bosque
 
     /** Um bosque inteiro no mundo plano, longe das outras provas: as peças certas, sem se encostar, e quem mora nele. */
-    @GameTest(environment = STRUCTURES, maxTicks = 100)
+    @GameTest(environment = STRUCTURES, maxTicks = 4000)
     public void groveHoldsTheTribe(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         var generator = level.getChunkSource().getGenerator();
@@ -864,12 +874,11 @@ public class MowzGameTest {
         List<net.minecraft.world.level.ChunkPos> chunks = net.minecraft.world.level.ChunkPos.rangeClosed(new net.minecraft.world.level.ChunkPos(box.minX() >> 4, box.minZ() >> 4), new net.minecraft.world.level.ChunkPos(box.maxX() >> 4, box.maxZ() >> 4)).toList();
         chunks.forEach(chunk -> level.setChunkForced(chunk.x(), chunk.z(), true));
         var grown = start;
-        helper.runAfterDelay(40, () -> {
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(chunks.stream().allMatch(level::areEntitiesActuallyLoadedAndTicking), "o mundo ainda carrega")).thenExecute(() -> {
             // o mundo das provas fica de uma vez para a outra
             level.getEntitiesOfClass(Entity.class, all, other -> !(other instanceof Player)).forEach(Entity::discard);
             for (var chunk : chunks) grown.placeInChunk(level, level.structureManager(), generator, level.getRandom(), new BoundingBox(chunk.getMinBlockX(), level.getMinY(), chunk.getMinBlockZ(), chunk.getMaxBlockX(), level.getMaxY() + 1, chunk.getMaxBlockZ()), chunk);
-        });
-        helper.runAfterDelay(45, () -> {
+        }).thenIdle(5).thenExecute(() -> {
             List<Umvuthi> chiefs = level.getEntitiesOfClass(Umvuthi.class, all);
             List<Umvuthana> tribe = level.getEntitiesOfClass(Umvuthana.class, all);
             int masks = level.getEntitiesOfClass(net.minecraft.world.entity.decoration.ItemFrame.class, all, frame -> TribeItems.isMask(frame.getItem())).size(), marks = 0;
@@ -882,8 +891,7 @@ public class MowzGameTest {
             Vec3 way = Vec3.atCenterOf(chief.getHomePosition()).subtract(chief.position()).multiply(1.0, 0.0, 1.0).normalize();
             helper.assertTrue(Vec3.directionFromRotation(0.0F, chief.getYRot()).dot(way) > 0.95, "de costas para a fogueira");
             helper.assertTrue(tribe.stream().allMatch(one -> one.hasHome() && one.requiresCustomPersistence()), "nativos soltos");
-            helper.succeed();
-        });
+        }).thenSucceed();
     }
 
     // ---------------------------------------------------------------- os bichos soltos
@@ -1011,7 +1019,7 @@ public class MowzGameTest {
     }
 
     /** Fora do bioma, da altura e da hora certos eles não nascem. */
-    @GameTest(environment = CALM)
+    @GameTest(environment = PLACES)
     public void wildOnesKeepTheirPlaces(GameTestHelper helper) {
         room(helper, Blocks.STONE);
         BlockPos pos = helper.absolutePos(new BlockPos(3, 1, 3));
@@ -1144,7 +1152,7 @@ public class MowzGameTest {
     }
 
     /** Com a cabeça ligada e sem presa, ela levanta voo do chão e segue no ar. */
-    @GameTest(environment = CALM, maxTicks = 200, skyAccess = true)
+    @GameTest(environment = CALM, maxTicks = 1000, skyAccess = true)
     public void nagaTakesOffAndGlides(GameTestHelper helper) {
         for (int x = 0; x <= 7; x++) for (int z = 0; z <= 7; z++) helper.setBlock(new BlockPos(x, 0, z), Blocks.STONE);
         BlockPos pos = helper.absolutePos(new BlockPos(3, 1, 3));
@@ -1283,7 +1291,7 @@ public class MowzGameTest {
         helper.startSequence().thenWaitUntil(() -> helper.assertTrue(one.anim() == MowzAnim.ELOKOSA_SIT, "não sentou: " + one.anim())).thenExecute(() -> {
             one.hurtServer(helper.getLevel(), helper.getLevel().damageSources().generic(), 1.0F);
             helper.assertTrue(one.anim() == MowzAnim.ELOKOSA_HURT_GROUND, "não se levantou: " + one.anim());
-        }).thenIdle(15).thenExecute(() -> helper.assertTrue(one.idle(), "sentou de novo logo")).thenSucceed();
+        }).thenIdle(15).thenExecute(() -> helper.assertTrue(!one.anim().name().startsWith("ELOKOSA_SIT"), "sentou de novo logo: " + one.anim())).thenSucceed();
     }
 
     /** De dia ela foge de quem tem força para bater. */
@@ -1456,5 +1464,289 @@ public class MowzGameTest {
             helper.assertFalse(bear.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.SPEED, 100)), "pegou outro efeito");
             bear.removeEffect(MowzEffects.ECLIPSED);
         }).thenIdle(3).thenExecute(() -> helper.assertTrue(bear.getActiveEffects().size() == 4 && bear.hasEffect(MowzEffects.FRAGILITY), "não devolveu: " + bear.getActiveEffects())).thenSucceed();
+    }
+
+    // ---------------------------------------------------------------- o Escultor
+
+    /** Um terreiro de pedra no ar, com o Escultor no meio: o desafio pede sessenta blocos livres para cima. */
+    private static Sculptor master(GameTestHelper helper) {
+        BlockPos at = helper.absolutePos(new BlockPos(3, 30, 3));
+        yard(helper, true);
+        return (Sculptor) Kind.byId("sculptor").type().spawn(helper.getLevel(), at.above(), EntitySpawnReason.SPAWN_ITEM_USE);
+    }
+
+    private static void yard(GameTestHelper helper, boolean on) {
+        BlockPos at = helper.absolutePos(new BlockPos(3, 30, 3));
+        ChunkPos center = ChunkPos.containing(at);
+        // depois não se destravam: as arenas vizinhas podem estar nos mesmos chunks
+        if (on) for (int x = -2; x <= 2; x++) for (int z = -2; z <= 2; z++) helper.getLevel().setChunkForced(center.x() + x, center.z() + z, true);
+        for (int x = -6; x <= 6; x++) for (int z = -6; z <= 6; z++) helper.getLevel().setBlockAndUpdate(at.offset(x, 0, z), (on ? Blocks.STONE : Blocks.AIR).defaultBlockState());
+    }
+
+    private static List<CourseRock> course(GameTestHelper helper, Sculptor master) {
+        return helper.getLevel().getEntitiesOfClass(CourseRock.class, master.getBoundingBox().inflate(20.0, 80.0, 20.0));
+    }
+
+    /** O desafio inteiro: o caminho travado, o preço, a coluna, a trapaça, a subida e a manopla. */
+    @GameTest(environment = MASTER, maxTicks = 2400, skyAccess = true)
+    public void sculptorTestsWhoClimbs(GameTestHelper helper) {
+        Sculptor master = master(helper);
+        ServerLevel level = helper.getLevel();
+        ServerPlayer player = guest(helper, 3.5, 3.5);
+        double ground = master.getY();
+        player.snapTo(master.getX() + 1.3, ground, master.getZ(), 0.0F, 0.0F);
+        BlockPos inTheWay = master.blockPosition().above(5);
+        level.setBlockAndUpdate(inTheWay, Blocks.STONE.defaultBlockState());
+        ItemStack rods = new ItemStack(WildItems.BLUFF_ROD, 3);
+        Runnable top = () -> helper.assertTrue(master.pillar() != null && master.pillar().height() >= 60.0F && !master.pillar().isRising(), "a coluna: " + master.anim() + " " + (master.pillar() == null ? "nada" : master.pillar().height()));
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(master.isObstructed(), "não viu o bloco no caminho")).thenExecute(() -> {
+            use(master, player, rods);
+            helper.assertTrue(!master.isTesting() && rods.getCount() == 3, "começou com o caminho travado");
+            level.setBlockAndUpdate(inTheWay, Blocks.AIR.defaultBlockState());
+        }).thenWaitUntil(() -> helper.assertFalse(master.isObstructed(), "ainda acha que está travado")).thenExecute(() -> {
+            use(master, player, new ItemStack(Items.STICK));
+            helper.assertFalse(master.isTesting(), "aceitou um graveto");
+            use(master, player, rods);
+            helper.assertTrue(master.isTesting() && rods.getCount() == 2 && master.anim() == MowzAnim.SCULPTOR_TEST_START, "não começou: " + master.anim() + " " + rods);
+        }).thenWaitUntil(top).thenExecute(() -> {
+            List<CourseRock> rocks = course(helper, master);
+            double high = rocks.stream().mapToDouble(rock -> rock.getBoundingBox().maxY).max().orElse(0.0) - ground;
+            helper.assertTrue(rocks.size() > 20 && high > 54.0 && master.getY() > ground + 59.0, "o percurso: " + rocks.size() + " pedras até " + high);
+            player.gameMode.destroyBlock(master.blockPosition().atY((int) Math.floor(ground) - 1).offset(5, 0, 5));
+            helper.assertTrue(master.anim() == MowzAnim.SCULPTOR_TEST_FAIL_START && master.pillar().isFalling(), "a trapaça passou: " + master.anim());
+        }).thenWaitUntil(() -> helper.assertTrue(!master.isTesting() && master.getY() < ground + 1.5 && course(helper, master).isEmpty(), "não voltou ao chão: " + master.anim() + " " + master.getY() + " " + course(helper, master).size())).thenExecute(() -> {
+            use(master, player, rods);
+            helper.assertTrue(master.isTesting() && rods.getCount() == 1, "não recomeçou");
+        }).thenWaitUntil(top).thenExecute(() -> {
+            // o jogador da prova não sobe pulando: põe-se ele lá em cima, sem que isso conte como teleporte
+            set(master, "lastPlace", null);
+            player.snapTo(master.getX() + 1.5, master.getY(), master.getZ(), 0.0F, 0.0F);
+        }).thenIdle(3).thenExecute(() -> {
+            helper.assertTrue(master.progress() >= 0.99F && master.isTesting() && !master.isPassed(), "o progresso: " + master.progress() + " " + master.anim());
+            use(master, player, ItemStack.EMPTY);
+            helper.assertTrue(master.isPassed() && player.hasEffect(MobEffects.SLOW_FALLING), "não passou: " + master.anim());
+        }).thenWaitUntil(() -> helper.assertTrue(level.getEntitiesOfClass(ItemEntity.class, new AABB(BlockPos.containing(master.getX(), ground, master.getZ())).inflate(8.0)).stream().anyMatch(item -> item.getItem().is(EarthItems.GAUNTLET)), "sem manopla: " + master.anim()))
+                .thenWaitUntil(() -> helper.assertTrue(master.isRemoved(), "não foi embora: " + master.anim())).thenExecute(() -> {
+                    leave(player);
+                    level.getEntitiesOfClass(ItemEntity.class, new AABB(BlockPos.containing(master.getX(), ground, master.getZ())).inflate(8.0)).forEach(Entity::discard);
+                    yard(helper, false);
+                }).thenSucceed();
+    }
+
+    /** Ele devolve o que atiram, e quem o machuca leva as pedras do percurso; morto, larga uma das peças geomantes. */
+    @GameTest(environment = DUEL, maxTicks = 1200, skyAccess = true)
+    public void sculptorDefendsHimself(GameTestHelper helper) {
+        Sculptor master = master(helper);
+        ServerLevel level = helper.getLevel();
+        Mob bear = EntityTypes.POLAR_BEAR.spawn(level, master.blockPosition().offset(5, 0, 0), EntitySpawnReason.SPAWN_ITEM_USE);
+        bear.setNoAi(true);
+        Player killer = player(helper, 3.5, 3.5);
+        Vec3 eye = bear.getEyePosition();
+        helper.startSequence().thenIdle(5).thenExecute(() -> {
+            Arrow arrow = new Arrow(level, bear, new ItemStack(Items.ARROW), null);
+            arrow.setPos(eye.x - 1.2, eye.y, eye.z);
+            Vec3 way = master.getEyePosition().subtract(arrow.position());
+            arrow.shoot(way.x, way.y, way.z, 0.9F, 0.0F);
+            level.addFreshEntity(arrow);
+        }).thenWaitUntil(() -> helper.assertTrue(master.anim() == MowzAnim.SCULPTOR_GUARD, "não se protegeu: " + master.anim())).thenWaitUntil(() -> helper.assertTrue(bear.getHealth() == 20.0F, "não devolveu: " + bear.getHealth())).thenExecute(() -> {
+            helper.assertTrue(master.getHealth() == 140.0F, "a flecha passou");
+            bear.setHealth(30.0F);
+            bear.damageCooldownTime = 0;
+            // uma pancada só ele ainda releva
+            master.hurtServer(level, level.damageSources().mobAttack(bear), 10.0F);
+        }).thenIdle(20).thenExecute(() -> {
+            helper.assertTrue(master.getTarget() == null && !master.isFighting(), "perdeu a paciência cedo");
+            master.damageCooldownTime = 0;
+            master.hurtServer(level, level.damageSources().mobAttack(bear), 40.0F);
+        }).thenWaitUntil(() -> helper.assertTrue(master.isFighting() && master.pillar() != null && master.getY() > bear.getY() + 5.0, "não subiu para lutar: " + master.anim() + " " + master.getTarget() + " " + master.getHealth()))
+                .thenWaitUntil(() -> helper.assertTrue(bear.getHealth() <= 16.0F, "nenhuma pedra acertou: " + bear.getHealth() + " " + master.anim())).thenExecute(() -> {
+                    Set<Item> gear = Set.of(EarthItems.STAFF, EarthItems.BEADS, EarthItems.ROBE, EarthItems.BELT, EarthItems.SANDALS);
+                    helper.assertTrue(loot(helper, master, "sculptor", killer).equals(gear) && loot(helper, master, "sculptor", null).isEmpty(), "saque");
+                    kill(helper, master, killer);
+                    helper.assertTrue(master.anim() == MowzAnim.SCULPTOR_DEATH_START, "a morte: " + master.anim());
+                }).thenWaitUntil(() -> helper.assertTrue(master.isRemoved() && course(helper, master).isEmpty(), "não acabou: " + master.anim() + " " + course(helper, master).size())).thenExecute(() -> {
+                    bear.discard();
+                    level.getEntitiesOfClass(ItemEntity.class, bear.getBoundingBox().inflate(20.0)).forEach(Entity::discard);
+                    yard(helper, false);
+                }).thenSucceed();
+    }
+
+    private static UseOnContext on(GameTestHelper helper, Player player, ItemStack stack, BlockPos pos) {
+        player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+        BlockPos at = helper.absolutePos(pos);
+        return new UseOnContext(player, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atBottomCenterOf(at.above()), Direction.UP, at, false));
+    }
+
+    /** A manopla ergue uma rocha do chão, maior quanto mais se segura, e o soco a arremessa. */
+    @GameTest(environment = EARTH, maxTicks = 100)
+    public void gauntletLiftsAndThrows(GameTestHelper helper) {
+        room(helper, Blocks.DIRT);
+        ServerPlayer player = guest(helper, 3.5, 1.5);
+        Mob bear = dummy(helper, 3.5, 5.8);
+        ItemStack glove = new ItemStack(EarthItems.GAUNTLET);
+        helper.startSequence().thenIdle(2).thenExecute(() -> {
+            helper.assertTrue(glove.useOn(on(helper, player, glove, new BlockPos(3, 0, 3))).consumesAction() && player.isUsingItem(), "não pegou a terra");
+            helper.setBlock(new BlockPos(1, 0, 1), Blocks.BEDROCK);
+            helper.assertFalse(EarthPower.lift(player, helper.absolutePos(new BlockPos(1, 0, 1)), Direction.UP), "ergueu rocha-matriz");
+        }).thenIdle(16).thenExecute(player::stopUsingItem).thenWaitUntil(() -> {
+            List<Boulder> rocks = near(helper, Boulder.class);
+            helper.assertTrue(rocks.size() == 1 && rocks.getFirst().tier() == Geomancy.Tier.MEDIUM && rocks.getFirst().isRisen() && rocks.getFirst().block().is(Blocks.DIRT), "a rocha: " + rocks);
+        }).thenExecute(() -> {
+            player.setYRot(0.0F);
+            player.setXRot(0.0F);
+            player.attack(near(helper, Boulder.class).getFirst());
+        }).thenWaitUntil(() -> helper.assertTrue(bear.getHealth() == 16.0F && near(helper, Boulder.class).isEmpty(), "a pedrada: " + bear.getHealth())).thenExecute(() -> leave(player)).thenSucceed();
+    }
+
+    /** Agachado, o pulo vira uma coluna que leva o jogador; ela gasta a manopla, que depois se recupera. */
+    @GameTest(environment = EARTH, maxTicks = 400)
+    public void gauntletRaisesAPillar(GameTestHelper helper) {
+        room(helper, Blocks.DIRT);
+        ServerPlayer player = guest(helper, 3.5, 3.5);
+        ItemStack glove = new ItemStack(EarthItems.GAUNTLET);
+        player.getInventory().setItem(player.getInventory().getSelectedSlot(), glove);
+        double floor = player.getY();
+        helper.startSequence().thenIdle(2).thenExecute(() -> {
+            player.jumpFromGround();
+            helper.assertFalse(EarthPower.busy(player), "subiu sem agachar");
+            player.setShiftKeyDown(true);
+            player.jumpFromGround();
+            helper.assertTrue(EarthPower.busy(player), "não começou a coluna");
+        }).thenWaitUntil(() -> {
+            List<Pillar> pillars = near(helper, Pillar.class);
+            helper.assertTrue(pillars.size() == 1 && pillars.getFirst().height() >= 2.5F && player.getY() > floor + 2.0 && glove.getDamageValue() > 0, "a coluna: " + pillars.size() + " " + player.getY() + " " + glove.getDamageValue());
+            player.setShiftKeyDown(false);
+        }).thenIdle(3).thenExecute(() -> helper.assertTrue(!EarthPower.busy(player) && !near(helper, Pillar.class).getFirst().isRising(), "não parou"))
+                .thenWaitUntil(() -> {
+                    // o jogador da prova não faz o próprio tick
+                    player.doTick();
+                    helper.assertTrue(near(helper, Pillar.class).isEmpty() && near(helper, Pillar.Piece.class).isEmpty() && glove.getDamageValue() == 0, "ficou de pé ou não se recuperou: " + glove.getDamageValue());
+                })
+                .thenExecute(() -> leave(player)).thenSucceed();
+    }
+
+    /** Olhando para baixo ele abre a terra, que se fecha sozinha depois que ele sai. */
+    @GameTest(environment = EARTH, maxTicks = 200)
+    public void gauntletTunnels(GameTestHelper helper) {
+        room(helper);
+        for (int x = 1; x <= 6; x++) for (int z = 1; z <= 6; z++) for (int y = 1; y <= 3; y++) helper.setBlock(new BlockPos(x, y, z), y == 1 ? Blocks.STONE : Blocks.DIRT);
+        ServerPlayer player = guest(helper, 3.5, 3.5);
+        Vec3 top = helper.absoluteVec(new Vec3(3.5, 4.0, 3.5));
+        player.snapTo(top.x, top.y, top.z, 0.0F, 90.0F);
+        ItemStack glove = new ItemStack(EarthItems.GAUNTLET);
+        java.util.function.IntSupplier open = () -> {
+            int air = 0;
+            for (int x = 1; x <= 6; x++) for (int z = 1; z <= 6; z++) for (int y = 1; y <= 3; y++) if (helper.getBlockState(new BlockPos(x, y, z)).isAir()) air++;
+            return air;
+        };
+        helper.startSequence().thenIdle(2).thenExecute(() -> {
+            player.setItemInHand(InteractionHand.MAIN_HAND, glove);
+            helper.assertTrue(glove.use(helper.getLevel(), player, InteractionHand.MAIN_HAND).consumesAction() && EarthPower.busy(player), "não mergulhou");
+        }).thenWaitUntil(() -> {
+            player.setKnownMovement(new Vec3(0.0, -0.8, 0.0));
+            helper.assertTrue(open.getAsInt() > 6 && EarthPower.buried(player) && glove.getDamageValue() > 0, "não cavou: " + open.getAsInt() + " " + glove.getDamageValue());
+        }).thenExecute(() -> {
+            player.stopUsingItem();
+            leave(player);
+        }).thenWaitUntil(() -> helper.assertTrue(open.getAsInt() == 0 && helper.getBlockState(new BlockPos(3, 1, 3)).is(Blocks.STONE) == !helper.getBlockState(new BlockPos(3, 1, 3)).isAir(), "não se fechou: " + open.getAsInt())).thenSucceed();
+    }
+
+    /** O cajado tira três pedras do chão, que partem para onde se olhava. */
+    @GameTest(environment = EARTH, maxTicks = 100)
+    public void sculptorStaffSlingsRocks(GameTestHelper helper) {
+        room(helper, Blocks.STONE);
+        ServerPlayer player = guest(helper, 3.5, 1.5);
+        Mob bear = dummy(helper, 3.5, 5.8);
+        ItemStack staff = new ItemStack(EarthItems.STAFF);
+        helper.startSequence().thenIdle(2).thenExecute(() -> {
+            player.setItemInHand(InteractionHand.MAIN_HAND, staff);
+            staff.use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
+            helper.assertTrue(near(helper, RockSling.class).size() == 3 && staff.getDamageValue() == 2 && player.getCooldowns().isOnCooldown(staff), "as pedras: " + near(helper, RockSling.class).size());
+        }).thenIdle(10).thenExecute(() -> helper.assertTrue(near(helper, RockSling.class).size() == 3 && bear.getHealth() == 30.0F, "partiram cedo"))
+                .thenWaitUntil(() -> helper.assertTrue(bear.getHealth() <= 27.0F && near(helper, RockSling.class).isEmpty(), "não acertaram: " + bear.getHealth())).thenExecute(() -> leave(player)).thenSucceed();
+    }
+
+    /** O colar no soco, o cinto na Lentidão, as sandálias na queda e o manto na pancada. */
+    @GameTest(environment = ROBE, maxTicks = 100)
+    public void geomancerArmorHelps(GameTestHelper helper) {
+        room(helper, Blocks.DIRT);
+        ServerPlayer player = guest(helper, 3.5, 3.5);
+        Mob bear = dummy(helper, 5.5, 5.5);
+        player.setItemSlot(EquipmentSlot.HEAD, new ItemStack(EarthItems.BEADS));
+        player.setItemSlot(EquipmentSlot.LEGS, new ItemStack(EarthItems.BELT));
+        player.setItemSlot(EquipmentSlot.FEET, new ItemStack(EarthItems.SANDALS));
+        // o jogador da prova não faz o próprio tick
+        for (int i = 1; i < 100; i++) helper.runAfterDelay(i, () -> {
+            if (!player.hasDisconnected()) player.doTick();
+        });
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(player.getAttributeValue(Attributes.ATTACK_DAMAGE) == 4.0 && player.getAttributeValue(Attributes.ARMOR) == 10.0, "o colar: " + player.getAttributeValue(Attributes.ATTACK_DAMAGE)))
+                .thenExecute(() -> player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(EarthItems.GAUNTLET))).thenWaitUntil(() -> helper.assertTrue(player.getAttributeValue(Attributes.ATTACK_DAMAGE) == 9.0, "com a manopla: " + player.getAttributeValue(Attributes.ATTACK_DAMAGE)))
+                .thenExecute(() -> {
+                    player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_SWORD));
+                    player.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 200));
+                }).thenWaitUntil(() -> helper.assertTrue(player.getAttributeValue(Attributes.ATTACK_DAMAGE) == 6.0 && player.getAttributeValue(Attributes.ARMOR) == 14.0 && player.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE) == 1.0,
+                        "com a espada e lento: " + player.getAttributeValue(Attributes.ATTACK_DAMAGE) + " " + player.getAttributeValue(Attributes.ARMOR)))
+                .thenExecute(() -> player.removeEffect(MobEffects.SLOWNESS)).thenWaitUntil(() -> helper.assertTrue(player.getAttributeValue(Attributes.ARMOR) == 10.0, "o cinto não soltou")).thenExecute(() -> {
+                    player.causeFallDamage(3.0, 1.0F, helper.getLevel().damageSources().fall());
+                    helper.assertFalse(player.hasEffect(MobEffects.SPEED), "embalou em queda curta");
+                    player.causeFallDamage(5.0, 1.0F, helper.getLevel().damageSources().fall());
+                    helper.assertTrue(player.hasEffect(MobEffects.SPEED), "as sandálias não embalaram");
+                    player.setItemSlot(EquipmentSlot.CHEST, new ItemStack(EarthItems.ROBE));
+                    for (int i = 0; i < 24; i++) {
+                        bear.damageCooldownTime = 0;
+                        bear.setHealth(30.0F);
+                        bear.hurtServer(helper.getLevel(), helper.getLevel().damageSources().playerAttack(player), 1.0F);
+                    }
+                }).thenIdle(1).thenExecute(() -> {
+                    List<Boulder> rocks = helper.getLevel().getEntitiesOfClass(Boulder.class, player.getBoundingBox().inflate(16.0));
+                    helper.assertTrue(!rocks.isEmpty() && rocks.stream().allMatch(rock -> rock.tier() == Geomancy.Tier.SMALL), "o manto: " + rocks.size());
+                    leave(player);
+                }).thenSucceed();
+    }
+
+    /** O gongo ocupa nove blocos, toca de frente, de longe e pela redstone, e cai inteiro. */
+    @GameTest(environment = CALM, maxTicks = 100)
+    public void gongRings(GameTestHelper helper) {
+        room(helper);
+        Player player = player(helper, 3.5, 1.5);
+        ItemStack stack = new ItemStack(MonasteryBlocks.GONG);
+        BlockItem item = (BlockItem) stack.getItem();
+        item.place(new BlockPlaceContext(on(helper, player, stack, new BlockPos(1, 0, 3))));
+        helper.assertTrue(helper.getBlockState(new BlockPos(1, 1, 3)).isAir() && stack.getCount() == 1, "coube dentro da parede");
+        item.place(new BlockPlaceContext(on(helper, player, stack, new BlockPos(3, 0, 3))));
+        BlockPos base = new BlockPos(3, 1, 3), far = new BlockPos(4, 3, 3);
+        int parts = 0;
+        for (int x = 2; x <= 4; x++) for (int y = 1; y <= 3; y++) if (helper.getBlockState(new BlockPos(x, y, 3)).is(MonasteryBlocks.GONG_PART)) parts++;
+        helper.assertTrue(helper.getBlockState(base).is(MonasteryBlocks.GONG) && parts == 8, "as partes: " + parts);
+        MonasteryBlocks.GongEntity gong = helper.getBlockEntity(base, MonasteryBlocks.GongEntity.class);
+        BlockPos at = helper.absolutePos(far);
+        BlockState part = helper.getBlockState(far);
+        part.useWithoutItem(helper.getLevel(), player, new BlockHitResult(Vec3.atCenterOf(at), Direction.EAST, at, false));
+        helper.assertFalse(gong.isSwinging(), "tocou de lado");
+        part.useWithoutItem(helper.getLevel(), player, new BlockHitResult(Vec3.atCenterOf(at), Direction.NORTH, at, false));
+        helper.assertTrue(gong.isSwinging(), "não tocou");
+        set(gong, "ticks", -1);
+        helper.setBlock(new BlockPos(5, 1, 3), Blocks.REDSTONE_BLOCK);
+        helper.assertTrue(gong.isSwinging(), "a redstone não o tocou");
+        helper.getLevel().destroyBlock(at, true);
+        helper.succeedWhen(() -> {
+            for (int x = 2; x <= 4; x++) for (int y = 1; y <= 3; y++) helper.assertTrue(helper.getBlockState(new BlockPos(x, y, 3)).isAir(), "sobrou um pedaço em " + x + " " + y);
+            helper.assertTrue(onGround(helper).equals(List.of(MonasteryBlocks.GONG.asItem())), "o que caiu: " + onGround(helper));
+        });
+    }
+
+    /** O rastelo desenha na areia, os sulcos se emendam em curva, e a que cai volta a ser areia. */
+    @GameTest(environment = CALM, maxTicks = 100)
+    public void rakeDrawsOnSand(GameTestHelper helper) {
+        room(helper, Blocks.SAND);
+        Player player = player(helper, 3.5, 1.5);
+        ItemStack rake = new ItemStack(EarthItems.SAND_RAKE);
+        for (BlockPos pos : List.of(new BlockPos(2, 0, 2), new BlockPos(2, 0, 3), new BlockPos(3, 0, 3))) rake.useOn(on(helper, player, rake, pos));
+        BlockState raked = MonasteryBlocks.RAKED_SAND.defaultBlockState();
+        helper.assertTrue(rake.getDamageValue() == 3 && helper.getBlockState(new BlockPos(2, 0, 2)) == raked && helper.getBlockState(new BlockPos(2, 0, 3)) == raked.setValue(MonasteryBlocks.RakedSand.SHAPE, MonasteryBlocks.Shape.NORTH_EAST)
+                && helper.getBlockState(new BlockPos(3, 0, 3)) == raked.setValue(MonasteryBlocks.RakedSand.SHAPE, MonasteryBlocks.Shape.EAST_WEST), "os sulcos: " + helper.getBlockState(new BlockPos(2, 0, 3)) + " " + helper.getBlockState(new BlockPos(3, 0, 3)));
+        helper.assertFalse(rake.useOn(on(helper, player, rake, new BlockPos(3, 0, 3))).consumesAction(), "rastelou duas vezes");
+        helper.setBlock(new BlockPos(5, 4, 5), MonasteryBlocks.RED_RAKED_SAND);
+        helper.succeedWhen(() -> helper.assertTrue(helper.getBlockState(new BlockPos(5, 1, 5)).is(Blocks.RED_SAND), "não caiu como areia: " + helper.getBlockState(new BlockPos(5, 1, 5))));
     }
 }

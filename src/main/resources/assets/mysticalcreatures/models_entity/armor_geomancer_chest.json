@@ -1,0 +1,16 @@
+{"texW":64,
+"texH":32,
+"scale":1,
+"parts":[
+{"name":"body","pos":[0,0,0],"rot":[0,0,0],"cubes":[]},
+{"name":"armorBody","pos":[0,0,0],"rot":[0,0,0],"cubes":[],"parent":"body"},
+{"name":"robes","pos":[0,0,0],"rot":[0,0,0],"cubes":[{"uv":[0,0],"inflate":0.25,"mirror":false,"from":[-4,0,-2],"size":[8,12,4]}],"parent":"armorBody"},
+{"name":"right_arm","pos":[-5,2,0],"rot":[0,0,0],"cubes":[]},
+{"name":"armorRightArm","pos":[1,0,0],"rot":[0,0,0],"cubes":[{"uv":[36,10],"inflate":0.25,"mirror":false,"from":[-4,2.75,-2],"size":[3,6,4]},{"uv":[24,0],"inflate":0.25,"mirror":true,"from":[-5,2.75,-3],"size":[4,2,6]},{"uv":[48,22],"inflate":0.25,"mirror":false,"from":[-4,-2,-2.01],"size":[4,6,4]}],"parent":"right_arm"},
+{"name":"pauldron","pos":[-1.75,-0.875,0],"rot":[0,0,-0.30543],"cubes":[{"uv":[36,20],"inflate":0,"mirror":false,"from":[-5,-2,-2],"size":[2,3,4]},{"uv":[1,16],"inflate":0,"mirror":false,"from":[-3,-3,-3],"size":[4,4,6]}],"parent":"armorRightArm"},
+{"name":"left_arm","pos":[5,2,0],"rot":[0,0,0],"cubes":[]},
+{"name":"armorLeftArm","pos":[-1,0,0],"rot":[0,0,0],"cubes":[{"uv":[36,10],"inflate":0.25,"mirror":true,"from":[1,2.75,-2],"size":[3,6,4]},{"uv":[24,0],"inflate":0.25,"mirror":false,"from":[1,2.75,-3],"size":[4,2,6]}],"parent":"left_arm"}
+],
+"anims":{
+
+}}

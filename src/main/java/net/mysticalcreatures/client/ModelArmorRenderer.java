@@ -1,5 +1,7 @@
 package net.mysticalcreatures.client;
 
+import java.util.Map;
+import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -36,7 +38,11 @@ public final class ModelArmorRenderer implements ArmorRenderer {
     private final EquipmentSlot slot;
 
     private ModelArmorRenderer(ModelPart root, Identifier texture, EquipmentSlot slot) {
-        this.model = new Model<>(root, RenderTypes::armorCutoutNoCull) {};
+        this(new Model<>(root, RenderTypes::armorCutoutNoCull) {}, texture, slot);
+    }
+
+    private ModelArmorRenderer(Model<Object> model, Identifier texture, EquipmentSlot slot) {
+        this.model = model;
         this.texture = texture;
         this.slot = slot;
     }
@@ -69,6 +75,22 @@ public final class ModelArmorRenderer implements ArmorRenderer {
     /** Armadura GeckoLib convertida ({@code models_entity/<model>.json}), com a textura {@code textures/entity/equipment/<texture>.png}. */
     static void registerGeo(String model, String texture, EquipmentSlot slot, ItemLike item) {
         registerGeo(model, "equipment/" + texture, slot, root -> {}, item);
+    }
+
+    /** O mesmo, com peças que se mexem com quem veste. */
+    public static void registerSwinging(String model, String texture, EquipmentSlot slot, BiConsumer<Map<String, ModelPart>, HumanoidRenderState> swing, ItemLike item) {
+        Identifier location = MysticalCreatures.id("textures/entity/" + texture + ".png");
+        ArmorRenderer.register(context -> {
+            ModelPart root = JsonModels.bake(model);
+            Map<String, ModelPart> parts = JsonModels.parts(root, model);
+            return new ModelArmorRenderer(new Model<>(root, RenderTypes::armorCutoutNoCull) {
+                @Override
+                public void setupAnim(Object state) {
+                    super.setupAnim(state);
+                    if (state instanceof HumanoidRenderState humanoid) swing.accept(parts, humanoid);
+                }
+            }, location, slot);
+        }, item);
     }
 
     /** O mesmo, com a textura em qualquer pasta de {@code textures/entity} e um ajuste no modelo pronto. */

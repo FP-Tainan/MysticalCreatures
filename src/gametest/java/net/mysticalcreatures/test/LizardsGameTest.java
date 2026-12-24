@@ -94,6 +94,7 @@ public class LizardsGameTest {
         helper.getLevel().getServer().getPlayerList().placeNewPlayer(connection, player, cookie);
         // entra no modo padrão do servidor de provas (criativo, invulnerável): troca de verdade
         player.setGameMode(GameType.SURVIVAL);
+        Guests.welcome(helper, player);
         return player;
     }
 

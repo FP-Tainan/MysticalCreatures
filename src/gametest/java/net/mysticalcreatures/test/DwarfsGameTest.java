@@ -92,6 +92,7 @@ public class DwarfsGameTest {
         GameType.SURVIVAL.updatePlayerAbilities(player.getAbilities());
         player.snapTo(helper.absoluteVec(new Vec3(x, 1, z)), 0.0F, 0.0F);
         DwarfReputation.set(player, reputation);
+        Guests.welcome(helper, player);
         return player;
     }
 

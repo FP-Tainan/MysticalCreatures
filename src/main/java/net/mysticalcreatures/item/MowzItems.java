@@ -23,6 +23,7 @@ import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.item.equipment.EquipmentAssets;
 import net.minecraft.world.level.Level;
 import net.mysticalcreatures.MysticalCreatures;
+import net.mysticalcreatures.block.MonasteryBlocks;
 import net.mysticalcreatures.entity.mowz.AxeAttack;
 import net.mysticalcreatures.entity.mowz.IceBreath;
 import org.jspecify.annotations.Nullable;
@@ -55,6 +56,9 @@ public final class MowzItems {
                 .jukeboxPlayable(ResourceKey.create(Registries.JUKEBOX_SONG, MysticalCreatures.id("petiole"))));
         TribeItems.register();
         WildItems.register();
+        EarthItems.register();
+        MonasteryBlocks.register();
+        for (net.minecraft.world.level.block.Block block : List.of(MonasteryBlocks.GONG, MonasteryBlocks.RAKED_SAND, MonasteryBlocks.RED_RAKED_SAND)) ALL.add(block.asItem());
     }
 
     /** Com o golpe carregado, o botão direito varre um arco largo; agachado, racha o chão. */

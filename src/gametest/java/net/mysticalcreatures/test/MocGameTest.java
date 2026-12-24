@@ -86,6 +86,7 @@ public class MocGameTest {
         helper.getLevel().getServer().getPlayerList().placeNewPlayer(connection, player, cookie);
         GameType.SURVIVAL.updatePlayerAbilities(player.getAbilities());
         player.snapTo(helper.absoluteVec(new Vec3(x, 1, z)), 0.0F, 0.0F);
+        Guests.welcome(helper, player);
         return player;
     }
 

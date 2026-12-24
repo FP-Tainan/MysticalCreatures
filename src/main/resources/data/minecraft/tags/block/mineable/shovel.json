@@ -5,6 +5,8 @@
     "mysticalcreatures:podzol_path",
     "mysticalcreatures:goblin_podzol",
     "mysticalcreatures:wyvern_dirt",
-    "mysticalcreatures:wyvern_grass_block"
+    "mysticalcreatures:wyvern_grass_block",
+    "mysticalcreatures:raked_sand",
+    "mysticalcreatures:red_raked_sand"
   ]
 }

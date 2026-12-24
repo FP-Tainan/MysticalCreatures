@@ -325,6 +325,7 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
     protected float getShadowRadius(CreatureRenderState state) {
         // a Elokosa do dia tem menos da metade da sombra
         if (this.mowz == Kind.Mowz.ELOKOSA && !state.mowz.active) return super.getShadowRadius(state) * 0.444F;
+        if (this.mowz == Kind.Mowz.SCULPTOR) return super.getShadowRadius(state) * (1.0F - state.mowz.values[0]);
         return super.getShadowRadius(state) * (this.prim == Kind.Prim.BRAIN_SLIME || this.prim == Kind.Prim.TREASURE_SLIME ? state.prim.width : 1.0F);
     }
 

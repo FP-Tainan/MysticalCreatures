@@ -266,7 +266,7 @@ public final class Kind {
     public Prim prim = Prim.NONE;
 
     /** As espécies do Mowzie's Mobs (fatias 19 e 20); cada uma tem a sua classe ({@link net.mysticalcreatures.entity.mowz.MowzieCreature#factory}). */
-    public enum Mowz { NONE, NAUT, FROSTMAW, UMVUTHANA, CRANE, RAPTOR, UMVUTHI, FOLIAATH, GROTTOL, LANTERN, NAGA, BLUFF, ELOKOSA }
+    public enum Mowz { NONE, NAUT, FROSTMAW, UMVUTHANA, CRANE, RAPTOR, UMVUTHI, FOLIAATH, GROTTOL, LANTERN, NAGA, BLUFF, ELOKOSA, SCULPTOR }
 
     public Mowz mowz = Mowz.NONE;
 

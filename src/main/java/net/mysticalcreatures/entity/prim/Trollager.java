@@ -112,6 +112,12 @@ public class Trollager extends PrimCreature {
         return this.entityData.get(BLOCK);
     }
 
+    /** O goblin montado só aponta o alvo: quem anda e bate é o troll. */
+    @Override
+    public @Nullable LivingEntity getControllingPassenger() {
+        return null;
+    }
+
     /** O creeper de apoio por perto não deixa o sol petrificá-lo. */
     void support() {
         this.supported = 100;

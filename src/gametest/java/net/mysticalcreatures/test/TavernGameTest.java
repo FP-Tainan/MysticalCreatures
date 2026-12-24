@@ -103,6 +103,7 @@ public class TavernGameTest {
         player.setGameMode(GameType.SURVIVAL);
         player.connection.handleAcceptPlayerLoad(new ServerboundPlayerLoadedPacket());
         player.snapTo(helper.absoluteVec(new Vec3(x, 2, z)), 0.0F, 0.0F);
+        Guests.welcome(helper, player);
         return player;
     }
 

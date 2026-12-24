@@ -1,0 +1,72 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": [
+          "gui",
+          "ground",
+          "fixed",
+          "on_shelf"
+        ],
+        "model": {
+          "type": "minecraft:model",
+          "model": "mysticalcreatures:item/earthrend_gauntlet"
+        }
+      },
+      {
+        "when": [
+          "thirdperson_lefthand",
+          "firstperson_lefthand"
+        ],
+        "model": {
+          "type": "minecraft:condition",
+          "property": "minecraft:using_item",
+          "on_false": {
+            "type": "minecraft:special",
+            "base": "mysticalcreatures:item/earthrend_gauntlet_in_hand",
+            "model": {
+              "type": "mysticalcreatures:earth_item",
+              "shape": "gauntlet",
+              "left": true
+            }
+          },
+          "on_true": {
+            "type": "minecraft:special",
+            "base": "mysticalcreatures:item/earthrend_gauntlet_in_hand",
+            "model": {
+              "type": "mysticalcreatures:earth_item",
+              "shape": "gauntlet",
+              "left": true,
+              "open": true
+            }
+          }
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:condition",
+      "property": "minecraft:using_item",
+      "on_false": {
+        "type": "minecraft:special",
+        "base": "mysticalcreatures:item/earthrend_gauntlet_in_hand",
+        "model": {
+          "type": "mysticalcreatures:earth_item",
+          "shape": "gauntlet",
+          "left": false
+        }
+      },
+      "on_true": {
+        "type": "minecraft:special",
+        "base": "mysticalcreatures:item/earthrend_gauntlet_in_hand",
+        "model": {
+          "type": "mysticalcreatures:earth_item",
+          "shape": "gauntlet",
+          "left": false,
+          "open": true
+        }
+      }
+    }
+  }
+}

@@ -113,6 +113,7 @@ public class PrimGameTest {
         helper.getLevel().getServer().getPlayerList().placeNewPlayer(connection, player, cookie);
         GameType.SURVIVAL.updatePlayerAbilities(player.getAbilities());
         player.snapTo(helper.absoluteVec(new Vec3(x, 1, z)), 0.0F, 0.0F);
+        Guests.welcome(helper, player);
         return player;
     }
 
@@ -314,6 +315,20 @@ public class PrimGameTest {
     }
 
     /** Uma em cada quatro investidas começa pela martelada: a prova espera a pancada sair. */
+    /** Com um goblin nas costas o troll continua andando e batendo. */
+    @GameTest(environment = NIGHT, maxTicks = 400)
+    public void riddenTrollStillFights(GameTestHelper helper) {
+        room(helper);
+        Trollager troll = born(helper, "trollager", 2.2, 2.2);
+        Mob bear = dummy(helper, 4.6, 4.6);
+        if (!troll.isVehicle()) puppet(helper, "primitive_goblin", 2.2, 2.2).startRiding(troll, true, false);
+        helper.succeedWhen(() -> {
+            helper.assertTrue(troll.isVehicle(), "o goblin desceu");
+            if (troll.getTarget() != bear) troll.setTarget(bear);
+            helper.assertTrue(bear.getHealth() < 30.0F, "não bateu: " + troll.state());
+        });
+    }
+
     @GameTest(environment = NIGHT, maxTicks = 600)
     public void trollSwingsAndSmashes(GameTestHelper helper) {
         room(helper);
@@ -331,7 +346,7 @@ public class PrimGameTest {
             seen.add(troll.state());
         });
         helper.startSequence().thenWaitUntil(() -> {
-            helper.assertTrue(seen.contains(Trollager.SWING) && seen.contains(Trollager.SWING_END), "gestos: " + seen);
+            helper.assertTrue(seen.contains(Trollager.SWING) && seen.contains(Trollager.SWING_END), "gestos: " + seen + ", viveu " + troll.tickCount + " ticks, pedra " + troll.isStone() + ", alvo " + troll.getTarget() + ", em " + helper.relativeVec(troll.position()));
             helper.assertTrue(lowest[0] <= 22.0F, "a pancada tira 8, e a vida é " + lowest[0]);
         }).thenExecute(() -> {
             troll.removeFreeWill();
