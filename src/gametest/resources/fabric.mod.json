@@ -33,6 +33,7 @@
       "net.mysticalcreatures.test.BeastGameTest",
       "net.mysticalcreatures.test.DreadGameTest",
       "net.mysticalcreatures.test.MyrmexGameTest",
+      "net.mysticalcreatures.test.SaintGameTest",
       "net.mysticalcreatures.test.TavernGameTest"
     ],
     "fabric-client-gametest": [
@@ -59,6 +60,8 @@
       "net.mysticalcreatures.test.DwellingClientTest",
       "net.mysticalcreatures.test.DreadClientTest",
       "net.mysticalcreatures.test.MyrmexClientTest",
+      "net.mysticalcreatures.test.SaintClientTest",
+      "net.mysticalcreatures.test.SaintHomeClientTest",
       "net.mysticalcreatures.test.BeastClientTest",
       "net.mysticalcreatures.test.SculptorClientTest",
       "net.mysticalcreatures.test.MonasteryClientTest",

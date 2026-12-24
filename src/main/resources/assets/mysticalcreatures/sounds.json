@@ -5491,5 +5491,1019 @@
       }
     ],
     "subtitle": "subtitles.mysticalcreatures.ice.myrmex_die"
+  },
+  "entity.saint.atroxiia_step": {
+    "sounds": [
+      "mysticalcreatures:saint/atroxiia/step"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.step"
+  },
+  "entity.saint.atroxiia_hurt": {
+    "sounds": [
+      "mysticalcreatures:saint/atroxiia/hurt"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.hurt"
+  },
+  "entity.saint.atroxiia_die": {
+    "sounds": [
+      "mysticalcreatures:saint/atroxiia/die"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.die"
+  },
+  "entity.saint.atroxiia_eat": {
+    "sounds": [
+      "mysticalcreatures:saint/atroxiia/eat"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.eat"
+  },
+  "entity.saint.atroxiia_slam": {
+    "sounds": [
+      "mysticalcreatures:saint/atroxiia/slam"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.strike"
+  },
+  "entity.saint.atroxiia_swipe": {
+    "sounds": [
+      "mysticalcreatures:saint/atroxiia/swipe"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.strike"
+  },
+  "entity.saint.atroxiia_helheim_quake1": {
+    "sounds": [
+      "mysticalcreatures:saint/atroxiia/helheim_quake1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.strike"
+  },
+  "entity.saint.atroxiia_helheim_quake2": {
+    "sounds": [
+      "mysticalcreatures:saint/atroxiia/helheim_quake2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.strike"
+  },
+  "entity.saint.atroxiia_devastating_sweep": {
+    "sounds": [
+      "mysticalcreatures:saint/atroxiia/devastating_sweep"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.strike"
+  },
+  "entity.saint.atroxiia_precise_strike": {
+    "sounds": [
+      "mysticalcreatures:saint/atroxiia/precise_strike"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.strike"
+  },
+  "entity.saint.atroxiia_gungnir_stab": {
+    "sounds": [
+      "mysticalcreatures:saint/atroxiia/gungnir_stab"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.strike"
+  },
+  "entity.saint.atroxiia_slither": {
+    "sounds": [
+      "mysticalcreatures:saint/atroxiia/slither"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.strike"
+  },
+  "entity.saint.atroxiia_underwater_bite": {
+    "sounds": [
+      "mysticalcreatures:saint/atroxiia/underwater_bite"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.strike"
+  },
+  "entity.saint.atroxiia_grumble1": {
+    "sounds": [
+      "mysticalcreatures:saint/atroxiia/grumble1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.grumble"
+  },
+  "entity.saint.atroxiia_grumble2": {
+    "sounds": [
+      "mysticalcreatures:saint/atroxiia/grumble2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.grumble"
+  },
+  "entity.saint.atroxiia_grumble3": {
+    "sounds": [
+      "mysticalcreatures:saint/atroxiia/grumble3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.grumble"
+  },
+  "entity.saint.atroxiia_flex": {
+    "sounds": [
+      "mysticalcreatures:saint/atroxiia/flex"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.grumble"
+  },
+  "entity.saint.cindervane_fire_body_start": {
+    "sounds": [
+      "mysticalcreatures:saint/cindervane/fire_body_start"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.spit"
+  },
+  "entity.saint.cindervane_fire_body_explosion": {
+    "sounds": [
+      "mysticalcreatures:saint/cindervane/fire_body_explosion"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.spit"
+  },
+  "entity.saint.cindervane_step": {
+    "sounds": [
+      "mysticalcreatures:saint/cindervane/step"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.step"
+  },
+  "entity.saint.cindervane_hurt": {
+    "sounds": [
+      "mysticalcreatures:saint/cindervane/hurt"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.hurt"
+  },
+  "entity.saint.cindervane_die": {
+    "sounds": [
+      "mysticalcreatures:saint/cindervane/die"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.die"
+  },
+  "entity.saint.cindervane_flap": {
+    "sounds": [
+      "mysticalcreatures:saint/cindervane/flap"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.wings"
+  },
+  "entity.saint.cindervane_eat": {
+    "sounds": [
+      "mysticalcreatures:saint/cindervane/eat"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.eat"
+  },
+  "entity.saint.cindervane_takeoff": {
+    "sounds": [
+      "mysticalcreatures:saint/cindervane/takeoff"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.wings"
+  },
+  "entity.saint.cindervane_landed": {
+    "sounds": [
+      "mysticalcreatures:saint/cindervane/landed"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.wings"
+  },
+  "entity.saint.cindervane_bite": {
+    "sounds": [
+      "mysticalcreatures:saint/cindervane/bite"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.strike"
+  },
+  "entity.saint.cindervane_double_bite": {
+    "sounds": [
+      "mysticalcreatures:saint/cindervane/double_bite"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.strike"
+  },
+  "entity.saint.cindervane_magma_volley": {
+    "sounds": [
+      "mysticalcreatures:saint/cindervane/magma_volley"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.spit"
+  },
+  "entity.saint.cindervane_slash": {
+    "sounds": [
+      "mysticalcreatures:saint/cindervane/slash"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.strike"
+  },
+  "entity.saint.cindervane_grumble1": {
+    "sounds": [
+      "mysticalcreatures:saint/cindervane/grumble1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.grumble"
+  },
+  "entity.saint.cindervane_grumble2": {
+    "sounds": [
+      "mysticalcreatures:saint/cindervane/grumble2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.grumble"
+  },
+  "entity.saint.cindervane_grumble3": {
+    "sounds": [
+      "mysticalcreatures:saint/cindervane/grumble3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.grumble"
+  },
+  "entity.saint.cindervane_flex": {
+    "sounds": [
+      "mysticalcreatures:saint/cindervane/flex"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.grumble"
+  },
+  "entity.saint.ignivorus_step": {
+    "sounds": [
+      "mysticalcreatures:saint/ignivorus/step"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.step"
+  },
+  "entity.saint.ignivorus_hurt": {
+    "sounds": [
+      "mysticalcreatures:saint/ignivorus/hurt"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.hurt"
+  },
+  "entity.saint.ignivorus_die": {
+    "sounds": [
+      "mysticalcreatures:saint/ignivorus/die"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.die"
+  },
+  "entity.saint.ignivorus_flap": {
+    "sounds": [
+      "mysticalcreatures:saint/ignivorus/flap"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.wings"
+  },
+  "entity.saint.ignivorus_eat": {
+    "sounds": [
+      "mysticalcreatures:saint/ignivorus/eat"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.eat"
+  },
+  "entity.saint.ignivorus_takeoff": {
+    "sounds": [
+      "mysticalcreatures:saint/ignivorus/takeoff"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.wings"
+  },
+  "entity.saint.ignivorus_landed": {
+    "sounds": [
+      "mysticalcreatures:saint/ignivorus/landed"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.wings"
+  },
+  "entity.saint.ignivorus_bite": {
+    "sounds": [
+      "mysticalcreatures:saint/ignivorus/bite"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.strike"
+  },
+  "entity.saint.ignivorus_body_slam": {
+    "sounds": [
+      "mysticalcreatures:saint/ignivorus/body_slam"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.strike"
+  },
+  "entity.saint.ignivorus_roar": {
+    "sounds": [
+      "mysticalcreatures:saint/ignivorus/roar"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.roar"
+  },
+  "entity.saint.ignivorus_stomp": {
+    "sounds": [
+      "mysticalcreatures:saint/ignivorus/stomp"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.strike"
+  },
+  "entity.saint.ignivorus_wing_swipe": {
+    "sounds": [
+      "mysticalcreatures:saint/ignivorus/wing_swipe"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.strike"
+  },
+  "entity.saint.ignivorus_breath_start": {
+    "sounds": [
+      "mysticalcreatures:saint/ignivorus/breath_start"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.spit"
+  },
+  "entity.saint.ignivorus_breathing": {
+    "sounds": [
+      "mysticalcreatures:saint/ignivorus/breathing"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.spit"
+  },
+  "entity.saint.ignivorus_breath_end": {
+    "sounds": [
+      "mysticalcreatures:saint/ignivorus/breath_end"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.spit"
+  },
+  "entity.saint.ignivorus_charge": {
+    "sounds": [
+      "mysticalcreatures:saint/ignivorus/charge"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.spit"
+  },
+  "entity.saint.ignivorus_shoot": {
+    "sounds": [
+      "mysticalcreatures:saint/ignivorus/shoot"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.spit"
+  },
+  "entity.saint.ignivorus_phase2_enter": {
+    "sounds": [
+      "mysticalcreatures:saint/ignivorus/phase2_enter"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.strike"
+  },
+  "entity.saint.ignivorus_phase2_exit": {
+    "sounds": [
+      "mysticalcreatures:saint/ignivorus/phase2_exit"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.strike"
+  },
+  "entity.saint.ignivorus_skyfall": {
+    "sounds": [
+      "mysticalcreatures:saint/ignivorus/skyfall"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.roar"
+  },
+  "entity.saint.ignivorus_grumble1": {
+    "sounds": [
+      "mysticalcreatures:saint/ignivorus/grumble1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.grumble"
+  },
+  "entity.saint.ignivorus_grumble2": {
+    "sounds": [
+      "mysticalcreatures:saint/ignivorus/grumble2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.grumble"
+  },
+  "entity.saint.ignivorus_grumble3": {
+    "sounds": [
+      "mysticalcreatures:saint/ignivorus/grumble3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.grumble"
+  },
+  "entity.saint.ignivorus_flex": {
+    "sounds": [
+      "mysticalcreatures:saint/ignivorus/flex"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.grumble"
+  },
+  "entity.saint.nulljaw_hurt": {
+    "sounds": [
+      "mysticalcreatures:saint/nulljaw/hurt"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.hurt"
+  },
+  "entity.saint.nulljaw_die": {
+    "sounds": [
+      "mysticalcreatures:saint/nulljaw/die"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.die"
+  },
+  "entity.saint.nulljaw_eat": {
+    "sounds": [
+      "mysticalcreatures:saint/nulljaw/eat"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.eat"
+  },
+  "entity.saint.nulljaw_bite": {
+    "sounds": [
+      "mysticalcreatures:saint/nulljaw/bite"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.strike"
+  },
+  "entity.saint.nulljaw_grumble1": {
+    "sounds": [
+      "mysticalcreatures:saint/nulljaw/grumble1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.grumble"
+  },
+  "entity.saint.nulljaw_grumble2": {
+    "sounds": [
+      "mysticalcreatures:saint/nulljaw/grumble2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.grumble"
+  },
+  "entity.saint.nulljaw_grumble3": {
+    "sounds": [
+      "mysticalcreatures:saint/nulljaw/grumble3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.grumble"
+  },
+  "entity.saint.raevyx_lightning_beaming": {
+    "sounds": [
+      "mysticalcreatures:saint/raevyx/lightning_beaming"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.spit"
+  },
+  "entity.saint.raevyx_step": {
+    "sounds": [
+      "mysticalcreatures:saint/raevyx/step"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.step"
+  },
+  "entity.saint.raevyx_hurt": {
+    "sounds": [
+      "mysticalcreatures:saint/raevyx/hurt"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.hurt"
+  },
+  "entity.saint.raevyx_die": {
+    "sounds": [
+      "mysticalcreatures:saint/raevyx/die"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.die"
+  },
+  "entity.saint.raevyx_flap": {
+    "sounds": [
+      "mysticalcreatures:saint/raevyx/flap"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.wings"
+  },
+  "entity.saint.raevyx_eat": {
+    "sounds": [
+      "mysticalcreatures:saint/raevyx/eat"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.eat"
+  },
+  "entity.saint.raevyx_takeoff": {
+    "sounds": [
+      "mysticalcreatures:saint/raevyx/takeoff"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.wings"
+  },
+  "entity.saint.raevyx_landed": {
+    "sounds": [
+      "mysticalcreatures:saint/raevyx/landed"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.wings"
+  },
+  "entity.saint.raevyx_lightning_bite": {
+    "sounds": [
+      "mysticalcreatures:saint/raevyx/lightning_bite"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.strike"
+  },
+  "entity.saint.raevyx_horn_gore": {
+    "sounds": [
+      "mysticalcreatures:saint/raevyx/horn_gore"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.strike"
+  },
+  "entity.saint.raevyx_roar": {
+    "sounds": [
+      "mysticalcreatures:saint/raevyx/roar"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.roar"
+  },
+  "entity.saint.raevyx_ground_rend": {
+    "sounds": [
+      "mysticalcreatures:saint/raevyx/ground_rend"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.strike"
+  },
+  "entity.saint.raevyx_lightning_beam_start": {
+    "sounds": [
+      "mysticalcreatures:saint/raevyx/lightning_beam_start"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.spit"
+  },
+  "entity.saint.raevyx_lightning_beam_stop": {
+    "sounds": [
+      "mysticalcreatures:saint/raevyx/lightning_beam_stop"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.spit"
+  },
+  "entity.saint.raevyx_summon_storm": {
+    "sounds": [
+      "mysticalcreatures:saint/raevyx/summon_storm"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.roar"
+  },
+  "entity.saint.raevyx_summon_storm_air": {
+    "sounds": [
+      "mysticalcreatures:saint/raevyx/summon_storm_air"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.roar"
+  },
+  "entity.saint.raevyx_grumble1": {
+    "sounds": [
+      "mysticalcreatures:saint/raevyx/grumble1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.grumble"
+  },
+  "entity.saint.raevyx_grumble2": {
+    "sounds": [
+      "mysticalcreatures:saint/raevyx/grumble2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.grumble"
+  },
+  "entity.saint.raevyx_grumble3": {
+    "sounds": [
+      "mysticalcreatures:saint/raevyx/grumble3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.grumble"
+  },
+  "entity.saint.raevyx_flex": {
+    "sounds": [
+      "mysticalcreatures:saint/raevyx/flex"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.grumble"
+  },
+  "entity.saint.stegonaut_step": {
+    "sounds": [
+      "mysticalcreatures:saint/stegonaut/step"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.step"
+  },
+  "entity.saint.stegonaut_hurt": {
+    "sounds": [
+      "mysticalcreatures:saint/stegonaut/hurt"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.hurt"
+  },
+  "entity.saint.stegonaut_die": {
+    "sounds": [
+      "mysticalcreatures:saint/stegonaut/die"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.die"
+  },
+  "entity.saint.stegonaut_eat": {
+    "sounds": [
+      "mysticalcreatures:saint/stegonaut/eat"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.eat"
+  },
+  "entity.saint.stegonaut_bite": {
+    "sounds": [
+      "mysticalcreatures:saint/stegonaut/bite"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.strike"
+  },
+  "entity.saint.stegonaut_chin_slam": {
+    "sounds": [
+      "mysticalcreatures:saint/stegonaut/chin_slam"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.strike"
+  },
+  "entity.saint.stegonaut_ground_eating": {
+    "sounds": [
+      "mysticalcreatures:saint/stegonaut/ground_eating"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.strike"
+  },
+  "entity.saint.stegonaut_ground_eating_shoot": {
+    "sounds": [
+      "mysticalcreatures:saint/stegonaut/ground_eating_shoot"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.spit"
+  },
+  "entity.saint.stegonaut_ground_slam": {
+    "sounds": [
+      "mysticalcreatures:saint/stegonaut/ground_slam"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.strike"
+  },
+  "entity.saint.stegonaut_ground_slam2": {
+    "sounds": [
+      "mysticalcreatures:saint/stegonaut/ground_slam2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.strike"
+  },
+  "entity.saint.stegonaut_grumble1": {
+    "sounds": [
+      "mysticalcreatures:saint/stegonaut/grumble1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.grumble"
+  },
+  "entity.saint.stegonaut_grumble2": {
+    "sounds": [
+      "mysticalcreatures:saint/stegonaut/grumble2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.grumble"
+  },
+  "entity.saint.stegonaut_grumble3": {
+    "sounds": [
+      "mysticalcreatures:saint/stegonaut/grumble3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.grumble"
+  },
+  "entity.saint.stegonaut_flex": {
+    "sounds": [
+      "mysticalcreatures:saint/stegonaut/flex"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.grumble"
+  },
+  "entity.saint.varasuchus_step": {
+    "sounds": [
+      "mysticalcreatures:saint/varasuchus/step"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.step"
+  },
+  "entity.saint.varasuchus_hurt": {
+    "sounds": [
+      "mysticalcreatures:saint/varasuchus/hurt"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.hurt"
+  },
+  "entity.saint.varasuchus_die": {
+    "sounds": [
+      "mysticalcreatures:saint/varasuchus/die"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.die"
+  },
+  "entity.saint.varasuchus_eat": {
+    "sounds": [
+      "mysticalcreatures:saint/varasuchus/eat"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.eat"
+  },
+  "entity.saint.varasuchus_bite": {
+    "sounds": [
+      "mysticalcreatures:saint/varasuchus/bite"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.strike"
+  },
+  "entity.saint.varasuchus_bite2": {
+    "sounds": [
+      "mysticalcreatures:saint/varasuchus/bite2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.strike"
+  },
+  "entity.saint.varasuchus_horn_gore": {
+    "sounds": [
+      "mysticalcreatures:saint/varasuchus/horn_gore"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.strike"
+  },
+  "entity.saint.varasuchus_claw": {
+    "sounds": [
+      "mysticalcreatures:saint/varasuchus/claw"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.strike"
+  },
+  "entity.saint.varasuchus_slash_barrage": {
+    "sounds": [
+      "mysticalcreatures:saint/varasuchus/slash_barrage"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.strike"
+  },
+  "entity.saint.varasuchus_tail_attack": {
+    "sounds": [
+      "mysticalcreatures:saint/varasuchus/tail_attack"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.strike"
+  },
+  "entity.saint.varasuchus_phase1": {
+    "sounds": [
+      "mysticalcreatures:saint/varasuchus/phase1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.strike"
+  },
+  "entity.saint.varasuchus_phase2": {
+    "sounds": [
+      "mysticalcreatures:saint/varasuchus/phase2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.strike"
+  },
+  "entity.saint.varasuchus_tailguard": {
+    "sounds": [
+      "mysticalcreatures:saint/varasuchus/tailguard"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.strike"
+  },
+  "entity.saint.varasuchus_tailguard_parry": {
+    "sounds": [
+      "mysticalcreatures:saint/varasuchus/tailguard_parry"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.strike"
+  },
+  "entity.saint.varasuchus_grumble1": {
+    "sounds": [
+      "mysticalcreatures:saint/varasuchus/grumble1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.grumble"
+  },
+  "entity.saint.varasuchus_grumble2": {
+    "sounds": [
+      "mysticalcreatures:saint/varasuchus/grumble2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.grumble"
+  },
+  "entity.saint.varasuchus_grumble3": {
+    "sounds": [
+      "mysticalcreatures:saint/varasuchus/grumble3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.grumble"
+  },
+  "entity.saint.varasuchus_flex": {
+    "sounds": [
+      "mysticalcreatures:saint/varasuchus/flex"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.grumble"
+  },
+  "entity.saint.varasuchus_flex2": {
+    "sounds": [
+      "mysticalcreatures:saint/varasuchus/flex2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.grumble"
+  },
+  "entity.saint.volitans_burrow_move": {
+    "sounds": [
+      "mysticalcreatures:saint/volitans/burrow_move"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.strike"
+  },
+  "entity.saint.volitans_step": {
+    "sounds": [
+      "mysticalcreatures:saint/volitans/step"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.step"
+  },
+  "entity.saint.volitans_hurt": {
+    "sounds": [
+      "mysticalcreatures:saint/volitans/hurt"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.hurt"
+  },
+  "entity.saint.volitans_die": {
+    "sounds": [
+      "mysticalcreatures:saint/volitans/die"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.die"
+  },
+  "entity.saint.volitans_flap": {
+    "sounds": [
+      "mysticalcreatures:saint/volitans/flap"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.wings"
+  },
+  "entity.saint.volitans_eat": {
+    "sounds": [
+      "mysticalcreatures:saint/volitans/eat"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.eat"
+  },
+  "entity.saint.volitans_takeoff": {
+    "sounds": [
+      "mysticalcreatures:saint/volitans/takeoff"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.wings"
+  },
+  "entity.saint.volitans_landed": {
+    "sounds": [
+      "mysticalcreatures:saint/volitans/landed"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.wings"
+  },
+  "entity.saint.volitans_bite": {
+    "sounds": [
+      "mysticalcreatures:saint/volitans/bite"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.strike"
+  },
+  "entity.saint.volitans_horn_gore": {
+    "sounds": [
+      "mysticalcreatures:saint/volitans/horn_gore"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.strike"
+  },
+  "entity.saint.volitans_swipe": {
+    "sounds": [
+      "mysticalcreatures:saint/volitans/swipe"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.strike"
+  },
+  "entity.saint.volitans_roar": {
+    "sounds": [
+      "mysticalcreatures:saint/volitans/roar"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.roar"
+  },
+  "entity.saint.volitans_roar_air_water": {
+    "sounds": [
+      "mysticalcreatures:saint/volitans/roar_air_water"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.roar"
+  },
+  "entity.saint.volitans_breath_start": {
+    "sounds": [
+      "mysticalcreatures:saint/volitans/breath_start"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.spit"
+  },
+  "entity.saint.volitans_breathing": {
+    "sounds": [
+      "mysticalcreatures:saint/volitans/breathing"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.spit"
+  },
+  "entity.saint.volitans_breath_end": {
+    "sounds": [
+      "mysticalcreatures:saint/volitans/breath_end"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.spit"
+  },
+  "entity.saint.volitans_poison_ball_ready": {
+    "sounds": [
+      "mysticalcreatures:saint/volitans/poison_ball_ready"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.spit"
+  },
+  "entity.saint.volitans_poison_ball_shoot": {
+    "sounds": [
+      "mysticalcreatures:saint/volitans/poison_ball_shoot"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.spit"
+  },
+  "entity.saint.volitans_enter_burrow": {
+    "sounds": [
+      "mysticalcreatures:saint/volitans/enter_burrow"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.strike"
+  },
+  "entity.saint.volitans_burrow_exit": {
+    "sounds": [
+      "mysticalcreatures:saint/volitans/burrow_exit"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.strike"
+  },
+  "entity.saint.volitans_slammed": {
+    "sounds": [
+      "mysticalcreatures:saint/volitans/slammed"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.strike"
+  },
+  "entity.saint.volitans_grumble1": {
+    "sounds": [
+      "mysticalcreatures:saint/volitans/grumble1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.grumble"
+  },
+  "entity.saint.volitans_grumble2": {
+    "sounds": [
+      "mysticalcreatures:saint/volitans/grumble2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.grumble"
+  },
+  "entity.saint.volitans_grumble3": {
+    "sounds": [
+      "mysticalcreatures:saint/volitans/grumble3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.grumble"
+  },
+  "entity.saint.ivy_voice_blip": {
+    "sounds": [
+      "mysticalcreatures:saint/ivy/voice_blip"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.ivy"
+  },
+  "entity.saint.ivy_hmm": {
+    "sounds": [
+      "mysticalcreatures:saint/ivy/hmm"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.ivy"
+  },
+  "entity.saint.ivy_die": {
+    "sounds": [
+      "mysticalcreatures:saint/ivy/die"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.ivy"
+  },
+  "entity.saint.ivy_trade_start": {
+    "sounds": [
+      "mysticalcreatures:saint/ivy/trade_start"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.ivy"
+  },
+  "entity.saint.ivy_trade_stop": {
+    "sounds": [
+      "mysticalcreatures:saint/ivy/trade_stop"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.ivy"
+  },
+  "entity.saint.ivy_egg": {
+    "sounds": [
+      "mysticalcreatures:saint/ivy/egg"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.ivy"
+  },
+  "entity.saint.ivy_jab": {
+    "sounds": [
+      "mysticalcreatures:saint/ivy/jab"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.ivy"
+  },
+  "entity.saint.ivy_hook": {
+    "sounds": [
+      "mysticalcreatures:saint/ivy/hook"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.ivy"
+  },
+  "entity.saint.ivy_combo": {
+    "sounds": [
+      "mysticalcreatures:saint/ivy/combo"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.ivy"
+  },
+  "entity.saint.ivy_uppercut": {
+    "sounds": [
+      "mysticalcreatures:saint/ivy/uppercut"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.ivy"
+  },
+  "entity.saint.ivy_dash": {
+    "sounds": [
+      "mysticalcreatures:saint/ivy/dash"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.ivy"
+  },
+  "entity.saint.ivy_dodge": {
+    "sounds": [
+      "mysticalcreatures:saint/ivy/dodge"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.ivy"
+  },
+  "entity.saint.ivy_drink": {
+    "sounds": [
+      "mysticalcreatures:saint/ivy/drink"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.ivy"
+  },
+  "entity.saint.ivy_eat": {
+    "sounds": [
+      "mysticalcreatures:saint/ivy/eat"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.ivy"
+  },
+  "entity.saint.ivy_unsheathe": {
+    "sounds": [
+      "mysticalcreatures:saint/ivy/unsheathe"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.ivy"
+  },
+  "entity.saint.ivy_slash": {
+    "sounds": [
+      "mysticalcreatures:saint/ivy/slash"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.ivy"
+  },
+  "entity.saint.ivy_stab": {
+    "sounds": [
+      "mysticalcreatures:saint/ivy/stab"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.ivy"
+  },
+  "entity.saint.ivy_swing": {
+    "sounds": [
+      "mysticalcreatures:saint/ivy/swing"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.ivy"
+  },
+  "entity.saint.ivy_spin": {
+    "sounds": [
+      "mysticalcreatures:saint/ivy/spin"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.ivy"
+  },
+  "entity.saint.ivy_parry": {
+    "sounds": [
+      "mysticalcreatures:saint/ivy/parry"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.ivy"
+  },
+  "entity.saint.ivy_embarrassed": {
+    "sounds": [
+      "mysticalcreatures:saint/ivy/embarrassed"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.ivy"
+  },
+  "entity.saint.ivy_down": {
+    "sounds": [
+      "mysticalcreatures:saint/ivy/down"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.ivy"
+  },
+  "entity.saint.ivy_expire": {
+    "sounds": [
+      "mysticalcreatures:saint/ivy/expire"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.ivy"
+  },
+  "entity.saint.mossback_die": {
+    "sounds": [
+      "mysticalcreatures:saint/mossback/die"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.mossback"
+  },
+  "entity.saint.mossback_hurt": {
+    "sounds": [
+      "mysticalcreatures:saint/mossback/hurt"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.mossback"
+  },
+  "entity.saint.mossback_landed": {
+    "sounds": [
+      "mysticalcreatures:saint/mossback/landed"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.mossback"
+  },
+  "entity.saint.mossback_toxin": {
+    "sounds": [
+      "mysticalcreatures:saint/mossback/toxin"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.saint.mossback"
   }
 }

@@ -44,6 +44,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.mysticalcreatures.entity.Creature;
+import net.mysticalcreatures.entity.Nudge;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -446,7 +447,10 @@ public class Naga extends MowzieCreature {
 
     /** Chega à inclinação da curva acelerando e freando devagar. */
     private static float tilt(float now, float before, float wanted) {
-        float most = now < wanted ? 0.5F : -0.5F, speed = Mth.approach(now - before, most, 0.1F);
+        // sem o zero negativo, que o clamp conta como menor que o zero
+        now += 0.0F;
+        wanted += 0.0F;
+        float most = now < wanted ? 0.5F : -0.5F, speed = Nudge.to(now - before, most, 0.1F);
         speed *= (float) (1.0 - Math.pow(Math.clamp(1.0 - Math.abs(now - wanted) / 10.0, 0.0, 1.0), 4.0));
         return now < wanted ? Math.clamp(now + speed, now, wanted) : Math.clamp(now + speed, wanted, now);
     }
@@ -507,9 +511,9 @@ public class Naga extends MowzieCreature {
             dz *= less;
             flat = Math.sqrt(dx * dx + dz * dz);
             double far = Math.max(1.0E-3, Math.sqrt(flat * flat + dy * dy));
-            self.setYRot(Mth.approachDegrees(Mth.wrapDegrees(self.getYRot() + 90.0F), Mth.wrapDegrees((float) Math.toDegrees(Mth.atan2(dz, dx))), 4.0F) - 90.0F);
+            self.setYRot(Nudge.degrees(Mth.wrapDegrees(self.getYRot() + 90.0F), Mth.wrapDegrees((float) Math.toDegrees(Mth.atan2(dz, dx))), 4.0F) - 90.0F);
             float pitch = (float) -Math.toDegrees(Mth.atan2(-dy, flat));
-            self.setXRot(Mth.approachDegrees(self.getXRot(), pitch, 8.0F));
+            self.setXRot(Nudge.degrees(self.getXRot(), pitch, 8.0F));
             double yaw = Math.toRadians(self.getYRot() + 90.0F);
             Vec3 now = self.getDeltaMovement(), way = new Vec3(speed * Math.cos(yaw) * Math.abs(dx / far), speed * Math.sin(Math.toRadians(pitch)) * Math.abs(dy / far), speed * Math.sin(yaw) * Math.abs(dz / far));
             self.setDeltaMovement(now.add(way.subtract(now).scale(0.1)));

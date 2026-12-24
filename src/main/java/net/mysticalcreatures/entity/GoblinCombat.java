@@ -651,7 +651,7 @@ final class GoblinCombat extends Goal {
         this.mob.getLookControl().setLookAt(point.x, point.y, point.z, speed, speed);
         Vec3 direction = point.subtract(this.mob.getEyePosition());
         float yaw = (float) (Mth.atan2(direction.z, direction.x) * 180.0F / (float) Math.PI) - 90.0F;
-        this.mob.setYRot(Mth.approachDegrees(this.mob.getYRot(), yaw, speed));
+        this.mob.setYRot(Nudge.degrees(this.mob.getYRot(), yaw, speed));
         this.mob.yBodyRot = this.mob.getYRot();
     }
 

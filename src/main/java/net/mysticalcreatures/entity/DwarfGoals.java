@@ -195,7 +195,7 @@ final class DwarfGoals {
         @Override
         public void tick() {
             if (this.throne && this.phase > 0) {
-                float turn = net.minecraft.util.Mth.approachDegrees(this.dwarf.getYRot(), this.facing, 12.0F);
+                float turn = Nudge.degrees(this.dwarf.getYRot(), this.facing, 12.0F);
                 this.dwarf.setYRot(turn);
                 this.dwarf.setYHeadRot(turn);
                 this.dwarf.setYBodyRot(turn);
@@ -309,7 +309,7 @@ final class DwarfGoals {
             this.unseen = this.dwarf.hasLineOfSight(other) ? 0 : this.unseen + 1;
             if (this.talking) {
                 Vec3 to = other.position().subtract(this.dwarf.position());
-                this.dwarf.setYBodyRot(net.minecraft.util.Mth.approachDegrees(this.dwarf.yBodyRot, (float) Math.toDegrees(Math.atan2(-to.x, to.z)), 30.0F));
+                this.dwarf.setYBodyRot(Nudge.degrees(this.dwarf.yBodyRot, (float) Math.toDegrees(Math.atan2(-to.x, to.z)), 30.0F));
                 return;
             }
             boolean close = this.dwarf.distanceToSqr(other) <= 7.5625 && this.dwarf.onGround() && other.onGround();

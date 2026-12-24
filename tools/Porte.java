@@ -253,6 +253,7 @@ public class Porte {
         double length = a.has("animation_length") ? toNumber(a.get("animation_length"), 0) : 0;
         JsonObject bones = new JsonObject();
         JsonObject source = a.getAsJsonObject("bones");
+        if (length == 0 && source != null) length = period(source.toString());
         if (source != null) {
             for (Map.Entry<String, JsonElement> bone : source.entrySet()) {
                 if (!partNames.contains(bone.getKey())) continue;
@@ -284,6 +285,23 @@ public class Porte {
         int family = way < 0 ? -1 : EASINGS.indexOf(n.substring(way == 2 ? 9 : way == 1 ? 7 : 6));
         if (family < 0 && !n.equals("linear")) System.err.println("curva desconhecida: " + name);
         return family < 0 ? 0 : 2 + family * 3 + way;
+    }
+
+    private static final java.util.regex.Pattern RATE = java.util.regex.Pattern.compile("anim_time\\s*\\)?\\s*\\*\\s*(\\d+(?:\\.\\d+)?)");
+
+    /** Sem duração, só com fórmulas: o tempo em que todas as ondas voltam juntas ao começo, para o laço não dar tranco. 0 = não há. */
+    private static double period(String bones) {
+        long common = 0;
+        for (java.util.regex.Matcher rate = RATE.matcher(bones); rate.find(); ) {
+            // de 50 em 50 graus por segundo: as ondas quebradas não voltam juntas, e {@link #channel} fecha a diferença
+            long degrees = Math.max(50, Math.round(Double.parseDouble(rate.group(1)) / 50.0) * 50);
+            while (degrees != 0) {
+                long rest = common % degrees;
+                common = degrees;
+                degrees = rest;
+            }
+        }
+        return common == 0 ? 0 : 360.0 / common;
     }
 
     /** Canal de animação: [[t, x, y, z, curva, força da curva], ...]; a curva vale do quadro de antes até este. */
@@ -335,6 +353,12 @@ public class Porte {
                 double t = end * i / steps;
                 double[] m = map.apply(vector(value, t));
                 frames.add(new double[] {fixed(t, 4), m[0], m[1], m[2], 0});
+            }
+            // o fim do laço encosta no começo, aos poucos (menos no que gira sem parar)
+            double[] first = frames.getFirst().clone(), last = frames.getLast().clone();
+            for (int axis = 1; axis <= 3; axis++) {
+                double gap = first[axis] - last[axis];
+                if (Math.abs(gap) < 90) for (double[] frame : frames) frame[axis] += gap * frame[0] / end;
             }
         } else {
             double[] m = map.apply(vector(value, 0));

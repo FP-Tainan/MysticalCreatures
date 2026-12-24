@@ -1,4 +1,4 @@
-# Mystical Creatures: lista de criaturas (229)
+# Mystical Creatures: lista de criaturas (240)
 
 | id | Nome | Nome em inglês |
 |---|---|---|
@@ -198,6 +198,17 @@
 | myrmex_royal | Princesa Myrmex | Myrmex Royal |
 | myrmex_queen | Rainha Myrmex | Myrmex Queen |
 | myrmex_swarmer | Voadora Myrmex | Myrmex Swarmer |
+| atroxiia | Atroxiia | Atroxiia |
+| cindervane | Cindervane | Cindervane |
+| ignivorus | Ignivorus | Ignivorus |
+| nulljaw | Nulljaw | Nulljaw |
+| raevyx | Raevyx | Raevyx |
+| stegonaut | Stegonaut | Stegonaut |
+| varasuchus | Varasuchus | Varasuchus |
+| volitans | Volitans | Volitans |
+| ivy | Ivy | Ivy |
+| mossback | Mossback | Mossback |
+| moop | Moop | Moop |
 | elokosa_howler | Elokosa Uivante | Elokosa Howler |
 | elokosa | Elokosa | Elokosa |
 | sculptor | Tongbi, o Escultor | Tongbi, the Sculptor |

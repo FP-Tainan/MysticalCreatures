@@ -1,0 +1,1 @@
+{"texW":40,"texH":8,"scale":1,"parts":[{"name":"bb_main","pos":[0,24,0],"rot":[0,0,0],"cubes":[{"uv":[0,-20],"inflate":0,"mirror":false,"from":[0,-8,-10],"size":[0,8,20]}]},{"name":"bb_main__c1","parent":"bb_main","pos":[0,-4,0],"rot":[0,0,-1.5708],"cubes":[{"uv":[0,-20],"inflate":0,"mirror":false,"from":[0,-4,-10],"size":[0,8,20]}]}],"anims":{}}

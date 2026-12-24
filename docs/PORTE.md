@@ -1,6 +1,6 @@
 # Porte das criaturas para o 26.4
 
-O Mystical Creatures junta 229 criaturas de 18 mods (lista em `lista-criaturas.md`) numa entidade só, `Creature`,
+O Mystical Creatures junta 240 criaturas de 19 mods (lista em `lista-criaturas.md`) numa entidade só, `Creature`,
 guiada pelos dados de cada `Kind` (lista em `Kinds.java`). Este arquivo diz de onde vem cada uma, o que já está pronto,
 o que falta e em que ordem o trabalho vai.
 
@@ -14,7 +14,11 @@ O resumo que importa está aqui.
 **100% (560 de 560 pontos)** da lista de 89 criaturas. A fatia 11 trouxe as quatro estruturas: o acampamento orc, a
 estátua dos gnomos, o acampamento dos homens-lagarto e o acampamento goblin.
 
-**Na conta geral, 68% (1383 de 2040).** A fatia 23 terminou o Ice and Fire (82 pontos): os sete do pavor (o servo, o carniçal, a fera, o
+**Na conta geral, 72% (1471 de 2040).** A fatia 24 trouxe o Saint's Dragons inteiro (88 pontos): os oito dragões grandes
+(Atroxiia, Cindervane, Ignivorus, Nulljaw, Raevyx, Stegonaut, Varasuchus e Volitans), com a doma, a montaria no chão, no ar e na água,
+os golpes, os ovos e os filhotes; o Mossback, o Moop e a Ivy, a mercadora que vira companheira; e três moradas.
+
+Antes da fatia 24: **68% (1383 de 2040).** A fatia 23 trouxe o fim do Ice and Fire (82 pontos): os sete do pavor (o servo, o carniçal, a fera, o
 rastejador, o cavaleiro com o cavalo dele, o lich e a rainha), com as espadas, os cajados, a chave que acorda a rainha e o mausoléu
 onde ela dorme; e as seis castas dos myrmex (a operária, o soldado, a sentinela, a princesa, a rainha e a voadora), com os ovos, a
 infância em três fases, a confiança da colônia, as trocas, o cajado, o enxame, os blocos e os formigueiros do deserto e da selva.
@@ -154,7 +158,7 @@ Se uma peça sair (por exemplo, se a licença não deixar portar os discos), ela
 | 21 | **Ice and Fire, parte 1**: a base dos dragões e os 3 dragões; anfíptero, hipogrifo e hipocampo | 10 + 46 | feita |
 | 22 | **Ice and Fire, parte 2**: serpente marinha, hidra, ciclope, verme da morte, górgona, sereia, cocatriz, ave estinfália, pixie, troll e fantasma | 74 | feita |
 | 23 | **Ice and Fire, parte 3**: a colônia dos myrmex e as 7 criaturas do pavor | 4 + 82 | feita |
-| 24 | **Saint's Dragons**: os 9 dragões, a mercadora e o Moop | 6 + 82 | a fazer |
+| 24 | **Saint's Dragons**: os 9 dragões, a mercadora e o Moop | 6 + 82 | feita |
 | 25 | **Mar**: Thalassophobia e o dragão do oceano e o mermorph do Sea Dwellers | 100 | a fazer |
 | 26 | **Alex's Mobs, parte 1**: os 5 grandes e alguns médios | 64 | a fazer |
 | 27 | **Alex's Mobs, parte 2** | 64 | a fazer |
@@ -806,6 +810,35 @@ Goblins da taverna e da caravana do Goblins Tyranny:
 - **Formigueiro.** O grande vem com o mundo, no deserto e na selva: o salão da rainha, quatro salas, duas rampas até a superfície, quinze
   moradores, quatro ovos, uma larva, uma pupa e os casulos cheios.
 
+## O que a fatia 24 decidiu (24/12/2026, pode ser revisto)
+
+- **Doma.** Atroxiia, Raevyx, Volitans e Ignivorus não aceitam comida de pé: com pouca vida caem no chão (60 pontos; o Ignivorus, 150), e
+  aí é que comem da mão. Quem demora vê o dragão se levantar. Os outros quatro se rendem à comida que cada um gosta. Selvagens, só o
+  Varasuchus e o Volitans atacam quem passa; os outros se defendem.
+- **Ordens e montaria.** Agachado e de mão vazia, o dono troca entre ficar, seguir e andar solto; de mão vazia, monta. O Atroxiia, o
+  Cindervane e o Stegonaut precisam de sela e levam baú; no Cindervane cabem dois. As teclas são as três das outras montarias mais uma
+  nova, V, o golpe especial.
+- **Golpes.** Todo golpe tem o tempo da animação do original. O dragão solto escolhe pela distância e por onde está (chão, ar, água).
+- **Ovos.** Macho e fêmea põem um ovo, que racha duas vezes antes de chocar; o do Raevyx anda mais depressa na trovoada. O Nulljaw não põe
+  ovo, o filhote nasce pronto. A comida faz o filhote crescer mais cedo.
+- **Raridade.** Os grandes nascem com cerca de um terço do peso do original, que contava com um mundo só deles; aqui dividem os biomas com
+  mais duzentas criaturas. O Ignivorus e o Varasuchus não nascem soltos: cada um tem o seu ninho.
+- **Moradas.** A cratera do Ignivorus nos campos, o charco do Varasuchus na beira d'água e a casa da Ivy na mata, com a planta deste mod.
+  Nos ninhos há um baú e, às vezes, um ovo.
+- **Ivy.** No original ela era recrutada numa conversa por telas e tinha um inventário próprio. Aqui conta a confiança: depois de oito
+  negócios, quem se agacha e a chama tem companhia. Ela luta com os punhos ou com a espada que receber, esquiva, come o que lhe dão, e
+  quando cai espera o dono levantá-la por um minuto e meio. Quem bate nela fica dois minutos sem negócio. As listas, os preços e as falas
+  são deste mod.
+- **Mossback.** Vai na mão e pode ser atirado; onde cai solta a nuvem que envenena, enjoa e cega. O filhote não aguenta a queda. Come grãos
+  de cacau, escolha deste mod.
+- **Moop.** Peixe de cardume, vai no balde.
+- **Voo dos bichos de montaria.** O servidor que não permite voar expulsava quem pairasse montado; todas as montarias voadoras do Ice and
+  Fire e do Saint's Dragons agora se declaram como tal.
+- **Giros.** A conta do jogo que vira um ângulo aos poucos derruba o servidor quando parte do zero negativo. O mod todo passou a usar a
+  dele (`Nudge`), inclusive nos anões, nos goblins, na Naga, na sereia, nos myrmex e nos dragões mortos.
+- **Crédito.** O Saint's Dragons é de Leon Saint, com licença MIT (https://github.com/LilRicefield/saints-dragons). Modelos, texturas e
+  sons são dele; o comportamento foi reescrito.
+
 ## Licenças dos mods de origem (lidas em 23/12/2026)
 
 O `fabric.mod.json` diz "porte particular, sem distribuição", mas o repositório no GitHub é **público**, então as texturas,
@@ -1019,6 +1052,24 @@ Todos andam a 0,2. Os esqueletos têm 80% dos números dos vivos.
 | myrmex_queen | EntityMyrmexQueen | põe os ovos e cava a colônia | G |
 | myrmex_swarmer | EntityMyrmexSwarmer | o enxame em item, do lado de quem o soltou | M |
 | hippocampus | EntityHippocampus | come alga da mão e fica de quem a deu; de sela, nada depressa e deixa o dono respirar debaixo d'água | M |
+
+### Saint's Dragons (Fabric 1.20.1, GeckoLib) — 11 (feitas na fatia 24)
+
+Todos: animação própria para cada golpe, brilho, e uma hora de dormir. Os grandes têm sexo, ovo, filhote e montaria.
+
+| criatura | original | o que tem de seu | tam. |
+|---|---|---|---|
+| atroxiia | Atroxiia | neve; congela a água onde pisa, estoca com a ponta de gelo e abala o chão | G |
+| cindervane | Cindervane | montanha; voa com dois, cospe brasas e se acende, queimando quem chega perto | G |
+| ignivorus | Ignivorus | o maior; sopro de fogo, pilares, chuva de fogo, e se ergue nas duas patas quando ferido | G |
+| nulljaw | Nulljaw | End; paira, leva o dono pendurado, salta no espaço e some | G |
+| raevyx | Raevyx | raio que salta de um para outro, feixe, e a tempestade que o carrega | G |
+| stegonaut | Stegonaut | couraça; pilares de pedra, e protege o dono que está perto | G |
+| varasuchus | Varasuchus | beira d'água; apara com a cauda e devolve, e fica em pé na segunda fase | G |
+| volitans | Volitans | mar; nada, voa e anda, espinhos venenosos, e se enterra para sair embaixo da presa | G |
+| ivy | Ivy | mercadora e companheira | M |
+| mossback | Mossback | vai na mão, é atirado e solta uma nuvem | G |
+| moop | Moop | peixe de cardume, vai no balde | P |
 
 ### The Orcs (Fabric 1.20, GeckoLib; `PathfinderMob`) — 4
 
@@ -1362,5 +1413,10 @@ com a textura do original. Sem saque (o original só soltava o que ela levava).
   cava e o formigueiro grande, com todo ponto da planta conferido.
 - `MyrmexClientTest` (cliente): fotos das castas das duas raças, da infância, do enxame, dos blocos e dos itens.
 - `DwellingClientTest` (cliente): as moradas da fatia 23 num mundo de semente fixa, como em `HomeClientTest`.
+
+- `SaintGameTest`: cada golpe de cada raça contra um alvo parado e a caçada de cada uma, a doma, as ordens, a montaria, os ovos, o sono, o
+  voo em volta do lar, o que cada raça tem de seu, a Ivy, o Mossback, o Moop, os saques e as três moradas em oito sementes.
+- `SaintClientTest` (cliente): fotos das onze em cada pose, dos filhotes, de quem monta, dos golpes, dos ovos e dos itens.
+- `SaintHomeClientTest` (cliente): as três moradas num mundo de semente fixa, como em `HomeClientTest`.
 
 Filtros: `./gradlew runGameTest -PtestesServidor=MobAttributes` e `./gradlew runClientGameTest -PtestesCliente=Showcase`.

@@ -275,7 +275,14 @@ public final class Kind {
         NONE, HIPPOGRYPH, AMPHITHERE, HIPPOCAMPUS, FIRE_DRAGON, ICE_DRAGON, LIGHTNING_DRAGON,
         TROLL, GHOST, PIXIE, COCKATRICE, GORGON, SIREN, STYMPHALIAN_BIRD, CYCLOPS, DEATH_WORM, SEA_SERPENT, HYDRA,
         DREAD_THRALL, DREAD_GHOUL, DREAD_BEAST, DREAD_SCUTTLER, DREAD_KNIGHT, DREAD_LICH, DREAD_QUEEN,
-        MYRMEX_WORKER, MYRMEX_SOLDIER, MYRMEX_SENTINEL, MYRMEX_ROYAL, MYRMEX_QUEEN, MYRMEX_SWARMER;
+        MYRMEX_WORKER, MYRMEX_SOLDIER, MYRMEX_SENTINEL, MYRMEX_ROYAL, MYRMEX_QUEEN, MYRMEX_SWARMER,
+        // o Saint's Dragons (fatia 24)
+        ATROXIIA, CINDERVANE, IGNIVORUS, NULLJAW, RAEVYX, STEGONAUT, VARASUCHUS, VOLITANS, IVY, MOOP, MOSSBACK;
+
+        /** As raças de dragão do Saint's Dragons. */
+        public boolean isSaint() {
+            return this.ordinal() >= ATROXIIA.ordinal() && this.ordinal() <= VOLITANS.ordinal();
+        }
 
         public boolean isDragon() {
             return this == FIRE_DRAGON || this == ICE_DRAGON || this == LIGHTNING_DRAGON;

@@ -66,6 +66,17 @@ public abstract class IceCreature extends MowzieCreature {
             case MYRMEX_ROYAL -> MyrmexRoyal::new;
             case MYRMEX_QUEEN -> MyrmexQueen::new;
             case MYRMEX_SWARMER -> MyrmexSwarmer::new;
+            case ATROXIIA -> net.mysticalcreatures.entity.saint.Atroxiia::new;
+            case CINDERVANE -> net.mysticalcreatures.entity.saint.Cindervane::new;
+            case IGNIVORUS -> net.mysticalcreatures.entity.saint.Ignivorus::new;
+            case NULLJAW -> net.mysticalcreatures.entity.saint.Nulljaw::new;
+            case RAEVYX -> net.mysticalcreatures.entity.saint.Raevyx::new;
+            case STEGONAUT -> net.mysticalcreatures.entity.saint.Stegonaut::new;
+            case VARASUCHUS -> net.mysticalcreatures.entity.saint.Varasuchus::new;
+            case VOLITANS -> net.mysticalcreatures.entity.saint.Volitans::new;
+            case IVY -> net.mysticalcreatures.entity.saint.Ivy::new;
+            case MOOP -> net.mysticalcreatures.entity.saint.Moop::new;
+            case MOSSBACK -> net.mysticalcreatures.entity.saint.Mossback::new;
             default -> throw new IllegalArgumentException("sem espécie");
         };
     }

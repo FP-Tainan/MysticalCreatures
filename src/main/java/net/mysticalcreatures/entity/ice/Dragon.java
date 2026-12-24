@@ -56,6 +56,7 @@ import net.minecraft.world.phys.Vec3;
 import net.mysticalcreatures.MysticalCreatures;
 import net.mysticalcreatures.block.IceBlocks;
 import net.mysticalcreatures.entity.Creature;
+import net.mysticalcreatures.entity.Nudge;
 import net.mysticalcreatures.entity.mowz.MowzAnim;
 import net.mysticalcreatures.item.IceItems;
 import net.mysticalcreatures.item.IceTags;
@@ -755,7 +756,7 @@ public final class Dragon extends IceMount implements BodyPart.Body {
         this.toward(Lean.RIDE, this.perch() != 0, 0.5F, 0.5F, 20.0F);
         this.toward(Lean.SWIM, this.swimsWell() && this.isInWater(), 0.5F, 0.5F, 20.0F);
         this.pitchO = this.pitch;
-        if (corpse) this.pitch = Mth.approach(this.pitch, 0.0F, 5.0F);
+        if (corpse) this.pitch = Nudge.to(this.pitch, 0.0F, 5.0F);
         else this.tip((float) (this.yo - this.getY()));
         if (this.level() instanceof ServerLevel level) {
             if (!corpse && this.perch() == 0 && !this.isBaby() && this.tickCount % 20 == 1) BodyPart.attach(level, this, this.parts);

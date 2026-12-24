@@ -12,14 +12,14 @@ public final class Leans {
     }
 
     /** Sobe até {@code top} enquanto {@code on}, e desce até zero quando não. */
-    float toward(Lean lean, boolean on, float step, float top) {
+    public float toward(Lean lean, boolean on, float step, float top) {
         float value = this.now[lean.ordinal()];
         value = on ? Math.min(top, value + step) : Math.max(0.0F, value - step);
         return this.now[lean.ordinal()] = value;
     }
 
     /** Põe o progresso de uma vez, sem caminho. */
-    void set(Lean lean, float value) {
+    public void set(Lean lean, float value) {
         this.now[lean.ordinal()] = this.before[lean.ordinal()] = value;
     }
 

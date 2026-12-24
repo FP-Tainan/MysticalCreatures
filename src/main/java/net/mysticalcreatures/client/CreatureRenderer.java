@@ -231,7 +231,7 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
             held = this.shownStack;
         }
         boolean bow = this.modelFor(state.variant) instanceof JsonModel json && json.bowBone();
-        this.itemModelResolver.updateForLiving(state.heldItem, held, bow ? net.minecraft.world.item.ItemDisplayContext.THIRD_PERSON_RIGHT_HAND
+        this.itemModelResolver.updateForLiving(state.heldItem, held, bow || this.ice == Kind.Ice.IVY ? net.minecraft.world.item.ItemDisplayContext.THIRD_PERSON_RIGHT_HAND
                 : net.minecraft.world.item.ItemDisplayContext.GROUND, entity);
         net.minecraft.world.item.ItemStack hat = entity.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD);
         state.mushroom = hat.is(net.minecraft.world.item.Items.RED_MUSHROOM) ? 1 : hat.is(net.minecraft.world.item.Items.BROWN_MUSHROOM) ? 2 : 0;
@@ -283,7 +283,7 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
     /** Asas, cauda e sopro do dragão vão muito além da caixa: ele nunca some da tela por ela. */
     @Override
     protected boolean affectedByCulling(Creature entity) {
-        return !this.ice.isDragon() && super.affectedByCulling(entity);
+        return !this.ice.isDragon() && !this.ice.isSaint() && super.affectedByCulling(entity);
     }
 
     /** O verme roxo tem 12 blocos de altura e a caixa dele, 5. */

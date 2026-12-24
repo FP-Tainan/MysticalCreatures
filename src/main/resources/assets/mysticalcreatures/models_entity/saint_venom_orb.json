@@ -1,0 +1,1 @@
+{"texW":32,"texH":32,"scale":1,"parts":[{"name":"root","pos":[0,20,0],"rot":[0,0,0],"cubes":[{"uv":[0,0],"inflate":0,"mirror":false,"from":[-4,-4,-4],"size":[8,8,8]}]}],"anims":{"spin":{"length":0.8333,"loop":true,"bones":{"root":{"rot":[[0,0,0,0,0],[0.8333,-360,0,360,0]]}}}}}

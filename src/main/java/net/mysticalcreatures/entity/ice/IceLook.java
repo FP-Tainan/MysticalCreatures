@@ -39,6 +39,7 @@ public final class IceLook {
     public int stage = Myrmex.Stage.ADULT.ordinal();
     public boolean carrying, hiding;
     public final DragonLook dragon = new DragonLook();
+    public final net.mysticalcreatures.entity.saint.SaintLook saint = new net.mysticalcreatures.entity.saint.SaintLook();
     public final Heads heads = new Heads();
 
     /** As nove cabeças da hidra: quanto cada uma já abriu a boca, esticou para morder e ergueu para soprar. */
@@ -78,6 +79,7 @@ public final class IceLook {
         Arrays.fill(this.trailPitch, 0.0F);
         this.weapon = 0;
         this.dragon.reset();
+        this.saint.reset();
         this.heads.reset();
     }
 }

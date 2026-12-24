@@ -21,6 +21,13 @@
     "mysticalcreatures:crackled_cobblestone",
     "mysticalcreatures:dragon_ice",
     "mysticalcreatures:dragon_ice_spikes",
-    "mysticalcreatures:egg_in_ice"
+    "mysticalcreatures:egg_in_ice",
+    "mysticalcreatures:atroxiia_egg",
+    "mysticalcreatures:cindervane_egg",
+    "mysticalcreatures:ignivorus_egg",
+    "mysticalcreatures:raevyx_egg",
+    "mysticalcreatures:stegonaut_egg",
+    "mysticalcreatures:varasuchus_egg",
+    "mysticalcreatures:volitans_egg"
   ]
 }

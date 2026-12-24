@@ -1,0 +1,7 @@
+{
+  "type": "mysticalcreatures:beast_lair",
+  "biomes": "#mysticalcreatures:has_structure/varasuchus_roost",
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "home": "varasuchus_roost"
+}

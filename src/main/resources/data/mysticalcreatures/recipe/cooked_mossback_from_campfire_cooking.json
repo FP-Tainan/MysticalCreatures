@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "ingredient": "mysticalcreatures:raw_mossback",
+  "result": {
+    "id": "mysticalcreatures:cooked_mossback"
+  },
+  "experience": 0.35,
+  "cookingtime": 600
+}

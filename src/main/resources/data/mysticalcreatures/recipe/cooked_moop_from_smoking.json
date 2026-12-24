@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "ingredient": "mysticalcreatures:raw_moop",
+  "result": {
+    "id": "mysticalcreatures:cooked_moop"
+  },
+  "experience": 0.35,
+  "cookingtime": 100
+}

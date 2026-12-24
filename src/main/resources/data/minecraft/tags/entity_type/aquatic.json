@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     "mysticalcreatures:sunken_skeleton",
-    "mysticalcreatures:sea_serpent"
+    "mysticalcreatures:sea_serpent",
+    "mysticalcreatures:moop"
   ]
 }

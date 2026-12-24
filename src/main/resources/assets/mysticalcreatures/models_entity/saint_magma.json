@@ -1,0 +1,1 @@
+{"texW":32,"texH":32,"scale":1,"parts":[{"name":"root","pos":[0,28,0],"rot":[0,0,0],"cubes":[{"uv":[0,0],"inflate":0,"mirror":false,"from":[-4,-12,-4],"size":[8,8,8]},{"uv":[0,16],"inflate":0,"mirror":false,"from":[-4,-12,4],"size":[8,8,8]}]}],"anims":{}}

@@ -20,6 +20,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 import net.mysticalcreatures.Kind;
 import net.mysticalcreatures.entity.Creature;
+import net.mysticalcreatures.entity.Nudge;
 import org.jspecify.annotations.Nullable;
 
 /** A princesa: de dia sai para voar; longe de qualquer colônia, duas que se encontrem no ar descem juntas, e uma vira rainha. */
@@ -162,7 +163,7 @@ public class MyrmexRoyal extends Myrmex {
         Vec3 pull = way.normalize().scale(this.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED));
         this.setDeltaMovement(this.getDeltaMovement().scale(0.8).add(pull.scale(0.35)));
         float yaw = (float) (Mth.atan2(way.z, way.x) * Mth.RAD_TO_DEG) - 90.0F;
-        this.setYRot(Mth.approachDegrees(this.getYRot(), yaw, 12.0F));
+        this.setYRot(Nudge.degrees(this.getYRot(), yaw, 12.0F));
         this.yBodyRot = this.getYRot();
         // bateu em alguma coisa: escolhe outro rumo
         if (this.horizontalCollision && this.getTarget() == null && this.random.nextInt(20) == 0) this.course = null;

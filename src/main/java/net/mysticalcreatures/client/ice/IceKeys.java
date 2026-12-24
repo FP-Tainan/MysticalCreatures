@@ -13,7 +13,7 @@ import net.mysticalcreatures.entity.ice.RideKeys;
 /** As teclas de quem monta: descer, golpear e soprar. As do original, e mudam nas opções do jogo como qualquer outra. */
 public final class IceKeys {
     private static final KeyMapping.Category CATEGORY = KeyMapping.Category.register(MysticalCreatures.id("mounts"));
-    private static final KeyMapping DOWN = key("down", InputConstants.KEY_X), STRIKE = key("strike", InputConstants.KEY_G), BREATH = key("breath", InputConstants.KEY_R);
+    private static final KeyMapping DOWN = key("down", InputConstants.KEY_X), STRIKE = key("strike", InputConstants.KEY_G), BREATH = key("breath", InputConstants.KEY_R), POWER = key("power", InputConstants.KEY_V);
     private static int sent;
 
     private IceKeys() {}
@@ -26,6 +26,7 @@ public final class IceKeys {
         KeyMappingHelper.registerKeyMapping(DOWN);
         KeyMappingHelper.registerKeyMapping(STRIKE);
         KeyMappingHelper.registerKeyMapping(BREATH);
+        KeyMappingHelper.registerKeyMapping(POWER);
         ClientTickEvents.END_CLIENT_TICK.register(IceKeys::tick);
     }
 
@@ -34,7 +35,7 @@ public final class IceKeys {
             sent = 0;
             return;
         }
-        int held = game.gui.screen() != null ? 0 : (DOWN.isDown() ? IceMount.KEY_DOWN : 0) | (STRIKE.isDown() ? IceMount.KEY_STRIKE : 0) | (BREATH.isDown() ? IceMount.KEY_BREATH : 0);
+        int held = game.gui.screen() != null ? 0 : (DOWN.isDown() ? IceMount.KEY_DOWN : 0) | (STRIKE.isDown() ? IceMount.KEY_STRIKE : 0) | (BREATH.isDown() ? IceMount.KEY_BREATH : 0) | (POWER.isDown() ? IceMount.KEY_POWER : 0);
         if (held == sent) return;
         sent = held;
         mount.setKeys(held);

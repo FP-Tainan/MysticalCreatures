@@ -53,6 +53,7 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.mysticalcreatures.MysticalCreatures;
 import net.mysticalcreatures.entity.Creature;
+import net.mysticalcreatures.entity.Nudge;
 import net.mysticalcreatures.entity.mowz.MowzAnim;
 import net.mysticalcreatures.item.BeastItems;
 import org.jspecify.annotations.Nullable;
@@ -224,8 +225,8 @@ public class Siren extends IceCreature {
 
     private static void face(LivingEntity body, double x, double y, double z) {
         double dx = x - body.getX(), dy = y - body.getY(), dz = z - body.getZ();
-        body.setXRot(Mth.approachDegrees(body.getXRot(), (float) -(Mth.atan2(dy, Math.sqrt(dx * dx + dz * dz)) * Mth.RAD_TO_DEG), 30.0F));
-        body.setYRot(Mth.approachDegrees(body.getYRot(), (float) (Mth.atan2(dz, dx) * Mth.RAD_TO_DEG) - 90.0F, 30.0F));
+        body.setXRot(Nudge.degrees(body.getXRot(), (float) -(Mth.atan2(dy, Math.sqrt(dx * dx + dz * dz)) * Mth.RAD_TO_DEG), 30.0F));
+        body.setYRot(Nudge.degrees(body.getYRot(), (float) (Mth.atan2(dz, dx) * Mth.RAD_TO_DEG) - 90.0F, 30.0F));
     }
 
     /** Solta todos os que enfeitiçou. */

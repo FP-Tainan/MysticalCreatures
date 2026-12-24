@@ -42,7 +42,7 @@ import org.jspecify.annotations.Nullable;
 public abstract class IceMount extends IceCreature {
     protected static final int SADDLED = OWN, CHESTED = OWN << 1, BABY = OWN << 2, FLYING = OWN << 3, HOVERING = OWN << 4, FALLEN = OWN << 5, GROUNDED = OWN << 6, FEMALE = OWN << 7, ARMOR = OWN << 8;
     /** As teclas de quem monta, como vêm do cliente. */
-    public static final int KEY_DOWN = 1, KEY_STRIKE = 2, KEY_BREATH = 4;
+    public static final int KEY_DOWN = 1, KEY_STRIKE = 2, KEY_BREATH = 4, KEY_POWER = 8;
     /** O mais depressa que ela sobe ou desce com alguém em cima, em blocos por tick: o mesmo que anda para a frente. */
     protected static final double FASTEST = 0.9;
     /** Quanto o filhote leva para crescer e o casal para cruzar de novo, em ticks. */
@@ -166,6 +166,12 @@ public abstract class IceMount extends IceCreature {
     @Override
     public boolean isFlying() {
         return this.marked(FLYING);
+    }
+
+    /** Sem isto, o servidor que proíbe voar expulsa quem fica parado no ar em cima dela. */
+    @Override
+    public boolean isFlyingVehicle() {
+        return this.isFlying() || this.isHovering();
     }
 
     protected final void setFlying(boolean flying) {
@@ -382,7 +388,7 @@ public abstract class IceMount extends IceCreature {
     // ---------------------------------------------------------------- objetivos
 
     /** Procura par para cruzar: andam um ao encontro do outro e, três segundos depois, perto, {@link #bear}. */
-    protected static final class Mate extends Goal {
+    public static final class Mate extends Goal {
         private final IceMount self;
         private final double speed;
         private @Nullable IceMount partner;
@@ -427,6 +433,8 @@ public abstract class IceMount extends IceCreature {
         @Override
         public void tick() {
             if (this.partner == null || !(this.self.level() instanceof ServerLevel level)) return;
+            // o jogo só confere se o objetivo continua a cada dois ticks: sem isto, o par repetia o filhote no seguinte
+            if (!this.self.isInLove() || !this.partner.isInLove()) return;
             this.self.getLookControl().setLookAt(this.partner, 10.0F, this.self.getMaxHeadXRot());
             this.self.getNavigation().moveTo(this.partner, this.speed);
             double close = this.self.mateReach() * this.self.mateReach();

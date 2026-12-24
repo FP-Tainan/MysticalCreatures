@@ -22,6 +22,7 @@ import net.mysticalcreatures.client.CreatureRenderState;
 import net.mysticalcreatures.client.CreatureRenderer;
 import net.mysticalcreatures.client.JsonModels;
 import net.mysticalcreatures.client.MysticalCreaturesClient;
+import net.mysticalcreatures.client.saint.SaintRenderers;
 import net.mysticalcreatures.entity.ice.Cockatrice;
 import net.mysticalcreatures.entity.ice.Cyclops;
 import net.mysticalcreatures.entity.ice.DeathWorm;
@@ -38,6 +39,7 @@ import net.mysticalcreatures.entity.ice.Myrmex;
 import net.mysticalcreatures.entity.ice.Pixie;
 import net.mysticalcreatures.entity.ice.Siren;
 import net.mysticalcreatures.entity.mowz.MowzAnim;
+import net.mysticalcreatures.entity.saint.SaintDragon;
 
 /** O desenho das criaturas do Ice and Fire, a tela do inventário delas e as teclas de quem monta. */
 public final class IceRenderers {
@@ -57,6 +59,7 @@ public final class IceRenderers {
         BeastRenderers.register(r);
         DreadRenderers.register(r);
         MyrmexRenderers.register(r);
+        SaintRenderers.register();
         EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, IceEntities.HIPPOGRYPH_EGG, ThrownItemRenderer::new);
         MenuScreens.ScreenConstructor<IceMenu, IceScreen> screen = IceScreen::new;
         Registry.register(BuiltInClientRegistries.MENU_SCREEN, BuiltInRegistries.MENU.getKey(IceMenu.TYPE), screen);
@@ -80,6 +83,8 @@ public final class IceRenderers {
             case TROLL, GHOST, PIXIE, GORGON, SEA_SERPENT -> renderer.addMowzLayer(new BeastLayer(renderer, species));
             case DREAD_THRALL, DREAD_GHOUL, DREAD_BEAST, DREAD_SCUTTLER, DREAD_KNIGHT, DREAD_LICH, DREAD_QUEEN -> renderer.addMowzLayer(new DreadRenderers.Layer(renderer, context, species));
             case MYRMEX_WORKER -> renderer.addMowzLayer(new MyrmexRenderers.MouthLayer(renderer));
+            case ATROXIIA, CINDERVANE, IGNIVORUS, NULLJAW, RAEVYX, STEGONAUT, VARASUCHUS, VOLITANS -> renderer.addMowzLayer(new SaintRenderers.Layer(renderer));
+            case IVY -> renderer.addMowzLayer(new SaintRenderers.SwordLayer(renderer));
             default -> { }
         }
     }
@@ -106,6 +111,11 @@ public final class IceRenderers {
         } else if (entity instanceof Cyclops cyclops && cyclops.isBlind()) {
             state.mowz.texture = "ice/cyclops_" + Math.floorMod(entity.getVariant(), 4) + "_injured";
         } else if (state.ice.blink) state.mowz.texture = entity.kind().variants.get(Math.floorMod(entity.getVariant(), entity.kind().variants.size())) + "_blink";
+        if (entity instanceof SaintDragon dragon) SaintRenderers.extract(dragon, state);
+        if (entity instanceof net.mysticalcreatures.entity.saint.Mossback && state.ice.baby) {
+            state.mowz.texture = "saint/baby_mossback";
+            state.ageScale = 1.0F;
+        }
         if (entity instanceof Dread dread) DreadRenderers.extract(dread, state, items);
         if (entity instanceof Myrmex myrmex) MyrmexRenderers.extract(myrmex, state, items);
         if (entity instanceof Pixie pixie) items.updateForLiving(state.boneItems.computeIfAbsent(BeastLayer.HELD, key -> new ItemStackRenderState()), pixie.getMainHandItem(), ItemDisplayContext.FIXED, pixie);
@@ -124,6 +134,7 @@ public final class IceRenderers {
     /** O que sai do olho ou da boca até a presa. */
     public static void ray(Kind.Ice species, CreatureRenderState state, PoseStack poseStack, SubmitNodeCollector collector) {
         if (species == Kind.Ice.LIGHTNING_DRAGON) bolt(state, poseStack, collector);
+        else if (species == Kind.Ice.RAEVYX && state.ice.saint.beamFrom != null && state.ice.saint.beamTo != null) DragonBolt.submit(state.ice.saint.beamFrom, state.ice.saint.beamTo, state.ageInTicks, 7L, 0.12F, poseStack, collector);
         else if (species == Kind.Ice.COCKATRICE) BeastRenderers.beam(state, poseStack, collector);
     }
 
@@ -134,6 +145,7 @@ public final class IceRenderers {
     }
 
     public static void scale(Kind.Ice species, CreatureRenderState state, PoseStack poseStack) {
+        if (species.isSaint()) SaintRenderers.scale(state, poseStack);
         // o dragão embica com o corpo todo
         if (state.ice.pitch != 0.0F && species.isDragon()) poseStack.rotateDegrees(Axis.XP, state.ice.pitch);
         float size = switch (species) {

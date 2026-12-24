@@ -23,7 +23,7 @@ public record RideKeys(int keys) implements CustomPacketPayload {
     }
 
     private static RideKeys read(RegistryFriendlyByteBuf buf) {
-        return new RideKeys(buf.readByte() & 7);
+        return new RideKeys(buf.readByte() & 15);
     }
 
     @Override
