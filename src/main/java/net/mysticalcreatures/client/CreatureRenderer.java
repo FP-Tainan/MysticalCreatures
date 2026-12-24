@@ -24,6 +24,7 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
     private final boolean swims;
     private final Kind.Prim prim;
     private final Kind.Mowz mowz;
+    private final Kind.Ice ice;
     private final float alpha;
     /** As texturas que as criaturas do Mo'Creatures pedem pelo nome. */
     private final java.util.Map<String, Identifier> named = new java.util.HashMap<>();
@@ -48,7 +49,9 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
         if (kind.moc == Kind.Moc.BIG_GOLEM) this.addLayer(new SwirlLayer(this));
         this.prim = kind.prim;
         this.mowz = kind.mowz;
-        if (kind.brain == Kind.Brain.MOWZIE) net.mysticalcreatures.client.mowz.MowzRenderers.layers(this, context, kind.mowz);
+        this.ice = kind.ice;
+        if (kind.ice != Kind.Ice.NONE) net.mysticalcreatures.client.ice.IceRenderers.layers(this, kind.ice);
+        else if (kind.brain == Kind.Brain.MOWZIE) net.mysticalcreatures.client.mowz.MowzRenderers.layers(this, context, kind.mowz);
         if (kind.brain == Kind.Brain.PRIMITIVE) this.addLayer(new net.mysticalcreatures.client.prim.PrimLayer(this, context, kind.prim));
         if (kind.brain == Kind.Brain.FANGS) this.addLayer(new net.mysticalcreatures.client.fangs.FangLayer(this));
     }
@@ -201,6 +204,7 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
         }
         if (entity instanceof net.mysticalcreatures.entity.mowz.MowzieCreature creature) {
             net.mysticalcreatures.client.mowz.MowzRenderers.extract(creature, state, this.itemModelResolver, partialTick);
+            if (creature instanceof net.mysticalcreatures.entity.ice.IceCreature beast) net.mysticalcreatures.client.ice.IceRenderers.extract(beast, state, partialTick);
             if (!state.mowz.texture.isEmpty()) state.texture = this.named(state.mowz.texture);
         }
         state.flying = entity.isFlying();
@@ -284,6 +288,7 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
         if (this.prim == Kind.Prim.VOID_EYE) return box.inflate(16.0);
         if (this.prim != Kind.Prim.NONE) return box.inflate(1.0);
         // o machado, as asas e a cauda passam da caixa
+        if (this.ice != Kind.Ice.NONE) return box.inflate(6.0);
         if (this.mowz != Kind.Mowz.NONE) return box.inflate(this.mowz == Kind.Mowz.NAGA ? 12.0 : 4.0);
         return entity.kind().fang == Kind.Fang.WORM ? box.inflate(12.0) : entity.kind().brain == Kind.Brain.FANGS ? box.inflate(2.0) : box;
     }
@@ -292,6 +297,7 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
     @Override
     protected void scale(CreatureRenderState state, PoseStack poseStack) {
         super.scale(state, poseStack);
+        if (this.ice != Kind.Ice.NONE) net.mysticalcreatures.client.ice.IceRenderers.scale(this.ice, state, poseStack);
         if (this.prim != Kind.Prim.NONE) net.mysticalcreatures.client.prim.PrimRenderers.scale(this.prim, state, poseStack);
         if (state.fangs.spin != 0.0F) poseStack.rotateDegrees(com.mojang.math.Axis.YP, state.fangs.spin);
         if (state.fangs.size != 1.0F) poseStack.scale(state.fangs.size, state.fangs.size, state.fangs.size);

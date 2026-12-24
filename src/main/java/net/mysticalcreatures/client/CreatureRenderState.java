@@ -49,6 +49,8 @@ public class CreatureRenderState extends LivingEntityRenderState {
     public final net.mysticalcreatures.entity.prim.PrimLook prim = new net.mysticalcreatures.entity.prim.PrimLook();
     /** O que as do Mowzie's Mobs contam ao modelo delas. */
     public final net.mysticalcreatures.entity.mowz.MowzLook mowz = new net.mysticalcreatures.entity.mowz.MowzLook();
+    /** O que as do Ice and Fire contam a mais. */
+    public final net.mysticalcreatures.entity.ice.IceLook ice = new net.mysticalcreatures.entity.ice.IceLook();
     public final java.util.Map<String, net.minecraft.client.renderer.item.ItemStackRenderState> boneItems = new java.util.LinkedHashMap<>();
     public long itemSeed;
     public int grassTint = -1;

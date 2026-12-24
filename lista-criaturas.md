@@ -1,4 +1,4 @@
-# Mystical Creatures: lista de criaturas (199)
+# Mystical Creatures: lista de criaturas (202)
 
 | id | Nome | Nome em inglês |
 |---|---|---|
@@ -168,6 +168,9 @@
 | lantern | Lanterno | Lantern |
 | naga | Naga | Naga |
 | bluff | Rochedo | Bluff |
+| hippogryph | Hipogrifo | Hippogryph |
+| amphithere | Anfíptero | Amphithere |
+| hippocampus | Hipocampo | Hippocampus |
 | elokosa_howler | Elokosa Uivante | Elokosa Howler |
 | elokosa | Elokosa | Elokosa |
 | sculptor | Tongbi, o Escultor | Tongbi, the Sculptor |

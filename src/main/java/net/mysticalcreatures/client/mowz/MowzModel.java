@@ -48,13 +48,13 @@ public abstract class MowzModel extends CodedModel {
     protected abstract void pose(float limbSwing, float limbSwingAmount, float age, float headYaw, float headPitch);
 
     /** Só estas peças aparecem (os olhos acesos), ou todas menos elas (o corpo de um bicho com partes translúcidas). */
-    final MowzModel drawing(Set<String> names, boolean only) {
+    public final MowzModel drawing(Set<String> names, boolean only) {
         this.byName.forEach((part, model) -> model.skipDraw = names.contains(part) != only);
         return this;
     }
 
     /** Leva a pilha até esta peça; falso se ela, ou quem a segura, está escondida. */
-    final boolean to(String part, PoseStack stack) {
+    public final boolean to(String part, PoseStack stack) {
         List<ModelPart> path = this.paths.computeIfAbsent(part, wanted -> {
             Map<String, String> tree = JsonModels.partTree(this.name);
             List<ModelPart> chain = new ArrayList<>();

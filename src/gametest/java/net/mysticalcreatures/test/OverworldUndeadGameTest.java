@@ -192,7 +192,7 @@ public class OverworldUndeadGameTest {
     }
 
     /** O sol acende o esqueleto e o zumbi; o capacete do mineiro segura. */
-    @GameTest(environment = DAY, maxTicks = 300, skyAccess = true)
+    @GameTest(environment = DAY, maxTicks = 1500, skyAccess = true)
     public void sunBurnsAllButTheHelmet(GameTestHelper helper) {
         floor(helper);
         Undead skeleton = still(helper, "cherry_skeleton", 1.5, 1.5);

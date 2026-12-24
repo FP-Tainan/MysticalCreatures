@@ -28,6 +28,7 @@
       "net.mysticalcreatures.test.PetsGameTest",
       "net.mysticalcreatures.test.PrimGameTest",
       "net.mysticalcreatures.test.MowzGameTest",
+      "net.mysticalcreatures.test.IceGameTest",
       "net.mysticalcreatures.test.TavernGameTest"
     ],
     "fabric-client-gametest": [
@@ -47,6 +48,7 @@
       "net.mysticalcreatures.test.PetsClientTest",
       "net.mysticalcreatures.test.PrimClientTest",
       "net.mysticalcreatures.test.MowzClientTest",
+      "net.mysticalcreatures.test.IceClientTest",
       "net.mysticalcreatures.test.SculptorClientTest",
       "net.mysticalcreatures.test.MonasteryClientTest",
       "net.mysticalcreatures.test.TribeClientTest",

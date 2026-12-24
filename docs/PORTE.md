@@ -1,6 +1,6 @@
 # Porte das criaturas para o 26.4
 
-O Mystical Creatures junta 199 criaturas de 17 mods (lista em `lista-criaturas.md`) numa entidade só, `Creature`,
+O Mystical Creatures junta 202 criaturas de 18 mods (lista em `lista-criaturas.md`) numa entidade só, `Creature`,
 guiada pelos dados de cada `Kind` (lista em `Kinds.java`). Este arquivo diz de onde vem cada uma, o que já está pronto,
 o que falta e em que ordem o trabalho vai.
 
@@ -14,7 +14,11 @@ O resumo que importa está aqui.
 **100% (560 de 560 pontos)** da lista de 89 criaturas. A fatia 11 trouxe as quatro estruturas: o acampamento orc, a
 estátua dos gnomos, o acampamento dos homens-lagarto e o acampamento goblin.
 
-**Na conta geral, 57% (1171 de 2048).** As fatias 19 e 20 trouxeram o Mowzie's Mobs (92 pontos): as 14 criaturas dele, do
+**Na conta geral, 58% (1193 de 2040).** A fatia 21 está em andamento: já entraram as três montarias do Ice and Fire, o
+hipogrifo, o anfíptero e o hipocampo (22 pontos); faltam os três dragões. A conta caiu de 2048 para 2040, porque o Black
+Frost só tem nome e textura no original.
+
+Antes da fatia 21: **57% (1171 de 2048).** As fatias 19 e 20 trouxeram o Mowzie's Mobs (92 pontos): as 14 criaturas dele, do
 Forjonauta ao Escultor, com as máscaras, a Bênção do Sol, o machado, o cristal, a manopla da terra, as armas da Naga e as
 patas da lua, e as quatro estruturas onde os chefes moram: a câmara, o covil de gelo, o bosque dos umvuthana e o mosteiro.
 
@@ -136,7 +140,7 @@ Se uma peça sair (por exemplo, se a licença não deixar portar os discos), ela
 | 18 | **Primitive Mobs, parte 2**: as aranhas, os três creepers, o esqueleto, os mercadores, o lagarto e o espírito do bosque, com os itens e os baús marcados | 64 | feita |
 | 19 | **Mowzie's Mobs, parte 1**: o Forjonauta, a Congedíbula, o Umvuthi, o Escultor e a Naga, com os ataques, as máscaras e as quatro estruturas | 4 + 40 | feita |
 | 20 | **Mowzie's Mobs, parte 2**: a Foliata, o Grutáceo, o Lanterno, o Rochedo, a tribo umvuthana e a Elokosa | 48 | feita |
-| 21 | **Ice and Fire, parte 1**: a base dos dragões, os 3 dragões e o Black Frost; anfíptero, hipogrifo e hipocampo | 10 + 54 | a fazer |
+| 21 | **Ice and Fire, parte 1**: a base dos dragões e os 3 dragões; anfíptero, hipogrifo e hipocampo (feitos) | 10 + 46 | em andamento |
 | 22 | **Ice and Fire, parte 2**: serpente marinha, hidra, ciclope, verme da morte, górgona, sereia, cocatriz, ave estinfália, pixie, troll e fantasma | 74 | a fazer |
 | 23 | **Ice and Fire, parte 3**: a colônia dos myrmex e as 7 criaturas do pavor | 4 + 82 | a fazer |
 | 24 | **Saint's Dragons**: os 9 dragões, a mercadora e o Moop | 6 + 82 | a fazer |
@@ -151,7 +155,7 @@ Se uma peça sair (por exemplo, se a licença não deixar portar os discos), ela
 
 O creepling vai inteiro na fatia 7, porque o que falta nele é quase todo a parte domada.
 
-As fatias 12 a 32 (plano de 20/12/2026) contam sobre os pontos da conta geral (2082 no plano, 2048 desde a fatia 18); ao fim de cada uma, ela fica
+As fatias 12 a 32 (plano de 20/12/2026) contam sobre os pontos da conta geral (2082 no plano, 2048 desde a fatia 18, 2040 desde a 21); ao fim de cada uma, ela fica
 em 30, 34, 37, 41, 45, 49, 53, 56, 58, 61, 65, 69, 73, 78, 81, 84, 87, 90, 94, 97 e 100%. Os pontos são a
 estimativa do pente fino; o levantamento de cada mod acerta o número antes da fatia dele. A ordem começa pelo que
 já tem base (os restos dos 9 mods, os anões ao lado dos goblins), põe o Ice and Fire depois que a montaria e o voo
@@ -694,6 +698,19 @@ Goblins da taverna e da caravana do Goblins Tyranny:
   vazios. O acabamento das escadas, que o original tem e não usa, ficou fora, com dois moldes sem uso. Uma janela aberta depois
   pode levar a mobília da parede, como lá.
 - **Areia rastelada.** O rastelo só vem dos baús do mosteiro.
+
+## O que a fatia 21 decidiu (24/12/2026, pode ser revisto)
+
+- **Hipogrifo.** Nasce nas serras, colinas e terras áridas, com a cor do lugar, como no original. Sozinho ele não passa de 24 blocos
+  acima do chão (lá subia sem parar) e, ao pousar, volta a ter peso (lá ficava boiando). As duas cores que só o autor usava ficaram
+  fora; o dodô, com a fatia de melão reluzente, ficou.
+- **Anfíptero.** Dá voltas de verdade em torno de um ponto, do lar ou do dono; no original o centro mudava a cada instante e ele
+  tremia no lugar.
+- **Hipocampo.** Nasce no oceano, um ou dois por vez, pelo sorteio comum do jogo; no original era uma peça do terreno.
+- **Voo montado.** Subir e descer têm um limite de 0,9 bloco por tique, o mesmo de andar para a frente. As teclas do original (descer X,
+  golpear G, soprar R) aparecem nas opções do jogo, na seção Montarias do Mystical Creatures.
+- **Itens à parte.** A espada de hipogrifo, a de hipocampo, as flechas e o macuahuitl de anfíptero ficaram fora, pela regra de só trazer o
+  que a criatura precisa.
 
 ## Licenças dos mods de origem (lidas em 23/12/2026)
 

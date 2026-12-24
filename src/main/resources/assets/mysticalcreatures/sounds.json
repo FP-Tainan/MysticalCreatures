@@ -3853,5 +3853,183 @@
       }
     ],
     "subtitle": "subtitles.mysticalcreatures.mowz.sculptor_theme"
+  },
+  "entity.ice.amphithere_idle": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/amphithere/idle_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/amphithere/idle_1",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/amphithere/idle_2",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/amphithere/idle_3",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/amphithere/idle_4",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.amphithere_idle"
+  },
+  "entity.ice.amphithere_hurt": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/amphithere/hurt_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/amphithere/hurt_1",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/amphithere/hurt_2",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.amphithere_hurt"
+  },
+  "entity.ice.amphithere_die": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/amphithere/die_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/amphithere/die_1",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.amphithere_die"
+  },
+  "entity.ice.amphithere_gust": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/amphithere/gust",
+        "volume": 0.4
+      }
+    ]
+  },
+  "entity.ice.amphithere_bite": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/amphithere/bite",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.amphithere_bite"
+  },
+  "entity.ice.hippocampus_idle": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/hippocampus/idle_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/hippocampus/idle_1",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/hippocampus/idle_2",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/hippocampus/idle_3",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.hippocampus_idle"
+  },
+  "entity.ice.hippocampus_hurt": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/hippocampus/hurt_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/hippocampus/hurt_1",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/hippocampus/hurt_2",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.hippocampus_hurt"
+  },
+  "entity.ice.hippocampus_die": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/hippocampus/die",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.hippocampus_die"
+  },
+  "entity.ice.hippogryph_idle": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/hippogryph/idle_0",
+        "volume": 0.6
+      },
+      {
+        "name": "mysticalcreatures:ice/hippogryph/idle_1",
+        "volume": 0.6
+      },
+      {
+        "name": "mysticalcreatures:ice/hippogryph/idle_2",
+        "volume": 0.6
+      },
+      {
+        "name": "mysticalcreatures:ice/hippogryph/idle_3",
+        "volume": 0.6
+      },
+      {
+        "name": "mysticalcreatures:ice/hippogryph/idle_4",
+        "volume": 0.6
+      },
+      {
+        "name": "mysticalcreatures:ice/hippogryph/idle_5",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.hippogryph_idle"
+  },
+  "entity.ice.hippogryph_hurt": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/hippogryph/hurt_0",
+        "volume": 0.6
+      },
+      {
+        "name": "mysticalcreatures:ice/hippogryph/hurt_1",
+        "volume": 0.6
+      },
+      {
+        "name": "mysticalcreatures:ice/hippogryph/hurt_2",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.hippogryph_hurt"
+  },
+  "entity.ice.hippogryph_die": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/hippogryph/die_0",
+        "volume": 0.6
+      },
+      {
+        "name": "mysticalcreatures:ice/hippogryph/die_1",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.hippogryph_die"
   }
 }

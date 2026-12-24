@@ -129,7 +129,9 @@ As 83 de hoje continuam em `lista-criaturas.md`. Abaixo, só as que entram agora
 |---|---|---|---|
 | scarecrow | Scarecrow | M | espantalho do Legendary (outro, não o do Luminous) |
 
-### Ice and Fire: 31 criaturas, 210 pontos
+### Ice and Fire: 31 criaturas, 210 pontos (o Black Frost não tem código: 30 criaturas, 202 pontos)
+
+**Corrigido em 24/12/2026, na fatia 21.** O Black Frost só tem nome e textura no original. A conta geral foi de 2048 para 2040.
 
 | id original | nome | tam. | nota |
 |---|---|---|---|

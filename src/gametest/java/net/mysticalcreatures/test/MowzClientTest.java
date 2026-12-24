@@ -116,9 +116,14 @@ public class MowzClientTest implements FabricClientGameTest {
         this.clear(context, server);
     }
 
+    /** Quanto esperar antes da foto, além do golpe: quem senta ou voa leva um tempo para chegar à pose. */
+    protected int settling() {
+        return 4;
+    }
+
     protected void row(ClientGameTestContext context, TestServerContext server, String name, double spacing, double distance, List<Pose> poses) {
         server.runCommand("tp @a 0 " + (Y + (distance > 8 ? 2.2 : 1.2)) + " " + (1.0 - distance) + " 0 " + (distance > 8 ? 4 : 6));
-        int last = poses.stream().mapToInt(Pose::tick).max().orElse(0) + 4;
+        int last = poses.stream().mapToInt(Pose::tick).max().orElse(0) + this.settling();
         List<MowzieCreature> mobs = new ArrayList<>();
         server.runOnServer(s -> {
             for (int i = 0; i < poses.size(); i++) {

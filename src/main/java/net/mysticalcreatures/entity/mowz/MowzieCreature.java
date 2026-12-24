@@ -80,6 +80,7 @@ public abstract class MowzieCreature extends Creature {
 
     /** O que cada espécie exige do lugar além da regra de luz, só para nascer sozinha no mundo. */
     public static boolean mayBeBorn(Kind kind, EntityType<Creature> type, ServerLevelAccessor level, BlockPos pos) {
+        if (kind.ice != Kind.Ice.NONE) return net.mysticalcreatures.entity.ice.IceCreature.mayBeBorn(kind, type, level, pos);
         return switch (kind.mowz) {
             case RAPTOR -> pos.getY() >= 60 && Umvuthana.alone(level, pos);
             case FOLIAATH -> Foliaath.mayBeBorn(level, pos);
@@ -96,8 +97,8 @@ public abstract class MowzieCreature extends Creature {
 
     /** Começa uma animação; repetir a mesma recomeça. */
     public final void animate(MowzAnim anim) {
-        int count = (this.entityData.get(ANIM) >>> 8) + 1;
-        this.entityData.set(ANIM, (count & 0x7FFFFF) << 8 | anim.ordinal());
+        int count = (this.entityData.get(ANIM) >>> 10) + 1;
+        this.entityData.set(ANIM, (count & 0x1FFFFF) << 10 | anim.ordinal());
     }
 
     public final MowzAnim anim() {
@@ -145,7 +146,7 @@ public abstract class MowzieCreature extends Creature {
     public void onSyncedDataUpdated(EntityDataAccessor<?> accessor) {
         super.onSyncedDataUpdated(accessor);
         if (ANIM.equals(accessor)) {
-            this.anim = MowzAnim.byIndex(this.entityData.get(ANIM) & 255);
+            this.anim = MowzAnim.byIndex(this.entityData.get(ANIM) & 1023);
             this.animTick = 0;
         }
     }
@@ -431,7 +432,7 @@ public abstract class MowzieCreature extends Creature {
     }
 
     /** Segura o andar e o olhar enquanto a animação toma o corpo. */
-    protected static final class HoldStill extends Goal {
+    public static final class HoldStill extends Goal {
         private final MowzieCreature self;
 
         public HoldStill(MowzieCreature self) {

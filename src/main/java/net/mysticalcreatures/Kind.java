@@ -270,6 +270,11 @@ public final class Kind {
 
     public Mowz mowz = Mowz.NONE;
 
+    /** As espécies do Ice and Fire (fatias 21 a 23); cada uma tem a sua classe ({@link net.mysticalcreatures.entity.ice.IceCreature#factory}). */
+    public enum Ice { NONE, HIPPOGRYPH, AMPHITHERE, HIPPOCAMPUS }
+
+    public Ice ice = Ice.NONE;
+
     /** As espécies do Fangs n' Claws; cada uma tem a sua classe ({@link net.mysticalcreatures.entity.fangs.FangCreature#factory}). */
     public enum Fang { NONE, HOBGOBLIN, CYCLOPS, HELL_HOBGOBLIN, DIRT_GOLEM, ICE_GOLEM, GOBLIN, DART_GOBLIN, IMP, OWLBEAR, SHRIKE, EVIL_BAT, FIRE_GHOST, MIMIC, PLANT, WORM }
 
@@ -410,6 +415,13 @@ public final class Kind {
     Kind prim(Prim prim) {
         this.brain = Brain.PRIMITIVE;
         this.prim = prim;
+        return this;
+    }
+
+    /** As do Ice and Fire usam o corpo animado das do Mowzie's Mobs. */
+    Kind ice(Ice ice) {
+        this.brain = Brain.MOWZIE;
+        this.ice = ice;
         return this;
     }
 

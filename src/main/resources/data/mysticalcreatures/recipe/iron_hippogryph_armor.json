@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "FDF"
+  ],
+  "key": {
+    "F": "minecraft:feather",
+    "D": "minecraft:iron_horse_armor"
+  },
+  "result": {
+    "id": "mysticalcreatures:iron_hippogryph_armor"
+  }
+}

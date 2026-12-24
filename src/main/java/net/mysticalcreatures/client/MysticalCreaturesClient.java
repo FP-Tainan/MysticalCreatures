@@ -163,6 +163,7 @@ public final class MysticalCreaturesClient implements ClientModInitializer {
         fangs();
         net.mysticalcreatures.client.prim.PrimRenderers.register(registrar);
         net.mysticalcreatures.client.mowz.MowzRenderers.register(registrar);
+        net.mysticalcreatures.client.ice.IceRenderers.register(registrar);
         // o menu das montarias
         net.minecraft.client.gui.screens.MenuScreens.ScreenConstructor<net.mysticalcreatures.entity.MountMenu, MountScreen> mount = MountScreen::new;
         net.minecraft.core.Registry.register(BuiltInClientRegistries.MENU_SCREEN, net.minecraft.core.registries.BuiltInRegistries.MENU.getKey(net.mysticalcreatures.entity.MountMenu.TYPE), mount);

@@ -717,8 +717,13 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
         return this.home;
     }
 
+    /** O lar que ela já tem, sem marcar um. */
+    protected final @Nullable Vec3 markedHome() {
+        return this.home;
+    }
+
     /** Muda o centro do passeio (a montaria guarda onde foi deixada). */
-    public void setHome(Vec3 home) {
+    public void setHome(@Nullable Vec3 home) {
         this.home = home;
     }
 

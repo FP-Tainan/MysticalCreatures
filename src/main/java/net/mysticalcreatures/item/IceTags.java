@@ -1,0 +1,19 @@
+package net.mysticalcreatures.item;
+
+import net.minecraft.core.registries.Registries;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
+import net.mysticalcreatures.MysticalCreatures;
+
+/** O que cada criatura do Ice and Fire come, segue ou aceita. */
+public final class IceTags {
+    public static final TagKey<Item> BREED_HIPPOGRYPH = item("breed_hippogryph"), TAME_HIPPOGRYPH = item("tame_hippogryph"), TEMPT_HIPPOGRYPH = item("tempt_hippogryph");
+    public static final TagKey<Item> BREED_AMPHITHERE = item("breed_amphithere"), HEAL_AMPHITHERE = item("heal_amphithere");
+    public static final TagKey<Item> BREED_HIPPOCAMPUS = item("breed_hippocampus"), HEAL_HIPPOCAMPUS = item("heal_hippocampus"), TEMPT_HIPPOCAMPUS = item("tempt_hippocampus");
+
+    private IceTags() {}
+
+    private static TagKey<Item> item(String id) {
+        return TagKey.create(Registries.ITEM, MysticalCreatures.id(id));
+    }
+}
