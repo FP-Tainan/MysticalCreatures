@@ -53,7 +53,7 @@ import net.mysticalcreatures.item.WildItems;
 
 /** As criaturas do Mowzie's Mobs (fatias 19 e 20): números, golpes, truques, itens e covis. */
 public class MowzGameTest {
-    private static final String CALM = "mysticalcreatures:mowz", DAY = "mysticalcreatures:mowz_day", NIGHT = "mysticalcreatures:mowz_night", GUEST = "mysticalcreatures:mowz_guest", ALONE = "mysticalcreatures:mowz_alone", CRANE = "mysticalcreatures:mowz_crane", NOVA = "mysticalcreatures:mowz_nova", BLESSING = "mysticalcreatures:mowz_blessing", STRUCTURES = "mysticalcreatures:structures";
+    private static final String CALM = "mysticalcreatures:mowz", DAY = "mysticalcreatures:mowz_day", NIGHT = "mysticalcreatures:mowz_night", GUEST = "mysticalcreatures:mowz_guest", ALONE = "mysticalcreatures:mowz_alone", CRANE = "mysticalcreatures:mowz_crane", NOVA = "mysticalcreatures:mowz_nova", BLESSING = "mysticalcreatures:mowz_blessing", MOON = "mysticalcreatures:mowz_moon", SUN = "mysticalcreatures:mowz_sun", TREE = "mysticalcreatures:mowz_tree", PACK = "mysticalcreatures:mowz_pack", PAWS = "mysticalcreatures:mowz_paws", STRUCTURES = "mysticalcreatures:structures";
 
     /** Uma caixa que nem a pancada do hobgoblin quebra, com o chão pedido. */
     private static void room(GameTestHelper helper, net.minecraft.world.level.block.Block floor) {
@@ -1148,19 +1148,24 @@ public class MowzGameTest {
     public void nagaTakesOffAndGlides(GameTestHelper helper) {
         for (int x = 0; x <= 7; x++) for (int z = 0; z <= 7; z++) helper.setBlock(new BlockPos(x, 0, z), Blocks.STONE);
         BlockPos pos = helper.absolutePos(new BlockPos(3, 1, 3));
-        helper.assertTrue((boolean) natural("naga", helper, pos), "a naga a céu aberto na pedra");
-        helper.setBlock(new BlockPos(3, 0, 3), Blocks.OAK_PLANKS);
-        helper.assertFalse((boolean) natural("naga", helper, pos), "a naga na madeira");
-        Naga naga = born(helper, "naga", 3.5, 3.5), wild = helper.spawn((net.minecraft.world.entity.EntityType<Naga>) (Object) Kind.byId("naga").type(), new Vec3(3.5, 1, 6.5), EntitySpawnReason.NATURAL);
-        helper.assertTrue(wild.getY() - naga.getY() == 5.0 && wild.hasHome() && wild.getHomeRadius() == 50, "não nasceu no ar, ou sem casa");
-        wild.discard();
-        double floor = naga.getY();
-        helper.setBlock(new BlockPos(3, 0, 3), Blocks.STONE);
-        helper.startSequence().thenWaitUntil(() -> {
-            helper.assertTrue(naga.getY() > floor + 4.0, "não subiu: " + (naga.getY() - floor) + " " + naga.getNavigation().getTargetPos());
+        Naga[] flyer = {null};
+        double[] floor = {0.0};
+        // a luz do céu pode levar uns ticks para chegar aqui
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue((boolean) natural("naga", helper, pos), "a naga a céu aberto na pedra")).thenExecute(() -> {
+            helper.setBlock(new BlockPos(3, 0, 3), Blocks.OAK_PLANKS);
+            helper.assertFalse((boolean) natural("naga", helper, pos), "a naga na madeira");
+            Naga naga = born(helper, "naga", 3.5, 3.5), wild = helper.spawn((net.minecraft.world.entity.EntityType<Naga>) (Object) Kind.byId("naga").type(), new Vec3(3.5, 1, 6.5), EntitySpawnReason.NATURAL);
+            helper.assertTrue(wild.getY() - naga.getY() == 5.0 && wild.hasHome() && wild.getHomeRadius() == 50, "não nasceu no ar, ou sem casa");
+            wild.discard();
+            flyer[0] = naga;
+            floor[0] = naga.getY();
+            helper.setBlock(new BlockPos(3, 0, 3), Blocks.STONE);
+        }).thenWaitUntil(() -> {
+            Naga naga = flyer[0];
+            helper.assertTrue(naga.getY() > floor[0] + 4.0, "não subiu: " + (naga.getY() - floor[0]) + " " + naga.getNavigation().getTargetPos());
             helper.assertTrue(naga.getHealth() == naga.getMaxHealth(), "se machucou");
         }).thenExecute(() -> {
-            naga.discard();
+            flyer[0].discard();
             helper.assertTrue((boolean) natural("naga", helper, pos), "a naga a céu aberto, de novo");
             for (int x = 0; x <= 7; x++) for (int z = 0; z <= 7; z++) helper.setBlock(new BlockPos(x, 6, z), Blocks.STONE);
         }).thenWaitUntil(() -> helper.assertFalse((boolean) natural("naga", helper, pos), "a naga embaixo de um teto")).thenSucceed();
@@ -1229,5 +1234,227 @@ public class MowzGameTest {
         Bluff bluff = born(helper, "bluff", 2.0, 2.0);
         helper.onEachTick(() -> bluff.setTarget(bear));
         helper.succeedWhen(() -> helper.assertTrue(bear.getHealth() < 30.0F, "não bateu: " + bluff.anim() + " " + bluff.position()));
+    }
+
+    // ---------------------------------------------------------------- a Elokosa
+
+    /** Uma Elokosa sem o bando, presa na forma pedida. */
+    private static Elokosa elokosa(GameTestHelper helper, String id, double x, double z, boolean night) {
+        Elokosa one = born(helper, id, x, z);
+        if (one.howls()) for (Elokosa other : near(helper, Elokosa.class)) if (!other.howls()) other.discard();
+        one.keepForm();
+        one.become(night);
+        return one;
+    }
+
+    /** De dia ela é menor e mais fraca, e a parte da vida que tinha vai junto; de noite a lua a chama de volta, menos sob o Eclipse. */
+    @GameTest(environment = MOON, maxTicks = 200)
+    public void elokosaChangesWithTheMoon(GameTestHelper helper) {
+        room(helper);
+        Elokosa howler = elokosa(helper, "elokosa_howler", 2.5, 2.5, true);
+        howler.setNoAi(true);
+        helper.assertTrue(howler.getMaxHealth() == 20.0F && howler.getBbHeight() == 1.7F && howler.getBbWidth() == 0.95F && howler.getAttributeValue(Attributes.ATTACK_DAMAGE) == 6.0, "a Uivante da noite");
+        howler.setHealth(10.0F);
+        howler.become(false);
+        helper.assertTrue(howler.getMaxHealth() == 6.0F && howler.getHealth() == 3.0F && howler.getBbHeight() == 0.7F && Math.abs(howler.getAttributeValue(Attributes.MOVEMENT_SPEED) - 0.17) < 1.0E-6, "a Uivante do dia: " + howler.getHealth());
+        Elokosa small = elokosa(helper, "elokosa", 5.5, 2.5, false), copy = reloaded(helper, small);
+        small.setNoAi(true);
+        helper.assertTrue(small.getMaxHealth() == 3.0F && !copy.isNight() && copy.getMaxHealth() == 3.0F && copy.getHealth() == 3.0F && copy.getBbHeight() == 0.7F, "a cópia do dia: " + copy.getHealth());
+        copy.discard();
+        Elokosa one = born(helper, "elokosa", 4.0, 5.5);
+        helper.assertTrue(one.isNight() && one.getMaxHealth() == 17.0F, "nasceu na forma errada");
+        one.become(false);
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(one.anim() == MowzAnim.ELOKOSA_TRANSFORM_DAY_TO_NIGHT && one.animTick() == 14 && !one.isNight(), "não começou a virar: " + one.anim()))
+                .thenIdle(1).thenExecute(() -> helper.assertTrue(one.isNight() && one.getHealth() == 17.0F, "não virou"))
+                .thenWaitUntil(() -> helper.assertTrue(one.idle(), "não acabou")).thenExecute(() -> {
+                    helper.assertTrue(!small.isNight(), "a presa na forma virou");
+                    one.addEffect(new MobEffectInstance(MowzEffects.ECLIPSED, 400));
+                }).thenWaitUntil(() -> helper.assertTrue(!one.isNight(), "o Eclipse não a desfez: " + one.anim())).thenSucceed();
+    }
+
+    /** De dia ela senta, e um golpe a levanta. */
+    @GameTest(environment = SUN, maxTicks = 120)
+    public void elokosaSitsByDay(GameTestHelper helper) {
+        room(helper);
+        Elokosa one = born(helper, "elokosa", 3.5, 3.5);
+        helper.assertTrue(!one.isNight(), "nasceu na forma da noite");
+        one.setSilent(false);
+        set(one, "sitWait", 0);
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(one.anim() == MowzAnim.ELOKOSA_SIT, "não sentou: " + one.anim())).thenExecute(() -> {
+            one.hurtServer(helper.getLevel(), helper.getLevel().damageSources().generic(), 1.0F);
+            helper.assertTrue(one.anim() == MowzAnim.ELOKOSA_HURT_GROUND, "não se levantou: " + one.anim());
+        }).thenIdle(15).thenExecute(() -> helper.assertTrue(one.idle(), "sentou de novo logo")).thenSucceed();
+    }
+
+    /** De dia ela foge de quem tem força para bater. */
+    @GameTest(environment = SUN, maxTicks = 200)
+    public void elokosaFleesByDay(GameTestHelper helper) {
+        room(helper);
+        Mob bear = dummy(helper, 2.0, 2.0);
+        Elokosa one = born(helper, "elokosa", 3.4, 3.4);
+        helper.succeedWhen(() -> helper.assertTrue(one.distanceTo(bear) > 4.5F && one.getTarget() == null, "não fugiu: " + one.distanceTo(bear)));
+    }
+
+    /** Nasce na copa das árvores, de dia, longe de bicho manso. */
+    @GameTest(environment = TREE, maxTicks = 40)
+    public void elokosaIsBornOnTreetops(GameTestHelper helper) {
+        room(helper, Blocks.STONE);
+        BlockPos pos = helper.absolutePos(new BlockPos(3, 1, 3));
+        helper.assertFalse((boolean) natural("elokosa_howler", helper, pos), "na pedra");
+        helper.setBlock(new BlockPos(3, 0, 3), Blocks.JUNGLE_LEAVES);
+        helper.assertTrue((boolean) natural("elokosa_howler", helper, pos), "na folha");
+        helper.setBlock(new BlockPos(3, 0, 3), Blocks.JUNGLE_LOG);
+        helper.assertTrue((boolean) natural("elokosa_howler", helper, pos), "no tronco");
+        dummy(helper, 5.5, 5.5);
+        helper.assertFalse((boolean) natural("elokosa_howler", helper, pos), "perto de um bicho manso");
+        helper.succeed();
+    }
+
+    /** A Uivante traz três ou quatro, que caçam o que ela caça; sem ela, cada uma escolhe por si. */
+    @GameTest(environment = PACK, maxTicks = 200)
+    public void howlerLeadsThePack(GameTestHelper helper) {
+        room(helper);
+        Elokosa howler = born(helper, "elokosa_howler", 2.0, 2.0);
+        List<Elokosa> pack = near(helper, Elokosa.class).stream().filter(one -> !one.howls()).toList();
+        helper.assertTrue(pack.size() >= 3 && pack.size() <= 4 && pack.stream().allMatch(Elokosa::isNight), "o bando: " + pack.size());
+        helper.assertFalse((boolean) got(pack.getFirst(), "hunts"), "caça por conta própria com a Uivante viva");
+        ServerPlayer guest = guest(helper, 5.5, 5.5);
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(howler.getTarget() == guest && pack.stream().allMatch(one -> one.getTarget() == guest), "não caçam juntas: " + howler.getTarget()))
+                .thenExecute(() -> {
+                    helper.assertTrue(howler.isStalking(), "não espreita");
+                    leave(guest);
+                    kill(helper, howler, player(helper, 5.5, 5.5));
+                    helper.assertTrue(pack.stream().allMatch(one -> (boolean) got(one, "hunts")), "seguem quem morreu");
+                }).thenWaitUntil(() -> helper.assertTrue(howler.isRemoved() && pack.stream().allMatch(LivingEntity::isAlive), "o corpo não sumiu, ou levou o bando"))
+                .thenExecute(() -> pack.forEach(Entity::discard)).thenSucceed();
+    }
+
+    /** Espreita calada enquanto não é vista; encarada, grita e passa a atacar. */
+    @GameTest(environment = MOON, maxTicks = 200)
+    public void elokosaStalksUntilSeen(GameTestHelper helper) {
+        room(helper);
+        Mob bear = dummy(helper, 5.5, 5.5);
+        Elokosa one = elokosa(helper, "elokosa", 2.0, 2.0, true);
+        boolean[] watching = {false};
+        helper.onEachTick(() -> {
+            one.setTarget(bear);
+            bear.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, one.getEyePosition());
+            if (!watching[0]) bear.setYHeadRot(bear.getYHeadRot() + 180.0F);
+        });
+        helper.startSequence().thenIdle(50).thenExecute(() -> {
+            helper.assertTrue(one.isStalking() && bear.getHealth() == 30.0F, "atacou sem ser vista: " + one.anim());
+            watching[0] = true;
+        }).thenWaitUntil(() -> helper.assertTrue(!one.isStalking() && one.anim().name().startsWith("ELOKOSA_SCREAM"), "não gritou: " + one.anim())).thenSucceed();
+    }
+
+    /** Rondando a presa, ela entra para bater. */
+    @GameTest(environment = MOON, maxTicks = 600)
+    public void elokosaCirclesAndStrikes(GameTestHelper helper) {
+        room(helper);
+        Mob bear = dummy(helper, 4.0, 4.0);
+        Elokosa one = elokosa(helper, "elokosa", 2.0, 2.0, true);
+        set(one, "stalking", false);
+        helper.onEachTick(() -> one.setTarget(bear));
+        helper.succeedWhen(() -> helper.assertTrue(bear.getHealth() < 30.0F, "não bateu: " + one.anim() + " " + one.position()));
+    }
+
+    /** O golpe só pega no tick certo; a sequência de garras da Uivante emenda na foice da cauda. */
+    @GameTest(environment = MOON, maxTicks = 160)
+    public void howlerEndsWithTheScythe(GameTestHelper helper) {
+        room(helper);
+        Mob bear = dummy(helper, 4.4, 2.5);
+        Elokosa howler = elokosa(helper, "elokosa_howler", 2.0, 2.5, true);
+        howler.setNoAi(true);
+        howler.setTarget(bear);
+        howler.animate(MowzAnim.ELOKOSA_ATTACK_SINGLE);
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(howler.animTick() == 15, "")).thenExecute(() -> helper.assertTrue(bear.getHealth() == 30.0F, "bateu antes da hora"))
+                .thenIdle(1).thenExecute(() -> helper.assertTrue(bear.getHealth() == 24.0F, "não bateu: " + bear.getHealth()))
+                .thenWaitUntil(() -> helper.assertTrue(howler.idle(), "não acabou")).thenExecute(() -> howler.animate(MowzAnim.ELOKOSA_ATTACK_COMBO))
+                .thenWaitUntil(() -> helper.assertTrue(howler.anim() == MowzAnim.ELOKOSA_ATTACK_TAIL_SCYTHE, "não emendou: " + howler.anim()))
+                .thenExecute(() -> helper.assertTrue(bear.getHealth() == 12.0F, "as garras: " + bear.getHealth()))
+                .thenWaitUntil(() -> helper.assertTrue(bear.getHealth() == 3.0F, "a foice: " + bear.getHealth())).thenSucceed();
+    }
+
+    /** Salta para a parede e fica nela, de costas, até o apoio sumir. */
+    @GameTest(environment = MOON, maxTicks = 200)
+    public void elokosaClingsToTheWall(GameTestHelper helper) {
+        room(helper);
+        Elokosa one = puppet(helper, "elokosa", 2.0, 3.5);
+        Vec3 to = helper.absoluteVec(new Vec3(6.5, 3.0, 3.5));
+        Vec3[] spot = {null};
+        Object way = got(one, "arc", to);
+        helper.assertTrue(way != null, "não achou o arco");
+        call(one, "leap", to, way, false);
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(one.cling() == net.minecraft.core.Direction.EAST, "não se agarrou: " + one.cling() + " " + one.position())).thenExecute(() -> {
+            helper.assertTrue(one.anim() == MowzAnim.ELOKOSA_LEAP_END_WALL && helper.getLevel().noCollision(one) && one.getBbHeight() == 1.6F, "mal agarrada: " + one.anim());
+            spot[0] = one.position();
+        }).thenIdle(30).thenExecute(() -> {
+            helper.assertTrue(one.position().distanceTo(spot[0]) < 0.01 && one.clings() && Math.abs(net.minecraft.util.Mth.wrapDegrees(one.yBodyRot - 90.0F)) < 1.0F, "escorregou: " + one.position() + " " + one.yBodyRot);
+            Elokosa copy = reloaded(helper, one);
+            helper.assertTrue(copy.cling() == one.cling(), "a cópia caiu");
+            copy.discard();
+            for (int y = 1; y <= 6; y++) for (int z = 1; z <= 6; z++) helper.setBlock(new BlockPos(7, y, z), Blocks.AIR);
+        }).thenWaitUntil(() -> helper.assertTrue(!one.clings() && one.onGround() && one.getHealth() == one.getMaxHealth(), "não caiu, ou se machucou")).thenSucceed();
+    }
+
+    /** Também se pendura no teto; e de lá cai em cima do alvo, já batendo. */
+    @GameTest(environment = MOON, maxTicks = 200)
+    public void elokosaDropsFromTheCeiling(GameTestHelper helper) {
+        room(helper);
+        Mob bear = dummy(helper, 5.8, 5.8);
+        Elokosa one = puppet(helper, "elokosa", 1.6, 1.6);
+        Vec3 to = helper.absoluteVec(new Vec3(3.5, 7.0 - 1.6 + 0.5, 3.5));
+        Object way = got(one, "arc", to);
+        helper.assertTrue(way != null, "não achou o arco");
+        call(one, "leap", to, way, false);
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(one.cling() == net.minecraft.core.Direction.UP && one.anim() == MowzAnim.ELOKOSA_LEAP_END_CEILING, "não se pendurou: " + one.cling() + " " + one.position()))
+                .thenIdle(20).thenExecute(() -> {
+                    helper.assertTrue(one.clings() && Math.abs(one.getY() + 1.6 - helper.absoluteVec(new Vec3(0, 7, 0)).y) < 0.02, "não ficou no teto: " + one.position());
+                    set(one, "stalking", false);
+                    one.setTarget(bear);
+                    helper.assertTrue((boolean) got(one, "leapAt", bear), "não achou o arco até o alvo");
+                }).thenWaitUntil(() -> helper.assertTrue(bear.getHealth() == 23.5F && one.anim() == MowzAnim.ELOKOSA_LEAP_END_SLASH, "não caiu batendo: " + one.anim() + " " + bear.getHealth())).thenSucceed();
+    }
+
+    /** Morta, ela voa para trás e só se estatela no chão; o saque é a pata da lua da hora, uma vez em três. */
+    @GameTest(environment = MOON, maxTicks = 100)
+    public void elokosaFallsAndLeavesAPaw(GameTestHelper helper) {
+        room(helper);
+        Player player = player(helper, 5.5, 3.5);
+        Elokosa one = puppet(helper, "elokosa", 3.5, 3.5);
+        helper.assertTrue("elokosa_night_full".equals(got(one, "lootName")), "a lua: " + got(one, "lootName"));
+        Set<Item> none = loot(helper, one, "elokosa", player);
+        helper.assertTrue(none.equals(Set.of(WildItems.PAWS.get(WildItems.Moon.NEW))) && none.equals(loot(helper, one, "elokosa_howler", player)), "a pata do dia: " + none);
+        for (WildItems.Moon moon : WildItems.Moon.values()) {
+            if (moon != WildItems.Moon.NEW) helper.assertTrue(loot(helper, one, "elokosa_night_" + moon.id(), player).equals(Set.of(WildItems.PAWS.get(moon))), "a pata " + moon);
+        }
+        kill(helper, one, player);
+        helper.assertTrue(one.anim() == MowzAnim.ELOKOSA_DEATH_START, "a queda: " + one.anim());
+        double x = one.getX();
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(one.anim() == MowzAnim.ELOKOSA_DEATH_SPLAT && one.onGround() && one.getX() < x - 0.5, "não se estatelou: " + one.anim() + " " + one.position()))
+                .thenIdle(12).thenExecute(() -> helper.assertTrue(!one.isRemoved(), "sumiu cedo")).thenWaitUntil(() -> helper.assertTrue(one.isRemoved(), "não sumiu")).thenSucceed();
+    }
+
+    /** Cada pata joga o efeito dela em volta e fecha todas; o Eclipse guarda os outros efeitos e os devolve. */
+    @GameTest(environment = PAWS, maxTicks = 60)
+    public void pawsCurseWhoIsAround(GameTestHelper helper) {
+        room(helper);
+        Player player = player(helper, 2.5, 2.5);
+        Mob bear = dummy(helper, 5.0, 5.0);
+        for (WildItems.Moon moon : WildItems.Moon.values()) {
+            ItemStack paw = new ItemStack(WildItems.PAWS.get(moon));
+            player.setItemInHand(InteractionHand.MAIN_HAND, paw);
+            paw.use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
+            helper.assertTrue(bear.hasEffect(moon.effect()) && bear.getEffect(moon.effect()).getDuration() == 600 && player.getActiveEffects().isEmpty() && paw.getDamageValue() == 1, "a pata " + moon);
+            if (moon != WildItems.Moon.CRESCENT) continue;
+            bear.hurtServer(helper.getLevel(), helper.getLevel().damageSources().generic(), 10.0F);
+            helper.assertTrue(bear.getHealth() == 18.0F, "a Fragilidade: " + bear.getHealth());
+        }
+        for (Item paw : WildItems.PAWS.values()) helper.assertTrue(player.getCooldowns().isOnCooldown(new ItemStack(paw)), "uma pata ficou aberta");
+        helper.startSequence().thenIdle(3).thenExecute(() -> {
+            helper.assertTrue(bear.getActiveEffects().size() == 1 && bear.hasEffect(MowzEffects.ECLIPSED), "o Eclipse não cobriu: " + bear.getActiveEffects());
+            helper.assertFalse(bear.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.SPEED, 100)), "pegou outro efeito");
+            bear.removeEffect(MowzEffects.ECLIPSED);
+        }).thenIdle(3).thenExecute(() -> helper.assertTrue(bear.getActiveEffects().size() == 4 && bear.hasEffect(MowzEffects.FRAGILITY), "não devolveu: " + bear.getActiveEffects())).thenSucceed();
     }
 }

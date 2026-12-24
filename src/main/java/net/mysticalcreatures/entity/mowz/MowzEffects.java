@@ -1,5 +1,9 @@
 package net.mysticalcreatures.entity.mowz;
 
+import java.util.ArrayList;
+import java.util.List;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -25,12 +29,21 @@ public final class MowzEffects {
     /** Tira o veneno e não deixa ele pegar de novo (o {@code LivingEntityMixin} o recusa). */
     public static Holder<MobEffect> POISON_RESIST;
 
+    /** Um quinto a mais de dano por nível. */
+    public static Holder<MobEffect> FRAGILITY;
+    /** Tira os outros efeitos e não deixa nenhum pegar; quando acaba, os que estavam cobertos voltam. */
+    public static Holder<MobEffect> ECLIPSED;
+    private static AttachmentType<List<MobEffectInstance>> COVERED;
+
     private MowzEffects() {}
 
     static void register() {
         SUNBLOCK = effect("sunblock", new Sunblock());
         SUNS_BLESSING = effect("suns_blessing", new Plain(MobEffectCategory.BENEFICIAL, 0xFFDF42));
         POISON_RESIST = effect("poison_resist", new PoisonResist());
+        FRAGILITY = effect("fragility", new Plain(MobEffectCategory.HARMFUL, 0xA5EFE6));
+        ECLIPSED = effect("eclipsed", new Plain(MobEffectCategory.NEUTRAL, 0xF0F0F0));
+        COVERED = AttachmentRegistry.<List<MobEffectInstance>>builder().persistent(MobEffectInstance.CODEC.listOf()).buildAndRegister(MysticalCreatures.id("eclipsed_effects"));
         potion("poison_resist", "poison_resist", 3600);
         potion("long_poison_resist", "poison_resist", 9600);
     }
@@ -77,10 +90,34 @@ public final class MowzEffects {
         }
     }
 
+    /** Nenhum efeito entra durante o Eclipse, e o veneno não pega em quem resiste a ele. */
+    public static boolean refuses(LivingEntity entity, MobEffectInstance effect) {
+        return entity.hasEffect(ECLIPSED) && !effect.is(ECLIPSED) || effect.is(MobEffects.POISON) && entity.hasEffect(POISON_RESIST);
+    }
+
+    /** A cada tick de quem está vivo: guarda o que o Eclipse cobre, e devolve quando ele passa. */
+    public static void eclipse(LivingEntity entity) {
+        if (ECLIPSED == null || entity.level().isClientSide()) return;
+        if (entity.hasEffect(ECLIPSED)) {
+            if (entity.getActiveEffects().size() < 2) return;
+            List<MobEffectInstance> covered = new ArrayList<>(entity.getAttachedOrElse(COVERED, List.of()));
+            for (MobEffectInstance effect : List.copyOf(entity.getActiveEffects())) {
+                if (effect.is(ECLIPSED)) continue;
+                covered.add(new MobEffectInstance(effect));
+                entity.removeEffect(effect.getEffect());
+            }
+            entity.setAttached(COVERED, List.copyOf(covered));
+        } else if (entity.hasAttached(COVERED)) {
+            List<MobEffectInstance> covered = entity.removeAttached(COVERED);
+            if (covered != null) for (MobEffectInstance effect : covered) entity.addEffect(new MobEffectInstance(effect));
+        }
+    }
+
     /** O dano que chega depois dos efeitos de quem o leva (chamado pelo {@code LivingEntityMixin}). */
     public static float temper(LivingEntity victim, DamageSource source, float damage) {
         if (source.is(DamageTypeTags.BYPASSES_INVULNERABILITY) || SUNBLOCK == null) return damage;
         if (victim.hasEffect(SUNBLOCK) && !source.is(DamageTypeTags.BYPASSES_RESISTANCE)) damage *= Math.max(0.0F, 0.6F - 0.2F * victim.getEffect(SUNBLOCK).getAmplifier());
+        if (victim.hasEffect(FRAGILITY)) damage *= (25.0F + (victim.getEffect(FRAGILITY).getAmplifier() + 1) * 5.0F) / 25.0F;
         return damage;
     }
 }

@@ -95,6 +95,8 @@ public final class MowzRenderers {
         gecko("umvuthana_crane", 0.6F, TribeModel::new);
         gecko("umvuthi", 1.0F, ChiefModel::new);
         gecko("bluff", 0.5F, BluffModel::new);
+        gecko("elokosa_howler", 0.9F, ElokosaModel::new);
+        gecko("elokosa", 0.9F, ElokosaModel::new);
         EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, MowzEntities.FISSURE, NoopRenderer::new);
         EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, MowzEntities.CRACK, StoneRenderers.CrackRenderer::new);
         EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, MowzEntities.EARTH_SPIKE, StoneRenderers.SpikeRenderer::new);
@@ -146,6 +148,7 @@ public final class MowzRenderers {
     public static void layers(CreatureRenderer renderer, EntityRendererProvider.Context context, Kind.Mowz species) {
         switch (species) {
             case UMVUTHANA, RAPTOR, CRANE, UMVUTHI -> renderer.addMowzLayer(new SunLayer(renderer));
+            case ELOKOSA -> renderer.addMowzLayer(new ElokosaLayer(renderer));
             default -> { }
         }
         Drawing drawing = DRAWINGS.get(species);

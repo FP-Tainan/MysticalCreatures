@@ -120,6 +120,7 @@ public final class MysticalCreatures implements ModInitializer {
             FabricDefaultAttributeRegistry.register(type, Creature.attributes(kind).build());
             if (kind.move == Kind.Move.SWIM) SpawnPlacements.register(type, SpawnPlacementTypes.IN_WATER, Heightmap.Types.OCEAN_FLOOR, Creature::checkSpawnRules);
             else if (kind.spawnRule == Kind.SpawnRule.LAVA) SpawnPlacements.register(type, SpawnPlacementTypes.IN_LAVA, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Creature::checkSpawnRules);
+            else if (kind.spawnRule == Kind.SpawnRule.TREETOP) SpawnPlacements.register(type, SpawnPlacementTypes.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING, Creature::checkSpawnRules);
             else SpawnPlacements.register(type, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Creature::checkSpawnRules);
             if (kind.spawnsNaturally()) {
                 BiomeModifications.addSpawn(context -> spawnsIn(kind, context.getBiomeKey(), context::hasTag, context.getBiome().getBaseTemperature()), kind.category(), type, kind.weight, kind.minGroup, kind.maxGroup);

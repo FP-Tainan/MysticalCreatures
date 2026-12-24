@@ -6,6 +6,7 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntitySpawnReason;
+import net.mysticalcreatures.entity.mowz.Elokosa;
 import net.mysticalcreatures.entity.mowz.FoliaathBaby;
 import net.mysticalcreatures.entity.mowz.MowzAnim;
 import net.mysticalcreatures.entity.mowz.MowzEntities;
@@ -33,11 +34,28 @@ public class WildClientTest extends MowzClientTest {
         this.nagas(context, server);
         this.row(context, server, "rochedo", 2.2, 6.0, List.of(new Pose("bluff", MowzAnim.NONE, 45, 180), new Pose("bluff", MowzAnim.BLUFF_ATTACK_START, 10, 180), new Pose("bluff", MowzAnim.BLUFF_ATTACK_END, 6, 180), new Pose("bluff", MowzAnim.BLUFF_DIE, 30, 180)));
         this.row(context, server, "fenda", 8.0, 9.0, List.of(new Pose("bluff", MowzAnim.NONE, 74, 235, (mob, level) -> call(mob, "slam", level))));
+        this.elokosas(context, server);
         this.row(context, server, "lanterno", 1.9, 5.0, List.of(new Pose(light, MowzAnim.NONE, 0, 180), new Pose(light, MowzAnim.LANTERN_PUFF, 7, 180), new Pose(light, MowzAnim.LANTERN_PUFF, 14, 180), new Pose(light, MowzAnim.NONE, 72, 215)));
         this.fly(server, false);
         server.runCommand("tp @a 0 " + Y + " 0 0 5");
         this.held(context, server, "adaga", WildItems.NAGA_FANG_DAGGER, null, player -> {});
         this.held(context, server, "zarabatana", WildItems.UMVUTHANA_BLOWGUN, null, player -> player.startUsingItem(net.minecraft.world.InteractionHand.MAIN_HAND));
+    }
+
+    private void elokosas(ClientGameTestContext context, TestServerContext server) {
+        String one = "elokosa", howler = "elokosa_howler";
+        BiConsumer<MowzieCreature, ServerLevel> night = (mob, level) -> ((Elokosa) mob).become(true), day = (mob, level) -> ((Elokosa) mob).become(false);
+        this.row(context, server, "elokosa_noite", 2.4, 6.5, List.of(new Pose(howler, MowzAnim.NONE, 0, 180, night), new Pose(one, MowzAnim.NONE, 0, 215, night), new Pose(howler, MowzAnim.ELOKOSA_SCREAM_GROUND, 25, 200, night), new Pose(one, MowzAnim.ELOKOSA_ATTACK_COMBO, 12, 200, night)));
+        this.row(context, server, "elokosa_golpes", 2.4, 6.5, List.of(new Pose(howler, MowzAnim.ELOKOSA_ATTACK_TAIL_SCYTHE, 11, 200, night), new Pose(one, MowzAnim.ELOKOSA_ATTACK_SINGLE, 16, 200, night), new Pose(one, MowzAnim.ELOKOSA_BACKFLIP, 8, 235, night), new Pose(one, MowzAnim.ELOKOSA_LEAP_START_GROUND, 8, 235, night)));
+        this.row(context, server, "elokosa_dia", 1.8, 4.5, List.of(new Pose(howler, MowzAnim.NONE, 0, 180, day), new Pose(one, MowzAnim.NONE, 0, 225, day), new Pose(one, MowzAnim.ELOKOSA_SIT, 20, 180, day), new Pose(one, MowzAnim.ELOKOSA_SIT_SCRATCH, 30, 200, day)));
+        this.row(context, server, "elokosa_troca", 2.4, 6.5, List.of(new Pose(one, MowzAnim.ELOKOSA_TRANSFORM_DAY_TO_NIGHT, 12, 200, day), new Pose(one, MowzAnim.ELOKOSA_TRANSFORM_DAY_TO_NIGHT, 20, 200, day), new Pose(one, MowzAnim.ELOKOSA_TRANSFORM_NIGHT_TO_DAY, 8, 200, night), new Pose(one, MowzAnim.ELOKOSA_DEATH_SPLAT, 15, 200, night)));
+        BiConsumer<MowzieCreature, ServerLevel> wall = night.andThen((mob, level) -> {
+            net.minecraft.core.BlockPos at = net.minecraft.core.BlockPos.containing(mob.getX(), Y, mob.getZ());
+            for (int y = 0; y < 5; y++) level.setBlockAndUpdate(at.offset(0, y, 1), net.minecraft.world.level.block.Blocks.JUNGLE_LOG.defaultBlockState());
+            call(mob, "grab", net.minecraft.world.phys.Vec3.atCenterOf(at.offset(0, 2, 0)).add(0.0, 0.0, 0.5), net.minecraft.core.Direction.SOUTH);
+        });
+        this.row(context, server, "elokosa_parede", 3.0, 6.5, List.of(new Pose(one, MowzAnim.NONE, 0, 180, wall), new Pose(howler, MowzAnim.NONE, 0, 180, wall)));
+        server.runCommand("fill -12 " + Y + " -4 12 " + (Y + 5) + " 4 minecraft:air");
     }
 
     private void nagas(ClientGameTestContext context, TestServerContext server) {

@@ -35,6 +35,8 @@ public final class Kind {
     public enum SpawnRule {
         /** Dentro da lava, com ar em cima. */
         LAVA,
+        /** Em cima das copas das árvores, que o jogo não conta como chão. */
+        TREETOP,
         /** Regra dos monstros do jogo: só no escuro. */
         DARK,
         /** Em chão firme, sem olhar a luz (o Nether e o End dos mods originais). */

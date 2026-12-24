@@ -1,4 +1,4 @@
-# Mystical Creatures: lista de criaturas (196)
+# Mystical Creatures: lista de criaturas (198)
 
 | id | Nome | Nome em inglês |
 |---|---|---|
@@ -168,6 +168,8 @@
 | lantern | Lanterno | Lantern |
 | naga | Naga | Naga |
 | bluff | Rochedo | Bluff |
+| elokosa_howler | Elokosa Uivante | Elokosa Howler |
+| elokosa | Elokosa | Elokosa |
 | field_scarecrow | Espantalho | Scarecrow |
 | wisp | Fogo-fátuo | Wisp |
 | nether_wisp | Fogo-fátuo do Nether | Nether Wisp |

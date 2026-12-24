@@ -3453,5 +3453,161 @@
       "mysticalcreatures:mowz/bluff/spike_explode"
     ],
     "subtitle": "subtitles.mysticalcreatures.mowz.bluff.spike_explode"
+  },
+  "entity.mowz.elokosa.day.death": {
+    "sounds": [
+      "mysticalcreatures:mowz/elokosa/elokosa_day_death"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.elokosa.day.death"
+  },
+  "entity.mowz.elokosa.day.hurt1": {
+    "sounds": [
+      "mysticalcreatures:mowz/elokosa/elokosa_day_hurt1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.elokosa.day.hurt"
+  },
+  "entity.mowz.elokosa.day.hurt2": {
+    "sounds": [
+      "mysticalcreatures:mowz/elokosa/elokosa_day_hurt2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.elokosa.day.hurt"
+  },
+  "entity.mowz.elokosa.day.idle1": {
+    "sounds": [
+      "mysticalcreatures:mowz/elokosa/elokosa_day_idle1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.elokosa.day.idle"
+  },
+  "entity.mowz.elokosa.day.idle2": {
+    "sounds": [
+      "mysticalcreatures:mowz/elokosa/elokosa_day_idle2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.elokosa.day.idle"
+  },
+  "entity.mowz.elokosa.day.idle3": {
+    "sounds": [
+      "mysticalcreatures:mowz/elokosa/elokosa_day_idle3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.elokosa.day.idle"
+  },
+  "entity.mowz.elokosa.day.idle4": {
+    "sounds": [
+      "mysticalcreatures:mowz/elokosa/elokosa_day_idle4"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.elokosa.day.idle"
+  },
+  "entity.mowz.elokosa.day.idle5": {
+    "sounds": [
+      "mysticalcreatures:mowz/elokosa/elokosa_day_idle5"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.elokosa.day.idle"
+  },
+  "entity.mowz.elokosa.day.transform": {
+    "sounds": [
+      "mysticalcreatures:mowz/elokosa/elokosa_day_transform"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.elokosa.day.transform"
+  },
+  "entity.mowz.elokosa.night.attack1": {
+    "sounds": [
+      "mysticalcreatures:mowz/elokosa/elokosa_night_attack1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.elokosa.night.attack"
+  },
+  "entity.mowz.elokosa.night.attack2": {
+    "sounds": [
+      "mysticalcreatures:mowz/elokosa/elokosa_night_attack2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.elokosa.night.attack"
+  },
+  "entity.mowz.elokosa.night.attack_big": {
+    "sounds": [
+      "mysticalcreatures:mowz/umvuthana/attack_big"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.elokosa.night.attack_big"
+  },
+  "entity.mowz.elokosa.night.death": {
+    "sounds": [
+      "mysticalcreatures:mowz/elokosa/elokosa_night_death"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.elokosa.night.death"
+  },
+  "entity.mowz.elokosa.night.hurt2": {
+    "sounds": [
+      "mysticalcreatures:mowz/elokosa/elokosa_night_hurt2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.elokosa.night.hurt"
+  },
+  "entity.mowz.elokosa.night.hurt3": {
+    "sounds": [
+      "mysticalcreatures:mowz/elokosa/elokosa_night_hurt3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.elokosa.night.hurt"
+  },
+  "entity.mowz.elokosa.night.idle1": {
+    "sounds": [
+      "mysticalcreatures:mowz/elokosa/elokosa_night_idle1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.elokosa.night.idle"
+  },
+  "entity.mowz.elokosa.night.idle2": {
+    "sounds": [
+      "mysticalcreatures:mowz/elokosa/elokosa_night_idle2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.elokosa.night.idle"
+  },
+  "entity.mowz.elokosa.night.idle3": {
+    "sounds": [
+      "mysticalcreatures:mowz/elokosa/elokosa_night_idle3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.elokosa.night.idle"
+  },
+  "entity.mowz.elokosa.night.idle4": {
+    "sounds": [
+      "mysticalcreatures:mowz/elokosa/elokosa_night_idle4"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.elokosa.night.idle"
+  },
+  "entity.mowz.elokosa.night.idle5": {
+    "sounds": [
+      "mysticalcreatures:mowz/elokosa/elokosa_night_idle5"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.elokosa.night.idle"
+  },
+  "entity.mowz.elokosa.night.scream.long": {
+    "sounds": [
+      "mysticalcreatures:mowz/elokosa/elokosa_night_scream_long"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.elokosa.night.scream"
+  },
+  "entity.mowz.elokosa.night.scream.short1": {
+    "sounds": [
+      "mysticalcreatures:mowz/elokosa/elokosa_night_scream_short1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.elokosa.night.scream"
+  },
+  "entity.mowz.elokosa.night.scream.short2": {
+    "sounds": [
+      "mysticalcreatures:mowz/elokosa/elokosa_night_scream_short2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.elokosa.night.scream"
+  },
+  "entity.mowz.elokosa.night.transform": {
+    "sounds": [
+      "mysticalcreatures:mowz/elokosa/elokosa_night_transform"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.elokosa.night.transform"
+  },
+  "entity.mowz.elokosa.paw": {
+    "sounds": [
+      "mysticalcreatures:mowz/elokosa/elokosa_paw"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.elokosa.paw"
+  },
+  "entity.mowz.misc.groundhit1": {
+    "sounds": [
+      "mysticalcreatures:mowz/misc/ground_hit1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.ground_hit"
   }
 }

@@ -71,7 +71,8 @@ public abstract class MowzieCreature extends Creature {
             case LANTERN -> Lantern::new;
             case NAGA -> Naga::new;
             case BLUFF -> Bluff::new;
-            case NONE, ELOKOSA -> throw new IllegalArgumentException("sem espécie");
+            case ELOKOSA -> Elokosa::new;
+            case NONE -> throw new IllegalArgumentException("sem espécie");
         };
     }
 
@@ -82,6 +83,7 @@ public abstract class MowzieCreature extends Creature {
             case FOLIAATH -> Foliaath.mayBeBorn(level, pos);
             case GROTTOL -> Grottol.mayBeBorn(level, pos);
             case NAGA -> Naga.mayBeBorn(level, pos);
+            case ELOKOSA -> Elokosa.mayBeBorn(level, pos);
             default -> true;
         };
     }
@@ -222,7 +224,7 @@ public abstract class MowzieCreature extends Creature {
 
     @Override
     protected void dropAllDeathLoot(ServerLevel level, DamageSource source) {
-        if (this.kind().deathTicks <= 0) {
+        if (this.deathTicks() <= 0) {
             super.dropAllDeathLoot(level, source);
             return;
         }
@@ -235,7 +237,7 @@ public abstract class MowzieCreature extends Creature {
         if (this.lastBlow != null && this.level() instanceof ServerLevel level) {
             // quem matou continua contando até o saque cair
             this.lastHurtByPlayerMemoryTime = this.playerMemory;
-            if (this.deathTime + 1 >= this.kind().deathTicks) {
+            if (this.deathTime + 1 >= this.deathTicks()) {
                 DamageSource blow = this.lastBlow;
                 this.lastBlow = null;
                 super.dropAllDeathLoot(level, blow);

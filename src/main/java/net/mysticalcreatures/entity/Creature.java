@@ -655,11 +655,16 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
         this.entityData.set(SKIN, skin);
     }
 
+    /** Quantos ticks dura a morte; zero = a do jogo. */
+    protected int deathTicks() {
+        return kind().deathTicks;
+    }
+
     /** A morte das feras segura a animação dela por tantos ticks antes de sumir; nas outras, a queda do jogo. */
     @Override
     protected void tickDeath() {
         if (this.beast != null && this.level() instanceof ServerLevel level) this.beast.deathTick(level, this.deathTime + 1);
-        int ticks = kind().deathTicks;
+        int ticks = this.deathTicks();
         if (ticks <= 0) {
             super.tickDeath();
             return;
@@ -1025,6 +1030,8 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
             case WATER -> level.getFluidState(pos).is(net.minecraft.tags.FluidTags.WATER) && pos.getY() <= level.getSeaLevel();
             case LAVA -> level.getFluidState(pos).is(net.minecraft.tags.FluidTags.LAVA) && level.getBlockState(pos.above()).isAir();
             case GROUND -> ground;
+            // quem nasce na copa já conferiu a folha embaixo dela (a Elokosa)
+            case TREETOP -> true;
             case SURFACE -> ground && (anyLight || level.canSeeSky(pos));
             case OPEN -> ground && (anyLight || level.getRawBrightness(pos, 0) > 8);
             // o kodama povoa as florestas na geração do mundo, a qualquer hora
