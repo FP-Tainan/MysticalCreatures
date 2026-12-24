@@ -1,6 +1,6 @@
 # Porte das criaturas para o 26.4
 
-O Mystical Creatures junta 191 criaturas de 17 mods (lista em `lista-criaturas.md`) numa entidade só, `Creature`,
+O Mystical Creatures junta 195 criaturas de 17 mods (lista em `lista-criaturas.md`) numa entidade só, `Creature`,
 guiada pelos dados de cada `Kind` (lista em `Kinds.java`). Este arquivo diz de onde vem cada uma, o que já está pronto,
 o que falta e em que ordem o trabalho vai.
 
@@ -14,7 +14,7 @@ O resumo que importa está aqui.
 **100% (560 de 560 pontos)** da lista de 89 criaturas. A fatia 11 trouxe as quatro estruturas: o acampamento orc, a
 estátua dos gnomos, o acampamento dos homens-lagarto e o acampamento goblin.
 
-**Na conta geral, 54% (1121 de 2048).** A fatia 18 trouxe, junto com a 17, o Primitive Mobs (128 pontos): as 23
+**Na conta geral, 56% (1147 de 2048).** A fatia 18 trouxe, junto com a 17, o Primitive Mobs (128 pontos): as 23
 criaturas dele, do Trollager ao espírito do bosque, com a maça goblin, os ovos misteriosos, a seiva maravilhosa, o orbe e
 os baús marcados. A conta caiu de 2086 para 2048, porque 8 das 31 criaturas contadas não têm código no original.
 
@@ -130,7 +130,7 @@ Se uma peça sair (por exemplo, se a licença não deixar portar os discos), ela
 | 16 | **Fangs n' Claws**: hobgoblins e ciclope, golens de terra e de gelo, goblin ladrão e dardeiro, imp, ursos-coruja (domáveis, voam), morcego, fantasma de fogo, mímico, planta carnívora e o verme roxo, com os itens e efeitos deles | 92 | feita |
 | 17 | **Primitive Mobs, parte 1**: o Trollager, a harpia, os goblins, as gosmas, a lava, os feitiços, o espreitador, o mímico, o colosso e o olho do vazio | 64 | feita |
 | 18 | **Primitive Mobs, parte 2**: as aranhas, os três creepers, o esqueleto, os mercadores, o lagarto e o espírito do bosque, com os itens e os baús marcados | 64 | feita |
-| 19 | **Mowzie's Mobs, parte 1**: os 4 chefes, a naga, os ataques e as máscaras | 4 + 40 | em andamento: prontos o Forjonauta, a Congedíbula, o Umvuthi e a tribo umvuthana, com os itens, os covis e o bosque (42 com a parte da fatia 20) |
+| 19 | **Mowzie's Mobs, parte 1**: os 4 chefes, a naga, os ataques e as máscaras | 4 + 40 | em andamento: prontos o Forjonauta, a Congedíbula, o Umvuthi, a tribo umvuthana, a Naga, a Foliata, o Grutáceo e o Lanterno, com os itens, os covis e o bosque (68 com a parte da fatia 20) |
 | 20 | **Mowzie's Mobs, parte 2**: foliaath, grottol, lantern, bluff, a tribo umvuthana e o elokosa | 48 | a fazer |
 | 21 | **Ice and Fire, parte 1**: a base dos dragões, os 3 dragões e o Black Frost; anfíptero, hipogrifo e hipocampo | 10 + 54 | a fazer |
 | 22 | **Ice and Fire, parte 2**: serpente marinha, hidra, ciclope, verme da morte, górgona, sereia, cocatriz, ave estinfália, pixie, troll e fantasma | 74 | a fazer |

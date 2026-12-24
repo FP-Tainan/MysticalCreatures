@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": "minecraft:bamboo",
+    "S": "minecraft:string"
+  },
+  "pattern": [
+    " B ",
+    "SBS",
+    " B "
+  ],
+  "result": {
+    "id": "mysticalcreatures:umvuthana_blowgun"
+  }
+}

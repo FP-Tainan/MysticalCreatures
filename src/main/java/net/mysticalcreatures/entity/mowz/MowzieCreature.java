@@ -66,6 +66,10 @@ public abstract class MowzieCreature extends Creature {
             case FROSTMAW -> Frostmaw::new;
             case UMVUTHANA, CRANE, RAPTOR -> Umvuthana::new;
             case UMVUTHI -> Umvuthi::new;
+            case FOLIAATH -> Foliaath::new;
+            case GROTTOL -> Grottol::new;
+            case LANTERN -> Lantern::new;
+            case NAGA -> Naga::new;
             case NONE, ELOKOSA -> throw new IllegalArgumentException("sem espécie");
         };
     }
@@ -74,6 +78,9 @@ public abstract class MowzieCreature extends Creature {
     public static boolean mayBeBorn(Kind kind, EntityType<Creature> type, ServerLevelAccessor level, BlockPos pos) {
         return switch (kind.mowz) {
             case RAPTOR -> pos.getY() >= 60 && Umvuthana.alone(level, pos);
+            case FOLIAATH -> Foliaath.mayBeBorn(level, pos);
+            case GROTTOL -> Grottol.mayBeBorn(level, pos);
+            case NAGA -> Naga.mayBeBorn(level, pos);
             default -> true;
         };
     }

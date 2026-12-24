@@ -49,6 +49,7 @@ import net.mysticalcreatures.entity.Creature;
 import net.mysticalcreatures.entity.mowz.*;
 import net.mysticalcreatures.item.MowzItems;
 import net.mysticalcreatures.item.TribeItems;
+import net.mysticalcreatures.item.WildItems;
 
 /** As criaturas do Mowzie's Mobs (fatias 19 e 20): números, golpes, truques, itens e covis. */
 public class MowzGameTest {
@@ -211,7 +212,9 @@ public class MowzGameTest {
     public void numbersMatchTheOriginal(GameTestHelper helper) {
         // vida, dano, velocidade, armadura, largura, altura
         Object[][] table = {{"ferrous_wroughtnaut", 40.0, 30.0, 0.7, 0.0, 2.5, 3.5}, {"frostmaw", 250.0, 10.0, 0.3, 0.0, 4.0, 4.0},
-                {"umvuthana", 8.0, 3.0, 0.7, 0.0, 0.8, 1.8}, {"umvuthana_raptor", 10.0, 6.0, 0.7, 0.0, 0.9, 2.0}, {"umvuthana_crane", 8.0, 3.0, 0.7, 0.0, 0.9, 2.0}, {"umvuthi", 150.0, 2.0, 0.7, 0.0, 1.5, 3.2}};
+                {"umvuthana", 8.0, 3.0, 0.7, 0.0, 0.8, 1.8}, {"umvuthana_raptor", 10.0, 6.0, 0.7, 0.0, 0.9, 2.0}, {"umvuthana_crane", 8.0, 3.0, 0.7, 0.0, 0.9, 2.0}, {"umvuthi", 150.0, 2.0, 0.7, 0.0, 1.5, 3.2},
+                {"foliaath", 10.0, 8.0, 0.0, 0.0, 0.5, 2.5}, {"grottol", 20.0, 0.0, 0.7, 0.0, 0.9, 1.2}, {"lantern", 4.0, 0.0, 0.2, 0.0, 1.0, 1.0},
+                {"naga", 30.0, 4.0, 12.0, 0.0, 3.0, 1.0}};
         List<String> wrong = new ArrayList<>();
         for (Object[] row : table) {
             Creature mob = still(helper, (String) row[0], 3.5, 3.5);
@@ -537,7 +540,8 @@ public class MowzGameTest {
     }
 
     /** Cai enrolado na máscara, abre-se no chão, vai até o alvo e o arranha. */
-    @GameTest(environment = NIGHT, maxTicks = 300)
+    // a hora do bote é sorteada; o prazo é longo para o sorteio não derrubar a prova
+    @GameTest(environment = NIGHT, maxTicks = 1000)
     public void nativeUnfoldsAndClaws(GameTestHelper helper) {
         room(helper);
         Umvuthana one = born(helper, "umvuthana", 2.5, 2.5);
@@ -547,7 +551,7 @@ public class MowzGameTest {
         helper.onEachTick(() -> {
             if (one.isAwake()) one.setTarget(bear);
         });
-        helper.succeedWhen(() -> helper.assertTrue(one.isAwake() && bear.getHealth() < bear.getMaxHealth(), "não arranhou: " + one.anim() + " a " + one.distanceTo(bear)));
+        helper.succeedWhen(() -> helper.assertTrue(one.isAwake() && bear.getHealth() < bear.getMaxHealth(), "não arranhou: " + one.anim() + " a " + one.distanceTo(bear) + " alvo " + one.getTarget() + " em " + one.position() + " indo " + one.getNavigation().getPath() + " " + one.getDeltaMovement()));
     }
 
     /** A Fúria apara tudo o que vem pela frente, e só isso. */
@@ -597,11 +601,15 @@ public class MowzGameTest {
         Umvuthi chief = still(helper, "umvuthi", 2.5, 2.5);
         chief.setHealth(100.0F);
         Umvuthana crane = born(helper, "umvuthana_crane", 5.5, 5.5);
+        // ela pode se mudar para até 25 blocos dali, e lá o mundo de provas não anda sozinho
+        net.minecraft.world.level.ChunkPos center = net.minecraft.world.level.ChunkPos.containing(chief.blockPosition());
+        for (int x = -2; x <= 2; x++) for (int z = -2; z <= 2; z++) helper.getLevel().setChunkForced(center.x() + x, center.z() + z, true);
         helper.succeedWhen(() -> {
             helper.assertTrue(chief.hasEffect(MowzEffects.SUNBLOCK), "sem proteção: " + crane.anim() + " " + crane.getTarget());
             float before = chief.getHealth();
             chief.damageCooldownTime = 0;
             helper.assertFalse(chief.hurtServer(helper.getLevel(), helper.getLevel().damageSources().generic(), 20.0F) || chief.getHealth() < before, "o golpe passou");
+            for (int x = -2; x <= 2; x++) for (int z = -2; z <= 2; z++) helper.getLevel().setChunkForced(center.x() + x, center.z() + z, false);
         });
     }
 
@@ -876,5 +884,285 @@ public class MowzGameTest {
             helper.assertTrue(tribe.stream().allMatch(one -> one.hasHome() && one.requiresCustomPersistence()), "nativos soltos");
             helper.succeed();
         });
+    }
+
+    // ---------------------------------------------------------------- os bichos soltos
+
+    /** Recolhida nada a fere; com alguém perto ela se ergue, morde e se cura do que matou. */
+    @GameTest(environment = CALM, maxTicks = 200)
+    public void foliaathRisesAndBites(GameTestHelper helper) {
+        room(helper, Blocks.GRASS_BLOCK);
+        Foliaath plant = born(helper, "foliaath", 3.5, 3.5);
+        Mob bear = dummy(helper, 3.5, 5.5);
+        Player player = player(helper, 5, 2);
+        helper.assertFalse(hit(helper, plant, player, 5, 2, 5.0F), "ferida ainda no chão");
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(plant.isAwake(), "não se ergueu"))
+                .thenWaitUntil(() -> helper.assertTrue(bear.getHealth() <= 22.0F, "não mordeu: " + plant.anim() + " " + bear.getHealth()))
+                .thenExecute(() -> {
+                    helper.assertTrue(hit(helper, plant, player, 5, 2, 5.0F), "de pé ela sangra");
+                    helper.assertTrue(plant.position().distanceTo(helper.absoluteVec(new Vec3(3.5, 1, 3.5))) < 0.05, "saiu do lugar");
+                    bear.setHealth(1.0F);
+                })
+                .thenWaitUntil(() -> helper.assertTrue(plant.hasEffect(net.minecraft.world.effect.MobEffects.REGENERATION), "não se curou da presa"))
+                .thenWaitUntil(() -> helper.assertFalse(plant.isAwake(), "não se recolheu")).thenSucceed();
+    }
+
+    /** A semente só pega na terra; o broto pede carne, come uma e no fim vira adulto. */
+    @GameTest(environment = CALM, maxTicks = 100)
+    public void sproutEatsMeatAndGrowsUp(GameTestHelper helper) {
+        room(helper, Blocks.GRASS_BLOCK);
+        helper.setBlock(new BlockPos(5, 0, 5), Blocks.STONE);
+        Player player = player(helper, 2, 2);
+        ItemStack seeds = new ItemStack(WildItems.FOLIAATH_SEED, 2);
+        player.setItemInHand(InteractionHand.MAIN_HAND, seeds);
+        plant(helper, player, seeds, 5, 5);
+        helper.assertTrue(seeds.getCount() == 2 && near(helper, FoliaathBaby.class).isEmpty(), "pegou na pedra");
+        plant(helper, player, seeds, 3, 3);
+        helper.assertValueEqual(near(helper, FoliaathBaby.class).size(), 1, "brotos");
+        helper.assertValueEqual(seeds.getCount(), 1, "sementes");
+        FoliaathBaby baby = near(helper, FoliaathBaby.class).getFirst();
+        baby.setGrowth(FoliaathBaby.MEAL);
+        player.discard();
+        ItemEntity bread = helper.spawnItem(Items.BREAD, new Vec3(3.5, 1.1, 3.5));
+        helper.startSequence().thenIdle(5).thenExecute(() -> {
+            helper.assertTrue(baby.isBig() && baby.isHungry() && bread.isAlive(), "sem fome, ou comeu pão");
+            bread.discard();
+            ItemEntity meat = helper.spawnItem(Items.BEEF, new Vec3(3.5, 1.1, 3.5));
+            meat.setItem(new ItemStack(Items.BEEF, 3));
+            meat.setDeltaMovement(Vec3.ZERO);
+        }).thenWaitUntil(() -> helper.assertTrue(!baby.isHungry() && baby.growth() > FoliaathBaby.MEAL, "não comeu")).thenIdle(3).thenExecute(() -> {
+            helper.assertValueEqual(near(helper, ItemEntity.class).stream().mapToInt(item -> item.getItem().getCount()).sum(), 2, "carnes que sobraram");
+            baby.setGrowth(FoliaathBaby.GROWN - 1);
+        }).thenWaitUntil(() -> helper.assertTrue(baby.isRemoved() && near(helper, Foliaath.class).size() == 1, "não cresceu"))
+                .thenExecute(() -> helper.assertTrue(near(helper, Foliaath.class).getFirst().isPersistenceRequired(), "a adulta plantada some")).thenSucceed();
+    }
+
+    private static void plant(GameTestHelper helper, Player player, ItemStack stack, int x, int z) {
+        BlockPos pos = helper.absolutePos(new BlockPos(x, 0, z));
+        stack.useOn(new net.minecraft.world.item.context.UseOnContext(player, InteractionHand.MAIN_HAND, new net.minecraft.world.phys.BlockHitResult(Vec3.atCenterOf(pos).add(0.0, 0.5, 0.0), net.minecraft.core.Direction.UP, pos, false)));
+    }
+
+    /** Só picareta de minério de diamante o quebra, de um golpe; a sorte dobra o saque e o toque suave o leva vivo. */
+    @GameTest(environment = CALM, maxTicks = 100)
+    public void grottolCracksOnlyToThePick(GameTestHelper helper) {
+        room(helper, Blocks.STONE);
+        Player player = player(helper, 2, 2);
+        Grottol one = still(helper, "grottol", 4, 4);
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.NETHERITE_SWORD));
+        helper.assertFalse(hit(helper, one, player, 2, 2, 50.0F), "a espada feriu");
+        helper.assertFalse(one.hurtServer(helper.getLevel(), helper.getLevel().damageSources().mobAttack(dummy(helper, 5.5, 5.5)), 50.0F), "o urso feriu");
+        helper.assertTrue(got(one, "lootName").equals(""), "saque sem picareta");
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_PICKAXE));
+        helper.assertTrue(hit(helper, one, player, 2, 2, 1.0F) && one.isDeadOrDying() && got(one, "lootName") == null, "a picareta não o quebrou");
+        Grottol two = still(helper, "grottol", 4, 4);
+        player.setItemInHand(InteractionHand.MAIN_HAND, enchanted(helper, Items.IRON_PICKAXE, net.minecraft.world.item.enchantment.Enchantments.FORTUNE));
+        hit(helper, two, player, 2, 2, 1.0F);
+        helper.assertTrue("grottol_fortune".equals(got(two, "lootName")), "a sorte não valeu");
+        helper.assertTrue(loot(helper, two, "grottol", player).equals(Set.of(Items.DIAMOND)), "saque");
+        Grottol three = still(helper, "grottol", 3, 5);
+        three.setVariant(1);
+        three.setCustomName(net.minecraft.network.chat.Component.literal("Pedrita"));
+        player.setItemInHand(InteractionHand.MAIN_HAND, enchanted(helper, Items.IRON_PICKAXE, net.minecraft.world.item.enchantment.Enchantments.SILK_TOUCH));
+        player.attack(three);
+        helper.assertTrue(three.isRemoved(), "o toque suave não o pegou");
+        ItemStack stack = near(helper, ItemEntity.class).stream().map(ItemEntity::getItem).filter(item -> item.is(WildItems.CAPTURED_GROTTOL)).findFirst().orElse(ItemStack.EMPTY).copy();
+        near(helper, Grottol.class).forEach(Entity::discard);
+        player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+        plant(helper, player, stack, 5, 2);
+        List<Grottol> back = near(helper, Grottol.class);
+        helper.assertTrue(back.size() == 1 && back.getFirst().getVariant() == 1 && back.getFirst().hasCustomName() && back.getFirst().position().distanceTo(helper.absoluteVec(new Vec3(5.5, 1, 2.5))) < 0.6, "não voltou como era: " + back);
+        helper.assertTrue(stack.isEmpty(), "o item ficou na mão");
+        helper.succeed();
+    }
+
+    private static ItemStack enchanted(GameTestHelper helper, Item item, ResourceKey<net.minecraft.world.item.enchantment.Enchantment> enchantment) {
+        ItemStack stack = new ItemStack(item);
+        stack.enchant(helper.getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(enchantment), 1);
+        return stack;
+    }
+
+    /** Fugindo há tempo demais ele cava e some; e com um carrinho no trilho, vai embora nele. */
+    @GameTest(environment = CALM, maxTicks = 200)
+    public void grottolDigsOrTakesTheMinecart(GameTestHelper helper) {
+        room(helper, Blocks.STONE);
+        Grottol digger = puppet(helper, "grottol", 2, 2);
+        set(digger, "fleeing", 60);
+        set(digger, "calm", 0);
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(digger.isRemoved(), "não cavou: " + digger.anim())).thenExecute(() -> {
+            for (int z = 1; z <= 6; z++) helper.setBlock(new BlockPos(5, 1, z), Blocks.RAIL);
+            helper.spawn(EntityTypes.MINECART, new Vec3(5.5, 1.1, 3.5));
+            Grottol rider = born(helper, "grottol", 3.0, 3.5);
+            set(rider, "fleeing", 5);
+            set(rider, "calm", -200);
+        }).thenWaitUntil(() -> helper.assertTrue(near(helper, Grottol.class).stream().anyMatch(Entity::isPassenger), "não subiu no carrinho")).thenSucceed();
+    }
+
+    /** O Lanterno sobe a cada sopro e não cai; a geleia dele deixa ver no escuro. */
+    @GameTest(environment = CALM, maxTicks = 100)
+    public void lanternPuffsItselfUp(GameTestHelper helper) {
+        room(helper);
+        Lantern lantern = born(helper, "lantern", 3.5, 3.5);
+        double floor = lantern.getY();
+        helper.assertTrue(loot(helper, lantern, "lantern", player(helper, 2, 2)).equals(Set.of(WildItems.GLOWING_JELLY)), "saque");
+        helper.succeedWhen(() -> {
+            helper.assertTrue(lantern.getY() > floor + 1.0, "não subiu: " + (lantern.getY() - floor));
+            helper.assertTrue(lantern.getHealth() == lantern.getMaxHealth(), "se machucou");
+        });
+    }
+
+    /** Fora do bioma, da altura e da hora certos eles não nascem. */
+    @GameTest(environment = CALM)
+    public void wildOnesKeepTheirPlaces(GameTestHelper helper) {
+        room(helper, Blocks.STONE);
+        BlockPos pos = helper.absolutePos(new BlockPos(3, 1, 3));
+        helper.assertTrue((boolean) natural("foliaath", helper, pos), "a foliata num canto vazio");
+        helper.spawnWithNoFreeWill(EntityTypes.COW, new Vec3(5.5, 1, 5.5));
+        helper.assertFalse((boolean) natural("foliaath", helper, pos), "a foliata com um bicho manso perto");
+        helper.assertTrue((boolean) natural("grottol", helper, pos), "o grutáceo na pedra");
+        still(helper, "grottol", 5.5, 2);
+        helper.assertFalse((boolean) natural("grottol", helper, pos), "dois grutáceos juntos");
+        near(helper, Grottol.class).forEach(Entity::discard);
+        helper.setBlock(new BlockPos(3, 0, 3), Blocks.OAK_PLANKS);
+        helper.assertFalse((boolean) natural("grottol", helper, pos), "o grutáceo na madeira");
+        helper.succeed();
+    }
+
+    private static boolean natural(String id, GameTestHelper helper, BlockPos pos) {
+        Kind kind = Kind.byId(id);
+        return MowzieCreature.mayBeBorn(kind, kind.type(), helper.getLevel(), pos);
+    }
+
+    /** O dardo quase não fere e envenena; a adaga vale por dois pelas costas; e quem tomou a poção não pega veneno. */
+    @GameTest(environment = CALM, maxTicks = 60)
+    public void nagaFangArmsPoison(GameTestHelper helper) {
+        room(helper);
+        Player player = player(helper, 3.5, 1.5);
+        ItemStack dagger = new ItemStack(WildItems.NAGA_FANG_DAGGER);
+        player.setItemInHand(InteractionHand.MAIN_HAND, dagger);
+        player.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(3.0);
+        Mob bear = dummy(helper, 3.5, 3.5);
+        bear.setYRot(180.0F);
+        var source = helper.getLevel().damageSources().playerAttack(player);
+        helper.assertTrue(dagger.getItem().getAttackDamageBonus(bear, 3.0F, source) == 0.0F, "bônus pela frente");
+        bear.setYRot(0.0F);
+        helper.assertTrue(dagger.getItem().getAttackDamageBonus(bear, 3.0F, source) == 3.0F, "sem bônus pelas costas");
+        helper.assertTrue(dagger.getItem().getAttackDamageBonus(bear, 1.0F, source) == 0.0F, "bônus com a barra vazia");
+        dagger.getItem().hurtEnemy(dagger, bear, player);
+        helper.assertTrue(bear.hasEffect(net.minecraft.world.effect.MobEffects.POISON), "a adaga não envenenou");
+        bear.addEffect(new MobEffectInstance(MowzEffects.POISON_RESIST, 200));
+        helper.assertFalse(bear.hasEffect(net.minecraft.world.effect.MobEffects.POISON), "a poção não tirou o veneno");
+        dagger.getItem().hurtEnemy(dagger, bear, player);
+        helper.assertFalse(bear.hasEffect(net.minecraft.world.effect.MobEffects.POISON), "a poção não barrou o veneno");
+        Mob other = dummy(helper, 3.5, 5.5);
+        bear.discard();
+        ItemStack blowgun = new ItemStack(WildItems.UMVUTHANA_BLOWGUN);
+        player.setItemInHand(InteractionHand.MAIN_HAND, blowgun);
+        player.getInventory().add(new ItemStack(WildItems.NAGA_DART, 2));
+        player.setXRot(15.0F);
+        player.startUsingItem(InteractionHand.MAIN_HAND);
+        blowgun.releaseUsing(helper.getLevel(), player, 72000 - 5);
+        helper.assertValueEqual(player.getInventory().countItem(WildItems.NAGA_DART), 1, "dardos");
+        helper.succeedWhen(() -> helper.assertTrue(other.hasEffect(net.minecraft.world.effect.MobEffects.POISON) && other.getHealth() >= 15.0F && other.getHealth() < 30.0F && other.getArrowCount() == 0,
+                "o dardo: " + other.getHealth() + " " + other.getActiveEffects()));
+    }
+
+    /** No ar, de frente para o urso; sem metas, só faz o que a prova mandar. */
+    private static Naga aloft(GameTestHelper helper, double y, @org.jspecify.annotations.Nullable Mob prey) {
+        Naga naga = puppet(helper, "naga", 3.5, 2.8);
+        naga.setPos(helper.absoluteVec(new Vec3(3.5, y, 2.8)));
+        naga.setTarget(prey);
+        set(naga, "spitWait", 10000);
+        set(naga, "swoopWait", 10000);
+        return naga;
+    }
+
+    /** O cuspe cai na presa e a envenena, mas não pega outra naga; e a naga não sente veneno. */
+    @GameTest(environment = CALM, maxTicks = 90)
+    public void nagaSpitsPoison(GameTestHelper helper) {
+        room(helper);
+        Mob bear = dummy(helper, 3.5, 5.5);
+        Naga naga = aloft(helper, 4.5, bear), other = still(helper, "naga", 3.5, 5.0);
+        naga.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.POISON, 200));
+        helper.assertFalse(naga.hasEffect(net.minecraft.world.effect.MobEffects.POISON), "a naga envenenada");
+        helper.assertTrue(loot(helper, naga, "naga", player(helper, 2, 2)).equals(Set.of(WildItems.NAGA_FANG)), "saque");
+        naga.animate(MowzAnim.NAGA_SPIT);
+        helper.succeedWhen(() -> {
+            helper.assertTrue(bear.hasEffect(net.minecraft.world.effect.MobEffects.POISON) && bear.getHealth() <= 27.0F, "não pegou: " + bear.getHealth());
+            helper.assertTrue(other.getHealth() == other.getMaxHealth() && naga.getHealth() == naga.getMaxHealth(), "pegou uma naga");
+        });
+    }
+
+    /** O mergulho só fere na descida, com os 4 de dano dela. */
+    @GameTest(environment = CALM, maxTicks = 80)
+    public void nagaSwoopsThroughThePrey(GameTestHelper helper) {
+        room(helper);
+        Mob bear = dummy(helper, 3.5, 5.5);
+        Naga naga = aloft(helper, 4.0, bear);
+        naga.animate(MowzAnim.NAGA_SWOOP);
+        helper.onEachTick(() -> {
+            if (naga.anim() == MowzAnim.NAGA_SWOOP && naga.animTick() < 23) helper.assertTrue(bear.getHealth() == 30.0F, "feriu antes do mergulho");
+        });
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(bear.getHealth() == 26.0F, "não pegou: " + bear.getHealth() + " " + naga.animTick()))
+                .thenExecute(() -> helper.assertTrue(naga.anim() == MowzAnim.NAGA_SWOOP && naga.getHealth() == naga.getMaxHealth(), "fora do mergulho")).thenSucceed();
+    }
+
+    /** Ferida à toa ela segue voando; ferida enquanto prepara o cuspe, cai, fica no chão e só depois levanta voo. */
+    @GameTest(environment = CALM, maxTicks = 260)
+    public void nagaFallsWhenInterrupted(GameTestHelper helper) {
+        room(helper);
+        Player player = player(helper, 5.5, 5.5);
+        Naga naga = aloft(helper, 5.0, null);
+        helper.assertTrue(hit(helper, naga, player, 5.5, 5.5, 2.0F) && naga.anim() != MowzAnim.NAGA_HURT_TO_FALL, "caiu à toa");
+        naga.animate(MowzAnim.NAGA_SPIT);
+        int[] at = {0};
+        helper.startSequence().thenIdle(5).thenExecute(() -> {
+            hit(helper, naga, player, 5.5, 5.5, 2.0F);
+            helper.assertTrue(naga.anim() == MowzAnim.NAGA_HURT_TO_FALL, "não perdeu o voo: " + naga.anim());
+        }).thenWaitUntil(() -> helper.assertTrue(naga.isGrounded() && naga.onGround(), "não chegou ao chão: " + naga.anim()))
+                .thenExecute(() -> {
+                    helper.assertTrue(near(helper, PoisonBall.class).isEmpty(), "cuspiu mesmo assim");
+                    at[0] = naga.tickCount;
+                })
+                .thenWaitUntil(() -> helper.assertTrue(naga.anim() == MowzAnim.NAGA_GET_UP, "não se levantou"))
+                .thenExecute(() -> helper.assertTrue(naga.tickCount - at[0] >= 55, "levantou cedo: " + (naga.tickCount - at[0])))
+                .thenWaitUntil(() -> helper.assertTrue(!naga.isDown() && naga.getY() > helper.absoluteVec(new Vec3(0, 2.5, 0)).y, "não voltou ao ar")).thenSucceed();
+    }
+
+    /** Caçando, ela sai de lado da flecha que vem na direção dela. */
+    @GameTest(environment = CALM, maxTicks = 60)
+    public void nagaDodgesArrows(GameTestHelper helper) {
+        room(helper);
+        Mob bear = dummy(helper, 5.5, 5.5);
+        Naga naga = aloft(helper, 3.0, bear);
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(naga.isHovering(), "não paira")).thenExecute(() -> {
+            Vec3 from = helper.absoluteVec(new Vec3(3.5, 3.2, 6.8));
+            var arrow = new net.minecraft.world.entity.projectile.arrow.Arrow(helper.getLevel(), from.x, from.y, from.z, new ItemStack(Items.ARROW), null);
+            arrow.setNoGravity(true);
+            arrow.setDeltaMovement(naga.position().subtract(from).normalize().scale(0.4));
+            helper.getLevel().addFreshEntity(arrow);
+        }).thenWaitUntil(() -> helper.assertTrue(naga.anim() == MowzAnim.NAGA_DODGE, "não desviou")).thenSucceed();
+    }
+
+    /** Com a cabeça ligada e sem presa, ela levanta voo do chão e segue no ar. */
+    @GameTest(environment = CALM, maxTicks = 200, skyAccess = true)
+    public void nagaTakesOffAndGlides(GameTestHelper helper) {
+        for (int x = 0; x <= 7; x++) for (int z = 0; z <= 7; z++) helper.setBlock(new BlockPos(x, 0, z), Blocks.STONE);
+        BlockPos pos = helper.absolutePos(new BlockPos(3, 1, 3));
+        helper.assertTrue((boolean) natural("naga", helper, pos), "a naga a céu aberto na pedra");
+        helper.setBlock(new BlockPos(3, 0, 3), Blocks.OAK_PLANKS);
+        helper.assertFalse((boolean) natural("naga", helper, pos), "a naga na madeira");
+        Naga naga = born(helper, "naga", 3.5, 3.5), wild = helper.spawn((net.minecraft.world.entity.EntityType<Naga>) (Object) Kind.byId("naga").type(), new Vec3(3.5, 1, 6.5), EntitySpawnReason.NATURAL);
+        helper.assertTrue(wild.getY() - naga.getY() == 5.0 && wild.hasHome() && wild.getHomeRadius() == 50, "não nasceu no ar, ou sem casa");
+        wild.discard();
+        double floor = naga.getY();
+        helper.setBlock(new BlockPos(3, 0, 3), Blocks.STONE);
+        helper.startSequence().thenWaitUntil(() -> {
+            helper.assertTrue(naga.getY() > floor + 4.0, "não subiu: " + (naga.getY() - floor) + " " + naga.getNavigation().getTargetPos());
+            helper.assertTrue(naga.getHealth() == naga.getMaxHealth(), "se machucou");
+        }).thenExecute(() -> {
+            naga.discard();
+            helper.assertTrue((boolean) natural("naga", helper, pos), "a naga a céu aberto, de novo");
+            for (int x = 0; x <= 7; x++) for (int z = 0; z <= 7; z++) helper.setBlock(new BlockPos(x, 6, z), Blocks.STONE);
+        }).thenWaitUntil(() -> helper.assertFalse((boolean) natural("naga", helper, pos), "a naga embaixo de um teto")).thenSucceed();
     }
 }

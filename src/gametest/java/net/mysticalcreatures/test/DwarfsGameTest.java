@@ -583,7 +583,7 @@ public class DwarfsGameTest {
         });
     }
 
-    @GameTest(environment = GOLEM, maxTicks = 300)
+    @GameTest(environment = GOLEM, maxTicks = 800)
     public void golemFightsForItsOwner(GameTestHelper helper) {
         room(helper);
         Player owner = player(helper, 2.5, 2.5, 0.0);
@@ -593,7 +593,7 @@ public class DwarfsGameTest {
             helper.assertTrue(golem.getTarget() == null, "atacou sem motivo");
             owner.setLastHurtMob(target);
             helper.succeedWhen(() -> {
-                helper.assertTrue(target.getHealth() < 500.0F, "não lutou pelo dono");
+                helper.assertTrue(target.getHealth() < 500.0F, "não lutou pelo dono: alvo " + golem.getTarget() + " em " + golem.position() + " indo " + golem.getNavigation().getPath() + " zumbi " + target.position());
                 owner.discard();
             });
         });

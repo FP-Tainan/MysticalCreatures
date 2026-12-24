@@ -30,7 +30,7 @@ public class CreatureBaseGameTest {
             // some longe quem entra na cota de monstros ou de ambiente (o goblin das cavernas, como o morcego); as Sombras
             // e os embers invocados e o lacaio espantalho ficam, como no original
             boolean some = kind.category() != MobCategory.CREATURE && !kind.persistent && !montaria;
-            if (bicho.removeWhenFarAway(10000.0) != some) erros.add(kind.id + (some ? " não some longe" : " some longe"));
+            if (bicho.removeWhenFarAway(90000.0) != some) erros.add(kind.id + (some ? " não some longe" : " some longe"));
             bicho.discard();
         }
         if (!erros.isEmpty()) helper.fail(String.join("; ", erros));

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "E": "minecraft:feather",
+    "F": "mysticalcreatures:naga_fang",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "F",
+    "S",
+    "E"
+  ],
+  "result": {
+    "count": 8,
+    "id": "mysticalcreatures:naga_dart"
+  }
+}

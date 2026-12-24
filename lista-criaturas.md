@@ -1,4 +1,4 @@
-# Mystical Creatures: lista de criaturas (191)
+# Mystical Creatures: lista de criaturas (195)
 
 | id | Nome | Nome em inglês |
 |---|---|---|
@@ -163,6 +163,10 @@
 | umvuthana | Umvuthana | Umvuthana |
 | umvuthana_raptor | Falcão Umvuthana | Umvuthana Raptor |
 | umvuthana_crane | Garça Umvuthana | Umvuthana Crane |
+| foliaath | Foliata | Foliaath |
+| grottol | Grutáceo | Grottol |
+| lantern | Lanterno | Lantern |
+| naga | Naga | Naga |
 | field_scarecrow | Espantalho | Scarecrow |
 | wisp | Fogo-fátuo | Wisp |
 | nether_wisp | Fogo-fátuo do Nether | Nether Wisp |

@@ -3072,5 +3072,215 @@
       }
     ],
     "subtitle": "subtitles.mysticalcreatures.mowz.umvuthi_theme"
+  },
+  "entity.mowz.foliaath.bite1": {
+    "sounds": [
+      "mysticalcreatures:mowz/foliaath/bite1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.foliaath.bite"
+  },
+  "entity.mowz.foliaath.bite2": {
+    "sounds": [
+      "mysticalcreatures:mowz/foliaath/bite2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.foliaath.bite"
+  },
+  "entity.mowz.foliaath.emerge": {
+    "sounds": [
+      "mysticalcreatures:mowz/foliaath/emerge"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.foliaath.emerge"
+  },
+  "entity.mowz.foliaath.grunt": {
+    "sounds": [
+      "mysticalcreatures:mowz/foliaath/grunt"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.foliaath.grunt"
+  },
+  "entity.mowz.foliaath.pant1": {
+    "sounds": [
+      "mysticalcreatures:mowz/foliaath/pant1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.foliaath.pant"
+  },
+  "entity.mowz.foliaath.pant2": {
+    "sounds": [
+      "mysticalcreatures:mowz/foliaath/pant2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.foliaath.pant"
+  },
+  "entity.mowz.foliaath.retreat": {
+    "sounds": [
+      "mysticalcreatures:mowz/foliaath/retreat"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.foliaath.retreat"
+  },
+  "entity.mowz.foliaath.die": {
+    "sounds": [
+      "mysticalcreatures:mowz/foliaath/die"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.foliaath.die"
+  },
+  "entity.mowz.foliaath.hurt": {
+    "sounds": [
+      "mysticalcreatures:mowz/foliaath/hurt"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.foliaath.hurt"
+  },
+  "entity.mowz.foliaath.rustle": {
+    "sounds": [
+      "mysticalcreatures:mowz/foliaath/rustle"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.foliaath.rustle"
+  },
+  "entity.mowz.foliaath.baby.eat": {
+    "sounds": [
+      "mysticalcreatures:mowz/foliaath/baby_eat"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.foliaath.baby_eat"
+  },
+  "entity.mowz.grottol.step": {
+    "sounds": [
+      "mysticalcreatures:mowz/grottol/step1",
+      "mysticalcreatures:mowz/grottol/step2",
+      "mysticalcreatures:mowz/grottol/step3",
+      "mysticalcreatures:mowz/grottol/step4"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.grottol.step"
+  },
+  "entity.mowz.grottol.undamaged": {
+    "sounds": [
+      "minecraft:random/anvil_land"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.clink"
+  },
+  "entity.mowz.grottol.burrow": {
+    "sounds": [
+      "minecraft:dig/sand1",
+      "minecraft:dig/sand2",
+      "minecraft:dig/sand3",
+      "minecraft:dig/sand4"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.grottol.dig"
+  },
+  "entity.mowz.grottol.die": {
+    "sounds": [
+      "mysticalcreatures:mowz/geomancy/rock_break"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.grottol.die"
+  },
+  "entity.mowz.lantern.pop": {
+    "sounds": [
+      "mysticalcreatures:mowz/lantern/pop"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.lantern.pop"
+  },
+  "entity.mowz.lantern.puff": {
+    "sounds": [
+      "mysticalcreatures:mowz/lantern/puff"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.lantern.puff"
+  },
+  "entity.mowz.naga.acidcharge": {
+    "sounds": [
+      "mysticalcreatures:mowz/naga/acid_charge"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.naga.acid.charge"
+  },
+  "entity.mowz.naga.acidhit": {
+    "sounds": [
+      "mysticalcreatures:mowz/naga/acid_hit"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.naga.acid.hit"
+  },
+  "entity.mowz.naga.acidspit": {
+    "sounds": [
+      "mysticalcreatures:mowz/naga/acid_spit"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.naga.acid.spit"
+  },
+  "entity.mowz.naga.acidspithiss": {
+    "sounds": [
+      "mysticalcreatures:mowz/naga/acid_spit_hiss"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.naga.acid.hiss"
+  },
+  "entity.mowz.naga.flap1": {
+    "sounds": [
+      "mysticalcreatures:mowz/naga/flap1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.naga.flap"
+  },
+  "entity.mowz.naga.growl1": {
+    "sounds": [
+      "mysticalcreatures:mowz/naga/growl1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.naga.growl"
+  },
+  "entity.mowz.naga.growl2": {
+    "sounds": [
+      "mysticalcreatures:mowz/naga/growl2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.naga.growl"
+  },
+  "entity.mowz.naga.growl3": {
+    "sounds": [
+      "mysticalcreatures:mowz/naga/growl3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.naga.growl"
+  },
+  "entity.mowz.naga.grunt1": {
+    "sounds": [
+      "mysticalcreatures:mowz/naga/grunt1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.naga.grunt"
+  },
+  "entity.mowz.naga.grunt2": {
+    "sounds": [
+      "mysticalcreatures:mowz/naga/grunt2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.naga.grunt"
+  },
+  "entity.mowz.naga.grunt3": {
+    "sounds": [
+      "mysticalcreatures:mowz/naga/grunt3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.naga.grunt"
+  },
+  "entity.mowz.naga.roar1": {
+    "sounds": [
+      "mysticalcreatures:mowz/naga/roar1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.naga.roar"
+  },
+  "entity.mowz.naga.roar2": {
+    "sounds": [
+      "mysticalcreatures:mowz/naga/roar2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.naga.roar"
+  },
+  "entity.mowz.naga.roar3": {
+    "sounds": [
+      "mysticalcreatures:mowz/naga/roar3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.naga.roar"
+  },
+  "entity.mowz.naga.roar4": {
+    "sounds": [
+      "mysticalcreatures:mowz/naga/roar4"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.naga.roar"
+  },
+  "entity.mowz.naga.swoop": {
+    "sounds": [
+      "mysticalcreatures:mowz/naga/swoop"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.naga.swoop"
+  },
+  "entity.mowz.misc.groundhit2": {
+    "sounds": [
+      "mysticalcreatures:mowz/misc/ground_hit2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.ground_hit"
   }
 }

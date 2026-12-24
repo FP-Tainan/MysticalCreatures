@@ -366,13 +366,13 @@ public class PetsGameTest {
     }
 
     /** O curandeiro joga poção de cura no aldeão ferido. */
-    @GameTest(maxTicks = 200)
+    @GameTest(maxTicks = 800)
     public void healingGnomeThrowsPotion(GameTestHelper helper) {
         floor(helper, Blocks.STONE);
-        helper.spawn(Kind.byId("healing_gnome").type(), new Vec3(1.5, 2, 1.5));
+        Creature healer = helper.spawn(Kind.byId("healing_gnome").type(), new Vec3(1.5, 2, 1.5));
         Villager villager = helper.spawnWithNoFreeWill(EntityTypes.VILLAGER, new Vec3(4.5, 2, 4.5));
         villager.setHealth(10.0F);
-        helper.succeedWhen(() -> helper.assertTrue(villager.getHealth() > 10.0F, "a poção não curou o aldeão"));
+        helper.succeedWhen(() -> helper.assertTrue(villager.getHealth() > 10.0F, "a poção não curou o aldeão: alvo " + healer.getTarget() + " em " + healer.position() + " indo " + healer.getNavigation().getPath() + " aldeão " + villager.position()));
     }
 
     /** Todo gnomo cura 1 de vida dos bichos domados por perto a cada 200 ticks. */

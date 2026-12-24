@@ -22,8 +22,8 @@ public record Puff(Sprite sprite, int color, float alpha, float from, float to, 
     public enum Sprite { CLOUD, RING, RING_BIG, RING_SPARKS, BURST_IN, BURST_OUT, BURST_MESSY, ORB, GLOW, PIXEL, FLARE, FLARE_RADIAL, SUN, SUN_NOVA, SPARKLE, EYE, BUBBLE, LEAF, ARROW_HEAD,
         MOON_FULL, MOON_GIBBOUS, MOON_HALF, MOON_CRESCENT, MOON_NEW, SNOW }
 
-    /** Como ela some: a névoa entra e sai devagar e quase transparente; o floco aparece e some; o anel vai perdendo a cor. */
-    public enum Fade { NONE, OUT, CLOUD, SNOW, IN }
+    /** Como ela some: a névoa entra e sai devagar e quase transparente; o floco aparece e some; o anel vai perdendo a cor; o pulso cresce até a metade e volta. */
+    public enum Fade { NONE, OUT, CLOUD, SNOW, IN, PULSE }
 
     public static final ParticleType<Puff> TYPE = FabricParticleTypes.complex(true, codec(), StreamCodec.of(Puff::write, Puff::read));
 

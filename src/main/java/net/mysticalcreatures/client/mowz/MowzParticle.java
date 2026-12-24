@@ -39,6 +39,7 @@ final class MowzParticle extends SingleQuadParticle {
             case NONE -> 1.0F;
             case OUT -> 1.0F - share;
             case IN -> share;
+            case PULSE -> 4.0F * share * (1.0F - share);
             case CLOUD -> (float) (1.0 - Math.exp(5.0F * (share - 1.0F)) - Math.pow(2000.0, -share));
             case SNOW -> (float) (1.0 - Math.exp(10.0F * (share - 1.0F)) - Math.pow(2000.0, -share));
         }, 0.0F, 1.0F);
@@ -53,7 +54,8 @@ final class MowzParticle extends SingleQuadParticle {
 
     @Override
     public float getQuadSize(float partialTick) {
-        return Mth.lerp(Math.min((this.age + partialTick) / this.lifetime, 1.0F), this.puff.from(), this.puff.to());
+        float share = Math.min((this.age + partialTick) / this.lifetime, 1.0F), size = Mth.lerp(share, this.puff.from(), this.puff.to());
+        return this.puff.sprite() == Puff.Sprite.SPARKLE && this.puff.fade() == Puff.Fade.PULSE ? size * 4.0F * share * (1.0F - share) : size;
     }
 
     @Override

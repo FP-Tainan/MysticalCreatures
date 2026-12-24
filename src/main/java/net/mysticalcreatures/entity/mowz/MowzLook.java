@@ -26,6 +26,11 @@ public final class MowzLook {
     /** O sol no lugar da cabeça, a luz da proteção em volta, e a cabeça que segue o olhar. */
     public boolean sun, sunblock, headLook;
 
+    /** A cauda que balança sozinha (a Naga), e o tick e o chão de que ela precisa. */
+    public @org.jspecify.annotations.Nullable NagaTail tail;
+    public int age;
+    public boolean onGround;
+
     void reset() {
         this.anim = MowzAnim.NONE;
         this.tick = 0;
@@ -37,6 +42,8 @@ public final class MowzLook {
         this.alpha = 1.0F;
         this.pose = this.clip = this.mask = "";
         this.loops.clear();
-        this.sun = this.sunblock = this.headLook = false;
+        this.sun = this.sunblock = this.headLook = this.onGround = false;
+        this.tail = null;
+        this.age = 0;
     }
 }

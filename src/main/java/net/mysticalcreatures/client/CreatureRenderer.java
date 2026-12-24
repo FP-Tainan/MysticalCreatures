@@ -152,6 +152,12 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
         this.addLayer(layer);
     }
 
+    /** O Lanterno é a própria luz. */
+    @Override
+    protected int getBlockLightLevel(Creature entity, net.minecraft.core.BlockPos pos) {
+        return this.mowz == Kind.Mowz.LANTERN ? 15 : super.getBlockLightLevel(entity, pos);
+    }
+
     /** O corpo translúcido dos fantasmas. */
     @Override
     protected int getModelTint(CreatureRenderState state) {
@@ -278,7 +284,7 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
         if (this.prim == Kind.Prim.VOID_EYE) return box.inflate(16.0);
         if (this.prim != Kind.Prim.NONE) return box.inflate(1.0);
         // o machado, as asas e a cauda passam da caixa
-        if (this.mowz != Kind.Mowz.NONE) return box.inflate(4.0);
+        if (this.mowz != Kind.Mowz.NONE) return box.inflate(this.mowz == Kind.Mowz.NAGA ? 12.0 : 4.0);
         return entity.kind().fang == Kind.Fang.WORM ? box.inflate(12.0) : entity.kind().brain == Kind.Brain.FANGS ? box.inflate(2.0) : box;
     }
 

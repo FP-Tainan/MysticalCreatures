@@ -22,6 +22,8 @@ import net.mysticalcreatures.entity.mowz.MowzLook;
  */
 public abstract class MowzModel extends CodedModel {
     protected MowzLook look = new MowzLook();
+    /** O resto do estado, para quem precisa saber onde está no mundo. */
+    protected CreatureRenderState state = new CreatureRenderState();
     protected final Keys keys = new Keys();
     private final String name;
     private final Map<String, ModelPart> byName;
@@ -37,6 +39,7 @@ public abstract class MowzModel extends CodedModel {
 
     @Override
     protected final void pose(CreatureRenderState state, float walk, float speed, float age, float yaw, float pitch) {
+        this.state = state;
         this.look = state.mowz;
         this.keys.start();
         this.pose(walk, speed, age, yaw, pitch);

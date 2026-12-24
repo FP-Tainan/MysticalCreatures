@@ -1,6 +1,7 @@
 package net.mysticalcreatures.entity.mowz;
 
 import java.util.function.UnaryOperator;
+import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -20,6 +21,9 @@ public final class MowzEntities {
     public static EntityType<Sunstrike> SUNSTRIKE;
     public static EntityType<SolarBeam> SOLAR_BEAM;
     public static EntityType<SuperNova> SUPER_NOVA;
+    public static EntityType<FoliaathBaby> BABY_FOLIAATH;
+    public static EntityType<NagaDart> NAGA_DART;
+    public static EntityType<PoisonBall> POISON_BALL;
 
     private MowzEntities() {}
 
@@ -36,6 +40,10 @@ public final class MowzEntities {
         SUNSTRIKE = add("sunstrike", Sunstrike::new, 0.1F, 0.1F, type -> type.clientTrackingRange(8).updateInterval(1).noSave());
         SOLAR_BEAM = add("solar_beam", SolarBeam::new, 0.1F, 0.1F, type -> type.clientTrackingRange(8).updateInterval(1).noSave());
         SUPER_NOVA = add("super_nova", SuperNova::new, 1.0F, 1.0F, type -> type.clientTrackingRange(8).updateInterval(1).noSave());
+        BABY_FOLIAATH = add("baby_foliaath", FoliaathBaby::new, 0.4F, 0.4F, type -> type.clientTrackingRange(8).noLootTable());
+        FabricDefaultAttributeRegistry.register(BABY_FOLIAATH, FoliaathBaby.attributes());
+        POISON_BALL = add("poison_ball", PoisonBall::new, 0.5F, 0.5F, type -> type.clientTrackingRange(8).updateInterval(1).noSave());
+        NAGA_DART = add("naga_dart", NagaDart::new, 0.5F, 0.5F, type -> type.clientTrackingRange(4).updateInterval(20));
     }
 
     private static <T extends Entity> EntityType<T> add(String id, EntityType.EntityFactory<T> factory, float width, float height, UnaryOperator<EntityType.Builder<T>> more) {

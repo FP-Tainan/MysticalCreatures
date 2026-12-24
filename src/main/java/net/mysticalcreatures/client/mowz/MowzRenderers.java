@@ -16,10 +16,13 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.entity.ArrowRenderer;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.entity.NoopRenderer;
+import net.minecraft.client.renderer.entity.state.ArrowRenderState;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.client.renderer.entity.state.FallingBlockRenderState;
 import net.minecraft.client.renderer.item.ItemModelResolver;
@@ -51,10 +54,13 @@ import net.mysticalcreatures.client.ModelArmorRenderer;
 import net.mysticalcreatures.client.MysticalCreaturesClient;
 import net.mysticalcreatures.client.fangs.FangModel;
 import net.mysticalcreatures.entity.mowz.AxeAttack;
+import net.mysticalcreatures.entity.mowz.FoliaathBaby;
 import net.mysticalcreatures.entity.mowz.IceBall;
 import net.mysticalcreatures.entity.mowz.MowzEntities;
 import net.mysticalcreatures.entity.mowz.MowzLook;
 import net.mysticalcreatures.entity.mowz.MowzieCreature;
+import net.mysticalcreatures.entity.mowz.NagaDart;
+import net.mysticalcreatures.entity.mowz.PoisonBall;
 import net.mysticalcreatures.entity.mowz.PopBlock;
 import net.mysticalcreatures.entity.mowz.Umvuthana;
 import net.mysticalcreatures.item.MowzItems;
@@ -72,9 +78,16 @@ public final class MowzRenderers {
         MowzParticle.register();
         BossFeel.register();
         ModelArmorRenderer.register("wrought_helmet", "wrought_helmet", 32, MowzRenderers::wroughtHelm, MowzItems.WROUGHT_HELMET);
-        for (String name : new String[] {"wroughtnaut", "frostmaw", "ice_ball", "axe"}) r.layer(JsonModels.location("mowz_" + name), () -> JsonModels.layer("mowz_" + name));
+        for (String name : new String[] {"wroughtnaut", "frostmaw", "ice_ball", "axe", "foliaath", "foliaath_baby", "grottol", "lantern", "naga", "poison_ball"}) r.layer(JsonModels.location("mowz_" + name), () -> JsonModels.layer("mowz_" + name));
         coded(r, "ferrous_wroughtnaut", 1.0F, "mowz_wroughtnaut", WroughtnautModel::new, new MowzLayer.Extra(Set.of("eyeLeft", "eyeRight"), 1.0F, true));
         coded(r, "frostmaw", 3.5F, "mowz_frostmaw", FrostmawModel::new);
+        coded(r, "foliaath", 0.0F, "mowz_foliaath", FoliaathModel::new);
+        coded(r, "naga", 0.0F, "mowz_naga", NagaModel::new);
+        coded(r, "grottol", 0.6F, "mowz_grottol", GrottolModel::new);
+        coded(r, "lantern", 0.6F, "mowz_lantern", LanternModel::new, new MowzLayer.Extra(Set.of("center"), 0.5F, false),
+                new MowzLayer.Extra(Set.of("bottomBit1", "bottomBit2", "bottomBit3", "bottomBit4"), 0.7F, false), new MowzLayer.Extra(Set.of("body_box"), 0.6F, false));
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, MowzEntities.BABY_FOLIAATH, SproutRenderer::new);
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, MowzEntities.NAGA_DART, DartRenderer::new);
         SunKeys.register();
         gecko("umvuthana", 0.6F, TribeModel::new);
         gecko("umvuthana_raptor", 0.6F, TribeModel::new);
@@ -94,6 +107,7 @@ public final class MowzRenderers {
         EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, MowzEntities.BLOCK_SWAP, NoopRenderer::new);
         EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, MowzEntities.ICE_BREATH, NoopRenderer::new);
         EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, MowzEntities.ICE_BALL, IceBallRenderer::new);
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, MowzEntities.POISON_BALL, PoisonBallRenderer::new);
         EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, MowzEntities.AXE_ATTACK, AxeRenderer::new);
     }
 
@@ -170,6 +184,49 @@ public final class MowzRenderers {
 
     private static void item(CreatureRenderState state, ItemModelResolver items, LivingEntity entity, String part, ItemStack stack) {
         items.updateForLiving(state.boneItems.computeIfAbsent(part, key -> new ItemStackRenderState()), stack, ItemDisplayContext.GROUND, entity);
+    }
+
+    /** O broto da Foliata: um bicho à parte, com o modelo dele. */
+    static final class SproutRenderer extends MobRenderer<FoliaathBaby, CreatureRenderState, FoliaathBabyModel> {
+        private static final Identifier TEXTURE = texture("foliaath_baby");
+
+        SproutRenderer(EntityRendererProvider.Context context) {
+            super(context, new FoliaathBabyModel(context.bakeLayer(JsonModels.location("mowz_foliaath_baby"))), 0.0F);
+        }
+
+        @Override
+        public CreatureRenderState createRenderState() {
+            return new CreatureRenderState();
+        }
+
+        @Override
+        public void extractRenderState(FoliaathBaby entity, CreatureRenderState state, float partialTick) {
+            super.extractRenderState(entity, state, partialTick);
+            entity.look(state.mowz, partialTick);
+        }
+
+        @Override
+        public Identifier getTextureLocation(CreatureRenderState state) {
+            return TEXTURE;
+        }
+    }
+
+    static final class DartRenderer extends ArrowRenderer<NagaDart, ArrowRenderState> {
+        private static final Identifier TEXTURE = texture("naga_dart");
+
+        DartRenderer(EntityRendererProvider.Context context) {
+            super(context);
+        }
+
+        @Override
+        protected Identifier getTextureLocation(ArrowRenderState state) {
+            return TEXTURE;
+        }
+
+        @Override
+        public ArrowRenderState createRenderState() {
+            return new ArrowRenderState();
+        }
     }
 
     // ---------------------------------------------------------------- o que elas põem no mundo
@@ -277,6 +334,49 @@ public final class MowzRenderers {
     }
 
     /** A bola de gelo: o miolo firme e duas cascas translúcidas girando ao contrário. */
+    /** Um cubo de veneno dentro de outro, virados para onde a bola vai. */
+    static final class PoisonBallRenderer extends EffectRenderer<PoisonBall> {
+        private static final Identifier TEXTURE = texture("poison_ball");
+
+        private static final class Ball extends EffectModel {
+            private final ModelPart inner = this.part("inner"), outer = this.part("outer");
+
+            Ball(EntityRendererProvider.Context context) {
+                super(context, "mowz_poison_ball", RenderTypes::entityTranslucent);
+            }
+
+            @Override
+            public void setupAnim(EffectState state) {
+                super.setupAnim(state);
+                this.inner.xRot = this.outer.xRot = state.pitch + Mth.HALF_PI;
+            }
+        }
+
+        private final EffectModel inner, outer;
+
+        PoisonBallRenderer(EntityRendererProvider.Context context) {
+            super(context);
+            this.inner = new Ball(context).only("inner");
+            this.outer = new Ball(context).only("outer");
+        }
+
+        @Override
+        public void extractRenderState(PoisonBall entity, EffectState state, float partialTick) {
+            super.extractRenderState(entity, state, partialTick);
+            state.pitch = entity.slope(partialTick);
+        }
+
+        @Override
+        public void submit(EffectState state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
+            poseStack.pushPose();
+            poseStack.rotateDegrees(Axis.YP, -state.yaw);
+            draw(this.inner, state, poseStack, collector, RenderTypes.entityTranslucent(TEXTURE), 1.0F);
+            draw(this.outer, state, poseStack, collector, RenderTypes.entityTranslucent(TEXTURE), 0.6F);
+            poseStack.popPose();
+            super.submit(state, poseStack, collector, camera);
+        }
+    }
+
     static final class IceBallRenderer extends EffectRenderer<IceBall> {
         private static final Identifier TEXTURE = texture("ice_ball");
 

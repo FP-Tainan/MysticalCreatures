@@ -54,6 +54,7 @@ public final class MowzItems {
         MUSIC_DISC_PETIOLE = register("music_disc_petiole", Item::new, new Item.Properties().stacksTo(1).rarity(Rarity.RARE)
                 .jukeboxPlayable(ResourceKey.create(Registries.JUKEBOX_SONG, MysticalCreatures.id("petiole"))));
         TribeItems.register();
+        WildItems.register();
     }
 
     /** Com o golpe carregado, o botão direito varre um arco largo; agachado, racha o chão. */
