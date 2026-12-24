@@ -24,7 +24,7 @@ import net.mysticalcreatures.item.IceItems;
 public final class Trophy extends Entity {
     /** De quem é. */
     public enum Head {
-        FIRE_DRAGON, ICE_DRAGON, LIGHTNING_DRAGON, HIPPOGRYPH, AMPHITHERE;
+        FIRE_DRAGON, ICE_DRAGON, LIGHTNING_DRAGON, HIPPOGRYPH, AMPHITHERE, CYCLOPS, COCKATRICE, STYMPHALIAN_BIRD, TROLL, SEA_SERPENT, HYDRA;
 
         public boolean isDragon() {
             return this.ordinal() < 3;

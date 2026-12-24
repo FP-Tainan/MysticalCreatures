@@ -1,0 +1,12 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "mysticalcreatures:item/troll_weapon",
+    "model": {
+      "type": "mysticalcreatures:beast_item",
+      "model": "ice_troll_weapon",
+      "texture": "mysticalcreatures:textures/entity/ice/troll_weapon/trunk_frost.png",
+      "lift": -0.75
+    }
+  }
+}

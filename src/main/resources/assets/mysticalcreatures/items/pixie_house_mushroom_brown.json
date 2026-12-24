@@ -1,0 +1,13 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "mysticalcreatures:item/pixie_house",
+    "model": {
+      "type": "mysticalcreatures:beast_item",
+      "model": "ice_pixie_house",
+      "texture": "mysticalcreatures:textures/entity/ice/pixie_house_0.png",
+      "lift": 1.501,
+      "block": true
+    }
+  }
+}

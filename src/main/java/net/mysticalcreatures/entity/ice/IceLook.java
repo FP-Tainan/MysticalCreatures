@@ -1,6 +1,8 @@
 package net.mysticalcreatures.entity.ice;
 
 import java.util.Arrays;
+import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
 
 /** O que as criaturas do Ice and Fire contam ao desenho além do que todo bicho animado conta. */
 public final class IceLook {
@@ -18,7 +20,35 @@ public final class IceLook {
     public float size = 1.0F;
     /** A camada colorida do hipocampo com nome de arco-íris: 0 = sem. */
     public int rainbow;
+    /** Qual das poses a sereia escolheu para cantar. */
+    public int pose;
+    /** A arma do troll, na ordem delas. */
+    public int weapon;
+    /** O fantasma que é só uma lista de compras. */
+    public boolean paper;
+    /** O raio do olhar da cocatriz, dos olhos dela até a presa; nada = não há. */
+    public @Nullable Vec3 beam;
+    public float beamFrom, heat;
     public final DragonLook dragon = new DragonLook();
+    public final Heads heads = new Heads();
+
+    /** As nove cabeças da hidra: quanto cada uma já abriu a boca, esticou para morder e ergueu para soprar. */
+    public static final class Heads {
+        public static final int MOST = 9;
+        public final float[] speak = new float[MOST], strike = new float[MOST], breath = new float[MOST];
+        /** Quantas há, e qual acabou de cair; -1 = nenhuma. */
+        public int count = 3, severed = -1;
+        public boolean dead;
+
+        void reset() {
+            Arrays.fill(this.speak, 0.0F);
+            Arrays.fill(this.strike, 0.0F);
+            Arrays.fill(this.breath, 0.0F);
+            this.count = 3;
+            this.severed = -1;
+            this.dead = false;
+        }
+    }
 
     public float lean(Lean lean) {
         return this.leans[lean.ordinal()];
@@ -28,9 +58,13 @@ public final class IceLook {
         Arrays.fill(this.leans, 0.0F);
         this.baby = this.flying = this.hovering = this.inWater = this.saddled = this.ridden = this.chested = this.blink = false;
         this.onGround = this.male = true;
-        this.variant = this.armor = this.air = this.rainbow = 0;
+        this.variant = this.armor = this.air = this.rainbow = this.pose = 0;
         this.tail = this.roll = this.pitch = 0.0F;
         this.size = 1.0F;
+        this.beam = null;
+        this.paper = false;
+        this.weapon = 0;
         this.dragon.reset();
+        this.heads.reset();
     }
 }

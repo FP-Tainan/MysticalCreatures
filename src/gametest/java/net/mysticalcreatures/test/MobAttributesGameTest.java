@@ -23,6 +23,7 @@ import net.minecraft.world.entity.ai.goal.target.TargetGoal;
 import net.mysticalcreatures.Kind;
 import net.mysticalcreatures.MysticalCreatures;
 import net.mysticalcreatures.entity.Creature;
+import net.mysticalcreatures.entity.ice.StoneStatue;
 
 /**
  * As metas de IA do jogo leem atributos que não vêm em todo bicho: a isca lê o {@code tempt_range}, a mira lê o
@@ -97,9 +98,15 @@ public class MobAttributesGameTest {
         }
         helper.runAfterDelay(40, () -> {
             List<String> mortos = new ArrayList<>();
+            // a estátua fica no lugar de quem virou pedra: o troll ao sol, e quem cruzou o olhar com a górgona
+            List<EntityType<?>> pedra = new ArrayList<>();
+            for (StoneStatue estatua : helper.getLevel().getEntitiesOfClass(StoneStatue.class, helper.getBounds().inflate(32.0))) {
+                pedra.add(StoneStatue.typeOf(estatua.captiveData()));
+                estatua.discard();
+            }
             for (Creature bicho : todos) {
                 // o grobô que apanha (da cauda do bruto lagarto, por exemplo) se explode: some sem morrer, e é de propósito
-                if (bicho.isRemoved() && bicho.getRemovalReason() != Entity.RemovalReason.KILLED && bicho.kind().goblin != Kind.Goblin.GROBOT) mortos.add(bicho.kind().id);
+                if (bicho.isRemoved() && bicho.getRemovalReason() != Entity.RemovalReason.KILLED && bicho.kind().goblin != Kind.Goblin.GROBOT && !pedra.contains(bicho.getType())) mortos.add(bicho.kind().id);
                 bicho.discard();
             }
             if (!mortos.isEmpty()) helper.fail("sumiram sem morrer: " + String.join(", ", mortos));

@@ -4666,5 +4666,255 @@
       }
     ],
     "subtitle": "subtitles.mysticalcreatures.ice.dragonflute"
+  },
+  "entity.ice.ghost_jumpscare": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/ghost/jumpscare",
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.ice.ghost_attack": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/ghost/attack_0",
+        "volume": 0.8
+      },
+      {
+        "name": "mysticalcreatures:ice/ghost/attack_1",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.ghost_attack"
+  },
+  "entity.ice.ghost_idle": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/ghost/idle_0",
+        "volume": 0.8
+      },
+      {
+        "name": "mysticalcreatures:ice/ghost/idle_1",
+        "volume": 0.8
+      },
+      {
+        "name": "mysticalcreatures:ice/ghost/idle_2",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.ghost_idle"
+  },
+  "entity.ice.ghost_hurt": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/ghost/hurt_0",
+        "volume": 0.8
+      },
+      {
+        "name": "mysticalcreatures:ice/ghost/hurt_1",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.ghost_hurt"
+  },
+  "entity.ice.ghost_die": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/ghost/hurt_0",
+        "volume": 0.8
+      },
+      {
+        "name": "mysticalcreatures:ice/ghost/hurt_1",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.ghost_die"
+  },
+  "entity.ice.bestiary_page": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/items/bestiary_page_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/items/bestiary_page_1",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.bestiary_page"
+  },
+  "entity.ice.cockatrice_cry": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/cockatrice/cry",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.cockatrice_cry"
+  },
+  "entity.ice.cockatrice_hurt": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/cockatrice/hurt_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/cockatrice/hurt_1",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.cockatrice_hurt"
+  },
+  "entity.ice.cockatrice_idle": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/cockatrice/idle_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/cockatrice/idle_1",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/cockatrice/idle_2",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.cockatrice_idle"
+  },
+  "entity.ice.cockatrice_die": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/cockatrice/die_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/cockatrice/die_1",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.cockatrice_die"
+  },
+  "entity.ice.troll_idle": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/troll/idle_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/troll/idle_1",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.troll_idle"
+  },
+  "entity.ice.troll_roar": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/troll/roar",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.troll_roar"
+  },
+  "entity.ice.troll_hurt": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/troll/hurt_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/troll/hurt_1",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.troll_hurt"
+  },
+  "entity.ice.troll_die": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/troll/die",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.troll_die"
+  },
+  "entity.ice.pixie_idle": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/pixie/idle_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/pixie/idle_1",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/pixie/idle_2",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/pixie/idle_3",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/pixie/idle_4",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.pixie_idle"
+  },
+  "entity.ice.pixie_hurt": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/pixie/hurt_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/pixie/hurt_1",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/pixie/hurt_2",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/pixie/hurt_3",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.pixie_hurt"
+  },
+  "entity.ice.pixie_die": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/pixie/death_0",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.pixie_die"
+  },
+  "entity.ice.pixie_taunt": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/pixie/taunt_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/pixie/taunt_1",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.pixie_taunt"
+  },
+  "entity.ice.turn_stone": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/effects/turn_stone",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.gorgon_turn_stone"
   }
 }

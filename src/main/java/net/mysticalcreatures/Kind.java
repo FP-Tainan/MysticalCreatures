@@ -272,7 +272,8 @@ public final class Kind {
 
     /** As espécies do Ice and Fire (fatias 21 a 23); cada uma tem a sua classe ({@link net.mysticalcreatures.entity.ice.IceCreature#factory}). */
     public enum Ice {
-        NONE, HIPPOGRYPH, AMPHITHERE, HIPPOCAMPUS, FIRE_DRAGON, ICE_DRAGON, LIGHTNING_DRAGON;
+        NONE, HIPPOGRYPH, AMPHITHERE, HIPPOCAMPUS, FIRE_DRAGON, ICE_DRAGON, LIGHTNING_DRAGON,
+        TROLL, GHOST, PIXIE, COCKATRICE, GORGON, SIREN, STYMPHALIAN_BIRD, CYCLOPS, DEATH_WORM, SEA_SERPENT, HYDRA;
 
         public boolean isDragon() {
             return this == FIRE_DRAGON || this == ICE_DRAGON || this == LIGHTNING_DRAGON;

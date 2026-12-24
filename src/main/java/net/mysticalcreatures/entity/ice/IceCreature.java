@@ -38,7 +38,11 @@ public abstract class IceCreature extends MowzieCreature {
             case AMPHITHERE -> Amphithere::new;
             case HIPPOCAMPUS -> Hippocampus::new;
             case FIRE_DRAGON, ICE_DRAGON, LIGHTNING_DRAGON -> Dragon::new;
-            case NONE -> throw new IllegalArgumentException("sem espécie");
+            case TROLL -> Troll::new;
+            case GHOST -> Ghost::new;
+            case PIXIE -> Pixie::new;
+            case COCKATRICE -> Cockatrice::new;
+            default -> throw new IllegalArgumentException("sem espécie");
         };
     }
 
@@ -46,12 +50,23 @@ public abstract class IceCreature extends MowzieCreature {
     public static boolean mayBeBorn(Kind kind, EntityType<Creature> type, ServerLevelAccessor level, BlockPos pos) {
         return switch (kind.ice) {
             case AMPHITHERE -> Amphithere.mayBeBorn(level, pos);
+            case TROLL -> Troll.mayBeBorn(level, pos);
             default -> true;
         };
     }
 
     public final float lean(Lean lean) {
         return this.leans.get(lean);
+    }
+
+    /** O olhar que petrifica faz dela uma estátua. */
+    public boolean turnsToStone() {
+        return true;
+    }
+
+    /** A pose da estátua, para as que têm uma. */
+    protected void petrify() {
+        this.leans.set(Lean.STONE, 20.0F);
     }
 
     /** O tick dos progressos e do que mais existe dos dois lados, com a IA ligada ou não. */

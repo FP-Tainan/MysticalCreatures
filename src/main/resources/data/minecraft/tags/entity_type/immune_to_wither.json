@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "mysticalcreatures:nightmare"
+    "mysticalcreatures:nightmare",
+    "mysticalcreatures:graveyard_ghost"
   ]
 }

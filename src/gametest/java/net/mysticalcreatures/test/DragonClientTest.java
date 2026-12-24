@@ -89,12 +89,12 @@ public class DragonClientTest extends IceClientTest {
         });
         this.effect(context, server, "dragao_cranios_1", 6.0, 1.0, 12, level -> {
             Trophy.Head[] heads = Trophy.Head.values();
-            for (int i = 0; i < heads.length; i++) skull(level, heads[i], 4.8 - i * 2.4, false);
+            for (int i = 0; i < 5; i++) skull(level, heads[i], 4.8 - i * 2.4, false);
         });
         server.runOnServer(s -> { for (int x = -7; x <= 7; x++) for (int y = 0; y <= 4; y++) s.overworld().setBlock(new BlockPos(x, Y + y, 2), Blocks.STONE_BRICKS.defaultBlockState(), Block.UPDATE_CLIENTS); });
         this.effect(context, server, "dragao_cranios_2", 6.0, 1.6, 12, level -> {
             Trophy.Head[] heads = Trophy.Head.values();
-            for (int i = 0; i < heads.length; i++) skull(level, heads[i], 4.8 - i * 2.4, true);
+            for (int i = 0; i < 5; i++) skull(level, heads[i], 4.8 - i * 2.4, true);
         });
         server.runOnServer(s -> { for (int x = -7; x <= 7; x++) for (int y = 0; y <= 4; y++) s.overworld().setBlock(new BlockPos(x, Y + y, 2), Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS); });
         this.effect(context, server, "dragao_bolas", 6.0, 1.0, 3, level -> {
@@ -105,7 +105,7 @@ public class DragonClientTest extends IceClientTest {
         });
     }
 
-    private static void skull(ServerLevel level, Trophy.Head head, double x, boolean wall) {
+    static void skull(ServerLevel level, Trophy.Head head, double x, boolean wall) {
         Trophy.place(level, BlockPos.containing(x, wall ? Y + 1.0 : Y, 1.0), head, 80, 0.0F);
     }
 

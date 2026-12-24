@@ -17,6 +17,8 @@ public final class IceEntities {
     public static EntityType<DragonEgg> DRAGON_EGG;
     public static EntityType<DragonCharge> DRAGON_CHARGE;
     public static EntityType<Trophy> TROPHY;
+    public static EntityType<StoneStatue> STONE_STATUE;
+    public static EntityType<ThrownEgg> THROWN_EGG;
 
     private IceEntities() {}
 
@@ -28,8 +30,14 @@ public final class IceEntities {
         DRAGON_EGG = add("dragon_egg", DragonEgg::new, 0.45F, 0.55F, type -> type.fireImmune().clientTrackingRange(10));
         DRAGON_CHARGE = add("dragon_charge", DragonCharge::new, 0.9F, 0.9F, type -> type.clientTrackingRange(8).updateInterval(2));
         TROPHY = add("ice_skull", Trophy::new, 0.85F, 0.85F, type -> type.fireImmune().clientTrackingRange(10));
+        StoneStatue.registerData();
+        STONE_STATUE = add("stone_statue", StoneStatue::new, 0.6F, 1.8F, type -> type.fireImmune().clientTrackingRange(10));
+        THROWN_EGG = add("thrown_egg", ThrownEgg::new, 0.5F, 0.5F, type -> type.clientTrackingRange(4).updateInterval(10));
         BreathParticle.register();
+        TintParticle.register();
         Fright.register();
+        Alarm.register();
+        Ghost.register();
     }
 
     private static <T extends Entity> EntityType<T> add(String id, EntityType.EntityFactory<T> factory, float width, float height, UnaryOperator<EntityType.Builder<T>> more) {

@@ -31,7 +31,7 @@ public final class MysticalCreaturesClient implements ClientModInitializer {
         }
 
         /** Criatura que troca de modelo pelo estado (o lobisomem): todos vão ao desenho, que escolhe. */
-        void kind(String id, float shadow, List<ModelLayerLocation> layers, List<Function<ModelPart, ? extends EntityModel<CreatureRenderState>>> factories) {
+        public void kind(String id, float shadow, List<ModelLayerLocation> layers, List<Function<ModelPart, ? extends EntityModel<CreatureRenderState>>> factories) {
             Kind kind = Kind.byId(id);
             EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, kind.type(), context -> {
                 List<EntityModel<CreatureRenderState>> baked = new ArrayList<>();

@@ -285,6 +285,12 @@ final class DragonRenderers {
             super(context);
             for (Element element : Element.values()) this.skulls.put(Trophy.Head.values()[element.ordinal()], new Skull(head(context, element.id + "_dragon", "Head"), 0.0F, 0.0F, 0.5F, 1.0F, 0.0F, -0.1F));
             this.skulls.put(Trophy.Head.HIPPOGRYPH, new Skull(head(context, "ice_hippogryph", "Head"), 0.0F, 0.0F, 0.3F, 1.2F, -5.0F, 0.0F));
+            this.skulls.put(Trophy.Head.CYCLOPS, new Skull(head(context, "ice_cyclops", "Head"), 0.0F, 1.8F, 0.0F, 2.25F, 0.0F, 0.0F));
+            this.skulls.put(Trophy.Head.COCKATRICE, new Skull(head(context, "ice_cockatrice", "head"), 0.0F, 0.0F, 0.5F, 1.0F, 0.0F, 0.35F));
+            this.skulls.put(Trophy.Head.STYMPHALIAN_BIRD, new Skull(head(context, "ice_stymphalian_bird", "HeadBase"), 0.0F, 0.0F, 0.15F, 1.0F, 0.0F, 0.35F));
+            this.skulls.put(Trophy.Head.TROLL, new Skull(head(context, "ice_troll", "head"), 0.0F, 1.0F, 0.15F, 1.0F, -20.0F, 0.35F));
+            this.skulls.put(Trophy.Head.SEA_SERPENT, new Skull(head(context, "ice_sea_serpent", "Head"), 0.0F, -0.35F, 1.3F, 2.5F, 0.0F, 0.0F));
+            this.skulls.put(Trophy.Head.HYDRA, new Skull(head(context, "ice_hydra_head", "Head1"), 0.0F, -0.2F, 0.4F, 2.0F, 0.0F, 0.0F));
             this.skulls.put(Trophy.Head.AMPHITHERE, new Skull(head(context, "ice_amphithere", "Head"), 0.0F, -0.2F, 1.2F, 2.0F, 0.0F, 0.0F));
         }
 

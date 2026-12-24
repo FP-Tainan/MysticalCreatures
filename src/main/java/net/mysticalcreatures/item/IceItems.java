@@ -82,6 +82,7 @@ public final class IceItems {
         SHINY_SCALES = plain("shiny_scales");
         HIPPOCAMPUS_FIN = plain("hippocampus_fin");
         registerDragons();
+        BeastItems.register();
     }
 
     private static void registerDragons() {

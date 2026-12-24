@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " E ",
+    "ECE",
+    " E "
+  ],
+  "key": {
+    "E": "mysticalcreatures:ectoplasm",
+    "C": "#c:chests/wooden"
+  },
+  "result": {
+    "id": "mysticalcreatures:ghost_chest"
+  }
+}

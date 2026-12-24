@@ -20,6 +20,10 @@ final class Fright {
         return TagKey.create(Registries.ENTITY_TYPE, MysticalCreatures.id(id));
     }
 
+    static boolean isVillager(PathfinderMob mob) {
+        return mob.is(VILLAGERS);
+    }
+
     static void register() {
         ServerEntityEvents.ENTITY_LOAD.register((entity, level) -> {
             if (!(entity instanceof PathfinderMob mob)) return;

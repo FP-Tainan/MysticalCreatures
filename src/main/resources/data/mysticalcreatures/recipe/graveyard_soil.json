@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " E ",
+    "ECE",
+    " E "
+  ],
+  "key": {
+    "E": "mysticalcreatures:ectoplasm",
+    "C": "minecraft:coarse_dirt"
+  },
+  "result": {
+    "id": "mysticalcreatures:graveyard_soil"
+  }
+}

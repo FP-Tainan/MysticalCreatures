@@ -452,10 +452,10 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
     public void submit(CreatureRenderState state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
         if (state.fangs.hidden) return;
         // o lobisomem tem dois modelos: o lobo e a gente
-        this.model = state.moc.human ? this.models.getLast() : this.modelFor(state.moc.texture.isEmpty() ? state.variant : 0);
+        this.model = state.moc.human ? this.models.getLast() : this.ice != Kind.Ice.NONE ? this.modelFor(net.mysticalcreatures.client.ice.IceRenderers.model(state)) : this.modelFor(state.moc.texture.isEmpty() ? state.variant : 0);
         super.submit(state, poseStack, collector, camera);
         if (this.prim == Kind.Prim.VOID_EYE) net.mysticalcreatures.client.prim.PrimRenderers.beam(state, poseStack, collector);
-        if (this.ice == Kind.Ice.LIGHTNING_DRAGON) net.mysticalcreatures.client.ice.IceRenderers.bolt(state, poseStack, collector);
+        if (this.ice != Kind.Ice.NONE) net.mysticalcreatures.client.ice.IceRenderers.ray(this.ice, state, poseStack, collector);
         if (state.requestItem.isEmpty()) return;
         // a gema que ele quer flutua sobre a cabeça, virada para quem olha
         poseStack.pushPose();

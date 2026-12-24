@@ -1,6 +1,6 @@
 # Porte das criaturas para o 26.4
 
-O Mystical Creatures junta 205 criaturas de 18 mods (lista em `lista-criaturas.md`) numa entidade só, `Creature`,
+O Mystical Creatures junta 209 criaturas de 18 mods (lista em `lista-criaturas.md`) numa entidade só, `Creature`,
 guiada pelos dados de cada `Kind` (lista em `Kinds.java`). Este arquivo diz de onde vem cada uma, o que já está pronto,
 o que falta e em que ordem o trabalho vai.
 
@@ -14,7 +14,10 @@ O resumo que importa está aqui.
 **100% (560 de 560 pontos)** da lista de 89 criaturas. A fatia 11 trouxe as quatro estruturas: o acampamento orc, a
 estátua dos gnomos, o acampamento dos homens-lagarto e o acampamento goblin.
 
-**Na conta geral, 60% (1227 de 2040).** A fatia 21 trouxe a primeira parte do Ice and Fire (56 pontos): os dragões de fogo,
+**Na conta geral, 61% (1251 de 2040).** A fatia 22 está pela metade: vieram o troll, o fantasma do cemitério, a pixie e a
+cocatriz (24 pontos), com a estátua de pedra, as armas do troll, o baú e a terra do cemitério, as casas e o jarro da pixie.
+
+Antes da fatia 22: **60% (1227 de 2040).** A fatia 21 trouxe a primeira parte do Ice and Fire (56 pontos): os dragões de fogo,
 de gelo e de raio, com tudo o que vem com eles (ovo, crescimento, montaria, sopro, armadura, chifre, flauta, crânio, sangue e
 coração), os covis deles, e as três montarias: o hipogrifo, o anfíptero e o hipocampo. A conta caiu de 2048 para 2040, porque
 o Black Frost só tem nome e textura no original.
@@ -142,7 +145,7 @@ Se uma peça sair (por exemplo, se a licença não deixar portar os discos), ela
 | 19 | **Mowzie's Mobs, parte 1**: o Forjonauta, a Congedíbula, o Umvuthi, o Escultor e a Naga, com os ataques, as máscaras e as quatro estruturas | 4 + 40 | feita |
 | 20 | **Mowzie's Mobs, parte 2**: a Foliata, o Grutáceo, o Lanterno, o Rochedo, a tribo umvuthana e a Elokosa | 48 | feita |
 | 21 | **Ice and Fire, parte 1**: a base dos dragões e os 3 dragões; anfíptero, hipogrifo e hipocampo | 10 + 46 | feita |
-| 22 | **Ice and Fire, parte 2**: serpente marinha, hidra, ciclope, verme da morte, górgona, sereia, cocatriz, ave estinfália, pixie, troll e fantasma | 74 | a fazer |
+| 22 | **Ice and Fire, parte 2**: serpente marinha, hidra, ciclope, verme da morte, górgona, sereia, cocatriz, ave estinfália, pixie, troll e fantasma | 74 | em andamento (24 feitos) |
 | 23 | **Ice and Fire, parte 3**: a colônia dos myrmex e as 7 criaturas do pavor | 4 + 82 | a fazer |
 | 24 | **Saint's Dragons**: os 9 dragões, a mercadora e o Moop | 6 + 82 | a fazer |
 | 25 | **Mar**: Thalassophobia e o dragão do oceano e o mermorph do Sea Dwellers | 100 | a fazer |
@@ -727,6 +730,22 @@ Goblins da taverna e da caravana do Goblins Tyranny:
 - **Esqueletos e lírios.** Um esqueleto de dragão a cada 301 pedaços de mapa no deserto, na neve e na savana; os três lírios nos mesmos
   climas do original.
 
+## O que a fatia 22 decidiu (24/12/2026, pode ser revisto)
+
+- **Troll.** Nasce nas cavernas, a pelo menos dez blocos da superfície, e vira pedra ao sol, sem saque; a picareta desfaz a estátua. O
+  golpe de lado joga a presa para onde ele está virado (no original os eixos saíam trocados).
+- **Fantasma do cemitério.** O nome é outro porque já havia um Fantasma. Sai do baú do cemitério e da terra do cemitério, e o do baú
+  guarda o tesouro de uma masmorra. Só para e some à luz do sol (o original olhava a luz de tocha por engano). O papel na mão faz as
+  vezes do manuscrito do bestiário para virar a lista de compras assombrada.
+- **Pixie.** Rouba uma pilha da mochila e larga tudo quando morre, uma vez só. No original ela podia ficar para sempre parada em cima da
+  cabeça do jogador, a um fio do alcance; aqui ela alcança.
+- **Cocatriz.** Vai até onde a presa a veja quando o caminho está livre (o teste do original estava ao contrário). Quem mexe com uma galinha
+  arranja briga com as cocatrizes de perto, e quem mexe com um aldeão, com os anfípteros.
+- **Estátua.** Fica com a textura da própria criatura, preenchida de pedra; no original era uma pedra lisa esticada. O troll usa a
+  textura de pedra que o autor fez para ele.
+- **Onde moram.** A vila das pixies, o cemitério e as outras moradas entram no fim da fatia; até lá, a pixie e o fantasma vêm do ovo, do
+  jarro e dos blocos do cemitério.
+
 ## Licenças dos mods de origem (lidas em 23/12/2026)
 
 O `fabric.mod.json` diz "porte particular, sem distribuição", mas o repositório no GitHub é **público**, então as texturas,
@@ -908,13 +927,17 @@ Todos andam a 0,2. Os esqueletos têm 80% dos números dos vivos.
 | bluff | EntityBluff | espreita como pedra; pancada, fenda e voo aonde não se anda | M |
 | elokosa, elokosa_howler | EntityElokosa, EntityElokosaHowler | de dia cochila e foge; à noite cerca, salta, se agarra a paredes e copas; a Uivante chama o bando | G |
 
-### Ice and Fire (Forge 1.20.1, Citadel e modelos em poses) — 30 (6 feitas na fatia 21)
+### Ice and Fire (Forge 1.20.1, Citadel e modelos em poses) — 30 (6 feitas na fatia 21, 4 na 22)
 
 | criatura | original | comportamento (feito) | tam. |
 |---|---|---|---|
 | fire_dragon, ice_dragon, lightning_dragon | EntityFireDragon, EntityIceDragon, EntityLightningDragon | cinco fases em 125 dias; fome, sono, voo, sopro contínuo e bola; quebram paredes, caçam e fazem ninho; montaria com armadura e baú; mortos, são esfolados até o osso | G |
 | hippogryph | EntityHippogryph | fica de quem lhe der pés de coelho; de sela, voa e bate com o bico e as garras; a cor é a do lugar; o ovo se atira | G |
 | amphithere | EntityAmphithere | foge de gente e voa em círculos; a flechada o derruba, e quem aguenta vinte segundos montado fica com ele | G |
+| troll | EntityTroll | três raças (floresta, gelo, montanha) com seis armas; golpe de lado e de cima, que abre o chão; vira pedra ao sol | M |
+| graveyard_ghost | EntityGhost | atravessa paredes, assusta e investe; some de dia; o do baú guarda um tesouro | M |
+| pixie | EntityPixie | rouba da mochila, larga pó com efeito, mora em casas e no jarro; domada com bolo | M |
+| cockatrice | EntityCockatrice | o olhar definha a presa; galo, galinha e pintinho; nasce de ovo podre; domada por quem aguenta o olhar dela | M |
 | hippocampus | EntityHippocampus | come alga da mão e fica de quem a deu; de sela, nada depressa e deixa o dono respirar debaixo d'água | M |
 
 ### The Orcs (Fabric 1.20, GeckoLib; `PathfinderMob`) — 4
@@ -1247,5 +1270,8 @@ com a textura do original. Sem saque (o original só soltava o que ela levava).
   moedas e baús; onde cada covil nasce no mundo de verdade, sem cortar outra estrutura; os nove baús; os esqueletos e os lírios.
 - `IceClientTest`, `DragonClientTest` e `LairClientTest` (cliente): fotos das montarias e dos dragões em todos os estados, dos itens, da
   tela e dos blocos, e dos seis covis nascidos sozinhos num mundo comum.
+- `BeastGameTest`: os números, os saques, a memória, os golpes e os olhares das outras criaturas do Ice and Fire; a estátua, a venda, os
+  ovos podres, a casa e o jarro da pixie, o baú e a terra do cemitério. As que dependem do sol esperam a luz do céu chegar à arena.
+- `BeastClientTest` (cliente): fotos delas em todos os estados, das estátuas, das casas, dos crânios e dos itens.
 
 Filtros: `./gradlew runGameTest -PtestesServidor=MobAttributes` e `./gradlew runClientGameTest -PtestesCliente=Showcase`.

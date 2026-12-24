@@ -1,4 +1,4 @@
-# Mystical Creatures: lista de criaturas (205)
+# Mystical Creatures: lista de criaturas (209)
 
 | id | Nome | Nome em inglês |
 |---|---|---|
@@ -174,6 +174,10 @@
 | fire_dragon | Dragão de Fogo | Fire Dragon |
 | ice_dragon | Dragão de Gelo | Ice Dragon |
 | lightning_dragon | Dragão Elétrico | Lightning Dragon |
+| troll | Troll | Troll |
+| graveyard_ghost | Fantasma do Cemitério | Graveyard Ghost |
+| pixie | Pixie | Pixie |
+| cockatrice | Cocatriz | Cockatrice |
 | elokosa_howler | Elokosa Uivante | Elokosa Howler |
 | elokosa | Elokosa | Elokosa |
 | sculptor | Tongbi, o Escultor | Tongbi, the Sculptor |

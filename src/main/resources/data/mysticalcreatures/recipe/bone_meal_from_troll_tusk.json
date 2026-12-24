@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "mysticalcreatures:troll_tusk"
+  ],
+  "result": {
+    "id": "minecraft:bone_meal",
+    "count": 5
+  }
+}

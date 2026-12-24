@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "mysticalcreatures:pixie_jar_empty"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "mysticalcreatures:blocks/pixie_jar_4"
+}
