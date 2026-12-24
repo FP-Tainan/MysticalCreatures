@@ -3282,5 +3282,176 @@
       "mysticalcreatures:mowz/misc/ground_hit2"
     ],
     "subtitle": "subtitles.mysticalcreatures.mowz.ground_hit"
+  },
+  "entity.mowz.geomancy.smallcrash": {
+    "sounds": [
+      "mysticalcreatures:mowz/geomancy/small_rock_crash"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.geomancy.small_rock"
+  },
+  "entity.mowz.geomancy.hitsmall": {
+    "sounds": [
+      "mysticalcreatures:mowz/geomancy/magic_hit_small"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.geomancy.small_hit"
+  },
+  "entity.mowz.geomancy.hitbig": {
+    "sounds": [
+      "mysticalcreatures:mowz/geomancy/magic_hit_big"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.geomancy.big_hit"
+  },
+  "entity.mowz.geomancy.breaklarge": {
+    "sounds": [
+      "mysticalcreatures:mowz/geomancy/break_large"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.geomancy.big_break"
+  },
+  "entity.mowz.geomancy.breaklarge2": {
+    "sounds": [
+      "mysticalcreatures:mowz/geomancy/break_large_2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.geomancy.big_break"
+  },
+  "entity.mowz.geomancy.breakmedium": {
+    "sounds": [
+      "mysticalcreatures:mowz/geomancy/break_medium"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.geomancy.medium_break"
+  },
+  "entity.mowz.geomancy.breakmedium2": {
+    "sounds": [
+      "mysticalcreatures:mowz/geomancy/break_medium_2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.geomancy.medium_break"
+  },
+  "entity.mowz.geomancy.breakmedium3": {
+    "sounds": [
+      "mysticalcreatures:mowz/geomancy/break_medium_3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.geomancy.medium_break"
+  },
+  "entity.mowz.geomancy.hit": {
+    "sounds": [
+      "mysticalcreatures:mowz/geomancy/hit"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.geomancy.hit"
+  },
+  "entity.mowz.geomancy.hitmedium": {
+    "sounds": [
+      "mysticalcreatures:mowz/geomancy/hit_medium"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.geomancy.medium_hit"
+  },
+  "entity.mowz.geomancy.hitmedium2": {
+    "sounds": [
+      "mysticalcreatures:mowz/geomancy/hit_medium_2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.geomancy.medium_hit"
+  },
+  "entity.mowz.geomancy.rockbreak": {
+    "sounds": [
+      "mysticalcreatures:mowz/geomancy/rock_break"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.geomancy.break"
+  },
+  "entity.mowz.geomancy.rockcrash1": {
+    "sounds": [
+      "mysticalcreatures:mowz/geomancy/rock_crash_1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.geomancy.crash"
+  },
+  "entity.mowz.geomancy.rockcrumble": {
+    "sounds": [
+      "mysticalcreatures:mowz/geomancy/rock_crumble"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.geomancy.crumble"
+  },
+  "entity.mowz.geomancy.rumble_loop": {
+    "sounds": [
+      "mysticalcreatures:mowz/geomancy/rumble_loop"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.geomancy.rumble"
+  },
+  "entity.mowz.geomancy.rumble1": {
+    "sounds": [
+      "mysticalcreatures:mowz/geomancy/rumble_1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.geomancy.rumble"
+  },
+  "entity.mowz.geomancy.rumble2": {
+    "sounds": [
+      "mysticalcreatures:mowz/geomancy/rumble_2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.geomancy.rumble"
+  },
+  "entity.mowz.geomancy.rumble3": {
+    "sounds": [
+      "mysticalcreatures:mowz/geomancy/rumble_3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.geomancy.rumble"
+  },
+  "entity.mowz.geomancy.smallrockhit": {
+    "sounds": [
+      "mysticalcreatures:mowz/geomancy/small_rock_hit"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.geomancy.small_hit"
+  },
+  "entity.mowz.geomancy.bouldercharge": {
+    "sounds": [
+      "mysticalcreatures:mowz/geomancy/boulder_spawn_charge"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.geomancy.boulder_charge"
+  },
+  "entity.mowz.geomancy.magicchargesmall": {
+    "sounds": [
+      "mysticalcreatures:mowz/geomancy/magic_charge_small"
+    ]
+  },
+  "entity.mowz.bluff.attack": {
+    "sounds": [
+      "mysticalcreatures:mowz/bluff/attack"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.bluff.attack"
+  },
+  "entity.mowz.bluff.death": {
+    "sounds": [
+      "mysticalcreatures:mowz/bluff/death"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.bluff.death"
+  },
+  "entity.mowz.bluff.hurt": {
+    "sounds": [
+      "mysticalcreatures:mowz/bluff/hurt1",
+      "mysticalcreatures:mowz/bluff/hurt2",
+      "mysticalcreatures:mowz/bluff/hurt3",
+      "mysticalcreatures:mowz/bluff/hurt4"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.bluff.hurt"
+  },
+  "entity.mowz.bluff.idle": {
+    "sounds": [
+      "mysticalcreatures:mowz/bluff/idle1",
+      "mysticalcreatures:mowz/bluff/idle2",
+      "mysticalcreatures:mowz/bluff/idle3",
+      "mysticalcreatures:mowz/bluff/idle4",
+      "mysticalcreatures:mowz/bluff/idle5",
+      "mysticalcreatures:mowz/bluff/idle6",
+      "mysticalcreatures:mowz/bluff/idle7",
+      "mysticalcreatures:mowz/bluff/idle8"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.bluff.idle"
+  },
+  "entity.mowz.bluff.spike_emerge": {
+    "sounds": [
+      "mysticalcreatures:mowz/bluff/spike_emerge"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.bluff.spike_emerge"
+  },
+  "entity.mowz.bluff.spike_explode": {
+    "sounds": [
+      "mysticalcreatures:mowz/bluff/spike_explode"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.mowz.bluff.spike_explode"
   }
 }

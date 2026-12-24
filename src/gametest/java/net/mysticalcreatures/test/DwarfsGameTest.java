@@ -320,25 +320,21 @@ public class DwarfsGameTest {
 
     // ---------------------------------------------------------------- guarda, rei e alarme
 
-    @GameTest(environment = FIGHT, maxTicks = 200)
+    @GameTest(environment = FIGHT, maxTicks = 500)
     public void guardFightsMonstersAndOutcastsOnly(GameTestHelper helper) {
         room(helper);
         Dwarf guard = born(helper, "dwarf_guard", 2.5, 2.5);
         ServerPlayer player = guest(helper, 5.5, 5.5, 0.0);
-        helper.runAfterDelay(30, () -> {
+        // o guarda procura alvo de vez em quando, ao acaso: espera até ele achar
+        helper.startSequence().thenIdle(30).thenExecute(() -> {
             helper.assertTrue(guard.getTarget() == null, "atacou o neutro");
             DwarfReputation.set(player, -5.0);
-            helper.runAfterDelay(30, () -> {
-                helper.assertTrue(guard.getTarget() == player, "não atacou o odiado");
-                DwarfReputation.set(player, 0.0);
-                helper.runAfterDelay(5, () -> {
-                    helper.assertTrue(guard.getTarget() == null, "não perdoou");
-                    leave(player);
-                    Zombie zombie = helper.spawn(EntityTypes.ZOMBIE, new Vec3(5.5, 1, 5.5));
-                    zombie.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.LEATHER_HELMET));
-                    helper.succeedWhen(() -> helper.assertTrue(zombie.getHealth() < zombie.getMaxHealth(), "não bateu no zumbi"));
-                });
-            });
+        }).thenWaitUntil(() -> helper.assertTrue(guard.getTarget() == player, "não atacou o odiado")).thenExecute(() -> DwarfReputation.set(player, 0.0)).thenIdle(5).thenExecute(() -> {
+            helper.assertTrue(guard.getTarget() == null, "não perdoou");
+            leave(player);
+            Zombie zombie = helper.spawn(EntityTypes.ZOMBIE, new Vec3(5.5, 1, 5.5));
+            zombie.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.LEATHER_HELMET));
+            helper.succeedWhen(() -> helper.assertTrue(zombie.getHealth() < zombie.getMaxHealth(), "não bateu no zumbi"));
         });
     }
 
@@ -408,6 +404,8 @@ public class DwarfsGameTest {
         zombie.getAttribute(Attributes.MAX_HEALTH).setBaseValue(500.0);
         zombie.setHealth(500.0F);
         zombie.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(1.0);
+        // sem isto o sol o queimaria, e pareceria apanhar
+        zombie.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.LEATHER_HELMET));
         return zombie;
     }
 
@@ -494,6 +492,7 @@ public class DwarfsGameTest {
         helper.runAfterDelay(25, () -> {
             helper.assertTrue(guards.stream().allMatch(guard -> guard.getTarget() == null), "atacaram o dono");
             // quem fere o dono vira alvo deles
+            player.tickCount = 25;
             player.setLastHurtByMob(target);
             helper.succeedWhen(() -> {
                 helper.assertTrue(target.getHealth() < 500.0F, "não defenderam o dono");
@@ -591,7 +590,10 @@ public class DwarfsGameTest {
         Zombie target = bait(helper, 5.5, 5.5);
         helper.runAfterDelay(30, () -> {
             helper.assertTrue(golem.getTarget() == null, "atacou sem motivo");
+            // o jogador de mentira não conta ticks, e é pela hora do golpe que o golem sabe que ele é novo
+            owner.tickCount = 30;
             owner.setLastHurtMob(target);
+            helper.runAfterDelay(2, () -> helper.assertTrue(golem.getTarget() == target, "não mirou quem o dono feriu"));
             helper.succeedWhen(() -> {
                 helper.assertTrue(target.getHealth() < 500.0F, "não lutou pelo dono: alvo " + golem.getTarget() + " em " + golem.position() + " indo " + golem.getNavigation().getPath() + " zumbi " + target.position());
                 owner.discard();

@@ -76,6 +76,7 @@ public final class MowzRenderers {
 
     public static void register(MysticalCreaturesClient.Registrar r) {
         MowzParticle.register();
+        RubbleParticle.register();
         BossFeel.register();
         ModelArmorRenderer.register("wrought_helmet", "wrought_helmet", 32, MowzRenderers::wroughtHelm, MowzItems.WROUGHT_HELMET);
         for (String name : new String[] {"wroughtnaut", "frostmaw", "ice_ball", "axe", "foliaath", "foliaath_baby", "grottol", "lantern", "naga", "poison_ball"}) r.layer(JsonModels.location("mowz_" + name), () -> JsonModels.layer("mowz_" + name));
@@ -93,6 +94,10 @@ public final class MowzRenderers {
         gecko("umvuthana_raptor", 0.6F, TribeModel::new);
         gecko("umvuthana_crane", 0.6F, TribeModel::new);
         gecko("umvuthi", 1.0F, ChiefModel::new);
+        gecko("bluff", 0.5F, BluffModel::new);
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, MowzEntities.FISSURE, NoopRenderer::new);
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, MowzEntities.CRACK, StoneRenderers.CrackRenderer::new);
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, MowzEntities.EARTH_SPIKE, StoneRenderers.SpikeRenderer::new);
         // no rosto de gente elas são menores e ficam um dedo mais à frente
         for (Umvuthana.Mask mask : Umvuthana.Mask.values()) {
             String name = "umvuthana_mask_" + mask.id();

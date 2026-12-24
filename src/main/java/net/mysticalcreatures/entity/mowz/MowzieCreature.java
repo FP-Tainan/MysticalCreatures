@@ -70,6 +70,7 @@ public abstract class MowzieCreature extends Creature {
             case GROTTOL -> Grottol::new;
             case LANTERN -> Lantern::new;
             case NAGA -> Naga::new;
+            case BLUFF -> Bluff::new;
             case NONE, ELOKOSA -> throw new IllegalArgumentException("sem espécie");
         };
     }

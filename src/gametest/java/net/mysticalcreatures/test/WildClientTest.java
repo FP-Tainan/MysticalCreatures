@@ -31,6 +31,8 @@ public class WildClientTest extends MowzClientTest {
             }
         });
         this.nagas(context, server);
+        this.row(context, server, "rochedo", 2.2, 6.0, List.of(new Pose("bluff", MowzAnim.NONE, 45, 180), new Pose("bluff", MowzAnim.BLUFF_ATTACK_START, 10, 180), new Pose("bluff", MowzAnim.BLUFF_ATTACK_END, 6, 180), new Pose("bluff", MowzAnim.BLUFF_DIE, 30, 180)));
+        this.row(context, server, "fenda", 8.0, 9.0, List.of(new Pose("bluff", MowzAnim.NONE, 74, 235, (mob, level) -> call(mob, "slam", level))));
         this.row(context, server, "lanterno", 1.9, 5.0, List.of(new Pose(light, MowzAnim.NONE, 0, 180), new Pose(light, MowzAnim.LANTERN_PUFF, 7, 180), new Pose(light, MowzAnim.LANTERN_PUFF, 14, 180), new Pose(light, MowzAnim.NONE, 72, 215)));
         this.fly(server, false);
         server.runCommand("tp @a 0 " + Y + " 0 0 5");

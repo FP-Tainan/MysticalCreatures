@@ -24,11 +24,15 @@ public final class MowzEntities {
     public static EntityType<FoliaathBaby> BABY_FOLIAATH;
     public static EntityType<NagaDart> NAGA_DART;
     public static EntityType<PoisonBall> POISON_BALL;
+    public static EntityType<Fissure> FISSURE;
+    public static EntityType<Fissure.Crack> CRACK;
+    public static EntityType<EarthSpike> EARTH_SPIKE;
 
     private MowzEntities() {}
 
     public static void register() {
         Puff.register();
+        Rubble.register();
         Shake.register();
         MowzEffects.register();
         SunPower.register();
@@ -43,6 +47,9 @@ public final class MowzEntities {
         BABY_FOLIAATH = add("baby_foliaath", FoliaathBaby::new, 0.4F, 0.4F, type -> type.clientTrackingRange(8).noLootTable());
         FabricDefaultAttributeRegistry.register(BABY_FOLIAATH, FoliaathBaby.attributes());
         POISON_BALL = add("poison_ball", PoisonBall::new, 0.5F, 0.5F, type -> type.clientTrackingRange(8).updateInterval(1).noSave());
+        FISSURE = add("fissure", Fissure::new, 1.0F, 1.0F, type -> type.clientTrackingRange(8).updateInterval(1).noSave());
+        CRACK = add("fissure_piece", Fissure.Crack::new, 2.0F, 0.1F, type -> type.clientTrackingRange(8).noSave());
+        EARTH_SPIKE = add("earth_spike", EarthSpike::new, 1.0F, 1.0F, type -> type.clientTrackingRange(8).noSave());
         NAGA_DART = add("naga_dart", NagaDart::new, 0.5F, 0.5F, type -> type.clientTrackingRange(4).updateInterval(20));
     }
 

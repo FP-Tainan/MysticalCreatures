@@ -21,6 +21,7 @@ import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.entity.projectile.arrow.Arrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.TagValueInput;
 import net.minecraft.world.level.storage.TagValueOutput;
@@ -245,7 +246,7 @@ public class OverworldUndeadGameTest {
     }
 
     /** Sem luz de bloco nasce de noite; ao lado de uma luz, não. */
-    @GameTest(environment = NIGHT)
+    @GameTest(environment = NIGHT, maxTicks = 200)
     public void bornOnlyWithoutBlockLight(GameTestHelper helper) {
         floor(helper);
         BlockPos pos = helper.absolutePos(new BlockPos(3, 1, 3));
@@ -253,10 +254,9 @@ public class OverworldUndeadGameTest {
         Kind kind = Kind.byId("dark_oak_zombie");
         helper.assertTrue(SpawnPlacements.checkSpawnRules(kind.type(), level, EntitySpawnReason.NATURAL, pos, level.getRandom()), "não nasce no escuro");
         helper.setBlock(new BlockPos(5, 1, 3), Blocks.TORCH);
-        helper.runAfterDelay(10, () -> {
-            helper.assertFalse(SpawnPlacements.checkSpawnRules(kind.type(), level, EntitySpawnReason.NATURAL, pos, level.getRandom()), "nasceu ao lado da tocha");
-            helper.succeed();
-        });
+        // a luz da tocha chega quando o servidor consegue fazer a conta
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(level.getBrightness(LightLayer.BLOCK, pos) > 0, "a tocha não acendeu")).thenExecute(() ->
+                helper.assertFalse(SpawnPlacements.checkSpawnRules(kind.type(), level, EntitySpawnReason.NATURAL, pos, level.getRandom()), "nasceu ao lado da tocha")).thenSucceed();
     }
 
     /** Morto, solta a nuvem e some no 20º tick. */
@@ -297,35 +297,38 @@ public class OverworldUndeadGameTest {
         floor(helper);
         Undead zombie = still(helper, "dark_oak_zombie", 3.5, 3.5);
         Villager villager = target(helper, 6.5, 6.5);
-        // uma laje larga na altura dele, para o sorteio achar chão
-        List<BlockPos> slab = new ArrayList<>();
-        for (int x = -16; x <= 16; x++) {
-            for (int z = -16; z <= 16; z++) {
-                BlockPos pos = zombie.blockPosition().offset(x, -1, z);
-                if (level.getBlockState(pos).isAir()) {
-                    level.setBlockAndUpdate(pos, Blocks.STONE.defaultBlockState());
-                    slab.add(pos);
+        // o céu só escurece alguns ticks depois de o ambiente marcar meia-noite
+        helper.runAfterDelay(5, () -> {
+            // uma laje larga na altura dele, para o sorteio achar chão
+            List<BlockPos> slab = new ArrayList<>();
+            for (int x = -16; x <= 16; x++) {
+                for (int z = -16; z <= 16; z++) {
+                    BlockPos pos = zombie.blockPosition().offset(x, -1, z);
+                    if (level.getBlockState(pos).isAir()) {
+                        level.setBlockAndUpdate(pos, Blocks.STONE.defaultBlockState());
+                        slab.add(pos);
+                    }
                 }
             }
-        }
-        zombie.becomeLeader();
-        zombie.getAttribute(Attributes.SPAWN_REINFORCEMENTS_CHANCE).setBaseValue(1.0);
-        AABB area = new AABB(zombie.blockPosition()).inflate(48.0);
-        List<Creature> called = new ArrayList<>();
-        for (int i = 0; i < 40 && called.isEmpty(); i++) {
-            zombie.setInvulnerableTime(0);
-            zombie.setHealth(zombie.getMaxHealth());
-            zombie.getAttribute(Attributes.SPAWN_REINFORCEMENTS_CHANCE).setBaseValue(5.0);
-            zombie.hurtServer(level, level.damageSources().mobAttack(villager), 1.0F);
-            level.getEntities(zombie.getType(), area, other -> other != zombie).forEach(other -> called.add((Creature) other));
-        }
-        slab.forEach(pos -> level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState()));
-        helper.assertTrue(zombie.canBreakDoors() && zombie.getMaxHealth() >= 50.0F, "o líder não ficou mais forte");
-        helper.assertFalse(called.isEmpty(), "ninguém veio");
-        double distance = Math.sqrt(called.getFirst().distanceToSqr(zombie));
-        helper.assertTrue(distance >= 6.0, "o reforço nasceu perto demais: " + distance);
-        helper.assertTrue(called.getFirst().getTarget() == villager, "o reforço veio sem o alvo");
-        called.forEach(Creature::discard);
-        helper.succeed();
+            zombie.becomeLeader();
+            zombie.getAttribute(Attributes.SPAWN_REINFORCEMENTS_CHANCE).setBaseValue(1.0);
+            AABB area = new AABB(zombie.blockPosition()).inflate(48.0);
+            List<Creature> called = new ArrayList<>();
+            for (int i = 0; i < 40 && called.isEmpty(); i++) {
+                zombie.setInvulnerableTime(0);
+                zombie.setHealth(zombie.getMaxHealth());
+                zombie.getAttribute(Attributes.SPAWN_REINFORCEMENTS_CHANCE).setBaseValue(5.0);
+                zombie.hurtServer(level, level.damageSources().mobAttack(villager), 1.0F);
+                level.getEntities(zombie.getType(), area, other -> other != zombie).forEach(other -> called.add((Creature) other));
+            }
+            slab.forEach(pos -> level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState()));
+            helper.assertTrue(zombie.canBreakDoors() && zombie.getMaxHealth() >= 50.0F, "o líder não ficou mais forte");
+            helper.assertFalse(called.isEmpty(), "ninguém veio");
+            double distance = Math.sqrt(called.getFirst().distanceToSqr(zombie));
+            helper.assertTrue(distance >= 6.0, "o reforço nasceu perto demais: " + distance);
+            helper.assertTrue(called.getFirst().getTarget() == villager, "o reforço veio sem o alvo");
+            called.forEach(Creature::discard);
+            helper.succeed();
+        });
     }
 }

@@ -1,4 +1,4 @@
-# Mystical Creatures: lista de criaturas (195)
+# Mystical Creatures: lista de criaturas (196)
 
 | id | Nome | Nome em inglês |
 |---|---|---|
@@ -167,6 +167,7 @@
 | grottol | Grutáceo | Grottol |
 | lantern | Lanterno | Lantern |
 | naga | Naga | Naga |
+| bluff | Rochedo | Bluff |
 | field_scarecrow | Espantalho | Scarecrow |
 | wisp | Fogo-fátuo | Wisp |
 | nether_wisp | Fogo-fátuo do Nether | Nether Wisp |

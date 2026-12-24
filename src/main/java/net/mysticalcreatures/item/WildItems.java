@@ -40,9 +40,9 @@ import net.mysticalcreatures.entity.mowz.MowzEntities;
 import net.mysticalcreatures.entity.mowz.NagaDart;
 import org.jspecify.annotations.Nullable;
 
-/** O que soltam os bichos soltos do Mowzie's Mobs (a Foliata, o Grutáceo, o Lanterno e a Naga), e o que se faz disso. */
+/** O que soltam os bichos soltos do Mowzie's Mobs (a Foliata, o Grutáceo, o Lanterno, a Naga e o Rochedo), e o que se faz disso. */
 public final class WildItems {
-    public static Item FOLIAATH_SEED, CAPTURED_GROTTOL, GLOWING_JELLY, NAGA_FANG, NAGA_FANG_DAGGER, NAGA_DART, UMVUTHANA_BLOWGUN;
+    public static Item FOLIAATH_SEED, CAPTURED_GROTTOL, GLOWING_JELLY, NAGA_FANG, NAGA_FANG_DAGGER, NAGA_DART, UMVUTHANA_BLOWGUN, BLUFF_ROD;
 
     private WildItems() {}
 
@@ -56,6 +56,7 @@ public final class WildItems {
         NAGA_FANG_DAGGER = MowzItems.register("naga_fang_dagger", Dagger::new, lore("poisons_targets", "naga_fang_dagger").hoe(ToolMaterial.STONE, 1.0F, -2.0F).repairable(NAGA_FANG));
         NAGA_DART = MowzItems.register("naga_dart", Dart::new, lore("naga_dart", "poisons_targets"));
         UMVUTHANA_BLOWGUN = MowzItems.register("umvuthana_blowgun", Blowgun::new, lore("umvuthana_blowgun_fast", "umvuthana_blowgun_short", "umvuthana_blowgun_darts").durability(300));
+        BLUFF_ROD = MowzItems.register("bluff_rod", Item::new, lore("bluff_rod"));
     }
 
     private static Item.Properties lore(String... keys) {

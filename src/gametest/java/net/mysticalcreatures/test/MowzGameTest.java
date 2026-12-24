@@ -214,7 +214,7 @@ public class MowzGameTest {
         Object[][] table = {{"ferrous_wroughtnaut", 40.0, 30.0, 0.7, 0.0, 2.5, 3.5}, {"frostmaw", 250.0, 10.0, 0.3, 0.0, 4.0, 4.0},
                 {"umvuthana", 8.0, 3.0, 0.7, 0.0, 0.8, 1.8}, {"umvuthana_raptor", 10.0, 6.0, 0.7, 0.0, 0.9, 2.0}, {"umvuthana_crane", 8.0, 3.0, 0.7, 0.0, 0.9, 2.0}, {"umvuthi", 150.0, 2.0, 0.7, 0.0, 1.5, 3.2},
                 {"foliaath", 10.0, 8.0, 0.0, 0.0, 0.5, 2.5}, {"grottol", 20.0, 0.0, 0.7, 0.0, 0.9, 1.2}, {"lantern", 4.0, 0.0, 0.2, 0.0, 1.0, 1.0},
-                {"naga", 30.0, 4.0, 12.0, 0.0, 3.0, 1.0}};
+                {"naga", 30.0, 4.0, 12.0, 0.0, 3.0, 1.0}, {"bluff", 45.0, 18.0, 0.23, 0.0, 0.6, 1.8}};
         List<String> wrong = new ArrayList<>();
         for (Object[] row : table) {
             Creature mob = still(helper, (String) row[0], 3.5, 3.5);
@@ -1164,5 +1164,70 @@ public class MowzGameTest {
             helper.assertTrue((boolean) natural("naga", helper, pos), "a naga a céu aberto, de novo");
             for (int x = 0; x <= 7; x++) for (int z = 0; z <= 7; z++) helper.setBlock(new BlockPos(x, 6, z), Blocks.STONE);
         }).thenWaitUntil(() -> helper.assertFalse((boolean) natural("naga", helper, pos), "a naga embaixo de um teto")).thenSucceed();
+    }
+
+    // ---------------------------------------------------------------- o Rochedo
+
+    /** O baque abre uma fenda até o alvo, que passa por outro Rochedo e termina num espinho do chão de lá. */
+    @GameTest(environment = CALM, maxTicks = 80)
+    public void bluffSplitsTheGround(GameTestHelper helper) {
+        room(helper, Blocks.GRASS_BLOCK);
+        Bluff bluff = still(helper, "bluff", 2.0, 2.0), friend = still(helper, "bluff", 3.2, 3.2);
+        Mob far = dummy(helper, 5.8, 5.8);
+        bluff.setTarget(far);
+        helper.assertTrue(loot(helper, bluff, "bluff", player(helper, 2, 2)).equals(Set.of(WildItems.BLUFF_ROD)) && loot(helper, bluff, "bluff", null).isEmpty(), "saque");
+        call(bluff, "leap");
+        helper.startSequence().thenIdle(9).thenExecute(() -> helper.assertTrue(near(helper, Fissure.class).isEmpty(), "bateu antes da hora"))
+                .thenWaitUntil(() -> helper.assertTrue(near(helper, Fissure.class).size() == 1, "não abriu a fenda"))
+                .thenExecute(() -> helper.assertTrue(bluff.anim() == MowzAnim.BLUFF_ATTACK_END && far.getHealth() == 30.0F, "fora do baque: " + bluff.anim()))
+                .thenWaitUntil(() -> helper.assertTrue(far.getHealth() == 12.0F, "a fenda não chegou: " + far.getHealth()))
+                .thenExecute(() -> {
+                    List<EarthSpike> spikes = near(helper, EarthSpike.class);
+                    helper.assertTrue(spikes.size() == 1 && spikes.getFirst().block().is(Blocks.DIRT) && spikes.getFirst().distanceTo(far) < 2.5F, "o espinho: " + spikes);
+                    helper.assertTrue(near(helper, Fissure.Crack.class).size() >= 2 && friend.getHealth() == friend.getMaxHealth(), "a rachadura");
+                }).thenSucceed();
+    }
+
+    /** Quem está encostado leva o baque inteiro, na hora. */
+    @GameTest(environment = CALM, maxTicks = 40)
+    public void bluffSlamHurtsWhoStandsClose(GameTestHelper helper) {
+        room(helper);
+        Bluff bluff = still(helper, "bluff", 2.5, 2.5);
+        Mob bear = dummy(helper, 3.8, 2.5);
+        call(bluff, "leap");
+        helper.onEachTick(() -> helper.assertTrue(bluff.anim() != MowzAnim.BLUFF_ATTACK_START || bear.getHealth() == 30.0F, "bateu antes da hora"));
+        helper.succeedWhen(() -> helper.assertTrue(bluff.anim() == MowzAnim.BLUFF_ATTACK_END && bear.getHealth() == 12.0F, "o baque não pegou: " + bear.getHealth()));
+    }
+
+    /** Desaba logo que vê a presa; e se ela está onde não se chega a pé, vai voando, e pousa quando a perde. */
+    @GameTest(environment = CALM, maxTicks = 300)
+    public void bluffFliesWhereItCannotWalk(GameTestHelper helper) {
+        room(helper);
+        for (int y = 1; y <= 3; y++) helper.setBlock(new BlockPos(5, y, 5), Blocks.STONE);
+        Mob bear = dummy(helper, 5.5, 5.5);
+        bear.setPos(helper.absoluteVec(new Vec3(5.5, 4.0, 5.5)));
+        bear.setNoGravity(true);
+        Bluff bluff = born(helper, "bluff", 2.0, 2.0);
+        double floor = bluff.getY();
+        boolean[] seen = {false};
+        helper.onEachTick(() -> {
+            if (!seen[0]) bluff.setTarget(bear);
+        });
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(bluff.isNoGravity() && bluff.getY() > floor + 1.5, "não voou: " + bluff.position() + " " + bluff.anim()))
+                .thenExecute(() -> {
+                    seen[0] = true;
+                    bear.discard();
+                    bluff.setTarget(null);
+                }).thenWaitUntil(() -> helper.assertTrue(!bluff.isNoGravity() && bluff.onGround() && bluff.getHealth() == bluff.getMaxHealth(), "não pousou")).thenSucceed();
+    }
+
+    /** Rondando a presa no chão, ela desaba sozinha. */
+    @GameTest(environment = CALM, maxTicks = 200)
+    public void bluffStalksAndSlams(GameTestHelper helper) {
+        room(helper);
+        Mob bear = dummy(helper, 5.5, 5.5);
+        Bluff bluff = born(helper, "bluff", 2.0, 2.0);
+        helper.onEachTick(() -> bluff.setTarget(bear));
+        helper.succeedWhen(() -> helper.assertTrue(bear.getHealth() < 30.0F, "não bateu: " + bluff.anim() + " " + bluff.position()));
     }
 }
