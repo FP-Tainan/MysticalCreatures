@@ -68,6 +68,7 @@ public final class MysticalCreatures implements ModInitializer {
         net.mysticalcreatures.world.CampStructure.register();
         net.mysticalcreatures.world.MowzLair.register();
         net.mysticalcreatures.world.UmvuthanaGrove.register();
+        net.mysticalcreatures.world.Monastery.register();
         net.mysticalcreatures.world.DwarfVillageStructure.register();
         net.mysticalcreatures.world.NestFeature.register();
         net.mysticalcreatures.world.GnomeFarmProcessor.register();

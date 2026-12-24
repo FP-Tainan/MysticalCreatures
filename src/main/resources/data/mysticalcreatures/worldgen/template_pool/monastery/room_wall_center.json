@@ -1,0 +1,11 @@
+{
+  "fallback": "mysticalcreatures:monastery/fallback/room_wall_center_fallback",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "mysticalcreatures:monastery_later"
+      }
+    }
+  ]
+}

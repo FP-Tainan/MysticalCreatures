@@ -1,0 +1,18 @@
+{
+  "fallback": "mysticalcreatures:monastery/interior/floor_helper",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "mysticalcreatures:monastery_piece",
+        "location": "mysticalcreatures:mowz/monastery/interior/floor_helper",
+        "processors": "mysticalcreatures:monastery",
+        "projection": "rigid",
+        "bounds": {
+          "ignore_bounds": true
+        },
+        "gen_order": -5
+      }
+    }
+  ]
+}

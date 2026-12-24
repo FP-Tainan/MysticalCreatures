@@ -1,0 +1,332 @@
+{
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "minecraft:empty_pool_element"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "mysticalcreatures:monastery_piece",
+        "location": "mysticalcreatures:mowz/monastery/interior/banners_helper",
+        "processors": "mysticalcreatures:monastery",
+        "projection": "rigid",
+        "bounds": {
+          "bounds_max_offset": [
+            0,
+            -1,
+            0
+          ]
+        },
+        "gen_order": -5
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "mysticalcreatures:monastery_piece",
+        "location": "mysticalcreatures:mowz/monastery/interior/bluff_helper",
+        "processors": "mysticalcreatures:monastery",
+        "projection": "rigid",
+        "bounds": {
+          "bounds_max_offset": [
+            0,
+            -1,
+            0
+          ]
+        },
+        "gen_order": -5
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "mysticalcreatures:monastery_piece",
+        "location": "mysticalcreatures:mowz/monastery/interior/bookshelf",
+        "processors": "mysticalcreatures:monastery",
+        "projection": "rigid",
+        "tags": {
+          "needs_tag": "library"
+        },
+        "gen_order": 5
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "mysticalcreatures:monastery_piece",
+        "location": "mysticalcreatures:mowz/monastery/interior/bookshelf_2",
+        "processors": "mysticalcreatures:monastery",
+        "projection": "rigid",
+        "tags": {
+          "needs_tag": "library"
+        },
+        "gen_order": 5
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "mysticalcreatures:monastery_piece",
+        "location": "mysticalcreatures:mowz/monastery/interior/bookshelf_3",
+        "processors": "mysticalcreatures:monastery",
+        "projection": "rigid",
+        "tags": {
+          "needs_tag": "library"
+        },
+        "gen_order": 5
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "mysticalcreatures:monastery_piece",
+        "location": "mysticalcreatures:mowz/monastery/interior/bookshelf_4",
+        "processors": "mysticalcreatures:monastery",
+        "projection": "rigid",
+        "tags": {
+          "needs_tag": "library"
+        },
+        "gen_order": 5
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "mysticalcreatures:monastery_piece",
+        "location": "mysticalcreatures:mowz/monastery/interior/desk",
+        "processors": "mysticalcreatures:monastery",
+        "projection": "rigid",
+        "tags": {
+          "needs_tag": "library"
+        },
+        "gen_order": 5
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "mysticalcreatures:monastery_piece",
+        "location": "mysticalcreatures:mowz/monastery/interior/desk_2",
+        "processors": "mysticalcreatures:monastery",
+        "projection": "rigid",
+        "tags": {
+          "needs_tag": "library"
+        },
+        "gen_order": 5
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "mysticalcreatures:monastery_piece",
+        "location": "mysticalcreatures:mowz/monastery/interior/desk_3",
+        "processors": "mysticalcreatures:monastery",
+        "projection": "rigid",
+        "tags": {
+          "needs_tag": "library"
+        },
+        "gen_order": 5
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "mysticalcreatures:monastery_piece",
+        "location": "mysticalcreatures:mowz/monastery/interior/desk_4",
+        "processors": "mysticalcreatures:monastery",
+        "projection": "rigid",
+        "tags": {
+          "needs_tag": "library"
+        },
+        "gen_order": 5
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "mysticalcreatures:monastery_piece",
+        "location": "mysticalcreatures:mowz/monastery/interior/gong_helper",
+        "processors": "mysticalcreatures:monastery",
+        "projection": "rigid",
+        "bounds": {
+          "bounds_max_offset": [
+            0,
+            -2,
+            0
+          ]
+        },
+        "tags": {
+          "needs_tag": "library"
+        },
+        "gen_order": -5
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "mysticalcreatures:monastery_piece",
+        "location": "mysticalcreatures:mowz/monastery/interior/barrels",
+        "processors": "mysticalcreatures:monastery",
+        "projection": "rigid",
+        "tags": {
+          "needs_tag": "storage"
+        },
+        "gen_order": 5
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "mysticalcreatures:monastery_piece",
+        "location": "mysticalcreatures:mowz/monastery/interior/barrels_1",
+        "processors": "mysticalcreatures:monastery",
+        "projection": "rigid",
+        "tags": {
+          "needs_tag": "storage"
+        },
+        "gen_order": 5
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "mysticalcreatures:monastery_piece",
+        "location": "mysticalcreatures:mowz/monastery/interior/barrels_2",
+        "processors": "mysticalcreatures:monastery",
+        "projection": "rigid",
+        "tags": {
+          "needs_tag": "storage"
+        },
+        "gen_order": 5
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "mysticalcreatures:monastery_piece",
+        "location": "mysticalcreatures:mowz/monastery/interior/barrels_3",
+        "processors": "mysticalcreatures:monastery",
+        "projection": "rigid",
+        "tags": {
+          "needs_tag": "storage"
+        },
+        "gen_order": 5
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "mysticalcreatures:monastery_piece",
+        "location": "mysticalcreatures:mowz/monastery/interior/barrels_4",
+        "processors": "mysticalcreatures:monastery",
+        "projection": "rigid",
+        "tags": {
+          "needs_tag": "storage"
+        },
+        "gen_order": 5
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "mysticalcreatures:monastery_piece",
+        "location": "mysticalcreatures:mowz/monastery/interior/shelf",
+        "processors": "mysticalcreatures:monastery",
+        "projection": "rigid",
+        "tags": {
+          "needs_tag": "storage"
+        },
+        "gen_order": 5
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "mysticalcreatures:monastery_piece",
+        "location": "mysticalcreatures:mowz/monastery/interior/dummies",
+        "processors": "mysticalcreatures:monastery",
+        "projection": "rigid",
+        "tags": {
+          "needs_tag": "dojo"
+        },
+        "gen_order": 5
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "mysticalcreatures:monastery_piece",
+        "location": "mysticalcreatures:mowz/monastery/interior/dummies_2",
+        "processors": "mysticalcreatures:monastery",
+        "projection": "rigid",
+        "tags": {
+          "needs_tag": "dojo"
+        },
+        "gen_order": 5
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "mysticalcreatures:monastery_piece",
+        "location": "mysticalcreatures:mowz/monastery/interior/weapons",
+        "processors": "mysticalcreatures:monastery",
+        "projection": "rigid",
+        "tags": {
+          "needs_tag": "dojo"
+        },
+        "gen_order": 5
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "mysticalcreatures:monastery_piece",
+        "location": "mysticalcreatures:mowz/monastery/interior/punching_bag_wall",
+        "processors": "mysticalcreatures:monastery",
+        "projection": "rigid",
+        "tags": {
+          "needs_tag": "dojo"
+        },
+        "gen_order": 5
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "mysticalcreatures:monastery_piece",
+        "location": "mysticalcreatures:mowz/monastery/interior/training_post_wall",
+        "processors": "mysticalcreatures:monastery",
+        "projection": "rigid",
+        "tags": {
+          "needs_tag": "dojo"
+        },
+        "gen_order": 5
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "mysticalcreatures:monastery_piece",
+        "location": "mysticalcreatures:mowz/monastery/interior/gong_helper",
+        "processors": "mysticalcreatures:monastery",
+        "projection": "rigid",
+        "bounds": {
+          "bounds_max_offset": [
+            0,
+            -2,
+            0
+          ]
+        },
+        "tags": {
+          "needs_tag": "dojo"
+        },
+        "gen_order": -5
+      }
+    }
+  ]
+}

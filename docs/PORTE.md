@@ -14,7 +14,11 @@ O resumo que importa está aqui.
 **100% (560 de 560 pontos)** da lista de 89 criaturas. A fatia 11 trouxe as quatro estruturas: o acampamento orc, a
 estátua dos gnomos, o acampamento dos homens-lagarto e o acampamento goblin.
 
-**Na conta geral, 56% (1167 de 2048).** A fatia 18 trouxe, junto com a 17, o Primitive Mobs (128 pontos): as 23
+**Na conta geral, 57% (1171 de 2048).** As fatias 19 e 20 trouxeram o Mowzie's Mobs (92 pontos): as 14 criaturas dele, do
+Forjonauta ao Escultor, com as máscaras, a Bênção do Sol, o machado, o cristal, a manopla da terra, as armas da Naga e as
+patas da lua, e as quatro estruturas onde os chefes moram: a câmara, o covil de gelo, o bosque dos umvuthana e o mosteiro.
+
+Antes da fatia 19: **53% (1079 de 2048).** A fatia 18 trouxe, junto com a 17, o Primitive Mobs (128 pontos): as 23
 criaturas dele, do Trollager ao espírito do bosque, com a maça goblin, os ovos misteriosos, a seiva maravilhosa, o orbe e
 os baús marcados. A conta caiu de 2086 para 2048, porque 8 das 31 criaturas contadas não têm código no original.
 
@@ -130,8 +134,8 @@ Se uma peça sair (por exemplo, se a licença não deixar portar os discos), ela
 | 16 | **Fangs n' Claws**: hobgoblins e ciclope, golens de terra e de gelo, goblin ladrão e dardeiro, imp, ursos-coruja (domáveis, voam), morcego, fantasma de fogo, mímico, planta carnívora e o verme roxo, com os itens e efeitos deles | 92 | feita |
 | 17 | **Primitive Mobs, parte 1**: o Trollager, a harpia, os goblins, as gosmas, a lava, os feitiços, o espreitador, o mímico, o colosso e o olho do vazio | 64 | feita |
 | 18 | **Primitive Mobs, parte 2**: as aranhas, os três creepers, o esqueleto, os mercadores, o lagarto e o espírito do bosque, com os itens e os baús marcados | 64 | feita |
-| 19 | **Mowzie's Mobs, parte 1**: os 4 chefes, a naga, os ataques e as máscaras | 4 + 40 | em andamento: prontos o Forjonauta, a Congedíbula, o Umvuthi, a tribo umvuthana, a Naga, a Foliata, o Grutáceo e o Lanterno, com os itens, os covis e o bosque, o Rochedo, com a fenda e os espinhos de terra, e a Elokosa, com o bando, as patas e o Eclipse, e o Escultor, com o desafio, a luta, a manopla, o cajado, a armadura geomante, o gongo e a areia rastelada (88 com a parte da fatia 20); falta o mosteiro |
-| 20 | **Mowzie's Mobs, parte 2**: foliaath, grottol, lantern, bluff, a tribo umvuthana e o elokosa | 48 | a fazer |
+| 19 | **Mowzie's Mobs, parte 1**: o Forjonauta, a Congedíbula, o Umvuthi, o Escultor e a Naga, com os ataques, as máscaras e as quatro estruturas | 4 + 40 | feita |
+| 20 | **Mowzie's Mobs, parte 2**: a Foliata, o Grutáceo, o Lanterno, o Rochedo, a tribo umvuthana e a Elokosa | 48 | feita |
 | 21 | **Ice and Fire, parte 1**: a base dos dragões, os 3 dragões e o Black Frost; anfíptero, hipogrifo e hipocampo | 10 + 54 | a fazer |
 | 22 | **Ice and Fire, parte 2**: serpente marinha, hidra, ciclope, verme da morte, górgona, sereia, cocatriz, ave estinfália, pixie, troll e fantasma | 74 | a fazer |
 | 23 | **Ice and Fire, parte 3**: a colônia dos myrmex e as 7 criaturas do pavor | 4 + 82 | a fazer |
@@ -660,6 +664,37 @@ Goblins da taverna e da caravana do Goblins Tyranny:
 - **Ferramenta assombrada** criada de mãos vazias sorteia uma ferramenta em vez de sumir; a que perde a sua, some.
 - **Maça goblin** aceita encantamento de espada. As aranhas contam como artrópodes (Ruína dos Artrópodes).
 
+## O que as fatias 19 e 20 decidiram (24/12/2026, pode ser revisto)
+
+- **Conta.** A Elokosa e a Uivante contam como uma criatura só nos pontos. Só entraram os itens que as criaturas deixam ou de
+  que precisam: ficaram fora a lança, os blocos de palha e de acácia pintada, a Bênção de criativo, as conquistas e a
+  brincadeira musical do Grutáceo.
+- **Animação.** O passo das criaturas em Java virou fórmula dentro do modelo. As em GeckoLib trocam de gesto sem transição. A
+  cauda da Elokosa, a barba e a saia do Escultor usam um atraso simples no lugar da corrente com física.
+- **Partículas.** As da mão e da boca saem da posição do corpo (a da Naga, da boca do modelo).
+- **Nada solto fica gravado no mundo:** marca de sol, fenda, espinho, rocha e coluna somem ao recarregar.
+- **Congedíbula.** Cinco mordidas do sopro congelam. Os biomas estão listados um a um.
+- **Umvuthana.** Uma classe só, com papéis. A tribo negocia pela loja do jogo; o Umvuthi recebe os 7 blocos de ouro na mão. As
+  mágicas da Bênção saem do clique de mão vazia. A máscara na mão é o ícone plano; na cabeça, o modelo. A Visagem Solar nunca
+  quebra. A zarabatana e o dardo ganharam nomes próprios (`umvuthana_blowgun`, `naga_dart`), porque os curtos já tinham dono.
+- **Adaga da Naga.** Pelas costas o dano dobra, como diz o texto dela; a conta do original dava o triplo.
+- **Naga** nasce só em praia de pedra e o **Lanterno** só na floresta escura. Ela persegue o jogador mesmo sem caminho por terra.
+- **Nascimento.** Fora a Elokosa, que nasce nas copas, nenhuma nasce em cima de folha ou tronco. O Rochedo só nasce no mosteiro.
+- **Rochedo.** Voando, procura o chão a cada meio segundo.
+- **Elokosa.** A Maldição da Lua não tem ícone de efeito, e o Eclipse a impede. O salto sorteia 60 direções e 40 copas, com
+  pausas, em vez de varrer 26 blocos em volta. O encantamento de saque aumenta a chance da pata (no original, por um deslize, diminuía).
+- **Escultor.** O desafio se paga clicando com a Vara de Rochedo, sem a tela de troca. Recarregar o mundo cancela o desafio e deixa
+  recomeçar de graça; quem já passou ainda leva o prêmio. Sair ou morrer reprova. Voar e se teleportar contam como trapaça pelo
+  movimento que o servidor conhece (mais de 4 blocos de uma vez).
+- **Manopla da Terra.** Dá os poderes direto, sem um efeito à parte; o buraco do túnel espera o jogador sair para fechar; não há
+  pose especial de corpo.
+- **Mosteiro.** A montagem é a do original, em três passadas (muros e torres, arremates, mobília), com as mesmas listas, pesos e
+  regras de altura. Ela para nos oito chunks que o jogo constrói em volta da origem, e não em 140 blocos, para nenhuma ala sair
+  cortada. Os barris que saem de um encaixe têm o saque que o molde pede: no original o jogo perdia o pedido e eles vinham
+  vazios. O acabamento das escadas, que o original tem e não usa, ficou fora, com dois moldes sem uso. Uma janela aberta depois
+  pode levar a mobília da parede, como lá.
+- **Areia rastelada.** O rastelo só vem dos baús do mosteiro.
+
 ## Licenças dos mods de origem (lidas em 23/12/2026)
 
 O `fabric.mod.json` diz "porte particular, sem distribuição", mas o repositório no GitHub é **público**, então as texturas,
@@ -824,6 +859,22 @@ Todos andam a 0,2. Os esqueletos têm 80% dos números dos vivos.
 | lost_miner, traveling_merchant, sheepman | EntityLostMiner, EntityTravelingMerchant, EntitySheepman | lojas com níveis; o mineiro segue o jogador até a luz do dia; o homem-ovelha se tosquia | M, M, M |
 | filch_lizard | EntityFilchLizard | furta coisas brilhantes do chão e do bolso e foge em pé | M |
 | grovesprite | EntityGroveSprite | cuida da sua árvore, dá seiva por farinha de osso; queimado, vira brasa | M |
+
+### Mowzie's Mobs (NeoForge 1.21.1, LLibrary e GeckoLib) — 14 (feitas nas fatias 19 e 20)
+
+| criatura | original | comportamento (feito) | tam. |
+|---|---|---|---|
+| ferrous_wroughtnaut | EntityWroughtnaut | dorme na câmara; só sangra pelas costas; o pisão levanta o chão | G |
+| frostmaw | EntityFrostmaw | dorme na neve; tapas, pancada, salto, bola de gelo e o sopro que congela; dá para furtar o cristal dela dormindo | G |
+| umvuthi | EntityUmvuthi | o chefe do bosque: raio solar, clarão, supernova e nativos cuspidos; por ouro, dá a Bênção do Sol | G |
+| umvuthana, umvuthana_raptor, umvuthana_crane | EntityUmvuthana e os dela | quatro máscaras de luta, o bando do falcão e a garça que protege e cura; poupam quem usa máscara e negociam | M |
+| sculptor | EntitySculptor | o desafio da coluna e a luta no alto dela, com rochas atiradas e a guarda | G |
+| naga | EntityNaga | plana, mergulha, cospe veneno, se desvia de flecha e cai se for interrompida | M |
+| foliaath | EntityFoliaath, EntityBabyFoliaath | recolhida nada a fere; morde e se cura da presa; a semente vira broto e o broto cresce com carne | M |
+| grottol | EntityGrottol | foge e cava; só a picareta o quebra; dá para levar no carrinho | M |
+| lantern | EntityLantern | flutua com sopros e deixa geleia que ilumina | P |
+| bluff | EntityBluff | espreita como pedra; pancada, fenda e voo aonde não se anda | M |
+| elokosa, elokosa_howler | EntityElokosa, EntityElokosaHowler | de dia cochila e foge; à noite cerca, salta, se agarra a paredes e copas; a Uivante chama o bando | G |
 
 ### The Orcs (Fabric 1.20, GeckoLib; `PathfinderMob`) — 4
 
@@ -1138,5 +1189,11 @@ com a textura do original. Sem saque (o original só soltava o que ela levava).
   filhote vira montaria; os três creepers, o raio e os ovos atirados; o esqueleto troca de arma; as três lojas; o lagarto furta; o
   espírito planta, dá seiva e queima. Rodam nos lotes `prim*`.
 - `PrimClientTest` (cliente): fotos das 23 nos seus estados, do raio, das garupas, dos arremessos, dos itens e da maça na mão.
+
+- `MowzGameTest`: os números, os saques, a memória e os golpes das 14; o machado, o cristal, as máscaras, a Bênção, as patas, a
+  manopla, o cajado, a armadura geomante, o gongo e o rastelo; a câmara, o covil, o bosque e o mosteiro construídos e conferidos
+  por dentro, e doze mosteiros desenhados sobre montanhas de verdade. Rodam nos lotes `mowz*`.
+- `MowzClientTest`, `TribeClientTest`, `WildClientTest`, `SculptorClientTest` e `MonasteryClientTest` (cliente): fotos das 14 nos
+  gestos, dos itens na mão e no corpo, e de um mosteiro nascido sozinho num mundo comum.
 
 Filtros: `./gradlew runGameTest -PtestesServidor=MobAttributes` e `./gradlew runClientGameTest -PtestesCliente=Showcase`.

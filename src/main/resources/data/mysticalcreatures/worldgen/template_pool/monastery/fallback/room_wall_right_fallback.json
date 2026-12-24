@@ -1,0 +1,106 @@
+{
+  "fallback": "mysticalcreatures:monastery/fallback/room_wall_right_fallback",
+  "elements": [
+    {
+      "weight": 10,
+      "element": {
+        "element_type": "mysticalcreatures:monastery_piece",
+        "location": "mysticalcreatures:mowz/monastery/tower_blank",
+        "processors": "mysticalcreatures:monastery",
+        "projection": "rigid",
+        "bounds": {
+          "ignore_bounds": true
+        }
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "mysticalcreatures:monastery_piece",
+        "location": "mysticalcreatures:mowz/monastery/tower_window1",
+        "processors": "mysticalcreatures:monastery",
+        "projection": "rigid",
+        "bounds": {
+          "special_bounds": "window",
+          "bounds_max_offset": [
+            0,
+            0,
+            -1
+          ],
+          "check_bounds_max_offset": [
+            0,
+            80,
+            0
+          ],
+          "place_bounds": false,
+          "forbidden_overlap_bounds": "window"
+        },
+        "conditions": {
+          "min_height": -1
+        },
+        "gen_order": 3
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "mysticalcreatures:monastery_piece",
+        "location": "mysticalcreatures:mowz/monastery/tower_window_short",
+        "processors": "mysticalcreatures:monastery",
+        "projection": "rigid",
+        "bounds": {
+          "special_bounds": "window",
+          "bounds_max_offset": [
+            0,
+            0,
+            -1
+          ],
+          "check_bounds_max_offset": [
+            0,
+            80,
+            0
+          ],
+          "place_bounds": false,
+          "forbidden_overlap_bounds": "window"
+        },
+        "conditions": {
+          "min_height": -1
+        },
+        "gen_order": 3
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "mysticalcreatures:monastery_piece",
+        "location": "mysticalcreatures:mowz/monastery/balcony",
+        "processors": "mysticalcreatures:monastery",
+        "projection": "rigid",
+        "bounds": {
+          "special_bounds": "window",
+          "bounds_max_offset": [
+            0,
+            0,
+            -1
+          ],
+          "check_bounds_max_offset": [
+            0,
+            80,
+            0
+          ],
+          "place_bounds": false,
+          "forbidden_overlap_bounds": "window"
+        },
+        "conditions": {
+          "forbidden_parents": [
+            "mysticalcreatures:mowz/monastery/room_base",
+            "mysticalcreatures:mowz/monastery/room_extension",
+            "mysticalcreatures:mowz/monastery/room"
+          ],
+          "min_height": 10
+        },
+        "gen_order": 3
+      }
+    }
+  ]
+}

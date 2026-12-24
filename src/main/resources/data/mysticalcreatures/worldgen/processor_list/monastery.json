@@ -1,0 +1,120 @@
+{
+  "processors": [
+    {
+      "processor_type": "mysticalcreatures:block_swap",
+      "replace": "minecraft:sponge",
+      "with": [
+        {
+          "block": "minecraft:air"
+        }
+      ]
+    },
+    {
+      "processor_type": "mysticalcreatures:eaves"
+    },
+    {
+      "processor_type": "mysticalcreatures:footing"
+    },
+    {
+      "processor_type": "mysticalcreatures:block_swap",
+      "replace": "minecraft:white_concrete",
+      "with": [
+        {
+          "block": "minecraft:diorite"
+        },
+        {
+          "block": "minecraft:calcite"
+        },
+        {
+          "block": "minecraft:white_concrete"
+        }
+      ]
+    },
+    {
+      "processor_type": "mysticalcreatures:block_swap",
+      "replace": "minecraft:cobbled_deepslate_slab",
+      "with": [
+        {
+          "block": "minecraft:cobbled_deepslate_slab",
+          "weight": 7
+        },
+        {
+          "block": "minecraft:polished_deepslate_slab",
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "processor_type": "mysticalcreatures:block_swap",
+      "replace": "minecraft:cobbled_deepslate_stairs",
+      "with": [
+        {
+          "block": "minecraft:cobbled_deepslate_stairs",
+          "weight": 7
+        },
+        {
+          "block": "minecraft:polished_deepslate_stairs",
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "processor_type": "mysticalcreatures:block_swap",
+      "replace": "minecraft:cobbled_deepslate_wall",
+      "with": [
+        {
+          "block": "minecraft:cobbled_deepslate_wall",
+          "weight": 7
+        },
+        {
+          "block": "minecraft:polished_deepslate_wall",
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "processor_type": "mysticalcreatures:block_swap",
+      "replace": "minecraft:polished_andesite_stairs",
+      "with": [
+        {
+          "block": "minecraft:polished_andesite_stairs",
+          "weight": 7
+        },
+        {
+          "block": "minecraft:andesite_stairs",
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "processor_type": "mysticalcreatures:block_swap",
+      "replace": "minecraft:polished_andesite",
+      "with": [
+        {
+          "block": "minecraft:polished_andesite",
+          "weight": 7
+        },
+        {
+          "block": "minecraft:andesite",
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "processor_type": "mysticalcreatures:roots"
+    },
+    {
+      "processor_type": "mysticalcreatures:block_swap",
+      "replace": "minecraft:crimson_trapdoor",
+      "with": [
+        {
+          "block": "minecraft:dark_oak_trapdoor"
+        }
+      ]
+    },
+    {
+      "processor_type": "mysticalcreatures:chest_loot",
+      "loot_table": "mysticalcreatures:chests/monastery"
+    }
+  ]
+}

@@ -1,0 +1,290 @@
+{
+  "fallback": "mysticalcreatures:monastery/fallback/path_connector_fallback",
+  "elements": [
+    {
+      "weight": 20,
+      "element": {
+        "element_type": "mysticalcreatures:monastery_piece",
+        "location": "mysticalcreatures:mowz/monastery/wall_connector",
+        "processors": "mysticalcreatures:monastery",
+        "projection": "rigid",
+        "bounds": {
+          "bounds_min_offset": [
+            0,
+            5,
+            1
+          ],
+          "bounds_max_offset": [
+            0,
+            0,
+            -1
+          ],
+          "check_bounds_min_offset": [
+            0,
+            -80,
+            0
+          ],
+          "check_bounds_max_offset": [
+            0,
+            80,
+            0
+          ]
+        },
+        "two_way": true
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "mysticalcreatures:monastery_piece",
+        "location": "mysticalcreatures:mowz/monastery/doorway",
+        "processors": "mysticalcreatures:monastery",
+        "projection": "rigid",
+        "bounds": {
+          "bounds_min_offset": [
+            1,
+            0,
+            0
+          ],
+          "bounds_max_offset": [
+            -1,
+            0,
+            0
+          ],
+          "check_bounds_min_offset": [
+            0,
+            -80,
+            0
+          ],
+          "check_bounds_max_offset": [
+            0,
+            80,
+            0
+          ]
+        },
+        "conditions": {
+          "min_height": -4,
+          "max_height": 8,
+          "max_depth": 11
+        }
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "mysticalcreatures:monastery_piece",
+        "location": "mysticalcreatures:mowz/monastery/wall_gap",
+        "processors": "mysticalcreatures:monastery",
+        "projection": "rigid",
+        "bounds": {
+          "ignore_bounds": true,
+          "needs_overlap_bounds": "wall",
+          "bounds_min_offset": [
+            0,
+            0,
+            1
+          ],
+          "bounds_max_offset": [
+            0,
+            0,
+            -1
+          ]
+        },
+        "conditions": {
+          "forbidden_parents": [
+            "mysticalcreatures:mowz/monastery/center"
+          ],
+          "forbidden_parents_depth": 3
+        }
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "mysticalcreatures:monastery_piece",
+        "location": "mysticalcreatures:mowz/monastery/tower_gap",
+        "processors": "mysticalcreatures:monastery",
+        "projection": "rigid",
+        "bounds": {
+          "ignore_bounds": true,
+          "needs_overlap_bounds": "tower",
+          "bounds_min_offset": [
+            0,
+            2,
+            0
+          ],
+          "bounds_max_offset": [
+            0,
+            -2,
+            0
+          ]
+        },
+        "gen_order": 3
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "mysticalcreatures:monastery_piece",
+        "location": "mysticalcreatures:mowz/monastery/tower",
+        "processors": "mysticalcreatures:monastery",
+        "projection": "rigid",
+        "bounds": {
+          "special_bounds": "tower",
+          "bounds_min_offset": [
+            1,
+            0,
+            1
+          ],
+          "bounds_max_offset": [
+            -1,
+            0,
+            -1
+          ],
+          "check_bounds_min_offset": [
+            0,
+            -80,
+            0
+          ],
+          "check_bounds_max_offset": [
+            0,
+            80,
+            0
+          ],
+          "interior_bounds_min_offset": [
+            1,
+            0,
+            1
+          ],
+          "interior_bounds_max_offset": [
+            -1,
+            0,
+            -1
+          ]
+        },
+        "conditions": {
+          "min_height": -4,
+          "max_height": 8
+        },
+        "tags": {
+          "possible_tags": [
+            {
+              "tag": "storage",
+              "weight": 1
+            },
+            {
+              "tag": "library",
+              "weight": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "mysticalcreatures:monastery_piece",
+        "location": "mysticalcreatures:mowz/monastery/tower_base",
+        "processors": "mysticalcreatures:monastery",
+        "projection": "rigid",
+        "bounds": {
+          "special_bounds": "tower",
+          "bounds_min_offset": [
+            1,
+            0,
+            1
+          ],
+          "bounds_max_offset": [
+            -1,
+            0,
+            -1
+          ],
+          "check_bounds_min_offset": [
+            0,
+            -80,
+            0
+          ],
+          "check_bounds_max_offset": [
+            0,
+            80,
+            0
+          ],
+          "interior_bounds_min_offset": [
+            1,
+            0,
+            1
+          ],
+          "interior_bounds_max_offset": [
+            -1,
+            0,
+            -1
+          ]
+        },
+        "conditions": {
+          "max_height": -4
+        },
+        "tags": {
+          "possible_tags": [
+            {
+              "tag": "storage",
+              "weight": 1
+            },
+            {
+              "tag": "library",
+              "weight": 1
+            }
+          ]
+        },
+        "priority": -1
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "mysticalcreatures:monastery_piece",
+        "location": "mysticalcreatures:mowz/monastery/tower_top",
+        "processors": "mysticalcreatures:monastery",
+        "projection": "rigid",
+        "bounds": {
+          "special_bounds": "tower",
+          "check_bounds_min_offset": [
+            0,
+            -80,
+            0
+          ],
+          "check_bounds_max_offset": [
+            0,
+            80,
+            0
+          ],
+          "interior_bounds_min_offset": [
+            1,
+            0,
+            1
+          ],
+          "interior_bounds_max_offset": [
+            -1,
+            0,
+            -1
+          ]
+        },
+        "conditions": {
+          "min_height": 8
+        },
+        "tags": {
+          "possible_tags": [
+            {
+              "tag": "storage",
+              "weight": 1
+            },
+            {
+              "tag": "library",
+              "weight": 1
+            }
+          ]
+        },
+        "priority": -1
+      }
+    }
+  ]
+}

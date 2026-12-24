@@ -1,0 +1,28 @@
+{
+  "fallback": "mysticalcreatures:monastery/tower_roof",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "mysticalcreatures:monastery_piece",
+        "location": "mysticalcreatures:mowz/monastery/tower_roof",
+        "processors": "mysticalcreatures:monastery",
+        "projection": "rigid",
+        "bounds": {
+          "bounds_min_offset": [
+            3,
+            3,
+            3
+          ],
+          "bounds_max_offset": [
+            -3,
+            -3,
+            -3
+          ],
+          "ignore_bounds": true
+        },
+        "gen_order": -5
+      }
+    }
+  ]
+}

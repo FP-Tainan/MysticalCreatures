@@ -1,0 +1,19 @@
+{
+  "structures": [
+    {
+      "structure": "mysticalcreatures:monastery",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spread_type": "triangular",
+    "spacing": 25,
+    "separation": 8,
+    "salt": 37312139,
+    "exclusion_zone": {
+      "other_set": "minecraft:pillager_outposts",
+      "chunk_count": 10
+    }
+  }
+}

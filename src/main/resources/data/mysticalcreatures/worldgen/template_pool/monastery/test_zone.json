@@ -1,0 +1,27 @@
+{
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "mysticalcreatures:monastery_piece",
+        "location": "mysticalcreatures:mowz/monastery/test_zone",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "bounds": {
+          "bounds_min_offset": [
+            4,
+            1,
+            4
+          ],
+          "bounds_max_offset": [
+            -4,
+            -2,
+            -4
+          ]
+        },
+        "gen_order": -10
+      }
+    }
+  ]
+}

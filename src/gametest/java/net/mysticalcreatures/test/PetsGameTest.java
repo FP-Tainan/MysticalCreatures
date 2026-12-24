@@ -346,6 +346,7 @@ public class PetsGameTest {
         helper.runAfterDelay(20, () -> {
             helper.assertTrue(gnome.getTarget() == null, "o gnomo foi atrás do aldeão");
             Zombie zombie = helper.spawnWithNoFreeWill(EntityTypes.ZOMBIE, new Vec3(4.5, 2, 4.5));
+            zombie.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.LEATHER_HELMET));
             player.setLastHurtMob(zombie);
             helper.succeedWhen(() -> helper.assertTrue(gnome.getTarget() == zombie && zombie.getHealth() < zombie.getMaxHealth(), "o gnomo não bateu no zumbi"));
         });
@@ -359,6 +360,7 @@ public class PetsGameTest {
         Player player = player(helper, 1.5, 3.5);
         gnome.tame(player);
         Zombie zombie = helper.spawnWithNoFreeWill(EntityTypes.ZOMBIE, new Vec3(5.5, 2, 5.5));
+        zombie.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.LEATHER_HELMET));
         player.setLastHurtMob(zombie);
         boolean[] shot = {false};
         helper.onEachTick(() -> shot[0] |= !helper.getLevel().getEntitiesOfClass(Arrow.class, area(helper), a -> a.getOwner() == gnome).isEmpty());

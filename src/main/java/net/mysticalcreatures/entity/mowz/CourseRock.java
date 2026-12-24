@@ -34,6 +34,8 @@ public class CourseRock extends Boulder {
     /** De terra: quantos do mesmo tipo ainda vêm em seguida; negativo = de pedra. */
     private int brittle = -1;
     private int crumble = CRUMBLE;
+    /** Há quantos ticks o caminho principal está preso aqui, cercado pelos laterais. */
+    private int stuck;
 
     public CourseRock(EntityType<? extends CourseRock> type, Level level) {
         super(type, level);
@@ -198,6 +200,8 @@ public class CourseRock extends Boulder {
         CourseRock rock = this.sprout(sculptor, pillar);
         AABB column = pillar.getBoundingBox();
         column = new AABB(column.minX, column.minY, column.minZ, column.maxX, pillar.getY() + Sculptor.HEIGHT, column.maxZ);
+        // preso há um segundo, o principal aceita pedras mais juntas: sem ele não há como subir
+        boolean tight = this.stuck > 20;
         for (int i = 0; i < TRIES; i++) {
             if (this.climbed(pillar) < 1.0) {
                 rock.setPos(this.onward(rock, sculptor, pillar));
@@ -207,8 +211,8 @@ public class CourseRock extends Boulder {
                 rock.setPos(this.inward(rock, sculptor));
             }
             AABB box = rock.getBoundingBox();
-            if (column.intersects(box) || level.getBlockCollisions(rock, box).iterator().hasNext() || !level.getEntitiesOfClass(CourseRock.class, box.inflate(0.7, 1.0, 0.7), other -> other != this).isEmpty()) continue;
-            List<CourseRock> near = level.getEntitiesOfClass(CourseRock.class, box.inflate(4.0, 2.7, 4.0).move(0.0, -2.7, 0.0));
+            if (column.intersects(box) || level.getBlockCollisions(rock, box).iterator().hasNext() || !level.getEntitiesOfClass(CourseRock.class, tight ? box : box.inflate(0.7, 1.0, 0.7), other -> other != this).isEmpty()) continue;
+            List<CourseRock> near = tight ? List.of() : level.getEntitiesOfClass(CourseRock.class, box.inflate(4.0, 2.7, 4.0).move(0.0, -2.7, 0.0));
             if (near.stream().anyMatch(other -> other != rock && rock.blocks(other))) continue;
             level.addFreshEntity(rock);
             if (this.main && this.next == null) {
@@ -218,7 +222,10 @@ public class CourseRock extends Boulder {
             return true;
         }
         // o caminho principal não pode acabar: tenta de novo no próximo tick
-        if (this.main) this.spread = false;
+        if (this.main) {
+            this.spread = false;
+            this.stuck++;
+        }
         return false;
     }
 

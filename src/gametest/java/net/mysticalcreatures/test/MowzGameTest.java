@@ -1508,10 +1508,11 @@ public class MowzGameTest {
             helper.assertFalse(master.isTesting(), "aceitou um graveto");
             use(master, player, rods);
             helper.assertTrue(master.isTesting() && rods.getCount() == 2 && master.anim() == MowzAnim.SCULPTOR_TEST_START, "não começou: " + master.anim() + " " + rods);
-        }).thenWaitUntil(top).thenExecute(() -> {
+        }).thenWaitUntil(top).thenWaitUntil(() -> {
             List<CourseRock> rocks = course(helper, master);
             double high = rocks.stream().mapToDouble(rock -> rock.getBoundingBox().maxY).max().orElse(0.0) - ground;
             helper.assertTrue(rocks.size() > 20 && high > 54.0 && master.getY() > ground + 59.0, "o percurso: " + rocks.size() + " pedras até " + high);
+        }).thenExecute(() -> {
             player.gameMode.destroyBlock(master.blockPosition().atY((int) Math.floor(ground) - 1).offset(5, 0, 5));
             helper.assertTrue(master.anim() == MowzAnim.SCULPTOR_TEST_FAIL_START && master.pillar().isFalling(), "a trapaça passou: " + master.anim());
         }).thenWaitUntil(() -> helper.assertTrue(!master.isTesting() && master.getY() < ground + 1.5 && course(helper, master).isEmpty(), "não voltou ao chão: " + master.anim() + " " + master.getY() + " " + course(helper, master).size())).thenExecute(() -> {
@@ -1542,13 +1543,20 @@ public class MowzGameTest {
         bear.setNoAi(true);
         Player killer = player(helper, 3.5, 3.5);
         Vec3 eye = bear.getEyePosition();
-        helper.startSequence().thenIdle(5).thenExecute(() -> {
-            Arrow arrow = new Arrow(level, bear, new ItemStack(Items.ARROW), null);
+        // no meio de outro gesto ele não se protege: atira de novo até ele estar livre
+        Arrow[] last = new Arrow[1];
+        helper.startSequence().thenIdle(5).thenWaitUntil(() -> {
+            if (master.anim() == MowzAnim.SCULPTOR_GUARD) return;
+            helper.assertTrue(master.anim() == MowzAnim.NONE && (last[0] == null || last[0].tickCount > 40), "não se protegeu: " + master.anim());
+            if (last[0] != null) last[0].discard();
+            master.setHealth(140.0F);
+            Arrow arrow = last[0] = new Arrow(level, bear, new ItemStack(Items.ARROW), null);
             arrow.setPos(eye.x - 1.2, eye.y, eye.z);
             Vec3 way = master.getEyePosition().subtract(arrow.position());
             arrow.shoot(way.x, way.y, way.z, 0.9F, 0.0F);
             level.addFreshEntity(arrow);
-        }).thenWaitUntil(() -> helper.assertTrue(master.anim() == MowzAnim.SCULPTOR_GUARD, "não se protegeu: " + master.anim())).thenWaitUntil(() -> helper.assertTrue(bear.getHealth() == 20.0F, "não devolveu: " + bear.getHealth())).thenExecute(() -> {
+            helper.assertTrue(false, "atirou");
+        }).thenWaitUntil(() -> helper.assertTrue(bear.getHealth() == 20.0F, "não devolveu: " + bear.getHealth())).thenExecute(() -> {
             helper.assertTrue(master.getHealth() == 140.0F, "a flecha passou");
             bear.setHealth(30.0F);
             bear.damageCooldownTime = 0;
@@ -1748,5 +1756,117 @@ public class MowzGameTest {
         helper.assertFalse(rake.useOn(on(helper, player, rake, new BlockPos(3, 0, 3))).consumesAction(), "rastelou duas vezes");
         helper.setBlock(new BlockPos(5, 4, 5), MonasteryBlocks.RED_RAKED_SAND);
         helper.succeedWhen(() -> helper.assertTrue(helper.getBlockState(new BlockPos(5, 1, 5)).is(Blocks.RED_SAND), "não caiu como areia: " + helper.getBlockState(new BlockPos(5, 1, 5))));
+    }
+
+    // ---------------------------------------------------------------- o mosteiro
+
+    private static net.mysticalcreatures.world.Monastery monastery(ServerLevel level, int low, int high) {
+        var start = level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.TEMPLATE_POOL).getOrThrow(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.TEMPLATE_POOL, MysticalCreatures.id("monastery/start")));
+        return new net.mysticalcreatures.world.Monastery(new Structure.StructureSettings(net.minecraft.core.HolderSet.empty()), start, low, high);
+    }
+
+    /** Quantas peças de cada molde o mosteiro tem. */
+    private static java.util.Map<String, Integer> pieces(net.minecraft.world.level.levelgen.structure.StructureStart start) {
+        var count = new java.util.TreeMap<String, Integer>();
+        start.getPieces().forEach(piece -> count.merge(((net.mysticalcreatures.world.MonasteryPiece) ((net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece) piece).getElement()).getTemplateLocation().getPath().replace("mowz/monastery/", ""), 1, Integer::sum));
+        return count;
+    }
+
+    private static int sum(java.util.Map<String, Integer> pieces, String names) {
+        return pieces.entrySet().stream().filter(entry -> entry.getKey().matches(names)).mapToInt(java.util.Map.Entry::getValue).sum();
+    }
+
+    /** O mosteiro desenhado em cima de montanhas de verdade: um pátio, muros, torres e salas mobiliadas, sem passar de onde o jogo constrói. */
+    @GameTest(environment = CALM, maxTicks = 100)
+    public void monasteryTakesShape(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        var registries = level.registryAccess();
+        var generator = registries.lookupOrThrow(net.minecraft.core.registries.Registries.WORLD_PRESET).getOrThrow(net.minecraft.world.level.levelgen.presets.WorldPresets.NORMAL).value().overworld().orElseThrow().generator();
+        var noise = net.minecraft.world.level.levelgen.RandomState.createForGenerator(registries.lookupOrThrow(net.minecraft.core.registries.Registries.NOISE), 1234L, generator, level);
+        var sampler = noise.createClimateSampler(net.minecraft.world.level.levelgen.densityfunction.SamplerContext.EMPTY_UNCACHED);
+        var monastery = registries.lookupOrThrow(net.minecraft.core.registries.Registries.STRUCTURE).getValueOrThrow(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.STRUCTURE, MysticalCreatures.id("monastery")));
+        var biomes = generator.getBiomeSource().createUncachedResolver(noise);
+        List<String> wrong = new ArrayList<>();
+        int found = 0, bluffs = 0, crowns = 0;
+        for (int i = 0; i < 40000 && found < 12; i++) {
+            var chunk = new net.minecraft.world.level.ChunkPos((i % 200) * 8, (i / 200) * 8);
+            if (!biomes.getNoiseBiome(chunk.x() * 4, 40, chunk.z() * 4).is(net.minecraft.tags.BiomeTags.IS_MOUNTAIN)) continue;
+            var start = monastery.generate(net.minecraft.core.Holder.direct(monastery), level.dimension(), registries, generator, generator.getBiomeSource(), sampler, noise, level.getStructureTemplateManager(), 1234L, chunk, level, biome -> monastery.biomes().contains(biome));
+            if (start == null) continue;
+            found++;
+            var pieces = pieces(start);
+            BoundingBox box = start.getBoundingBox();
+            boolean near = box.minX() >= chunk.getMinBlockX() - 128 && box.maxX() <= chunk.getMaxBlockX() + 128 && box.minZ() >= chunk.getMinBlockZ() - 128 && box.maxZ() <= chunk.getMaxBlockZ() + 128;
+            // cada torre e cada sala tem um telhado, e cada lanço de escada tem os dois lados
+            boolean whole = sum(pieces, "center") == 1 && sum(pieces, "test_zone") == 1 && sum(pieces, "center_doorway") == 1 && sum(pieces, "center_back.*") == 1
+                    && sum(pieces, "tower|tower_top|room_roof_tower") == sum(pieces, "tower_roof") && sum(pieces, "room|room_top") == sum(pieces, "room_roof.*") && sum(pieces, "wall_.*") >= 8;
+            boolean furnished = sum(pieces, "interior/(barrels.*|shelf|desk.*|bookshelf.*|dummies.*|statue.*|training.*|punching.*|shrine|weapons|dojo)") >= 5;
+            if (!near || !whole || !furnished) wrong.add(chunk + " " + near + whole + furnished + " " + pieces);
+            bluffs += sum(pieces, "interior/bluff");
+            crowns += sum(pieces, "crown");
+        }
+        helper.assertTrue(found == 12 && wrong.isEmpty() && bluffs > 12 && crowns > 0, found + " mosteiros, " + bluffs + " ninhos de Rochedo, " + crowns + " coroas; errados: " + String.join("; ", wrong));
+        helper.succeed();
+    }
+
+    /** Construído: o Escultor no pátio, os Rochedos nas salas, gongos inteiros, saque nos baús e nenhum bloco de marcação sobrando. */
+    @GameTest(environment = PLACES, maxTicks = 4000)
+    public void monasteryStands(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        var generator = level.getChunkSource().getGenerator();
+        var noise = level.getChunkSource().randomState();
+        var monastery = monastery(level, -64, 320);
+        var chunk = new net.minecraft.world.level.ChunkPos(900, 400);
+        net.minecraft.world.level.levelgen.structure.StructureStart start = null;
+        // um que tenha de tudo um pouco
+        for (long seed = 0; seed < 200; seed++) {
+            start = monastery.generate(net.minecraft.core.Holder.direct(monastery), level.dimension(), level.registryAccess(), generator, generator.getBiomeSource(), noise.createClimateSampler(net.minecraft.world.level.levelgen.densityfunction.SamplerContext.EMPTY_UNCACHED), noise,
+                    level.getStructureTemplateManager(), seed, chunk, level, biome -> true);
+            var pieces = pieces(start);
+            if (sum(pieces, "interior/bluff") > 0 && sum(pieces, "interior/gong") > 0 && sum(pieces, "interior/(shrine|weapons)") > 0 && sum(pieces, "interior/dummies.*") > 0 && sum(pieces, "interior/shelf") > 0 && start.getPieces().size() < 400) break;
+        }
+        var pieces = pieces(start);
+        BoundingBox box = start.getBoundingBox();
+        AABB all = new AABB(box.minX(), box.minY() - 8, box.minZ(), box.maxX(), box.maxY(), box.maxZ()).inflate(16.0);
+        List<net.minecraft.world.level.ChunkPos> chunks = net.minecraft.world.level.ChunkPos.rangeClosed(new net.minecraft.world.level.ChunkPos(box.minX() >> 4, box.minZ() >> 4), new net.minecraft.world.level.ChunkPos(box.maxX() >> 4, box.maxZ() >> 4)).toList();
+        chunks.forEach(one -> level.setChunkForced(one.x(), one.z(), true));
+        var grown = start;
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(chunks.stream().allMatch(level::areEntitiesActuallyLoadedAndTicking), "o mundo ainda carrega")).thenExecute(() -> {
+            // o mundo das provas guarda o mosteiro da vez passada
+            for (BlockPos pos : BlockPos.betweenClosed(box.minX() - 4, box.minY(), box.minZ() - 4, box.maxX() + 4, box.maxY() + 2, box.maxZ() + 4)) {
+                BlockState old = level.getBlockState(pos);
+                if (!old.isAir() && !old.is(Blocks.GRASS_BLOCK) && !old.is(Blocks.DIRT) && !old.is(Blocks.STONE) && !old.is(Blocks.BEDROCK)) level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_SKIP_ALL_SIDEEFFECTS);
+            }
+            level.getEntitiesOfClass(Entity.class, all, other -> !(other instanceof Player)).forEach(Entity::discard);
+            for (var one : chunks) grown.placeInChunk(level, level.structureManager(), generator, level.getRandom(), new BoundingBox(one.getMinBlockX(), level.getMinY(), one.getMinBlockZ(), one.getMaxBlockX(), level.getMaxY() + 1, one.getMaxBlockZ()), one);
+        }).thenIdle(20).thenExecute(() -> {
+            List<Sculptor> masters = level.getEntitiesOfClass(Sculptor.class, all);
+            int bluffs = level.getEntitiesOfClass(Bluff.class, all).size();
+            var stands = level.getEntitiesOfClass(net.minecraft.world.entity.decoration.ArmorStand.class, all);
+            var frames = level.getEntitiesOfClass(net.minecraft.world.entity.decoration.ItemFrame.class, all);
+            var drops = level.getEntitiesOfClass(ItemEntity.class, all).stream().map(drop -> drop.getItem().toString()).toList();
+            int gongs = 0, parts = 0, sand = 0, chests = 0, bare = 0, spawners = 0, roots = 0;
+            java.util.Set<String> marks = new java.util.TreeSet<>();
+            for (BlockPos pos : BlockPos.betweenClosed(box.minX() - 4, box.minY(), box.minZ() - 4, box.maxX() + 4, box.maxY(), box.maxZ() + 4)) {
+                BlockState state = level.getBlockState(pos);
+                if (state.isAir()) continue;
+                if (state.is(MonasteryBlocks.GONG)) gongs++;
+                else if (state.is(MonasteryBlocks.GONG_PART)) parts++;
+                else if (state.is(MonasteryBlocks.RAKED_SAND)) sand++;
+                else if (state.is(Blocks.HANGING_ROOTS)) roots++;
+                else if (state.is(Blocks.JIGSAW) || state.is(Blocks.STRUCTURE_BLOCK) || state.is(Blocks.STRUCTURE_VOID) || state.is(Blocks.SPONGE) || state.is(Blocks.PURPUR_STAIRS) || state.is(Blocks.CRIMSON_TRAPDOOR) || state.is(Blocks.BARRIER)) marks.add(state.getBlock().toString());
+                else if (level.getBlockEntity(pos) instanceof net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity chest) {
+                    if (chest.getLootTable() == null) bare++;
+                    else if (chest.getLootTable().identifier().equals(MysticalCreatures.id("chests/monastery"))) chests++;
+                    else marks.add(chest.getLootTable().toString());
+                } else if (level.getBlockEntity(pos) instanceof net.minecraft.world.level.block.entity.SpawnerBlockEntity spawner && spawner.getSpawner().getOrCreateDisplayEntity(level, pos) instanceof Bluff) spawners++;
+            }
+            String seen = "escultores " + masters.size() + ", rochedos " + bluffs + ", gongos " + gongs + " com " + parts + " partes, areia " + sand + ", baús " + chests + " e " + bare + " sem saque, geradores " + spawners + ", raízes " + roots
+                    + ", armaduras " + stands.size() + ", molduras " + frames.stream().map(frame -> frame.getItem().toString()).toList() + ", caídos " + drops + ", marcas " + marks + " em " + box + " " + pieces;
+            level.getEntitiesOfClass(Entity.class, all, other -> !(other instanceof Player)).forEach(Entity::discard);
+            chunks.forEach(one -> level.setChunkForced(one.x(), one.z(), false));
+            helper.assertTrue(masters.size() == 1 && !masters.getFirst().removeWhenFarAway(1000.0) && gongs >= 2 && parts == gongs * 8 && sand > 200 && chests > 0 && bare == sum(pieces, "interior/barrels_1") && roots > 0 && drops.isEmpty() && marks.isEmpty()
+                    && bluffs + spawners > 0 && !stands.isEmpty() && !frames.isEmpty() && frames.stream().allMatch(frame -> frame.getItem().is(EarthItems.STAFF)), seen);
+        }).thenSucceed();
     }
 }

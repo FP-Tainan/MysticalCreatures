@@ -231,7 +231,7 @@ public class RareBeastsGameTest {
         helper.onEachTick(() -> {
             if (king.getSkin() == 1) shooting[0] = true;
             if (!shooting[0] && level.getGameTime() % 10 == 0) {
-                king.setInvulnerableTime(0);
+                king.damageCooldownTime = 0;
                 king.hurtServer(level, level.damageSources().generic(), 1.0F);
             }
         });
@@ -254,7 +254,8 @@ public class RareBeastsGameTest {
             Entity tamedTarget = shadow.getTarget();
             helper.getLevel().getServer().getPlayerList().remove(player);
             helper.assertTrue(wildHunts, "a Sombra selvagem não caçou o jogador: o teste não vale");
-            helper.assertTrue(tamedTarget == null, "a Sombra domada do ovo caçou " + tamedTarget);
+            // a bola da selvagem pode acertá-la no caminho, e aí ela revida
+            helper.assertTrue(tamedTarget != player, "a Sombra domada do ovo caçou " + tamedTarget);
             helper.succeed();
         });
     }

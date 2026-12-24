@@ -1,0 +1,41 @@
+{
+  "fallback": "mysticalcreatures:monastery/fallback/tower_wall_fallback",
+  "elements": [
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "mysticalcreatures:monastery_piece",
+        "location": "mysticalcreatures:mowz/monastery/tower_blank",
+        "processors": "mysticalcreatures:monastery",
+        "projection": "rigid",
+        "bounds": {
+          "ignore_bounds": true
+        }
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "mysticalcreatures:monastery_piece",
+        "location": "mysticalcreatures:mowz/monastery/tower_window1",
+        "processors": "mysticalcreatures:monastery",
+        "projection": "rigid",
+        "bounds": {
+          "ignore_bounds": true
+        }
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "mysticalcreatures:monastery_piece",
+        "location": "mysticalcreatures:mowz/monastery/tower_window_tall",
+        "processors": "mysticalcreatures:monastery",
+        "projection": "rigid",
+        "bounds": {
+          "ignore_bounds": true
+        }
+      }
+    }
+  ]
+}

@@ -291,14 +291,14 @@ public class OverworldUndeadGameTest {
     }
 
     /** No difícil o zumbi ferido chama outro igual, a 7 blocos ou mais, já com o mesmo alvo. */
-    @GameTest(environment = HARD)
+    @GameTest(environment = HARD, maxTicks = 400)
     public void hurtZombieCallsAnother(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         floor(helper);
         Undead zombie = still(helper, "dark_oak_zombie", 3.5, 3.5);
         Villager villager = target(helper, 6.5, 6.5);
         // o céu só escurece alguns ticks depois de o ambiente marcar meia-noite
-        helper.runAfterDelay(5, () -> {
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(level.getSkyDarken() >= 10, "o céu ainda está claro")).thenExecute(() -> {
             // uma laje larga na altura dele, para o sorteio achar chão
             List<BlockPos> slab = new ArrayList<>();
             for (int x = -16; x <= 16; x++) {
@@ -315,7 +315,7 @@ public class OverworldUndeadGameTest {
             AABB area = new AABB(zombie.blockPosition()).inflate(48.0);
             List<Creature> called = new ArrayList<>();
             for (int i = 0; i < 40 && called.isEmpty(); i++) {
-                zombie.setInvulnerableTime(0);
+                zombie.damageCooldownTime = 0;
                 zombie.setHealth(zombie.getMaxHealth());
                 zombie.getAttribute(Attributes.SPAWN_REINFORCEMENTS_CHANCE).setBaseValue(5.0);
                 zombie.hurtServer(level, level.damageSources().mobAttack(villager), 1.0F);
@@ -328,7 +328,6 @@ public class OverworldUndeadGameTest {
             helper.assertTrue(distance >= 6.0, "o reforço nasceu perto demais: " + distance);
             helper.assertTrue(called.getFirst().getTarget() == villager, "o reforço veio sem o alvo");
             called.forEach(Creature::discard);
-            helper.succeed();
-        });
+        }).thenSucceed();
     }
 }

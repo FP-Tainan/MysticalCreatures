@@ -344,9 +344,7 @@ public class DwarfsGameTest {
     public void kingSmashesTheGround(GameTestHelper helper) {
         room(helper);
         Dwarf king = born(helper, "dwarf_king", 2.5, 2.5);
-        Zombie zombie = helper.spawnWithNoFreeWill(EntityTypes.ZOMBIE, new Vec3(4.0, 1, 4.0));
-        zombie.getAttribute(Attributes.MAX_HEALTH).setBaseValue(500.0);
-        zombie.setHealth(500.0F);
+        Zombie zombie = bait(helper, 4.0, 4.0);
         boolean[] smashed = {false};
         helper.onEachTick(() -> smashed[0] |= king.action() == Creature.Action.SMASH);
         helper.succeedWhen(() -> helper.assertTrue(smashed[0] && zombie.getHealth() < 500.0F && king.action() != Creature.Action.SMASH, "não estourou o chão"));

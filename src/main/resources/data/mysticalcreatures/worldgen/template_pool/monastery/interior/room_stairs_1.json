@@ -1,0 +1,14 @@
+{
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "mysticalcreatures:monastery_piece",
+        "location": "mysticalcreatures:mowz/monastery/interior/room_stairs_1",
+        "processors": "mysticalcreatures:monastery",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

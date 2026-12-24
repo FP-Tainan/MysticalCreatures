@@ -1,0 +1,153 @@
+{
+  "fallback": "mysticalcreatures:monastery/room_down",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "mysticalcreatures:monastery_piece",
+        "location": "mysticalcreatures:mowz/monastery/stairs_down",
+        "processors": "mysticalcreatures:monastery",
+        "projection": "rigid",
+        "bounds": {
+          "check_bounds_max_offset": [
+            0,
+            80,
+            0
+          ],
+          "bounds_min_offset": [
+            1,
+            0,
+            0
+          ],
+          "bounds_max_offset": [
+            -1,
+            0,
+            0
+          ]
+        },
+        "conditions": {
+          "min_height": -1,
+          "max_height": 16
+        },
+        "gen_order": 3
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "mysticalcreatures:monastery_piece",
+        "location": "mysticalcreatures:mowz/monastery/stairs_left",
+        "processors": "mysticalcreatures:monastery",
+        "projection": "rigid",
+        "bounds": {
+          "check_bounds_max_offset": [
+            0,
+            80,
+            0
+          ],
+          "bounds_min_offset": [
+            0,
+            0,
+            1
+          ],
+          "bounds_max_offset": [
+            -1,
+            0,
+            0
+          ]
+        },
+        "conditions": {
+          "min_height": 8,
+          "max_height": 20,
+          "forbidden_parents": [
+            "mysticalcreatures:mowz/monastery/stairs_right",
+            "mysticalcreatures:mowz/monastery/stairs_left"
+          ],
+          "forbidden_parents_depth": 3
+        },
+        "gen_order": 3
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "mysticalcreatures:monastery_piece",
+        "location": "mysticalcreatures:mowz/monastery/stairs_right",
+        "processors": "mysticalcreatures:monastery",
+        "projection": "rigid",
+        "bounds": {
+          "check_bounds_max_offset": [
+            0,
+            80,
+            0
+          ],
+          "bounds_min_offset": [
+            1,
+            0,
+            1
+          ]
+        },
+        "conditions": {
+          "min_height": 8,
+          "max_height": 20,
+          "forbidden_parents": [
+            "mysticalcreatures:mowz/monastery/stairs_right",
+            "mysticalcreatures:mowz/monastery/stairs_left"
+          ],
+          "forbidden_parents_depth": 3
+        },
+        "gen_order": 3
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "mysticalcreatures:monastery_piece",
+        "location": "mysticalcreatures:mowz/monastery/stairs_end_gong",
+        "processors": "mysticalcreatures:monastery",
+        "projection": "rigid",
+        "bounds": {
+          "check_bounds_max_offset": [
+            0,
+            80,
+            0
+          ],
+          "bounds_min_offset": [
+            1,
+            0,
+            1
+          ]
+        },
+        "conditions": {
+          "min_height": 18
+        },
+        "gen_order": 3
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "mysticalcreatures:monastery_piece",
+        "location": "mysticalcreatures:mowz/monastery/stairs_end_spawner",
+        "processors": "mysticalcreatures:monastery",
+        "projection": "rigid",
+        "bounds": {
+          "check_bounds_max_offset": [
+            0,
+            80,
+            0
+          ],
+          "bounds_min_offset": [
+            1,
+            0,
+            1
+          ]
+        },
+        "conditions": {
+          "min_height": 18
+        },
+        "gen_order": 3
+      }
+    }
+  ]
+}

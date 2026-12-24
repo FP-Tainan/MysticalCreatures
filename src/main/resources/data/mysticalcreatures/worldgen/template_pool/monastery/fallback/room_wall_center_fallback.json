@@ -1,0 +1,122 @@
+{
+  "fallback": "mysticalcreatures:monastery/fallback/room_wall_center_fallback",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:empty_pool_element"
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "mysticalcreatures:monastery_piece",
+        "location": "mysticalcreatures:mowz/monastery/room_door",
+        "processors": "mysticalcreatures:monastery",
+        "projection": "rigid",
+        "bounds": {
+          "special_bounds": "window",
+          "bounds_max_offset": [
+            0,
+            -1,
+            -1
+          ],
+          "check_bounds_max_offset": [
+            0,
+            80,
+            0
+          ],
+          "place_bounds": false,
+          "forbidden_overlap_bounds": "window"
+        },
+        "conditions": {
+          "min_height": -4,
+          "max_height": 13,
+          "forbidden_parents": [
+            "mysticalcreatures:mowz/monastery/room_extension",
+            "mysticalcreatures:mowz/monastery/room_middle",
+            "mysticalcreatures:mowz/monastery/room_top"
+          ]
+        },
+        "gen_order": 3
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "mysticalcreatures:monastery_piece",
+        "location": "mysticalcreatures:mowz/monastery/tower_window1_center",
+        "processors": "mysticalcreatures:monastery",
+        "projection": "rigid",
+        "bounds": {
+          "special_bounds": "window",
+          "bounds_max_offset": [
+            0,
+            -1,
+            -1
+          ],
+          "check_bounds_max_offset": [
+            0,
+            80,
+            0
+          ],
+          "place_bounds": false,
+          "forbidden_overlap_bounds": "window"
+        },
+        "conditions": {
+          "min_height": -1
+        },
+        "gen_order": 3
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "mysticalcreatures:monastery_piece",
+        "location": "mysticalcreatures:mowz/monastery/room_extension",
+        "processors": "mysticalcreatures:monastery",
+        "projection": "rigid",
+        "bounds": {
+          "special_bounds": "window",
+          "bounds_min_offset": [
+            0,
+            1,
+            1
+          ],
+          "bounds_max_offset": [
+            0,
+            -1,
+            -2
+          ],
+          "interior_bounds_min_offset": [
+            1,
+            0,
+            1
+          ],
+          "interior_bounds_max_offset": [
+            -1,
+            -1,
+            1
+          ],
+          "check_bounds_max_offset": [
+            0,
+            80,
+            0
+          ],
+          "place_bounds": false,
+          "forbidden_overlap_bounds": "window"
+        },
+        "conditions": {
+          "min_height": -1,
+          "forbidden_parents": [
+            "mysticalcreatures:mowz/monastery/room_extension"
+          ]
+        },
+        "tags": {
+          "inherits_tag": true
+        },
+        "gen_order": 3
+      }
+    }
+  ]
+}

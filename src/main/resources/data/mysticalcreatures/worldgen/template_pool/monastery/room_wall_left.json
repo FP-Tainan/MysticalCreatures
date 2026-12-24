@@ -1,0 +1,73 @@
+{
+  "fallback": "mysticalcreatures:monastery/fallback/room_wall_left_fallback",
+  "elements": [
+    {
+      "weight": 6,
+      "element": {
+        "element_type": "mysticalcreatures:monastery_later"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "mysticalcreatures:monastery_piece",
+        "location": "mysticalcreatures:mowz/monastery/wall_connector_exit",
+        "processors": "mysticalcreatures:monastery",
+        "projection": "rigid",
+        "bounds": {
+          "bounds_min_offset": [
+            0,
+            5,
+            2
+          ],
+          "bounds_max_offset": [
+            0,
+            0,
+            -2
+          ],
+          "check_bounds_min_offset": [
+            0,
+            -80,
+            0
+          ],
+          "check_bounds_max_offset": [
+            3,
+            80,
+            0
+          ]
+        },
+        "conditions": {
+          "min_height": -4,
+          "max_height": 8,
+          "max_allowed_paths": 4
+        },
+        "two_way": true
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "mysticalcreatures:monastery_piece",
+        "location": "mysticalcreatures:mowz/monastery/tower_gap",
+        "processors": "mysticalcreatures:monastery",
+        "projection": "rigid",
+        "bounds": {
+          "ignore_bounds": true,
+          "needs_overlap_bounds": "tower",
+          "bounds_min_offset": [
+            0,
+            2,
+            0
+          ],
+          "bounds_max_offset": [
+            0,
+            -2,
+            0
+          ]
+        },
+        "gen_order": 3,
+        "priority": -1
+      }
+    }
+  ]
+}

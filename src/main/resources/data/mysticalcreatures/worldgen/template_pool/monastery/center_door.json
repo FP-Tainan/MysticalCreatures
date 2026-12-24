@@ -1,0 +1,34 @@
+{
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "mysticalcreatures:monastery_piece",
+        "location": "mysticalcreatures:mowz/monastery/center_doorway",
+        "processors": "mysticalcreatures:monastery",
+        "projection": "rigid",
+        "bounds": {
+          "bounds_min_offset": [
+            1,
+            0,
+            0
+          ],
+          "bounds_max_offset": [
+            -1,
+            0,
+            0
+          ],
+          "check_bounds_min_offset": [
+            0,
+            -80,
+            0
+          ]
+        },
+        "conditions": {
+          "num_paths_override": 0
+        }
+      }
+    }
+  ]
+}

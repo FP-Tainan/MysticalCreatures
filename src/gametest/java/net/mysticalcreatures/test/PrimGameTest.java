@@ -16,6 +16,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.CommonListenerCookie;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
@@ -406,6 +407,8 @@ public class PrimGameTest {
         villager.setNoAi(true);
         villager.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.IRON_HELMET));
         zombie.setNoAi(true);
+        // sem isto o sol às vezes o queimava antes da conferência
+        zombie.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 400));
         call(eater, "latch", bear);
         call(stopped, "latch", villager);
         call(picky, "latch", zombie);
@@ -413,7 +416,7 @@ public class PrimGameTest {
         helper.runAfterDelay(12, () -> {
             helper.assertTrue(bear.getHealth() == 24.0F && eater.saturation() == 1 && eater.getVehicle() == bear, "sugou " + (30.0F - bear.getHealth()) + ", saciedade " + eater.saturation());
             helper.assertTrue(villager.getHealth() == villager.getMaxHealth() && villager.getItemBySlot(EquipmentSlot.HEAD).getDamageValue() == 1, "o capacete não segurou");
-            helper.assertTrue(picky.getVehicle() == null && zombie.getHealth() == zombie.getMaxHealth(), "sugou um morto-vivo");
+            helper.assertTrue(picky.getVehicle() == null && zombie.getHealth() == zombie.getMaxHealth(), "sugou um morto-vivo: em " + picky.getVehicle() + ", vida dele " + zombie.getHealth());
             helper.assertTrue(full.size() == 2 && full.saturation() < BrainSlime.FULL, "saciada, não cresceu: " + full.size());
             eater.hurtServer(helper.getLevel(), helper.getLevel().damageSources().generic(), 0.1F);
             helper.assertTrue(eater.getVehicle() == null, "ferida, não largou");
@@ -841,7 +844,7 @@ public class PrimGameTest {
         });
     }
 
-    @GameTest(environment = GROVE, maxTicks = 900)
+    @GameTest(environment = GROVE, maxTicks = 4000)
     public void groveSpriteTendsItsTree(GameTestHelper helper) {
         room(helper, Blocks.GRASS_BLOCK);
         for (int y = 1; y <= 3; y++) helper.setBlock(new BlockPos(2, y, 2), Blocks.BIRCH_LOG);

@@ -1,0 +1,61 @@
+{
+  "fallback": "mysticalcreatures:monastery/room_up",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "mysticalcreatures:monastery_piece",
+        "location": "mysticalcreatures:mowz/monastery/room_middle",
+        "processors": "mysticalcreatures:monastery",
+        "projection": "rigid",
+        "bounds": {
+          "special_bounds": "tower",
+          "interior_bounds_min_offset": [
+            1,
+            0,
+            1
+          ],
+          "interior_bounds_max_offset": [
+            -1,
+            0,
+            -1
+          ]
+        },
+        "conditions": {
+          "max_height": -1
+        },
+        "tags": {
+          "inherits_tag": true
+        }
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "mysticalcreatures:monastery_piece",
+        "location": "mysticalcreatures:mowz/monastery/room_top",
+        "processors": "mysticalcreatures:monastery",
+        "projection": "rigid",
+        "bounds": {
+          "special_bounds": "tower",
+          "interior_bounds_min_offset": [
+            1,
+            0,
+            1
+          ],
+          "interior_bounds_max_offset": [
+            -1,
+            0,
+            -1
+          ]
+        },
+        "conditions": {
+          "min_height": -1
+        },
+        "tags": {
+          "inherits_tag": true
+        }
+      }
+    }
+  ]
+}

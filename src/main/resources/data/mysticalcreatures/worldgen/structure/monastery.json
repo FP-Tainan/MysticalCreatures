@@ -1,0 +1,24 @@
+{
+  "type": "mysticalcreatures:monastery",
+  "biomes": "#mysticalcreatures:has_structure/monastery",
+  "spawn_overrides": {
+    "monster": {
+      "bounding_box": "piece",
+      "spawns": [
+        {
+          "type": "mysticalcreatures:bluff",
+          "count": {
+            "type": "minecraft:uniform",
+            "min_inclusive": 1,
+            "max_inclusive": 2
+          },
+          "weight": 100
+        }
+      ]
+    }
+  },
+  "step": "underground_decoration",
+  "start_pool": "mysticalcreatures:monastery/start",
+  "min_y": 120,
+  "max_y": 200
+}

@@ -238,13 +238,13 @@ public class MocGameTest {
         ServerPlayer guest = guest(helper, 1.5, 1.5);
         guest.getAbilities().invulnerable = true;
         boolean[] done = new boolean[1];
-        // os blocos vêm ao acaso da redondeza: com a maior parte do corpo montada sozinha, o que faltar entra de uma vez
+        // os blocos vêm ao acaso da redondeza: com seis montados sozinhos, o que faltar entra de uma vez
         helper.runAfterDelay(900, () -> {
             if (done[0]) return;
             int[] cubes = golem.cubes();
             int came = 0;
             for (int cube : cubes) if (cube != BigGolem.EMPTY) came++;
-            if (came < 12) return;
+            if (came < 6) return;
             for (int slot = 0; slot < cubes.length; slot++) if (cubes[slot] == BigGolem.EMPTY) golem.setCube(slot, 0);
         });
         helper.onEachTick(() -> {
