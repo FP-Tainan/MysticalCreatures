@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SPS",
+    "PDP",
+    "SPS"
+  ],
+  "key": {
+    "S": "minecraft:spider_eye",
+    "P": "minecraft:poisonous_potato",
+    "D": "mysticalcreatures:dragon_meal"
+  },
+  "result": {
+    "id": "mysticalcreatures:sickly_dragon_meal"
+  }
+}

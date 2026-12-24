@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:bowl",
+    "minecraft:chorus_fruit",
+    "mysticalcreatures:lightning_lily"
+  ],
+  "result": {
+    "id": "mysticalcreatures:lightning_stew"
+  }
+}

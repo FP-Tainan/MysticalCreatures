@@ -1,0 +1,8 @@
+{
+  "type": "mysticalcreatures:dragon_lair",
+  "biomes": "#mysticalcreatures:has_structure/ice_dragon_roost",
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "shape": "roost",
+  "element": "ice"
+}

@@ -37,6 +37,7 @@ public abstract class IceCreature extends MowzieCreature {
             case HIPPOGRYPH -> Hippogryph::new;
             case AMPHITHERE -> Amphithere::new;
             case HIPPOCAMPUS -> Hippocampus::new;
+            case FIRE_DRAGON, ICE_DRAGON, LIGHTNING_DRAGON -> Dragon::new;
             case NONE -> throw new IllegalArgumentException("sem espécie");
         };
     }
@@ -93,6 +94,11 @@ public abstract class IceCreature extends MowzieCreature {
         if (entity instanceof AbstractVillager || entity instanceof AbstractGolem || entity instanceof Player) return false;
         if (entity instanceof TamableAnimal pet) return !pet.isTame();
         return !(entity instanceof Creature pet) || !pet.isTame();
+    }
+
+    /** Se este animal, ou aldeão, foge dela ao vê-la. */
+    boolean scares(net.minecraft.world.entity.PathfinderMob other) {
+        return false;
     }
 
     /** O golpe seco das mordidas: a força inteira, arredondada para baixo como no original. */

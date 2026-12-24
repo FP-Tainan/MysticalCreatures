@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": "minecraft:copper_block"
+  },
+  "result": {
+    "id": "mysticalcreatures:copper_dragon_armor_head"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "mysticalcreatures:dragon_bone"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "mysticalcreatures:entities/dragon/skeleton"
+}

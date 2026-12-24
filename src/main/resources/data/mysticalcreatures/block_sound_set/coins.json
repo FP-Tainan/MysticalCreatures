@@ -1,0 +1,7 @@
+{
+  "break_sound": "mysticalcreatures:entity.ice.gold_pile_break",
+  "step_sound": "mysticalcreatures:entity.ice.gold_pile_step",
+  "place_sound": "mysticalcreatures:entity.ice.gold_pile_step",
+  "hit_sound": "mysticalcreatures:entity.ice.gold_pile_break",
+  "fall_sound": "mysticalcreatures:entity.ice.gold_pile_step"
+}

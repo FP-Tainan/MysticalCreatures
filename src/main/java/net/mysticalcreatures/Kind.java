@@ -271,7 +271,13 @@ public final class Kind {
     public Mowz mowz = Mowz.NONE;
 
     /** As espécies do Ice and Fire (fatias 21 a 23); cada uma tem a sua classe ({@link net.mysticalcreatures.entity.ice.IceCreature#factory}). */
-    public enum Ice { NONE, HIPPOGRYPH, AMPHITHERE, HIPPOCAMPUS }
+    public enum Ice {
+        NONE, HIPPOGRYPH, AMPHITHERE, HIPPOCAMPUS, FIRE_DRAGON, ICE_DRAGON, LIGHTNING_DRAGON;
+
+        public boolean isDragon() {
+            return this == FIRE_DRAGON || this == ICE_DRAGON || this == LIGHTNING_DRAGON;
+        }
+    }
 
     public Ice ice = Ice.NONE;
 

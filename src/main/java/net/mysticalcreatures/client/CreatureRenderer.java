@@ -50,7 +50,7 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
         this.prim = kind.prim;
         this.mowz = kind.mowz;
         this.ice = kind.ice;
-        if (kind.ice != Kind.Ice.NONE) net.mysticalcreatures.client.ice.IceRenderers.layers(this, kind.ice);
+        if (kind.ice != Kind.Ice.NONE) net.mysticalcreatures.client.ice.IceRenderers.layers(this, context, kind.ice);
         else if (kind.brain == Kind.Brain.MOWZIE) net.mysticalcreatures.client.mowz.MowzRenderers.layers(this, context, kind.mowz);
         if (kind.brain == Kind.Brain.PRIMITIVE) this.addLayer(new net.mysticalcreatures.client.prim.PrimLayer(this, context, kind.prim));
         if (kind.brain == Kind.Brain.FANGS) this.addLayer(new net.mysticalcreatures.client.fangs.FangLayer(this));
@@ -204,7 +204,7 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
         }
         if (entity instanceof net.mysticalcreatures.entity.mowz.MowzieCreature creature) {
             net.mysticalcreatures.client.mowz.MowzRenderers.extract(creature, state, this.itemModelResolver, partialTick);
-            if (creature instanceof net.mysticalcreatures.entity.ice.IceCreature beast) net.mysticalcreatures.client.ice.IceRenderers.extract(beast, state, partialTick);
+            if (creature instanceof net.mysticalcreatures.entity.ice.IceCreature beast) net.mysticalcreatures.client.ice.IceRenderers.extract(beast, state, this.itemModelResolver, partialTick);
             if (!state.mowz.texture.isEmpty()) state.texture = this.named(state.mowz.texture);
         }
         state.flying = entity.isFlying();
@@ -280,6 +280,12 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
         }
     }
 
+    /** Asas, cauda e sopro do dragão vão muito além da caixa: ele nunca some da tela por ela. */
+    @Override
+    protected boolean affectedByCulling(Creature entity) {
+        return !this.ice.isDragon() && super.affectedByCulling(entity);
+    }
+
     /** O verme roxo tem 12 blocos de altura e a caixa dele, 5. */
     @Override
     protected net.minecraft.world.phys.AABB getBoundingBoxForCulling(Creature entity, float partialTick) {
@@ -329,6 +335,8 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
     /** A sombra da gosma acompanha o tamanho dela. */
     @Override
     protected float getShadowRadius(CreatureRenderState state) {
+        // a do dragão cresce com ele
+        if (this.ice.isDragon()) return super.getShadowRadius(state) * state.ice.size;
         // a Elokosa do dia tem menos da metade da sombra
         if (this.mowz == Kind.Mowz.ELOKOSA && !state.mowz.active) return super.getShadowRadius(state) * 0.444F;
         if (this.mowz == Kind.Mowz.SCULPTOR) return super.getShadowRadius(state) * (1.0F - state.mowz.values[0]);
@@ -447,6 +455,7 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
         this.model = state.moc.human ? this.models.getLast() : this.modelFor(state.moc.texture.isEmpty() ? state.variant : 0);
         super.submit(state, poseStack, collector, camera);
         if (this.prim == Kind.Prim.VOID_EYE) net.mysticalcreatures.client.prim.PrimRenderers.beam(state, poseStack, collector);
+        if (this.ice == Kind.Ice.LIGHTNING_DRAGON) net.mysticalcreatures.client.ice.IceRenderers.bolt(state, poseStack, collector);
         if (state.requestItem.isEmpty()) return;
         // a gema que ele quer flutua sobre a cabeça, virada para quem olha
         poseStack.pushPose();

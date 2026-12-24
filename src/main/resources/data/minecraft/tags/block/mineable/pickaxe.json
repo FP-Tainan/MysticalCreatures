@@ -12,6 +12,15 @@
     "mysticalcreatures:colony_drum",
     "mysticalcreatures:wyvern_stone",
     "mysticalcreatures:gong",
-    "mysticalcreatures:gong_part"
+    "mysticalcreatures:gong_part",
+    "mysticalcreatures:charred_stone",
+    "mysticalcreatures:charred_cobblestone",
+    "mysticalcreatures:frozen_stone",
+    "mysticalcreatures:frozen_cobblestone",
+    "mysticalcreatures:crackled_stone",
+    "mysticalcreatures:crackled_cobblestone",
+    "mysticalcreatures:dragon_ice",
+    "mysticalcreatures:dragon_ice_spikes",
+    "mysticalcreatures:egg_in_ice"
   ]
 }

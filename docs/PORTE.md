@@ -1,6 +1,6 @@
 # Porte das criaturas para o 26.4
 
-O Mystical Creatures junta 202 criaturas de 18 mods (lista em `lista-criaturas.md`) numa entidade só, `Creature`,
+O Mystical Creatures junta 205 criaturas de 18 mods (lista em `lista-criaturas.md`) numa entidade só, `Creature`,
 guiada pelos dados de cada `Kind` (lista em `Kinds.java`). Este arquivo diz de onde vem cada uma, o que já está pronto,
 o que falta e em que ordem o trabalho vai.
 
@@ -14,9 +14,10 @@ O resumo que importa está aqui.
 **100% (560 de 560 pontos)** da lista de 89 criaturas. A fatia 11 trouxe as quatro estruturas: o acampamento orc, a
 estátua dos gnomos, o acampamento dos homens-lagarto e o acampamento goblin.
 
-**Na conta geral, 58% (1193 de 2040).** A fatia 21 está em andamento: já entraram as três montarias do Ice and Fire, o
-hipogrifo, o anfíptero e o hipocampo (22 pontos); faltam os três dragões. A conta caiu de 2048 para 2040, porque o Black
-Frost só tem nome e textura no original.
+**Na conta geral, 60% (1227 de 2040).** A fatia 21 trouxe a primeira parte do Ice and Fire (56 pontos): os dragões de fogo,
+de gelo e de raio, com tudo o que vem com eles (ovo, crescimento, montaria, sopro, armadura, chifre, flauta, crânio, sangue e
+coração), os covis deles, e as três montarias: o hipogrifo, o anfíptero e o hipocampo. A conta caiu de 2048 para 2040, porque
+o Black Frost só tem nome e textura no original.
 
 Antes da fatia 21: **57% (1171 de 2048).** As fatias 19 e 20 trouxeram o Mowzie's Mobs (92 pontos): as 14 criaturas dele, do
 Forjonauta ao Escultor, com as máscaras, a Bênção do Sol, o machado, o cristal, a manopla da terra, as armas da Naga e as
@@ -140,7 +141,7 @@ Se uma peça sair (por exemplo, se a licença não deixar portar os discos), ela
 | 18 | **Primitive Mobs, parte 2**: as aranhas, os três creepers, o esqueleto, os mercadores, o lagarto e o espírito do bosque, com os itens e os baús marcados | 64 | feita |
 | 19 | **Mowzie's Mobs, parte 1**: o Forjonauta, a Congedíbula, o Umvuthi, o Escultor e a Naga, com os ataques, as máscaras e as quatro estruturas | 4 + 40 | feita |
 | 20 | **Mowzie's Mobs, parte 2**: a Foliata, o Grutáceo, o Lanterno, o Rochedo, a tribo umvuthana e a Elokosa | 48 | feita |
-| 21 | **Ice and Fire, parte 1**: a base dos dragões e os 3 dragões; anfíptero, hipogrifo e hipocampo (feitos) | 10 + 46 | em andamento |
+| 21 | **Ice and Fire, parte 1**: a base dos dragões e os 3 dragões; anfíptero, hipogrifo e hipocampo | 10 + 46 | feita |
 | 22 | **Ice and Fire, parte 2**: serpente marinha, hidra, ciclope, verme da morte, górgona, sereia, cocatriz, ave estinfália, pixie, troll e fantasma | 74 | a fazer |
 | 23 | **Ice and Fire, parte 3**: a colônia dos myrmex e as 7 criaturas do pavor | 4 + 82 | a fazer |
 | 24 | **Saint's Dragons**: os 9 dragões, a mercadora e o Moop | 6 + 82 | a fazer |
@@ -710,7 +711,21 @@ Goblins da taverna e da caravana do Goblins Tyranny:
 - **Voo montado.** Subir e descer têm um limite de 0,9 bloco por tique, o mesmo de andar para a frente. As teclas do original (descer X,
   golpear G, soprar R) aparecem nas opções do jogo, na seção Montarias do Mystical Creatures.
 - **Itens à parte.** A espada de hipogrifo, a de hipocampo, as flechas e o macuahuitl de anfíptero ficaram fora, pela regra de só trazer o
-  que a criatura precisa.
+  que a criatura precisa. Dos dragões ficaram fora a forja, o aço de dragão, as armas de osso, as armaduras de escama, o bestiário, os
+  cristais de invocação e a ração do modo criativo. Vieram as escamas, os ossos, o sangue, o coração, os crânios, os ensopados, a comida
+  de dragão, a flauta, o chifre, o cajado e as armaduras deles.
+- **Dragões.** Uma classe só para os três, com a tabela de vida, força e tamanho do original em cada idade. O sopro quebra no máximo um
+  bloco por tique, no primeiro ponto em que ele bate; o raio é desenhado inteiro de uma vez. A câmera se afasta sozinha com o tamanho da
+  montaria (lá era a tecla F7). Um ovo sem dono choca um filhote selvagem.
+- **Medo de dragão.** Animais e aldeões fogem deles, como no original. O dragão de raio dorme de cabeça erguida: é a pose que o autor fez.
+- **Prata, safira e cobre.** Não há prata nem safira no jogo: o monte de prata rende pepitas de ferro, a armadura de prata dos baús virou a
+  de ferro, o minério de safira das cavernas de gelo virou lápis-lazúli e a safira dos baús, esmeralda. O cobre é o do próprio jogo.
+- **Covis.** A caverna do adulto e o ninho do jovem são estruturas de verdade, achadas pelo `/locate`: `dragon_caves` e `dragon_roosts`,
+  cada um a pelo menos 300 blocos de outro igual e a mais de 1000 blocos do centro do mundo, como lá. A raridade foi acertada para a mesma
+  de lá. As cavernas não nascem em cima das vilas dos anões, das câmaras de desafio nem das cidades ancestrais.
+- **Chão estragado.** O do sopro volta ao que era com o tempo; o dos covis fica.
+- **Esqueletos e lírios.** Um esqueleto de dragão a cada 301 pedaços de mapa no deserto, na neve e na savana; os três lírios nos mesmos
+  climas do original.
 
 ## Licenças dos mods de origem (lidas em 23/12/2026)
 
@@ -893,6 +908,15 @@ Todos andam a 0,2. Os esqueletos têm 80% dos números dos vivos.
 | bluff | EntityBluff | espreita como pedra; pancada, fenda e voo aonde não se anda | M |
 | elokosa, elokosa_howler | EntityElokosa, EntityElokosaHowler | de dia cochila e foge; à noite cerca, salta, se agarra a paredes e copas; a Uivante chama o bando | G |
 
+### Ice and Fire (Forge 1.20.1, Citadel e modelos em poses) — 30 (6 feitas na fatia 21)
+
+| criatura | original | comportamento (feito) | tam. |
+|---|---|---|---|
+| fire_dragon, ice_dragon, lightning_dragon | EntityFireDragon, EntityIceDragon, EntityLightningDragon | cinco fases em 125 dias; fome, sono, voo, sopro contínuo e bola; quebram paredes, caçam e fazem ninho; montaria com armadura e baú; mortos, são esfolados até o osso | G |
+| hippogryph | EntityHippogryph | fica de quem lhe der pés de coelho; de sela, voa e bate com o bico e as garras; a cor é a do lugar; o ovo se atira | G |
+| amphithere | EntityAmphithere | foge de gente e voa em círculos; a flechada o derruba, e quem aguenta vinte segundos montado fica com ele | G |
+| hippocampus | EntityHippocampus | come alga da mão e fica de quem a deu; de sela, nada depressa e deixa o dono respirar debaixo d'água | M |
+
 ### The Orcs (Fabric 1.20, GeckoLib; `PathfinderMob`) — 4
 
 Todos: máquina de estados própria (vagar, rugido "aggro", perseguir), só miram jogador, imunes a veneno, caixa
@@ -1045,6 +1069,9 @@ com a textura do original. Sem saque (o original só soltava o que ela levava).
   o mod usa. Precisa de Node.
 - `tools/ModelRendererJava.js`: lê os modelos antigos em Java (`ModelRenderer`, até a 1.12, o caso do Mo'Creatures) e gera
   o mesmo JSON; as poses são refeitas à mão em `client/moc`. Precisa de Node.
+- `tools/ModeloMowzie.js` e `tools/PassosMowzie.js` (LLibrary), `tools/ModeloCitadel.js` (Citadel: Ice and Fire, Alex's Mobs) e
+  `tools/Tabula.js` (modelos `.tbl` com poses, os dos dragões): geram o JSON e um rascunho da classe de poses, que se acerta à mão.
+  `tools/CompactaModelo.js` encolhe os JSON grandes. Precisam de Node.
 
 ## Provas
 
@@ -1212,5 +1239,13 @@ com a textura do original. Sem saque (o original só soltava o que ela levava).
   por dentro, e doze mosteiros desenhados sobre montanhas de verdade. Rodam nos lotes `mowz*`.
 - `MowzClientTest`, `TribeClientTest`, `WildClientTest`, `SculptorClientTest` e `MonasteryClientTest` (cliente): fotos das 14 nos
   gestos, dos itens na mão e no corpo, e de um mosteiro nascido sozinho num mundo comum.
+
+- `IceGameTest`: os números, os saques, a memória e os golpes das montarias; os dragões em cada idade, a fome, o ninho, o choco (o de
+  raio, na chuva), os três sopros, as paredes, a caça, o sono, o corpo esfolado, o chifre, a flauta, os crânios, os blocos e as receitas;
+  quem foge deles. Rodam nos lotes `ice*`.
+- `DragonLairGameTest`: as três cavernas e os três ninhos construídos numa ordem e na outra (têm de sair iguais), sem vazar, com dono,
+  moedas e baús; onde cada covil nasce no mundo de verdade, sem cortar outra estrutura; os nove baús; os esqueletos e os lírios.
+- `IceClientTest`, `DragonClientTest` e `LairClientTest` (cliente): fotos das montarias e dos dragões em todos os estados, dos itens, da
+  tela e dos blocos, e dos seis covis nascidos sozinhos num mundo comum.
 
 Filtros: `./gradlew runGameTest -PtestesServidor=MobAttributes` e `./gradlew runClientGameTest -PtestesCliente=Showcase`.

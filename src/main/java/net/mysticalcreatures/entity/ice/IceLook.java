@@ -18,6 +18,7 @@ public final class IceLook {
     public float size = 1.0F;
     /** A camada colorida do hipocampo com nome de arco-íris: 0 = sem. */
     public int rainbow;
+    public final DragonLook dragon = new DragonLook();
 
     public float lean(Lean lean) {
         return this.leans[lean.ordinal()];
@@ -30,5 +31,6 @@ public final class IceLook {
         this.variant = this.armor = this.air = this.rainbow = 0;
         this.tail = this.roll = this.pitch = 0.0F;
         this.size = 1.0F;
+        this.dragon.reset();
     }
 }

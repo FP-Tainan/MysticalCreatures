@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "condition": "minecraft:tool/can_silk_touch",
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "mysticalcreatures:dragon_ice_spikes"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "mysticalcreatures:blocks/dragon_ice_spikes"
+}

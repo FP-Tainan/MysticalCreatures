@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "###",
+    "###",
+    "# #"
+  ],
+  "key": {
+    "#": "minecraft:diamond_block"
+  },
+  "result": {
+    "id": "mysticalcreatures:diamond_dragon_armor_body"
+  }
+}

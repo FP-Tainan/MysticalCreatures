@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "mysticalcreatures:ash",
+    "mysticalcreatures:ash",
+    "mysticalcreatures:ash",
+    "mysticalcreatures:ash",
+    "mysticalcreatures:ash",
+    "mysticalcreatures:ash",
+    "mysticalcreatures:ash",
+    "mysticalcreatures:ash",
+    "mysticalcreatures:ash"
+  ],
+  "result": {
+    "id": "minecraft:charcoal"
+  }
+}

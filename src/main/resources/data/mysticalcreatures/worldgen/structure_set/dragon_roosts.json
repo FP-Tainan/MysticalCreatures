@@ -1,0 +1,22 @@
+{
+  "structures": [
+    {
+      "structure": "mysticalcreatures:fire_dragon_roost",
+      "weight": 1
+    },
+    {
+      "structure": "mysticalcreatures:ice_dragon_roost",
+      "weight": 1
+    },
+    {
+      "structure": "mysticalcreatures:lightning_dragon_roost",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 29,
+    "separation": 19,
+    "salt": 86532
+  }
+}

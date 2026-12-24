@@ -1,4 +1,4 @@
-# Mystical Creatures: lista de criaturas (202)
+# Mystical Creatures: lista de criaturas (205)
 
 | id | Nome | Nome em inglês |
 |---|---|---|
@@ -171,6 +171,9 @@
 | hippogryph | Hipogrifo | Hippogryph |
 | amphithere | Anfíptero | Amphithere |
 | hippocampus | Hipocampo | Hippocampus |
+| fire_dragon | Dragão de Fogo | Fire Dragon |
+| ice_dragon | Dragão de Gelo | Ice Dragon |
+| lightning_dragon | Dragão Elétrico | Lightning Dragon |
 | elokosa_howler | Elokosa Uivante | Elokosa Howler |
 | elokosa | Elokosa | Elokosa |
 | sculptor | Tongbi, o Escultor | Tongbi, the Sculptor |

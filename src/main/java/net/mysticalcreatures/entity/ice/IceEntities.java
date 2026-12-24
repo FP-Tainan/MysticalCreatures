@@ -13,6 +13,10 @@ import net.mysticalcreatures.MysticalCreatures;
 /** O que o Ice and Fire põe no mundo além das criaturas, e as teclas de quem monta nelas. */
 public final class IceEntities {
     public static EntityType<ThrownHippogryphEgg> HIPPOGRYPH_EGG;
+    public static EntityType<BodyPart> BODY_PART;
+    public static EntityType<DragonEgg> DRAGON_EGG;
+    public static EntityType<DragonCharge> DRAGON_CHARGE;
+    public static EntityType<Trophy> TROPHY;
 
     private IceEntities() {}
 
@@ -20,6 +24,12 @@ public final class IceEntities {
         RideKeys.register();
         IceMenu.register();
         HIPPOGRYPH_EGG = add("hippogryph_egg", ThrownHippogryphEgg::new, 0.5F, 0.5F, type -> type.clientTrackingRange(4).updateInterval(10));
+        BODY_PART = add("body_part", BodyPart::new, 0.5F, 0.5F, type -> type.noSave().noSummon().fireImmune().clientTrackingRange(10).updateInterval(1200));
+        DRAGON_EGG = add("dragon_egg", DragonEgg::new, 0.45F, 0.55F, type -> type.fireImmune().clientTrackingRange(10));
+        DRAGON_CHARGE = add("dragon_charge", DragonCharge::new, 0.9F, 0.9F, type -> type.clientTrackingRange(8).updateInterval(2));
+        TROPHY = add("ice_skull", Trophy::new, 0.85F, 0.85F, type -> type.fireImmune().clientTrackingRange(10));
+        BreathParticle.register();
+        Fright.register();
     }
 
     private static <T extends Entity> EntityType<T> add(String id, EntityType.EntityFactory<T> factory, float width, float height, UnaryOperator<EntityType.Builder<T>> more) {

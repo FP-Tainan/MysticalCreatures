@@ -1,0 +1,5 @@
+{
+  "type": "minecraft:block",
+  "pools": [],
+  "random_sequence": "mysticalcreatures:blocks/egg_in_ice"
+}

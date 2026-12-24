@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "#mysticalcreatures:charred_blocks",
+    "#mysticalcreatures:charred_blocks",
+    "#mysticalcreatures:charred_blocks",
+    "#mysticalcreatures:charred_blocks",
+    "#mysticalcreatures:charred_blocks",
+    "#mysticalcreatures:charred_blocks",
+    "#mysticalcreatures:charred_blocks",
+    "#mysticalcreatures:charred_blocks",
+    "#mysticalcreatures:charred_blocks"
+  ],
+  "result": {
+    "id": "mysticalcreatures:ash"
+  }
+}

@@ -4031,5 +4031,640 @@
       }
     ],
     "subtitle": "subtitles.mysticalcreatures.ice.hippogryph_die"
+  },
+  "entity.ice.lightningdragon_breath_crackle": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/dragon/lightning/breath_crackle",
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.ice.lightningdragon_breath": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/dragon/lightning/breath",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.lightningdragon_breath"
+  },
+  "entity.ice.lightningdragon_adult_roar": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/dragon/lightning/adult_roar_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/dragon/lightning/adult_roar_1",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/dragon/lightning/adult_roar_2",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.lightningdragon_roar"
+  },
+  "entity.ice.lightningdragon_teen_roar": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/dragon/lightning/teen_roar_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/dragon/lightning/teen_roar_1",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/dragon/lightning/teen_roar_2",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.lightningdragon_roar"
+  },
+  "entity.ice.lightningdragon_child_roar": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/dragon/lightning/child_die_0",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.lightningdragon_roar"
+  },
+  "entity.ice.lightningdragon_child_idle": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/dragon/lightning/child_idle_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/dragon/lightning/child_idle_1",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/dragon/lightning/child_idle_2",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.lightningdragon_idle"
+  },
+  "entity.ice.lightningdragon_child_hurt": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/dragon/lightning/child_hurt_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/dragon/lightning/child_hurt_1",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/dragon/lightning/child_hurt_2",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.lightningdragon_hurt"
+  },
+  "entity.ice.lightningdragon_child_death": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/dragon/lightning/child_die_0",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.lightningdragon_death"
+  },
+  "entity.ice.lightningdragon_teen_idle": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/dragon/lightning/teen_idle_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/dragon/lightning/teen_idle_1",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/dragon/lightning/teen_idle_2",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.lightningdragon_idle"
+  },
+  "entity.ice.lightningdragon_teen_hurt": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/dragon/lightning/teen_hurt_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/dragon/lightning/teen_hurt_1",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/dragon/lightning/teen_hurt_2",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.lightningdragon_hurt"
+  },
+  "entity.ice.lightningdragon_teen_death": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/dragon/lightning/teen_die_0",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.lightningdragon_death"
+  },
+  "entity.ice.lightningdragon_adult_idle": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/dragon/lightning/adult_idle_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/dragon/lightning/adult_idle_1",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/dragon/lightning/adult_idle_2",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.lightningdragon_idle"
+  },
+  "entity.ice.lightningdragon_adult_hurt": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/dragon/lightning/adult_hurt_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/dragon/lightning/adult_hurt_1",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/dragon/lightning/adult_hurt_2",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.lightningdragon_hurt"
+  },
+  "entity.ice.lightningdragon_adult_death": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/dragon/lightning/adult_die_0",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.lightningdragon_death"
+  },
+  "entity.ice.dragon_flight": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/dragon/flight_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/dragon/flight_1",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/dragon/flight_2",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/dragon/flight_3",
+        "volume": 0.4
+      }
+    ]
+  },
+  "entity.ice.gold_pile_step": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/effects/gold_pile_step",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.gold_pile_step"
+  },
+  "entity.ice.gold_pile_break": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/effects/gold_pile_break",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.gold_pile_break"
+  },
+  "entity.ice.egg_hatch": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/effects/egg_hatch",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.dragon_hatch"
+  },
+  "entity.ice.firedragon_breath": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/dragon/fire/breath",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.firedragon_breath"
+  },
+  "entity.ice.firedragon_child_idle": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/dragon/fire/child_idle_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/dragon/fire/child_idle_1",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/dragon/fire/child_idle_2",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.firedragon_idle"
+  },
+  "entity.ice.firedragon_child_hurt": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/dragon/fire/child_hurt_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/dragon/fire/child_hurt_1",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.firedragon_hurt"
+  },
+  "entity.ice.firedragon_child_death": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/dragon/fire/child_die_0",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.firedragon_death"
+  },
+  "entity.ice.firedragon_child_roar": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/dragon/fire/child_die_0",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.firedragon_roar"
+  },
+  "entity.ice.firedragon_teen_idle": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/dragon/fire/teen_idle_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/dragon/fire/teen_idle_1",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/dragon/fire/teen_idle_2",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/dragon/fire/teen_idle_3",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/dragon/fire/teen_idle_4",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/dragon/fire/teen_idle_5",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.firedragon_idle"
+  },
+  "entity.ice.firedragon_teen_hurt": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/dragon/fire/teen_hurt_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/dragon/fire/teen_hurt_1",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.firedragon_hurt"
+  },
+  "entity.ice.firedragon_teen_death": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/dragon/fire/teen_die_0",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.firedragon_death"
+  },
+  "entity.ice.firedragon_teen_roar": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/dragon/fire/teen_roar_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/dragon/fire/teen_roar_1",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.firedragon_roar"
+  },
+  "entity.ice.firedragon_adult_idle": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/dragon/fire/adult_idle_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/dragon/fire/adult_idle_1",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/dragon/fire/adult_idle_2",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/dragon/fire/adult_idle_3",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.firedragon_idle"
+  },
+  "entity.ice.firedragon_adult_hurt": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/dragon/fire/adult_hurt_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/dragon/fire/adult_hurt_1",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/dragon/fire/adult_hurt_2",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.firedragon_hurt"
+  },
+  "entity.ice.firedragon_adult_death": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/dragon/fire/adult_hurt_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/dragon/fire/adult_hurt_1",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/dragon/fire/adult_hurt_2",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.firedragon_death"
+  },
+  "entity.ice.firedragon_adult_roar": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/dragon/fire/adult_roar_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/dragon/fire/adult_roar_1",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.firedragon_roar"
+  },
+  "entity.ice.icedragon_adult_roar": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/dragon/ice/adult_roar_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/dragon/ice/adult_roar_1",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.icedragon_roar"
+  },
+  "entity.ice.icedragon_breath": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/dragon/ice/breath",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.icedragon_breath"
+  },
+  "entity.ice.icedragon_teen_roar": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/dragon/ice/teen_roar_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/dragon/ice/teen_roar_1",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.icedragon_roar"
+  },
+  "entity.ice.icedragon_child_roar": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/dragon/ice/child_die_0",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.icedragon_roar"
+  },
+  "entity.ice.icedragon_child_idle": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/dragon/ice/child_idle_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/dragon/ice/child_idle_1",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/dragon/ice/child_idle_2",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.icedragon_idle"
+  },
+  "entity.ice.icedragon_child_hurt": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/dragon/ice/child_hurt_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/dragon/ice/child_hurt_1",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/dragon/ice/child_hurt_2",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/dragon/ice/child_hurt_3",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.icedragon_hurt"
+  },
+  "entity.ice.icedragon_child_death": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/dragon/ice/child_hurt_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/dragon/ice/child_hurt_1",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/dragon/ice/child_hurt_2",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/dragon/ice/child_hurt_3",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.icedragon_death"
+  },
+  "entity.ice.icedragon_teen_idle": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/dragon/ice/teen_idle_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/dragon/ice/teen_idle_1",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/dragon/ice/teen_idle_2",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/dragon/ice/teen_idle_3",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.icedragon_idle"
+  },
+  "entity.ice.icedragon_teen_hurt": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/dragon/ice/teen_hurt_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/dragon/ice/teen_hurt_1",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/dragon/ice/teen_hurt_2",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.icedragon_hurt"
+  },
+  "entity.ice.icedragon_teen_death": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/dragon/ice/teen_die_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/dragon/ice/teen_die_1",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.icedragon_death"
+  },
+  "entity.ice.icedragon_adult_idle": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/dragon/ice/adult_idle_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/dragon/ice/adult_idle_1",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/dragon/ice/adult_idle_2",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.icedragon_idle"
+  },
+  "entity.ice.icedragon_adult_hurt": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/dragon/ice/adult_hurt_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/dragon/ice/adult_hurt_1",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/dragon/ice/adult_hurt_2",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.icedragon_hurt"
+  },
+  "entity.ice.icedragon_adult_death": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/dragon/ice/adult_die_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/dragon/ice/adult_die_1",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.icedragon_death"
+  },
+  "entity.ice.dragonflute": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/items/dragon_flute",
+        "volume": 0.2
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.dragonflute"
   }
 }

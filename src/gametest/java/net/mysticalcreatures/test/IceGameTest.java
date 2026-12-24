@@ -6,6 +6,9 @@ import java.util.List;
 import java.util.Set;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.Connection;
@@ -26,21 +29,27 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Input;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.arrow.Arrow;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LeavesBlock;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.mysticalcreatures.Kind;
 import net.mysticalcreatures.MysticalCreatures;
+import net.mysticalcreatures.block.IceBlocks;
 import net.mysticalcreatures.entity.Creature;
 import net.mysticalcreatures.entity.ice.*;
 import net.mysticalcreatures.entity.mowz.MowzAnim;
@@ -49,7 +58,7 @@ import net.mysticalcreatures.item.IceItems;
 
 /** As criaturas do Ice and Fire (fatias 21 a 23): números, montaria, voo, itens e covis. */
 public class IceGameTest {
-    private static final String CALM = "mysticalcreatures:ice", GUEST = "mysticalcreatures:ice_guest", SKY = "mysticalcreatures:ice_sky";
+    private static final String CALM = "mysticalcreatures:ice", GUEST = "mysticalcreatures:ice_guest", SKY = "mysticalcreatures:ice_sky", RAIN = "mysticalcreatures:ice_rain", GRIEF = "mysticalcreatures:ice_grief", NIGHT = "mysticalcreatures:ice_night";
 
     /** Uma caixa que nem a pancada do hobgoblin quebra, com o chão pedido. */
     private static void room(GameTestHelper helper, net.minecraft.world.level.block.Block floor) {
@@ -183,6 +192,10 @@ public class IceGameTest {
         }
     }
 
+    private static void kill(GameTestHelper helper, LivingEntity mob, Player killer) {
+        mob.hurtServer(helper.getLevel(), helper.getLevel().damageSources().playerAttack(killer), 1000.0F);
+    }
+
     // ---------------------------------------------------------------- números
 
     @GameTest(environment = CALM)
@@ -204,7 +217,7 @@ public class IceGameTest {
     @GameTest(environment = CALM)
     public void lootMatchesTheOriginal(GameTestHelper helper) {
         Player killer = player(helper, 2, 2);
-        Object[][] table = {{"hippogryph", Set.of(Items.FEATHER, Items.LEATHER, IceItems.HIPPOGRYPH_TALON)}, {"amphithere", Set.of(IceItems.AMPHITHERE_FEATHER)}, {"hippocampus", Set.of(IceItems.SHINY_SCALES, IceItems.HIPPOCAMPUS_FIN)}};
+        Object[][] table = {{"hippogryph", Set.of(Items.FEATHER, Items.LEATHER, IceItems.HIPPOGRYPH_TALON, BuiltInRegistries.ITEM.getValue(MysticalCreatures.id("hippogryph_skull")))}, {"amphithere", Set.of(IceItems.AMPHITHERE_FEATHER, BuiltInRegistries.ITEM.getValue(MysticalCreatures.id("amphithere_skull")))}, {"hippocampus", Set.of(IceItems.SHINY_SCALES, IceItems.HIPPOCAMPUS_FIN)}};
         List<String> wrong = new ArrayList<>();
         for (Object[] row : table) {
             Creature mob = still(helper, (String) row[0], 3.5, 3.5);
@@ -397,6 +410,7 @@ public class IceGameTest {
     /** Sozinho, decola, paira, voa e volta ao chão. */
     @GameTest(environment = SKY, maxTicks = 1500, skyAccess = true)
     public void hippogryphFliesAndLands(GameTestHelper helper) {
+        hold(helper);
         Hippogryph bird = born(helper, "hippogryph", 4.0, 4.0);
         tranquil(bird);
         double floor = bird.getY();
@@ -453,9 +467,11 @@ public class IceGameTest {
         helper.onEachTick(() -> {
             if (player.isRemoved()) return;
             player.doTick();
-            lost[0] = Math.max(lost[0], player.getMaxHealth() - player.getHealth());
+            lost[0] += player.getMaxHealth() - player.getHealth();
+            // as bicadas são por sorteio: um azar grande o mataria antes da hora
+            player.setHealth(player.getMaxHealth());
         });
-        helper.startSequence().thenExecuteAfter(300, () -> helper.assertFalse(snake.isTame(), "amansou cedo")).thenWaitUntil(() -> helper.assertTrue(snake.isOwnedBy(player), "não amansou")).thenExecute(() -> {
+        helper.startSequence().thenExecuteAfter(300, () -> helper.assertFalse(snake.isTame(), "amansou cedo")).thenWaitUntil(() -> helper.assertTrue(snake.isOwnedBy(player), "não amansou no tique " + snake.tickCount)).thenExecute(() -> {
             helper.assertTrue(lost[0] > 0.0F, "não deu bicada nenhuma");
             helper.assertTrue(snake.getControllingPassenger() == player, "não obedece");
             leave(player);
@@ -465,6 +481,7 @@ public class IceGameTest {
     /** A flechada derruba o selvagem em voo e o prende no chão por dez minutos. */
     @GameTest(environment = SKY, maxTicks = 300, skyAccess = true)
     public void amphithereIsShotDown(GameTestHelper helper) {
+        hold(helper);
         Amphithere snake = born(helper, "amphithere", 4.0, 4.0);
         call(snake, "takeOff");
         helper.startSequence().thenWaitUntil(() -> helper.assertTrue(snake.isFlying() && !snake.onGround() && snake.tickCount > 15, "não voou")).thenExecute(() -> {
@@ -476,10 +493,20 @@ public class IceGameTest {
         }).thenSucceed();
     }
 
+    /**
+     * Mantém vivos os pedaços do mapa em volta da arena: quem voa para fora deles congelaria. Depois não se
+     * soltam, que as arenas vizinhas estão neles e parariam no meio; o jogo solta todos no fim do lote.
+     */
+    private static void hold(GameTestHelper helper) {
+        var center = net.minecraft.world.level.ChunkPos.containing(helper.absolutePos(new BlockPos(3, 1, 3)));
+        for (int x = -2; x <= 2; x++) for (int z = -2; z <= 2; z++) helper.getLevel().setChunkForced(center.x() + x, center.z() + z, true);
+    }
+
     /** Na ordem de seguir, voa em voltas por cima do dono: não para, não encosta no chão e não se afasta. */
     @GameTest(environment = GUEST, maxTicks = 700, skyAccess = true)
     public void amphithereCirclesOverItsOwner(GameTestHelper helper) {
         ServerPlayer owner = guest(helper, 4, 4);
+        hold(helper);
         Amphithere snake = born(helper, "amphithere", 4.0, 4.0);
         // bem acima do teto das outras arenas, onde ele pousaria
         owner.setNoGravity(true);
@@ -598,5 +625,396 @@ public class IceGameTest {
             use(one, owner, ItemStack.EMPTY);
             helper.assertTrue(one.getControllingPassenger() == owner, "não montou");
         }).thenWaitUntil(() -> helper.assertTrue(owner.hasEffect(MobEffects.WATER_BREATHING), "não respira")).thenExecute(() -> leave(owner)).thenSucceed();
+    }
+
+    // ---------------------------------------------------------------- os dragões
+
+    private static Dragon dragon(GameTestHelper helper, Element element, int variant, boolean female, int days) {
+        Dragon dragon = still(helper, element.id + "_dragon", 3.5, 3.5);
+        dragon.born(variant, female, days);
+        return dragon;
+    }
+
+    /** Com a idade vêm o tamanho, a vida, a força, o passo e a couraça. */
+    @GameTest(environment = CALM)
+    public void dragonsGrowLikeTheOriginal(GameTestHelper helper) {
+        // dias, fase, medida, vida, dano, velocidade, armadura
+        double[][] table = {{0, 1, 1.0, 20, 1, 0.15, 2.0}, {25, 2, 3.0, 116, 4, 0.2, 5.8}, {50, 3, 7.0, 212, 8, 0.25, 9.6}, {75, 4, 12.5, 308, 11, 0.3, 13.4}, {100, 5, 20.0, 404, 15, 0.35, 17.2}, {125, 5, 30.0, 500, 18, 0.4, 21.0}};
+        List<String> wrong = new ArrayList<>();
+        for (Element element : Element.values()) {
+            Dragon dragon = dragon(helper, element, 1, true, 0);
+            for (double[] row : table) {
+                dragon.setDays((int) row[0]);
+                double[] got = {dragon.days(), dragon.stage(), dragon.size(), dragon.getMaxHealth(), dragon.getAttributeBaseValue(Attributes.ATTACK_DAMAGE), dragon.getAttributeBaseValue(Attributes.MOVEMENT_SPEED), dragon.getAttributeBaseValue(Attributes.ARMOR)};
+                for (int i = 0; i < got.length; i++) if (Math.abs(got[i] - row[i]) > 1.0E-3) wrong.add(element + " " + (int) row[0] + " dias [" + i + "] = " + got[i]);
+                float wide = 0.78F * Math.min((float) row[2] * 0.35F, 7.0F);
+                if (Math.abs(dragon.getBbWidth() - wide) > 0.01F) wrong.add(element + " largura " + dragon.getBbWidth());
+            }
+            dragon.discard();
+        }
+        helper.assertTrue(wrong.isEmpty(), String.join("; ", wrong));
+        helper.succeed();
+    }
+
+    @GameTest(environment = CALM)
+    public void dragonsComeBackAsTheyWere(GameTestHelper helper) {
+        Player owner = player(helper, 2, 2);
+        Dragon dragon = dragon(helper, Element.ICE, 2, true, 63);
+        dragon.tame(owner);
+        dragon.setHunger(77);
+        dragon.setAgeless(true);
+        dragon.pack().setItem(0, new ItemStack(Items.BANNER.pick(DyeColor.LIME)));
+        dragon.pack().setItem(1, new ItemStack(BuiltInRegistries.ITEM.getValue(MysticalCreatures.id("diamond_dragon_armor_head"))));
+        helper.assertTrue(dragon.gear(0) == 3 && dragon.getAttributeBaseValue(Attributes.ARMOR) > 16.0, "a armadura não conta: " + dragon.gear(0) + " " + dragon.getAttributeBaseValue(Attributes.ARMOR));
+        Dragon copy = reloaded(helper, dragon);
+        List<String> wrong = new ArrayList<>();
+        if (copy.getVariant() != 2 || !copy.isFemale() || copy.days() != 63 || copy.hunger() != 77 || !copy.isAgeless()) wrong.add(copy.getVariant() + " " + copy.isFemale() + " " + copy.days() + " " + copy.hunger() + " " + copy.isAgeless());
+        if (copy.gear(0) != 3 || copy.banner().isEmpty() || !copy.getOwnerReference().getUUID().equals(owner.getUUID())) wrong.add("roupa " + copy.gear(0) + " " + copy.banner());
+        copy.layDead(4);
+        Dragon bones = reloaded(helper, copy);
+        if (!bones.isCorpse() || bones.decay() != 4 || !bones.isAlive()) wrong.add("corpo " + bones.isCorpse() + " " + bones.decay());
+        helper.assertTrue(wrong.isEmpty(), "não voltou: " + String.join("; ", wrong));
+        helper.succeed();
+    }
+
+    /** Carne mata a fome, peixe só a do de gelo; a ração envelhece um dia e a estragada, nunca mais; o cajado dá as ordens. */
+    @GameTest(environment = CALM)
+    public void dragonsEatAndObey(GameTestHelper helper) {
+        Player owner = player(helper, 2, 2), other = player(helper, 5, 5);
+        Dragon fire = dragon(helper, Element.FIRE, 0, true, 30);
+        fire.tame(owner);
+        use(fire, owner, new ItemStack(Items.BEEF));
+        helper.assertTrue(fire.hunger() == 80, "a carne deu " + fire.hunger());
+        helper.assertTrue(fire.foodIn(new ItemStack(Items.COD)) == 0, "o de fogo quis peixe");
+        Dragon ice = dragon(helper, Element.ICE, 0, true, 30);
+        ice.tame(owner);
+        use(ice, owner, new ItemStack(Items.COD));
+        helper.assertTrue(ice.hunger() == 70, "o peixe deu " + ice.hunger());
+        ice.discard();
+        use(fire, owner, new ItemStack(IceItems.DRAGON_MEAL));
+        helper.assertTrue(fire.days() == 31, "a ração deu " + fire.days());
+        use(fire, owner, new ItemStack(IceItems.SICKLY_DRAGON_MEAL));
+        use(fire, owner, new ItemStack(IceItems.DRAGON_MEAL));
+        helper.assertTrue(fire.isAgeless() && fire.days() == 31, "ainda envelhece: " + fire.days());
+        use(fire, other, new ItemStack(IceItems.DRAGON_STAFF));
+        int before = fire.petMode();
+        List<Integer> orders = new ArrayList<>();
+        for (int i = 0; i < 3; i++) {
+            use(fire, owner, new ItemStack(IceItems.DRAGON_STAFF));
+            orders.add(fire.petMode());
+            helper.assertTrue(fire.isOrderedToSit() == (fire.petMode() == 1), "ordem " + fire.petMode() + " e sentado = " + fire.isOrderedToSit());
+        }
+        helper.assertTrue(before == 0 && orders.equals(List.of(1, 2, 0)), "as ordens foram " + before + " e " + orders);
+        owner.setShiftKeyDown(true);
+        use(fire, owner, new ItemStack(IceItems.DRAGON_STAFF));
+        helper.assertTrue(fire.home() != null, "não marcou o lar");
+        helper.succeed();
+    }
+
+    /** O filhote vai no ombro e desce quando o dono se agacha; no jovem é o dono que sobe. */
+    @GameTest(environment = GUEST, maxTicks = 100)
+    public void dragonsCarryAndAreCarried(GameTestHelper helper) {
+        room(helper);
+        ServerPlayer owner = guest(helper, 5.5, 5.5);
+        Dragon one = dragon(helper, Element.FIRE, 0, true, 3), two = dragon(helper, Element.LIGHTNING, 1, false, 3);
+        one.tame(owner);
+        two.tame(owner);
+        use(one, owner, ItemStack.EMPTY);
+        use(two, owner, ItemStack.EMPTY);
+        helper.startSequence().thenExecuteAfter(5, () -> {
+            helper.assertTrue(one.perch() == 1 && two.perch() == 2, "ombros " + one.perch() + " e " + two.perch());
+            for (Dragon dragon : List.of(one, two)) helper.assertTrue(Math.abs(dragon.getY() - owner.getY() - 1.4) < 0.05 && dragon.distanceTo(owner) < 2.0, "não está no ombro: " + dragon.position().subtract(owner.position()));
+            owner.setShiftKeyDown(true);
+        }).thenExecuteAfter(3, () -> {
+            helper.assertTrue(one.perch() == 0 && two.perch() == 0, "não desceram");
+            owner.setShiftKeyDown(false);
+            one.setDays(60);
+            use(one, owner, ItemStack.EMPTY);
+            helper.assertTrue(one.getControllingPassenger() == owner, "não montou");
+        }).thenExecuteAfter(3, () -> {
+            helper.assertTrue(owner.getY() > one.getY() + 1.0 && owner.distanceTo(one) < one.getBbWidth() * 2.0F, "o assento: " + owner.position().subtract(one.position()));
+            leave(owner);
+        }).thenSucceed();
+    }
+
+    /** Morto, o corpo fica; o vidro leva sangue e a mão tira escama, coração, ossos e, no fim, a caveira. */
+    @GameTest(environment = CALM, maxTicks = 100)
+    public void deadDragonsAreSkinned(GameTestHelper helper) {
+        room(helper);
+        Player hunter = player(helper, 2, 2);
+        Dragon dragon = dragon(helper, Element.FIRE, 1, true, 80);
+        Item armor = BuiltInRegistries.ITEM.getValue(MysticalCreatures.id("iron_dragon_armor_tail"));
+        dragon.pack().setItem(4, new ItemStack(armor));
+        dragon.kill(helper.getLevel());
+        helper.startSequence().thenExecuteAfter(30, () -> {
+            helper.assertTrue(dragon.isCorpse() && !dragon.isRemoved() && !dragon.isSkeletal(), "o corpo sumiu");
+            helper.assertTrue(onGround(helper).contains(armor), "não soltou a armadura");
+            use(dragon, hunter, new ItemStack(Items.GLASS_BOTTLE));
+            helper.assertTrue(hunter.getInventory().contains(new ItemStack(IceItems.BLOOD.get(Element.FIRE))) || hunter.getMainHandItem().is(IceItems.BLOOD.get(Element.FIRE)), "não encheu o vidro");
+            hunter.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+            for (int i = 1; i < 16; i++) use(dragon, hunter, ItemStack.EMPTY);
+            List<Item> got = onGround(helper);
+            List<String> wrong = new ArrayList<>();
+            for (Item item : List.of(IceItems.HEARTS.get(Element.FIRE), IceItems.DRAGON_BONE, BuiltInRegistries.ITEM.getValue(MysticalCreatures.id("fire_dragon_skull")))) if (!got.contains(item)) wrong.add(item.toString());
+            if (got.stream().noneMatch(item -> item.toString().contains("dragon_egg_"))) wrong.add("ovo da fêmea");
+            if (got.stream().noneMatch(item -> item.toString().contains("dragon_scales_green") || item.toString().contains("dragon_flesh"))) wrong.add("escama ou carne");
+            helper.assertTrue(wrong.isEmpty(), "faltou " + wrong + " em " + got);
+        }).thenWaitUntil(() -> helper.assertTrue(dragon.isRemoved(), "o corpo não acabou: " + dragon.decay())).thenSucceed();
+    }
+
+    /** O ovo de fogo choca no fogo, o de gelo congela na água e choca dentro do gelo; o golpe o faz voltar a ser item. */
+    @GameTest(environment = CALM, maxTicks = 200)
+    public void dragonEggsHatch(GameTestHelper helper) {
+        room(helper);
+        Player owner = player(helper, 2, 2);
+        helper.setBlock(new BlockPos(2, 0, 5), Blocks.NETHERRACK);
+        helper.setBlock(new BlockPos(2, 1, 5), Blocks.FIRE);
+        DragonEgg hot = DragonEgg.lay(helper.getLevel(), helper.absoluteVec(new Vec3(2.5, 1, 5.5)), Element.FIRE.egg(2), owner.getUUID());
+        hot.setAge(DragonEgg.HATCHING - 10);
+        DragonEgg cold = DragonEgg.lay(helper.getLevel(), helper.absoluteVec(new Vec3(3.5, 1, 1.5)), Element.FIRE.egg(1), null);
+        cold.setAge(DragonEgg.HATCHING - 10);
+        BlockPos pool = new BlockPos(5, 0, 2);
+        helper.setBlock(pool, Blocks.WATER);
+        DragonEgg.lay(helper.getLevel(), helper.absoluteVec(new Vec3(5.5, 0.2, 2.5)), Element.ICE.egg(3), owner.getUUID()).freezeAround(helper.getLevel(), helper.absolutePos(pool));
+        helper.assertBlockPresent(IceBlocks.EGG_IN_ICE, pool);
+        ((IceBlocks.FrozenEgg) helper.getLevel().getBlockEntity(helper.absolutePos(pool))).hold(Element.ICE.egg(3), DragonEgg.HATCHING - 5, owner.getUUID());
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(near(helper, Dragon.class).size() == 2, "nasceram " + near(helper, Dragon.class).size())).thenExecute(() -> {
+            for (Dragon chick : near(helper, Dragon.class)) {
+                int color = chick.element() == Element.FIRE ? 2 : 3;
+                helper.assertTrue(chick.element() != Element.LIGHTNING && chick.getVariant() == color && chick.days() == 0 && chick.isTame() && chick.getOwnerReference().getUUID().equals(owner.getUUID()), "nasceu errado: " + chick.element() + " " + chick.getVariant() + " " + chick.days() + " " + chick.isTame());
+            }
+            helper.assertBlockPresent(Blocks.WATER, pool);
+            helper.assertTrue(cold.isAlive() && cold.age() == DragonEgg.HATCHING - 10, "chocou no frio");
+            cold.hurtServer(helper.getLevel(), helper.getLevel().damageSources().playerAttack(owner), 1.0F);
+            helper.assertTrue(cold.isRemoved() && onGround(helper).contains(IceItems.DRAGON_EGGS.get(Element.FIRE.egg(1))), "não voltou a ser item");
+        }).thenSucceed();
+    }
+
+    /** O de raio só choca debaixo de chuva. */
+    @GameTest(environment = RAIN, skyAccess = true, maxTicks = 400)
+    public void lightningEggsHatchInTheRain(GameTestHelper helper) {
+        helper.setBiome(Biomes.PLAINS);
+        helper.setBlock(new BlockPos(3, 0, 3), Blocks.STONE);
+        DragonEgg egg = DragonEgg.lay(helper.getLevel(), helper.absoluteVec(new Vec3(3.5, 1, 3.5)), Element.LIGHTNING.egg(0), null);
+        egg.setAge(DragonEgg.HATCHING - 10);
+        helper.succeedWhen(() -> helper.assertTrue(near(helper, Dragon.class).stream().anyMatch(chick -> chick.element() == Element.LIGHTNING && !chick.isTame()), "não chocou: " + egg.age() + " " + helper.getLevel().precipitationAt(egg.blockPosition())));
+    }
+
+    /** Dois adultos com a mistura do lírio deles fazem um ninho e põem um ovo. */
+    @GameTest(environment = GUEST, skyAccess = true, maxTicks = 700)
+    public void dragonsNest(GameTestHelper helper) {
+        for (int x = 0; x < 8; x++) for (int z = 0; z < 8; z++) helper.setBlock(new BlockPos(x, 0, z), Blocks.GRASS_BLOCK);
+        ServerPlayer owner = guest(helper, 1, 1);
+        List<Dragon> pair = new ArrayList<>();
+        for (int i = 0; i < 2; i++) {
+            Dragon dragon = born(helper, "fire_dragon", 2.5 + i * 3, 3.5);
+            dragon.born(i, i == 0, 80);
+            tranquil(dragon);
+            dragon.tame(owner);
+            use(dragon, owner, new ItemStack(IceItems.STEWS.get(Element.FIRE)));
+            helper.assertTrue(dragon.isInLove(), "não quis a mistura");
+            pair.add(dragon);
+        }
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(!near(helper, DragonEgg.class).isEmpty(), "nenhum ovo")).thenExecute(() -> {
+            DragonEgg egg = near(helper, DragonEgg.class).getFirst();
+            BlockPos nest = BlockPos.containing(egg.position()).below();
+            int hay = 0;
+            for (BlockPos pos : BlockPos.betweenClosed(nest.offset(-1, 0, -1), nest.offset(1, 0, 1))) if (helper.getLevel().getBlockState(pos).is(IceBlocks.DRAGON_NEST)) hay++;
+            helper.assertTrue(hay == 8 && helper.getLevel().getBlockState(nest).is(Blocks.DIRT_PATH) && Element.ofEgg(egg.egg()) == Element.FIRE, "o ninho tem " + hay + " e o meio é " + helper.getLevel().getBlockState(nest));
+            pair.forEach(Entity::discard);
+            egg.discard();
+            leave(owner);
+        }).thenSucceed();
+    }
+
+    private static void breathes(GameTestHelper helper, Element element) {
+        room(helper, Blocks.GRASS_BLOCK);
+        Dragon dragon = still(helper, element.id + "_dragon", 1.8, 3.5);
+        dragon.born(0, true, 24);
+        Mob golem = helper.spawn(EntityTypes.IRON_GOLEM, new Vec3(5.5, 1, 3.5));
+        golem.setNoAi(true);
+        face(dragon, golem);
+        helper.onEachTick(() -> { if (dragon.isAlive()) call(dragon, "blow", helper.getLevel(), golem.position()); });
+        helper.succeedWhen(() -> {
+            helper.assertTrue(golem.getHealth() < golem.getMaxHealth(), "não feriu");
+            boolean mark = element == Element.FIRE ? golem.isOnFire() : element == Element.LIGHTNING || golem.hasEffect(net.mysticalcreatures.entity.fangs.FangEffects.FROZEN);
+            helper.assertTrue(mark, "não deixou marca");
+            IceBlocks.Ground ground = IceBlocks.GROUND.get(element);
+            int spoiled = 0;
+            for (int x = 1; x < 7; x++) for (int z = 1; z < 7; z++) if (helper.getBlockState(new BlockPos(x, 0, z)).is(ground.grass())) spoiled++;
+            helper.assertTrue(spoiled > 0, "o chão ficou como era");
+        });
+    }
+
+    @GameTest(environment = GRIEF, maxTicks = 300)
+    public void fireDragonsBurnTheGround(GameTestHelper helper) {
+        breathes(helper, Element.FIRE);
+    }
+
+    @GameTest(environment = GRIEF, maxTicks = 300)
+    public void iceDragonsFreezeTheGround(GameTestHelper helper) {
+        breathes(helper, Element.ICE);
+    }
+
+    @GameTest(environment = GRIEF, maxTicks = 300)
+    public void lightningDragonsCrackTheGround(GameTestHelper helper) {
+        breathes(helper, Element.LIGHTNING);
+    }
+
+    /** O jovem abre caminho no que estiver em volta dele, menos no que é duro demais. */
+    @GameTest(environment = GRIEF, maxTicks = 100)
+    public void grownDragonsBreakWalls(GameTestHelper helper) {
+        room(helper);
+        for (int y = 1; y < 4; y++) helper.setBlock(new BlockPos(5, y, 3), Blocks.OAK_PLANKS);
+        helper.setBlock(new BlockPos(2, 1, 3), Blocks.OBSIDIAN);
+        Dragon dragon = puppet(helper, "fire_dragon", 3.7, 3.5);
+        dragon.born(0, true, 60);
+        helper.succeedWhen(() -> {
+            helper.assertBlockPresent(Blocks.AIR, new BlockPos(5, 2, 3));
+            helper.assertBlockPresent(Blocks.OBSIDIAN, new BlockPos(2, 1, 3));
+        });
+    }
+
+    /** O selvagem com fome caça o gado e se farta dele. */
+    @GameTest(environment = CALM, maxTicks = 900)
+    public void wildDragonsHunt(GameTestHelper helper) {
+        room(helper);
+        Dragon dragon = born(helper, "ice_dragon", 2.0, 3.5);
+        dragon.born(1, false, 30);
+        dragon.setHunger(0);
+        Mob pig = helper.spawn(EntityTypes.PIG, new Vec3(5.5, 1, 3.5));
+        pig.setNoAi(true);
+        helper.succeedWhen(() -> helper.assertTrue(!pig.isAlive() && dragon.hunger() > 0, "o porco tem " + pig.getHealth() + " e a fome é " + dragon.hunger() + ", alvo " + dragon.getTarget()));
+    }
+
+    /** O gado e os aldeões correm do dragão. */
+    @GameTest(environment = CALM, maxTicks = 300)
+    public void animalsFleeFromDragons(GameTestHelper helper) {
+        room(helper);
+        dragon(helper, Element.FIRE, 0, true, 10).setPos(helper.absoluteVec(new Vec3(1.5, 1, 1.5)));
+        Mob cow = helper.spawn(EntityTypes.COW, new Vec3(3.0, 1, 2.5));
+        helper.succeedWhen(() -> {
+            var fleeing = new boolean[1];
+            try {
+                var field = Mob.class.getDeclaredField("goalSelector");
+                field.setAccessible(true);
+                fleeing[0] = ((net.minecraft.world.entity.ai.goal.GoalSelector) field.get(cow)).getAvailableGoals().stream().anyMatch(goal -> goal.isRunning() && goal.getGoal() instanceof net.minecraft.world.entity.ai.goal.AvoidEntityGoal<?>);
+            } catch (ReflectiveOperationException e) {
+                throw new AssertionError(e);
+            }
+            helper.assertTrue(fleeing[0], "a vaca não fugiu");
+        });
+    }
+
+    /** De noite ele dorme, e acorda com um golpe. */
+    @GameTest(environment = NIGHT, maxTicks = 600)
+    public void dragonsSleepAtNight(GameTestHelper helper) {
+        room(helper);
+        Dragon dragon = born(helper, "fire_dragon", 3.5, 3.5);
+        dragon.born(0, true, 20);
+        tranquil(dragon);
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(dragon.isAsleep(), "não dormiu")).thenExecute(() -> {
+            dragon.hurtServer(helper.getLevel(), helper.getLevel().damageSources().generic(), 1.0F);
+            helper.assertFalse(dragon.isAsleep(), "não acordou");
+        }).thenSucceed();
+    }
+
+    /** Montado, ele morde e sopra quando o cavaleiro manda. */
+    @GameTest(environment = GUEST, maxTicks = 200)
+    public void riddenDragonsBreatheOnCommand(GameTestHelper helper) {
+        room(helper);
+        Dragon dragon = puppet(helper, "lightning_dragon", 2.5, 3.5);
+        dragon.born(0, true, 60);
+        ServerPlayer owner = guest(helper, 6, 6);
+        dragon.tame(owner);
+        use(dragon, owner, ItemStack.EMPTY);
+        dragon.setKeys(IceMount.KEY_BREATH | IceMount.KEY_STRIKE);
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(dragon.isBreathing() && dragon.anim() == MowzAnim.DRAGON_BITE, "não obedeceu: " + dragon.isBreathing() + " " + dragon.anim())).thenExecute(() -> dragon.setKeys(0))
+                .thenWaitUntil(() -> helper.assertFalse(dragon.isBreathing(), "não parou de soprar")).thenExecute(() -> leave(owner)).thenSucceed();
+    }
+
+    /** O chifre guarda o dragão e o devolve igual; a flauta chama para o chão o que voa. */
+    @GameTest(environment = CALM)
+    public void hornAndFluteCallDragons(GameTestHelper helper) {
+        room(helper);
+        Player owner = player(helper, 2, 2);
+        Dragon dragon = dragon(helper, Element.LIGHTNING, 2, true, 40);
+        dragon.tame(owner);
+        dragon.setNoGravity(true);
+        call(dragon, "setFlying", true);
+        ItemStack flute = new ItemStack(IceItems.DRAGON_FLUTE);
+        flute.getItem().use(helper.getLevel(), owner, InteractionHand.MAIN_HAND);
+        helper.assertFalse(dragon.isFlying() || dragon.isHovering(), "não desceu com a flauta");
+        use(dragon, owner, new ItemStack(IceItems.DRAGON_HORN));
+        ItemStack horn = owner.getMainHandItem();
+        helper.assertTrue(dragon.isRemoved() && horn.has(DataComponents.ENTITY_DATA) && horn.has(DataComponents.CUSTOM_MODEL_DATA), "não entrou no chifre");
+        BlockPos floor = helper.absolutePos(new BlockPos(4, 0, 4));
+        horn.useOn(new net.minecraft.world.item.context.UseOnContext(owner, InteractionHand.MAIN_HAND, new net.minecraft.world.phys.BlockHitResult(Vec3.atCenterOf(floor).add(0.0, 0.5, 0.0), Direction.UP, floor, false)));
+        List<Dragon> freed = near(helper, Dragon.class);
+        helper.assertTrue(freed.size() == 1 && freed.getFirst().getVariant() == 2 && freed.getFirst().days() == 40 && freed.getFirst().isFemale() && freed.getFirst().getOwnerReference().getUUID().equals(owner.getUUID()), "voltou outro: " + freed);
+        helper.assertFalse(horn.has(DataComponents.ENTITY_DATA), "o chifre continua cheio");
+        helper.succeed();
+    }
+
+    /** O crânio vai no chão ou na parede com o tamanho do dono dele, e volta à mão com a mesma idade. */
+    @GameTest(environment = CALM)
+    public void skullsAreTrophies(GameTestHelper helper) {
+        room(helper);
+        Player owner = player(helper, 4, 4);
+        ItemStack skull = IceItems.skull(Element.ICE, 110);
+        BlockPos floor = helper.absolutePos(new BlockPos(3, 0, 3)), wall = helper.absolutePos(new BlockPos(3, 3, 7));
+        skull.copy().useOn(new net.minecraft.world.item.context.UseOnContext(helper.getLevel(), owner, InteractionHand.MAIN_HAND, skull.copy(), new net.minecraft.world.phys.BlockHitResult(Vec3.atCenterOf(floor).add(0.0, 0.5, 0.0), Direction.UP, floor, false)) {});
+        skull.copy().useOn(new net.minecraft.world.item.context.UseOnContext(helper.getLevel(), owner, InteractionHand.MAIN_HAND, skull.copy(), new net.minecraft.world.phys.BlockHitResult(Vec3.atCenterOf(wall).add(0.0, 0.0, -0.5), Direction.NORTH, wall, false)) {});
+        List<Trophy> placed = near(helper, Trophy.class);
+        helper.assertTrue(placed.size() == 2 && placed.stream().filter(Trophy::isOnWall).count() == 1 && placed.stream().allMatch(trophy -> trophy.days() == 110 && trophy.head() == Trophy.Head.ICE_DRAGON), "os crânios: " + placed);
+        placed.getFirst().hurtServer(helper.getLevel(), helper.getLevel().damageSources().playerAttack(owner), 1.0F);
+        List<ItemEntity> back = near(helper, ItemEntity.class);
+        helper.assertTrue(placed.getFirst().isRemoved() && back.size() == 1 && back.getFirst().getItem().getOrDefault(IceItems.DRAGON_AGE, 0) == 110, "não voltou à mão: " + back);
+        helper.succeed();
+    }
+
+    /** O chão estragado pelo sopro volta ao que era, o dos covis não; as moedas se empilham e rendem o dobro das camadas. */
+    @GameTest(environment = CALM)
+    public void dragonBlocksBehave(GameTestHelper helper) {
+        room(helper);
+        var level = helper.getLevel();
+        List<String> wrong = new ArrayList<>();
+        BlockPos pos = helper.absolutePos(new BlockPos(2, 1, 2));
+        BlockState[][] table = {{Blocks.GRASS_BLOCK.defaultBlockState()}, {Blocks.COARSE_DIRT.defaultBlockState()}, {Blocks.ANDESITE.defaultBlockState()}, {Blocks.COBBLESTONE.defaultBlockState()}, {Blocks.GRAVEL.defaultBlockState()}, {Blocks.DIRT_PATH.defaultBlockState()}};
+        Item[] kinds = {Items.GRASS_BLOCK, Items.DIRT, Items.STONE, Items.COBBLESTONE, Items.GRAVEL, Items.DIRT_PATH};
+        for (Element element : Element.values()) for (int i = 0; i < table.length; i++) {
+            BlockState spoiled = DragonBreath.spoiled(element, table[i][0]);
+            if (!spoiled.getBlock().toString().contains(element.ground) || !spoiled.getValue(IceBlocks.REVERTS)) wrong.add(element + ": " + table[i][0] + " virou " + spoiled);
+            level.setBlock(pos, spoiled, 2);
+            for (int n = 0; n < 5000 && level.getBlockState(pos).is(spoiled.getBlock()); n++) level.getBlockState(pos).randomTick(level, pos, level.getRandom());
+            if (!level.getBlockState(pos).getBlock().asItem().equals(kinds[i])) wrong.add(spoiled + " voltou como " + level.getBlockState(pos));
+        }
+        if (!DragonBreath.spoiled(Element.FIRE, Blocks.OAK_LOG.defaultBlockState()).is(IceBlocks.ASH) || !DragonBreath.spoiled(Element.ICE, Blocks.OAK_PLANKS.defaultBlockState()).is(IceBlocks.FROZEN_SPLINTERS)) wrong.add("a madeira");
+        Item[] coins = {Items.GOLD_NUGGET, Items.IRON_NUGGET, Items.COPPER_NUGGET};
+        for (Element element : Element.values()) for (int layers = 1; layers <= 8; layers++) {
+            BlockState pile = IceBlocks.PILES.get(element).defaultBlockState().setValue(IceBlocks.Pile.LAYERS, layers);
+            List<ItemStack> drops = net.minecraft.world.level.block.Block.getDrops(pile, level, pos, null, null, ItemStack.EMPTY);
+            if (drops.size() != 1 || !drops.getFirst().is(coins[element.ordinal()]) || drops.getFirst().getCount() != layers * 2) wrong.add(pile + " deu " + drops);
+        }
+        BlockState spikes = IceBlocks.DRAGON_ICE_SPIKES.defaultBlockState();
+        Mob cow = dummy(helper, 5, 5);
+        Dragon ice = dragon(helper, Element.ICE, 0, true, 5);
+        spikes.getBlock().stepOn(level, pos, spikes, cow);
+        spikes.getBlock().stepOn(level, pos, spikes, ice);
+        if (cow.getHealth() >= cow.getMaxHealth() || ice.getHealth() < ice.getMaxHealth()) wrong.add("os espinhos: " + cow.getHealth() + " " + ice.getHealth());
+        level.setBlock(pos.below(), Blocks.SAND.defaultBlockState(), 2);
+        if (!IceBlocks.LILIES.get(Element.FIRE).defaultBlockState().canSurvive(level, pos) || IceBlocks.LILIES.get(Element.ICE).defaultBlockState().canSurvive(level, pos)) wrong.add("os lírios na areia");
+        helper.assertTrue(wrong.isEmpty(), String.join("; ", wrong));
+        helper.succeed();
+    }
+
+    /** Todas as receitas dos dragões foram entendidas pelo jogo. */
+    @GameTest(environment = CALM)
+    public void dragonRecipesExist(GameTestHelper helper) {
+        List<String> all = new ArrayList<>(List.of("dragon_flute", "dragon_horn", "dragon_staff", "dragon_meal", "sickly_dragon_meal", "dragon_nest", "dragon_ice", "dragon_ice_spikes", "fire_stew", "frost_stew", "lightning_stew", "ash", "charcoal_from_ash", "gravel_from_crackled_blocks", "blue_ice_from_dragon_ice", "gold_pile", "silver_pile", "copper_pile", "stick_from_smelting_frozen_splinters", "grass_block_from_smelting_frozen_grass"));
+        for (String metal : new String[] {"iron", "copper", "golden", "diamond"}) for (String piece : new String[] {"head", "neck", "body", "tail"}) all.add(metal + "_dragon_armor_" + piece);
+        all.removeIf(id -> helper.getLevel().getServer().getRecipeManager().byKey(ResourceKey.create(Registries.RECIPE, MysticalCreatures.id(id))).isPresent());
+        helper.assertTrue(all.isEmpty(), "faltam as receitas " + all);
+        helper.succeed();
     }
 }

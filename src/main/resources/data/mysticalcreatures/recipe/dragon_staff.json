@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S",
+    "T",
+    "T"
+  ],
+  "key": {
+    "S": "#mysticalcreatures:dragon_skulls",
+    "T": "minecraft:stick"
+  },
+  "result": {
+    "id": "mysticalcreatures:dragon_staff"
+  }
+}

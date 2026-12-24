@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " B ",
+    " BB",
+    "IB "
+  ],
+  "key": {
+    "B": "mysticalcreatures:dragon_bone",
+    "I": "minecraft:stick"
+  },
+  "result": {
+    "id": "mysticalcreatures:dragon_horn"
+  }
+}

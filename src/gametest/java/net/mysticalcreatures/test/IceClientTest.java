@@ -120,16 +120,21 @@ public class IceClientTest extends MowzClientTest {
     }
 
     protected void chest(ClientGameTestContext context, TestServerContext server) {
+        this.chest(context, server, 0, "mowz_gelo_itens");
+    }
+
+    /** Um baú com 54 dos itens do Ice and Fire, a partir de tal um. */
+    protected void chest(ClientGameTestContext context, TestServerContext server, int from, String name) {
         server.runOnServer(s -> {
             List<ItemStack> all = new ArrayList<>();
             for (Item item : IceItems.ALL) all.add(new ItemStack(item));
             for (Kind kind : Kind.all()) if (kind.ice != Kind.Ice.NONE) all.add(new ItemStack(BuiltInRegistries.ITEM.getValue(MysticalCreatures.id(kind.id + "_spawn_egg"))));
             SimpleContainer chest = new SimpleContainer(54);
-            for (int i = 0; i < Math.min(54, all.size()); i++) chest.setItem(i, all.get(i));
+            for (int i = from; i < Math.min(from + 54, all.size()); i++) chest.setItem(i - from, all.get(i));
             s.getPlayerList().getPlayers().getFirst().openMenu(new SimpleMenuProvider((id, inventory, player) -> ChestMenu.sixRows(id, inventory, chest), Component.literal("Ice and Fire")));
         });
         context.waitTicks(10);
-        context.takeScreenshot("mowz_gelo_itens");
+        context.takeScreenshot(name);
         server.runOnServer(s -> s.getPlayerList().getPlayers().getFirst().closeContainer());
         context.waitTicks(3);
     }

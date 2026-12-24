@@ -87,7 +87,7 @@ public final class DwarfVillageStructure extends Structure {
         DwarfCavern cavern = DwarfCavern.around(pieces.pieces().stream().map(StructurePiece::getBoundingBox).toList(), this.margin, this.height,
                 context.seed() ^ chunk.x() * 341873128712L ^ chunk.z() * 132897987541L);
         BoundingBox box = cavern.getBoundingBox();
-        if (box.minY() <= context.heightAccessor().getMinY() + 2 || !this.underRock(context, box) || overlaps(context, box)) return Optional.empty();
+        if (box.minY() <= context.heightAccessor().getMinY() + 2 || !this.underRock(context, box) || overlaps(context, box, AVOIDED)) return Optional.empty();
         // a caverna primeiro: as casas entram depois, por cima do que ela escavou
         StructurePiecesBuilder all = new StructurePiecesBuilder();
         all.addPiece(cavern);
@@ -106,9 +106,10 @@ public final class DwarfVillageStructure extends Structure {
         return true;
     }
 
-    private static boolean overlaps(GenerationContext context, BoundingBox box) {
+    /** Se uma estrutura destes conjuntos, no lugar em que ela de fato nasce, toca esta caixa. */
+    static boolean overlaps(GenerationContext context, BoundingBox box, List<ResourceKey<StructureSet>> avoided) {
         HolderGetter<StructureSet> sets = context.registryAccess().lookupOrThrow(Registries.STRUCTURE_SET);
-        for (ResourceKey<StructureSet> key : AVOIDED) {
+        for (ResourceKey<StructureSet> key : avoided) {
             StructureSet set = sets.get(key).map(Holder::value).orElse(null);
             if (set == null || !(set.placement() instanceof RandomSpreadStructurePlacement placement)) continue;
             int spacing = placement.spacing();

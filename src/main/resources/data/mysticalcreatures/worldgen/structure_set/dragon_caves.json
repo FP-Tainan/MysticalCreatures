@@ -1,0 +1,22 @@
+{
+  "structures": [
+    {
+      "structure": "mysticalcreatures:fire_dragon_cave",
+      "weight": 1
+    },
+    {
+      "structure": "mysticalcreatures:ice_dragon_cave",
+      "weight": 1
+    },
+    {
+      "structure": "mysticalcreatures:lightning_dragon_cave",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 25,
+    "separation": 19,
+    "salt": 41021
+  }
+}

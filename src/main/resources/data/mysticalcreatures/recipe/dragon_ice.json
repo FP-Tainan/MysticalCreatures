@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#mysticalcreatures:frozen_blocks",
+    "#mysticalcreatures:frozen_blocks",
+    "#mysticalcreatures:frozen_blocks",
+    "#mysticalcreatures:frozen_blocks",
+    "#mysticalcreatures:frozen_blocks",
+    "#mysticalcreatures:frozen_blocks",
+    "#mysticalcreatures:frozen_blocks",
+    "#mysticalcreatures:frozen_blocks",
+    "#mysticalcreatures:frozen_blocks"
+  ],
+  "result": {
+    "id": "mysticalcreatures:dragon_ice"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "mysticalcreatures:dragon_ice",
+    "mysticalcreatures:dragon_ice",
+    "mysticalcreatures:dragon_ice",
+    "mysticalcreatures:dragon_ice"
+  ],
+  "result": {
+    "id": "minecraft:blue_ice"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "mysticalcreatures:dragon_scales_white",
+          "weight": 60
+        },
+        {
+          "type": "minecraft:item",
+          "name": "mysticalcreatures:ice_dragon_flesh",
+          "weight": 40
+        },
+        {
+          "type": "minecraft:item",
+          "name": "mysticalcreatures:dragon_egg_white",
+          "weight": 2
+        }
+      ]
+    }
+  ],
+  "random_sequence": "mysticalcreatures:entities/dragon/white_female"
+}

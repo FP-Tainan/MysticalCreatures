@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BMB",
+    "MBM",
+    "BMB"
+  ],
+  "key": {
+    "B": "minecraft:bone",
+    "M": "#mysticalcreatures:dragon_food_meat"
+  },
+  "result": {
+    "id": "mysticalcreatures:dragon_meal"
+  }
+}

@@ -1,19 +1,28 @@
 package net.mysticalcreatures.client.ice;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
 import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
+import net.minecraft.client.renderer.item.ItemModelResolver;
+import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.ItemDisplayContext;
 import net.mysticalcreatures.Kind;
 import net.mysticalcreatures.MysticalCreatures;
 import net.mysticalcreatures.client.CreatureRenderState;
 import net.mysticalcreatures.client.CreatureRenderer;
 import net.mysticalcreatures.client.JsonModels;
 import net.mysticalcreatures.client.MysticalCreaturesClient;
+import net.mysticalcreatures.entity.ice.Dragon;
+import net.mysticalcreatures.entity.ice.DragonLook;
+import net.mysticalcreatures.entity.ice.Element;
 import net.mysticalcreatures.entity.ice.IceCreature;
 import net.mysticalcreatures.entity.ice.IceEntities;
 import net.mysticalcreatures.entity.ice.IceMenu;
@@ -27,6 +36,12 @@ public final class IceRenderers {
         r.kind("hippogryph", 0.8F, JsonModels.location("ice_hippogryph"), HippogryphModel::new);
         r.kind("amphithere", 1.6F, JsonModels.location("ice_amphithere"), AmphithereModel::new);
         r.kind("hippocampus", 0.8F, JsonModels.location("ice_hippocampus"), HippocampusModel::new);
+        for (Element element : Element.values()) {
+            String name = element.id + "_dragon";
+            r.layer(JsonModels.location(name), () -> JsonModels.layer(name));
+            r.kind(name, 1.0F, JsonModels.location(name), root -> new DragonModel(root, name));
+        }
+        DragonRenderers.register();
         EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, IceEntities.HIPPOGRYPH_EGG, ThrownItemRenderer::new);
         MenuScreens.ScreenConstructor<IceMenu, IceScreen> screen = IceScreen::new;
         Registry.register(BuiltInClientRegistries.MENU_SCREEN, BuiltInRegistries.MENU.getKey(IceMenu.TYPE), screen);
@@ -37,21 +52,42 @@ public final class IceRenderers {
         return MysticalCreatures.id("textures/entity/ice/" + name + ".png");
     }
 
-    public static void layers(CreatureRenderer renderer, Kind.Ice species) {
+    static Identifier dragon(String name) {
+        return texture("dragon/" + name);
+    }
+
+    public static void layers(CreatureRenderer renderer, EntityRendererProvider.Context context, Kind.Ice species) {
         switch (species) {
             case HIPPOGRYPH -> renderer.addMowzLayer(new IceLayer(renderer, "hippogryph_gear"));
             case HIPPOCAMPUS -> renderer.addMowzLayer(new IceLayer(renderer, "hippocampus_gear"));
+            case FIRE_DRAGON, ICE_DRAGON, LIGHTNING_DRAGON -> renderer.addMowzLayer(new DragonLayer(renderer, context, Element.of(species)));
             default -> { }
         }
     }
 
     /** O que a criatura conta ao desenho; de olhos fechados, a textura é outra. */
-    public static void extract(IceCreature entity, CreatureRenderState state, float partialTick) {
+    public static void extract(IceCreature entity, CreatureRenderState state, ItemModelResolver items, float partialTick) {
         entity.look(state.ice, partialTick);
-        if (state.ice.blink) state.mowz.texture = entity.kind().variants.get(Math.floorMod(entity.getVariant(), entity.kind().variants.size())) + "_blink";
+        if (entity instanceof Dragon dragon) {
+            Element element = dragon.element();
+            DragonLook look = state.ice.dragon;
+            boolean closed = state.ice.blink || look.asleep || look.corpse;
+            state.mowz.texture = "ice/dragon/" + (look.skeletal ? element.id + "_skeleton_" + look.stage : element.colors.get(Math.floorMod(entity.getVariant(), 4)) + "_" + look.stage + (closed ? "_sleeping" : ""));
+            // o tamanho do filhote já está na conta do corpo
+            state.ageScale = 1.0F;
+            items.updateForLiving(state.boneItems.computeIfAbsent(DragonLayer.BANNER, key -> new ItemStackRenderState()), dragon.banner(), ItemDisplayContext.NONE, dragon);
+        } else if (state.ice.blink) state.mowz.texture = entity.kind().variants.get(Math.floorMod(entity.getVariant(), entity.kind().variants.size())) + "_blink";
+    }
+
+    /** O raio que o dragão sopra, da boca até onde acerta. */
+    public static void bolt(CreatureRenderState state, PoseStack poseStack, SubmitNodeCollector collector) {
+        DragonLook dragon = state.ice.dragon;
+        if (dragon.bolt) DragonBolt.submit(dragon.boltFrom, dragon.boltTo, state.ageInTicks, state.variant + 1L, 0.05F * (0.5F + 0.6F * Math.min(state.ice.size * 1.05F, 7.0F)), poseStack, collector);
     }
 
     public static void scale(Kind.Ice species, CreatureRenderState state, PoseStack poseStack) {
+        // o dragão embica com o corpo todo
+        if (state.ice.pitch != 0.0F && species.isDragon()) poseStack.rotateDegrees(Axis.XP, state.ice.pitch);
         float size = switch (species) {
             case HIPPOGRYPH -> 1.2F;
             case AMPHITHERE -> 2.0F;

@@ -2,6 +2,7 @@ package net.mysticalcreatures.entity.ice;
 
 import java.util.EnumSet;
 import java.util.function.Consumer;
+import java.util.function.DoubleSupplier;
 import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ItemParticleOption;
@@ -81,6 +82,25 @@ public abstract class IceMount extends IceCreature {
 
     /** Do cruzamento nasce o ovo ou o filhote. */
     protected void bear(ServerLevel level, IceMount partner) {}
+
+    /** Este outro, da mesma espécie e também pronto, serve de par. */
+    protected boolean pairsWith(IceMount other) {
+        return true;
+    }
+
+    /** Até onde procura par, em blocos. */
+    protected double mateRange() {
+        return 8.0;
+    }
+
+    /** A que distância do par nasce o filhote. */
+    protected double mateReach() {
+        return Math.max(3.0, 2.0 * this.getBbWidth());
+    }
+
+    protected int mateXp() {
+        return this.random.nextInt(7) + 1;
+    }
 
     /** A flauta de osso de dragão manda descer. */
     public void heedFlute(Player player) {}
@@ -379,7 +399,7 @@ public abstract class IceMount extends IceCreature {
             if (!this.self.isInLove() || this.self.isInSittingPose()) return false;
             double near = Double.MAX_VALUE;
             this.partner = null;
-            for (IceMount other : this.self.level().getEntitiesOfClass(IceMount.class, this.self.getBoundingBox().inflate(8.0), other -> other != this.self && other.getType() == this.self.getType() && other.isInLove())) {
+            for (IceMount other : this.self.level().getEntitiesOfClass(IceMount.class, this.self.getBoundingBox().inflate(this.self.mateRange()), other -> other != this.self && other.getType() == this.self.getType() && other.isInLove() && this.self.pairsWith(other))) {
                 double distance = this.self.distanceToSqr(other);
                 if (distance >= near) continue;
                 this.partner = other;
@@ -409,7 +429,7 @@ public abstract class IceMount extends IceCreature {
             if (this.partner == null || !(this.self.level() instanceof ServerLevel level)) return;
             this.self.getLookControl().setLookAt(this.partner, 10.0F, this.self.getMaxHeadXRot());
             this.self.getNavigation().moveTo(this.partner, this.speed);
-            double close = Math.max(9.0, 4.0 * this.self.getBbWidth() * this.self.getBbWidth());
+            double close = this.self.mateReach() * this.self.mateReach();
             if (++this.together < 60 || this.self.distanceToSqr(this.partner) >= close) return;
             IceMount partner = this.partner;
             this.self.bear(level, partner);
@@ -418,7 +438,7 @@ public abstract class IceMount extends IceCreature {
                 parent.love = 0;
             }
             this.self.hearts(level, 7);
-            if (level.getGameRules().get(GameRules.MOB_DROPS)) level.addFreshEntity(new ExperienceOrb(level, this.self.getX(), this.self.getY(), this.self.getZ(), this.self.getRandom().nextInt(7) + 1));
+            if (level.getGameRules().get(GameRules.MOB_DROPS)) level.addFreshEntity(new ExperienceOrb(level, this.self.getX(), this.self.getY(), this.self.getZ(), this.self.mateXp()));
         }
     }
 
@@ -426,11 +446,15 @@ public abstract class IceMount extends IceCreature {
     protected static final class Fetch extends Goal {
         private final IceMount self;
         private final Predicate<ItemStack> wants;
-        private final double reachSqr;
+        private final DoubleSupplier reachSqr;
         private final Consumer<ItemEntity> eats;
         private @Nullable ItemEntity food;
 
         public Fetch(IceMount self, Predicate<ItemStack> wants, double reachSqr, Consumer<ItemEntity> eats) {
+            this(self, wants, () -> reachSqr, eats);
+        }
+
+        public Fetch(IceMount self, Predicate<ItemStack> wants, DoubleSupplier reachSqr, Consumer<ItemEntity> eats) {
             this.self = self;
             this.wants = wants;
             this.reachSqr = reachSqr;
@@ -472,7 +496,7 @@ public abstract class IceMount extends IceCreature {
 
         @Override
         public void tick() {
-            if (this.food == null || !this.food.isAlive() || this.self.distanceToSqr(this.food) > this.reachSqr) return;
+            if (this.food == null || !this.food.isAlive() || this.self.distanceToSqr(this.food) > this.reachSqr.getAsDouble()) return;
             this.eats.accept(this.food);
             ItemStack left = this.food.getItem().copy();
             left.shrink(1);

@@ -71,6 +71,8 @@ public final class MysticalCreatures implements ModInitializer {
         net.mysticalcreatures.world.Monastery.register();
         net.mysticalcreatures.world.DwarfVillageStructure.register();
         net.mysticalcreatures.world.NestFeature.register();
+        net.mysticalcreatures.world.DragonLair.register();
+        net.mysticalcreatures.world.DragonBones.register();
         net.mysticalcreatures.world.GnomeFarmProcessor.register();
         net.mysticalcreatures.world.ContainerLootProcessor.register();
         net.mysticalcreatures.entity.MountMenu.register();
@@ -79,6 +81,7 @@ public final class MysticalCreatures implements ModInitializer {
         net.mysticalcreatures.block.GoblinCampBlocks.register();
         net.mysticalcreatures.entity.Dwarfs.register();
         net.mysticalcreatures.block.WyvernLairBlocks.register();
+        net.mysticalcreatures.block.IceBlocks.register();
         net.mysticalcreatures.entity.moc.MocEntities.register();
         net.mysticalcreatures.entity.fangs.FangEntities.register();
         net.mysticalcreatures.entity.prim.PrimEntities.register();

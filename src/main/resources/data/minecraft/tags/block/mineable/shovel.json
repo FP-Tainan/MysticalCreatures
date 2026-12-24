@@ -7,6 +7,23 @@
     "mysticalcreatures:wyvern_dirt",
     "mysticalcreatures:wyvern_grass_block",
     "mysticalcreatures:raked_sand",
-    "mysticalcreatures:red_raked_sand"
+    "mysticalcreatures:red_raked_sand",
+    "mysticalcreatures:charred_dirt",
+    "mysticalcreatures:charred_grass",
+    "mysticalcreatures:charred_gravel",
+    "mysticalcreatures:charred_dirt_path",
+    "mysticalcreatures:frozen_dirt",
+    "mysticalcreatures:frozen_grass",
+    "mysticalcreatures:frozen_gravel",
+    "mysticalcreatures:frozen_dirt_path",
+    "mysticalcreatures:crackled_dirt",
+    "mysticalcreatures:crackled_grass",
+    "mysticalcreatures:crackled_gravel",
+    "mysticalcreatures:crackled_dirt_path",
+    "mysticalcreatures:ash",
+    "mysticalcreatures:dragon_nest",
+    "mysticalcreatures:gold_pile",
+    "mysticalcreatures:silver_pile",
+    "mysticalcreatures:copper_pile"
   ]
 }

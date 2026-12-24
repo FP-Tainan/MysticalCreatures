@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:bowl",
+    "minecraft:blaze_rod",
+    "mysticalcreatures:fire_lily"
+  ],
+  "result": {
+    "id": "mysticalcreatures:fire_stew"
+  }
+}

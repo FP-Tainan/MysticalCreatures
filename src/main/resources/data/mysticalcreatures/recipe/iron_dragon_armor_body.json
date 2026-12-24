@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "###",
+    "###",
+    "# #"
+  ],
+  "key": {
+    "#": "minecraft:iron_block"
+  },
+  "result": {
+    "id": "mysticalcreatures:iron_dragon_armor_body"
+  }
+}

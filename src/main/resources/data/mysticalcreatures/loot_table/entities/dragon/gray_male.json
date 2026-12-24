@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "mysticalcreatures:dragon_scales_gray",
+          "weight": 60
+        },
+        {
+          "type": "minecraft:item",
+          "name": "mysticalcreatures:fire_dragon_flesh",
+          "weight": 40
+        }
+      ]
+    }
+  ],
+  "random_sequence": "mysticalcreatures:entities/dragon/gray_male"
+}

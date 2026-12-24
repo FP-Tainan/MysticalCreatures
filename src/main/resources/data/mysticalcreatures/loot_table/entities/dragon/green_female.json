@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "mysticalcreatures:dragon_scales_green",
+          "weight": 60
+        },
+        {
+          "type": "minecraft:item",
+          "name": "mysticalcreatures:fire_dragon_flesh",
+          "weight": 40
+        },
+        {
+          "type": "minecraft:item",
+          "name": "mysticalcreatures:dragon_egg_green",
+          "weight": 2
+        }
+      ]
+    }
+  ],
+  "random_sequence": "mysticalcreatures:entities/dragon/green_female"
+}
