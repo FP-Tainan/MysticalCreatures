@@ -21,6 +21,9 @@
     "mysticalcreatures:troll_weapon_column_frost",
     "mysticalcreatures:troll_weapon_hammer",
     "mysticalcreatures:troll_weapon_trunk",
-    "mysticalcreatures:troll_weapon_trunk_frost"
+    "mysticalcreatures:troll_weapon_trunk_frost",
+    "mysticalcreatures:dread_sword",
+    "mysticalcreatures:dread_knight_sword",
+    "mysticalcreatures:dread_queen_sword"
   ]
 }

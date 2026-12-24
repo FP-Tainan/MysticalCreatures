@@ -19,10 +19,14 @@ import net.mysticalcreatures.MysticalCreatures;
 /** As moradas nascidas de verdade num mundo comum de semente fixa: a mais próxima de cada uma, com quem mora nela. */
 public class HomeClientTest implements FabricClientGameTest {
     /** A morada, quem mora nela, e de onde se tira a foto de fora: a distância e a altura. */
-    private record Home(String id, String owner, double far, double high) {}
+    protected record Home(String id, String owner, double far, double high) {}
 
     private static final List<Home> HOMES = List.of(new Home("cyclops_cave", "cyclops", 28.0, 14.0), new Home("hydra_cave", "hydra", 20.0, 10.0), new Home("pixie_village", "pixie", 24.0, 20.0),
             new Home("siren_island", "siren", 22.0, 12.0), new Home("gorgon_temple", "gorgon", 24.0, 14.0), new Home("graveyard", "", 17.0, 11.0));
+
+    protected List<Home> homes() {
+        return HOMES;
+    }
 
     @Override
     public void runTest(ClientGameTestContext context) {
@@ -43,7 +47,7 @@ public class HomeClientTest implements FabricClientGameTest {
                 return old;
             });
             StringBuilder wrong = new StringBuilder();
-            for (Home home : HOMES) this.visit(context, server, home, wrong);
+            for (Home home : this.homes()) this.visit(context, server, home, wrong);
             context.runOnClient(minecraft -> minecraft.options.renderDistance().set(far));
             if (!wrong.isEmpty()) throw new AssertionError(wrong.toString());
         }

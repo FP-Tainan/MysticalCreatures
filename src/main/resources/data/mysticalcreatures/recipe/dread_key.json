@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    "SGS",
+    "SSS"
+  ],
+  "key": {
+    "S": "mysticalcreatures:dread_shard",
+    "G": "mysticalcreatures:sapphire_gem"
+  },
+  "result": {
+    "id": "mysticalcreatures:dread_key"
+  }
+}

@@ -53,6 +53,19 @@ public abstract class IceCreature extends MowzieCreature {
             case DEATH_WORM -> DeathWorm::new;
             case SEA_SERPENT -> SeaSerpent::new;
             case HYDRA -> Hydra::new;
+            case DREAD_THRALL -> DreadThrall::new;
+            case DREAD_GHOUL -> DreadGhoul::new;
+            case DREAD_BEAST -> DreadBeast::new;
+            case DREAD_SCUTTLER -> DreadScuttler::new;
+            case DREAD_KNIGHT -> DreadKnight::new;
+            case DREAD_LICH -> DreadLich::new;
+            case DREAD_QUEEN -> DreadQueen::new;
+            case MYRMEX_WORKER -> MyrmexWorker::new;
+            case MYRMEX_SOLDIER -> MyrmexSoldier::new;
+            case MYRMEX_SENTINEL -> MyrmexSentinel::new;
+            case MYRMEX_ROYAL -> MyrmexRoyal::new;
+            case MYRMEX_QUEEN -> MyrmexQueen::new;
+            case MYRMEX_SWARMER -> MyrmexSwarmer::new;
             default -> throw new IllegalArgumentException("sem espécie");
         };
     }

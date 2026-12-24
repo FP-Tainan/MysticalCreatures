@@ -66,6 +66,8 @@ for (const m of [...text.matchAll(/\n   private void (\w+)\(\) \{/g)]) {
     text = text.replace(new RegExp('\\b' + m[1] + '\\(\\);', 'g'), () => body);
 }
 const axes = ['X', 'Y', 'Z'];
+// a ajuda dos myrmex: o ângulo em graus, somado ao descanso (rotate) ou contado a partir do zero (rotateFrom)
+text = text.replace(/\bModelUtils\.rotateFrom\(animator, /g, 'rotateMinus(animator, ').replace(/\bModelUtils\.rotate\(animator, /g, 'rotate(animator, ').replace(/\bvoid m_6973_\(/, 'void setupAnim(');
 text = calls(text, 'rotate', a => a[0] === 'animator' ? `animator.rotate(${a[1]}, ${a.slice(2).map(v => `(${v}) * Math.PI / 180.0F`).join(', ')})` : `rotate(${a.join(', ')})`);
 // a rotação absoluta: o quadro soma o que falta da pose de descanso até ela
 text = calls(text, 'rotateMinus', a => `animator.rotate(${a[1]}, ${a.slice(2).map((v, i) => `(${v}) * Math.PI / 180.0F - ${a[1]}.rotateAngle${axes[i]}`).join(', ')})`);

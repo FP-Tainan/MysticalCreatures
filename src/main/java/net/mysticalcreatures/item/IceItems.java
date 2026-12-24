@@ -83,6 +83,8 @@ public final class IceItems {
         HIPPOCAMPUS_FIN = plain("hippocampus_fin");
         registerDragons();
         BeastItems.register();
+        DreadItems.register();
+        MyrmexItems.register();
     }
 
     private static void registerDragons() {

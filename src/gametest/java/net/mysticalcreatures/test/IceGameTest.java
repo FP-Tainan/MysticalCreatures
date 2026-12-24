@@ -583,6 +583,8 @@ public class IceGameTest {
         snake.animate(MowzAnim.AMPHITHERE_WING_BLAST);
         List<String> way = new ArrayList<>();
         helper.onEachTick(() -> {
+            // o alarme de outra prova, com um aldeão ferido por perto, pode lhe trocar o alvo
+            if (snake.getTarget() != golem) snake.setTarget(golem);
             if (way.size() < 24) way.add(snake.tickCount + ":" + snake.anim() + (snake.getTarget() == golem ? "" : " sem alvo") + " a " + (int) (snake.distanceTo(golem) * 10.0F) + " " + (int) golem.getHealth());
         });
         // os ticks dela, e não os da prova: o lugar pode demorar a acordar

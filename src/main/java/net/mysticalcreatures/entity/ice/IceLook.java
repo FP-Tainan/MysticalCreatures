@@ -33,6 +33,11 @@ public final class IceLook {
     /** O raio do olhar da cocatriz, dos olhos dela até a presa; nada = não há. */
     public @Nullable Vec3 beam;
     public float beamFrom, heat;
+    /** Os mortos do pavor: a rainha dormindo, o cavaleiro montado e de escudo erguido. */
+    public boolean asleep, riding, guard;
+    /** Os myrmex: larva, pupa ou adulto, com carga na boca ou nas patas, e a sentinela enterrada. */
+    public int stage = Myrmex.Stage.ADULT.ordinal();
+    public boolean carrying, hiding;
     public final DragonLook dragon = new DragonLook();
     public final Heads heads = new Heads();
 
@@ -66,7 +71,8 @@ public final class IceLook {
         this.tail = this.roll = this.pitch = 0.0F;
         this.size = 1.0F;
         this.beam = null;
-        this.paper = this.ancient = false;
+        this.paper = this.ancient = this.asleep = this.riding = this.guard = this.carrying = this.hiding = false;
+        this.stage = Myrmex.Stage.ADULT.ordinal();
         this.rise = 0.0F;
         Arrays.fill(this.trailYaw, 0.0F);
         Arrays.fill(this.trailPitch, 0.0F);

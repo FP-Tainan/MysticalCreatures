@@ -38,6 +38,8 @@
     "mysticalcreatures:pixie_house_oak",
     "mysticalcreatures:pixie_house_dark_oak",
     "mysticalcreatures:pixie_house_spruce",
-    "mysticalcreatures:ghost_chest"
+    "mysticalcreatures:ghost_chest",
+    "mysticalcreatures:myrmex_desert_cocoon",
+    "mysticalcreatures:myrmex_jungle_cocoon"
   ]
 }

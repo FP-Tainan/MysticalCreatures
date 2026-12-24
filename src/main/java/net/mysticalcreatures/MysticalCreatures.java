@@ -86,6 +86,7 @@ public final class MysticalCreatures implements ModInitializer {
         net.mysticalcreatures.block.IceBlocks.register();
         net.mysticalcreatures.block.PixieBlocks.register();
         net.mysticalcreatures.block.GraveyardBlocks.register();
+        net.mysticalcreatures.block.MyrmexBlocks.register();
         net.mysticalcreatures.entity.moc.MocEntities.register();
         net.mysticalcreatures.entity.fangs.FangEntities.register();
         net.mysticalcreatures.entity.prim.PrimEntities.register();

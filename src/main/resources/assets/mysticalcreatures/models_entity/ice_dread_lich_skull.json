@@ -1,0 +1,1 @@
+{"texW":64,"texH":32,"scale":1,"parts":[{"name":"bipedHead","pos":[0,0,0],"rot":[0,0,0],"cubes":[{"uv":[0,0],"from":[-4,-8,-4],"size":[8,8,8],"mirror":false,"inflate":-0.5}]},{"name":"bipedHeadwear","pos":[0,0,0],"rot":[0,0,0],"cubes":[{"uv":[32,0],"from":[-4,-8,-4],"size":[8,8,8],"mirror":false,"inflate":0}]}],"keys":{}}

@@ -8,6 +8,12 @@
     "mysticalcreatures:void_eye",
     "mysticalcreatures:bluff",
     "mysticalcreatures:elokosa",
-    "mysticalcreatures:elokosa_howler"
+    "mysticalcreatures:elokosa_howler",
+    "mysticalcreatures:myrmex_worker",
+    "mysticalcreatures:myrmex_soldier",
+    "mysticalcreatures:myrmex_sentinel",
+    "mysticalcreatures:myrmex_royal",
+    "mysticalcreatures:myrmex_queen",
+    "mysticalcreatures:myrmex_swarmer"
   ]
 }

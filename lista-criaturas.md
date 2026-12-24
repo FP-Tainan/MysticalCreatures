@@ -1,4 +1,4 @@
-# Mystical Creatures: lista de criaturas (216)
+# Mystical Creatures: lista de criaturas (229)
 
 | id | Nome | Nome em inglês |
 |---|---|---|
@@ -185,6 +185,19 @@
 | death_worm | Verme da Morte | Death Worm |
 | sea_serpent | Serpente Marinha | Sea Serpent |
 | hydra | Hidra | Hydra |
+| dread_thrall | Servo do Pavor | Dread Thrall |
+| dread_ghoul | Carniçal do Pavor | Dread Ghoul |
+| dread_beast | Fera do Pavor | Dread Beast |
+| dread_scuttler | Rastejador do Pavor | Dread Scuttler |
+| dread_knight | Cavaleiro do Pavor | Dread Knight |
+| dread_lich | Lich do Pavor | Dread Lich |
+| dread_queen | Rainha do Pavor | Dread Queen |
+| myrmex_worker | Operária Myrmex | Myrmex Worker |
+| myrmex_soldier | Soldado Myrmex | Myrmex Soldier |
+| myrmex_sentinel | Sentinela Myrmex | Myrmex Sentinel |
+| myrmex_royal | Princesa Myrmex | Myrmex Royal |
+| myrmex_queen | Rainha Myrmex | Myrmex Queen |
+| myrmex_swarmer | Voadora Myrmex | Myrmex Swarmer |
 | elokosa_howler | Elokosa Uivante | Elokosa Howler |
 | elokosa | Elokosa | Elokosa |
 | sculptor | Tongbi, o Escultor | Tongbi, the Sculptor |

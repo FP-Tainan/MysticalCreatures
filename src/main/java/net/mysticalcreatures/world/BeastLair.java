@@ -16,11 +16,11 @@ import net.minecraft.world.level.levelgen.structure.StructureType;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
 import net.mysticalcreatures.MysticalCreatures;
 
-/** Onde moram as outras criaturas: a caverna do ciclope, a toca da hidra, a vila das pixies, a ilha das sereias, o templo da górgona e o cemitério. */
+/** Onde moram as outras criaturas: a caverna do ciclope, a toca da hidra, a vila das pixies, a ilha das sereias, o templo da górgona, o cemitério, o mausoléu do pavor e os formigueiros dos myrmex. */
 public final class BeastLair extends Structure {
     public enum Home implements StringRepresentable {
         /** O raio de cada uma, quanto o chão pode variar debaixo dela e quanto ela desce por baixo dele. */
-        CYCLOPS_CAVE(16, 6, 4), HYDRA_CAVE(10, 4, 4), PIXIE_VILLAGE(28, 10, 4), SIREN_ISLAND(20, 64, 4), GORGON_TEMPLE(12, 5, 14), GRAVEYARD(9, 3, 4);
+        CYCLOPS_CAVE(16, 6, 4), HYDRA_CAVE(10, 4, 4), PIXIE_VILLAGE(28, 10, 4), SIREN_ISLAND(20, 64, 4), GORGON_TEMPLE(12, 5, 14), GRAVEYARD(9, 3, 4), MAUSOLEUM(15, 6, 4), MYRMEX_NEST_DESERT(22, 10, 26), MYRMEX_NEST_JUNGLE(22, 12, 26);
 
         public static final Codec<Home> CODEC = StringRepresentable.fromEnum(Home::values);
         final int radius, slope, deep;
@@ -51,6 +51,8 @@ public final class BeastLair extends Structure {
     public static void register() {
         TYPE = Registry.register(BuiltInRegistries.STRUCTURE_TYPE, MysticalCreatures.id("beast_lair"), () -> CODEC);
         BeastHome.TYPE = Registry.register(BuiltInRegistries.STRUCTURE_PIECE, MysticalCreatures.id("beast_home"), (StructurePieceType.ContextlessType) BeastHome::new);
+        Mausoleum.TYPE = Registry.register(BuiltInRegistries.STRUCTURE_PIECE, MysticalCreatures.id("mausoleum"), (StructurePieceType.ContextlessType) Mausoleum::new);
+        MyrmexNest.TYPE = Registry.register(BuiltInRegistries.STRUCTURE_PIECE, MysticalCreatures.id("myrmex_nest"), (StructurePieceType.ContextlessType) MyrmexNest::new);
     }
 
     @Override
@@ -77,7 +79,12 @@ public final class BeastLair extends Structure {
         RandomSource random = context.random();
         BlockPos at = new BlockPos(x, sea ? surface - 1 : surface, z);
         int floor = low;
-        return Optional.of(new GenerationStub(at, builder -> builder.addPiece(new BeastHome(this.home, at, floor, random.nextLong()))));
+        if (this.home == Home.MYRMEX_NEST_DESERT || this.home == Home.MYRMEX_NEST_JUNGLE) {
+            if (surface - this.home.deep - 4 < context.heightAccessor().getMinY()) return Optional.empty();
+            MyrmexNest nest = MyrmexNest.under(MyrmexNest.Size.BIG, at, this.home == Home.MYRMEX_NEST_JUNGLE, random.nextLong(), (gx, gz) -> height(context, gx, gz, Heightmap.Types.WORLD_SURFACE_WG));
+            return Optional.of(new GenerationStub(at, builder -> builder.addPiece(nest)));
+        }
+        return Optional.of(new GenerationStub(at, builder -> builder.addPiece(this.home == Home.MAUSOLEUM ? new Mausoleum(at, floor, random.nextLong()) : new BeastHome(this.home, at, floor, random.nextLong()))));
     }
 
     private static int height(GenerationContext context, int x, int z, Heightmap.Types type) {

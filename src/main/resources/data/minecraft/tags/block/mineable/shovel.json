@@ -25,6 +25,10 @@
     "mysticalcreatures:gold_pile",
     "mysticalcreatures:silver_pile",
     "mysticalcreatures:copper_pile",
-    "mysticalcreatures:graveyard_soil"
+    "mysticalcreatures:graveyard_soil",
+    "mysticalcreatures:myrmex_desert_resin_block",
+    "mysticalcreatures:myrmex_desert_sticky_resin",
+    "mysticalcreatures:myrmex_jungle_resin_block",
+    "mysticalcreatures:myrmex_jungle_sticky_resin"
   ]
 }

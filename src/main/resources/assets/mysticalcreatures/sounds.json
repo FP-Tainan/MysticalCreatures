@@ -5391,5 +5391,105 @@
       }
     ],
     "subtitle": "subtitles.mysticalcreatures.ice.cyclops_blinded"
+  },
+  "entity.ice.dread_ghoul_idle": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/dread/ghoul_idle_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/dread/ghoul_idle_1",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.dread_ghoul_idle"
+  },
+  "entity.ice.dread_lich_summon": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/dread/lich_summon_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/dread/lich_summon_1",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.dread_lich_summon"
+  },
+  "entity.ice.myrmex_bite": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/myrmex/bite_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/myrmex/bite_1",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.myrmex_bite"
+  },
+  "entity.ice.myrmex_sting": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/myrmex/sting_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/myrmex/sting_1",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.myrmex_sting"
+  },
+  "entity.ice.myrmex_idle": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/myrmex/idle_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/myrmex/idle_1",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/myrmex/idle_2",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.myrmex_idle"
+  },
+  "entity.ice.myrmex_walk": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/myrmex/walk",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.myrmex_walk"
+  },
+  "entity.ice.myrmex_hurt": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/myrmex/hurt_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/myrmex/hurt_1",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.myrmex_hurt"
+  },
+  "entity.ice.myrmex_die": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/myrmex/die",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.myrmex_die"
   }
 }

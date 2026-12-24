@@ -31,6 +31,8 @@
       "net.mysticalcreatures.test.IceGameTest",
       "net.mysticalcreatures.test.DragonLairGameTest",
       "net.mysticalcreatures.test.BeastGameTest",
+      "net.mysticalcreatures.test.DreadGameTest",
+      "net.mysticalcreatures.test.MyrmexGameTest",
       "net.mysticalcreatures.test.TavernGameTest"
     ],
     "fabric-client-gametest": [
@@ -54,6 +56,9 @@
       "net.mysticalcreatures.test.DragonClientTest",
       "net.mysticalcreatures.test.LairClientTest",
       "net.mysticalcreatures.test.HomeClientTest",
+      "net.mysticalcreatures.test.DwellingClientTest",
+      "net.mysticalcreatures.test.DreadClientTest",
+      "net.mysticalcreatures.test.MyrmexClientTest",
       "net.mysticalcreatures.test.BeastClientTest",
       "net.mysticalcreatures.test.SculptorClientTest",
       "net.mysticalcreatures.test.MonasteryClientTest",

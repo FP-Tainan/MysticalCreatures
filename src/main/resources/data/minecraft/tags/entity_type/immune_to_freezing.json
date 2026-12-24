@@ -2,6 +2,14 @@
   "values": [
     "mysticalcreatures:ice_golem",
     "mysticalcreatures:frostmaw",
-    "mysticalcreatures:ice_dragon"
+    "mysticalcreatures:ice_dragon",
+    "mysticalcreatures:dread_thrall",
+    "mysticalcreatures:dread_ghoul",
+    "mysticalcreatures:dread_beast",
+    "mysticalcreatures:dread_scuttler",
+    "mysticalcreatures:dread_knight",
+    "mysticalcreatures:dread_lich",
+    "mysticalcreatures:dread_queen",
+    "mysticalcreatures:dread_horse"
   ]
 }

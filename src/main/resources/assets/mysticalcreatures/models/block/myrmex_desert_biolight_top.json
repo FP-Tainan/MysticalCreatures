@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "mysticalcreatures:block/myrmex_desert_biolight_top"
+  }
+}

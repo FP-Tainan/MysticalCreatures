@@ -1,6 +1,6 @@
 # Porte das criaturas para o 26.4
 
-O Mystical Creatures junta 216 criaturas de 18 mods (lista em `lista-criaturas.md`) numa entidade só, `Creature`,
+O Mystical Creatures junta 229 criaturas de 18 mods (lista em `lista-criaturas.md`) numa entidade só, `Creature`,
 guiada pelos dados de cada `Kind` (lista em `Kinds.java`). Este arquivo diz de onde vem cada uma, o que já está pronto,
 o que falta e em que ordem o trabalho vai.
 
@@ -14,7 +14,12 @@ O resumo que importa está aqui.
 **100% (560 de 560 pontos)** da lista de 89 criaturas. A fatia 11 trouxe as quatro estruturas: o acampamento orc, a
 estátua dos gnomos, o acampamento dos homens-lagarto e o acampamento goblin.
 
-**Na conta geral, 64% (1301 de 2040).** A fatia 22 trouxe a segunda parte do Ice and Fire (74 pontos): o troll, o fantasma do
+**Na conta geral, 68% (1383 de 2040).** A fatia 23 terminou o Ice and Fire (82 pontos): os sete do pavor (o servo, o carniçal, a fera, o
+rastejador, o cavaleiro com o cavalo dele, o lich e a rainha), com as espadas, os cajados, a chave que acorda a rainha e o mausoléu
+onde ela dorme; e as seis castas dos myrmex (a operária, o soldado, a sentinela, a princesa, a rainha e a voadora), com os ovos, a
+infância em três fases, a confiança da colônia, as trocas, o cajado, o enxame, os blocos e os formigueiros do deserto e da selva.
+
+Antes da fatia 23: **64% (1301 de 2040).** A fatia 22 trouxe a segunda parte do Ice and Fire (74 pontos): o troll, o fantasma do
 cemitério, a pixie, a cocatriz, a górgona, a sereia, a ave estinfália, o ciclope, o verme da morte, a serpente marinha e a hidra,
 com a cabeça que petrifica, o canto que puxa quem ouve, a estátua de pedra, as armas do troll, o baú e a terra do cemitério, as
 casas e o jarro da pixie, o olho do ciclope e o coração da hidra, e as seis moradas onde elas nascem.
@@ -148,7 +153,7 @@ Se uma peça sair (por exemplo, se a licença não deixar portar os discos), ela
 | 20 | **Mowzie's Mobs, parte 2**: a Foliata, o Grutáceo, o Lanterno, o Rochedo, a tribo umvuthana e a Elokosa | 48 | feita |
 | 21 | **Ice and Fire, parte 1**: a base dos dragões e os 3 dragões; anfíptero, hipogrifo e hipocampo | 10 + 46 | feita |
 | 22 | **Ice and Fire, parte 2**: serpente marinha, hidra, ciclope, verme da morte, górgona, sereia, cocatriz, ave estinfália, pixie, troll e fantasma | 74 | feita |
-| 23 | **Ice and Fire, parte 3**: a colônia dos myrmex e as 7 criaturas do pavor | 4 + 82 | a fazer |
+| 23 | **Ice and Fire, parte 3**: a colônia dos myrmex e as 7 criaturas do pavor | 4 + 82 | feita |
 | 24 | **Saint's Dragons**: os 9 dragões, a mercadora e o Moop | 6 + 82 | a fazer |
 | 25 | **Mar**: Thalassophobia e o dragão do oceano e o mermorph do Sea Dwellers | 100 | a fazer |
 | 26 | **Alex's Mobs, parte 1**: os 5 grandes e alguns médios | 64 | a fazer |
@@ -772,6 +777,35 @@ Goblins da taverna e da caravana do Goblins Tyranny:
   campos vêm com o pedaço do mundo em que moram (`WildBeasts`), e não somem. Nem elas nem as moradas perigosas ficam a menos de 400
   blocos do centro do mundo.
 
+## O que a fatia 23 decidiu (24/12/2026, pode ser revisto)
+
+- **Os do pavor obedecem.** Cada um segue quem o chamou, briga por ele e volta ao pó quando a rainha morre. O lich e a rainha não passam
+  de um limite de servos, e quem eles chamam nasce à vista deles, nunca do outro lado de uma parede. Saem da terra com o gesto do
+  original, e nenhum briga com outro morto do pavor.
+- **Rainha.** No original ela não tinha luta nenhuma: só o corpo, a barra e a espada. Aqui ela dorme no mausoléu até alguém encostar a
+  chave nela, e a luta é deste mod: a espada em arco, a saraivada de caveiras, a fileira de cravos de gelo, o chamado e, da metade da vida
+  para baixo, a nevasca, que só gela quem ela enxerga. Um golpe tira no máximo um décimo da vida dela. Sem ninguém para enfrentar, ela
+  volta ao trono e se refaz.
+- **Chave.** O lich a larga quando um jogador o mata (no original, uma vez em dez, e não servia para nada); também se faz com oito cacos
+  e uma safira.
+- **Cavaleiro.** Um em cada três já vem montado, e um dos dois do mausoléu também pode vir. O cavalo só existe com ele.
+- **Lich.** Solta caveiras que perseguem o alvo e chama reforços; o cajado dele faz o mesmo na mão de quem o tomar, contra os monstros.
+- **Mausoléu.** Planta própria, como as outras moradas: uma nave de ardósia e gelo azul nos campos de neve, com seis túmulos e o trono.
+- **Colônia.** O que uma colônia sabe (a planta, os moradores, quanto confia em cada jogador e contra quem está brigando) fica gravado com o
+  mundo. Ela começa odiando todo mundo; de 25 pontos em diante tolera, de 50 em diante negocia e de 75 em diante obedece ao cajado. Resina
+  largada perto de uma operária vale cinco pontos; bater e matar custam caro. Essa conta é a do original. Lá o cajado abria uma tela para mexer
+  nas salas; aqui ele conta como a colônia anda e manda a rainha parar ou voltar a pôr.
+- **Trabalho.** Elas andam pela planta do formigueiro, de ponto em ponto, em vez de procurar caminho às cegas. A operária carrega ovos e
+  larvas para o berçário, colhe plantas de dia, junta o que está largado e enche os casulos do celeiro; o soldado escolta uma operária;
+  a sentinela sai, se enterra e agarra quem passa; a princesa toma sol e voa. Nada disso quebra bloco com `mobGriefing` desligado.
+- **Infância.** O ovo só choca debaixo de um teto. Larva e pupa duram dez minutos cada uma e não saem do lugar.
+- **Rainha myrmex.** Duas princesas de voo se casam longe de outra colônia, uma vira rainha e cava um formigueiro pequeno, com a planta
+  deste mod. A que sai do ovo que um jogador pôs no chão já nasce obedecendo a ele.
+- **Trocas.** Cada casta tem a sua lista, e a moeda é a resina da raça dela. As listas e os preços são deste mod.
+- **Voadora.** É o enxame em item: cinco delas brigam um minuto e meio por quem as soltou.
+- **Formigueiro.** O grande vem com o mundo, no deserto e na selva: o salão da rainha, quatro salas, duas rampas até a superfície, quinze
+  moradores, quatro ovos, uma larva, uma pupa e os casulos cheios.
+
 ## Licenças dos mods de origem (lidas em 23/12/2026)
 
 O `fabric.mod.json` diz "porte particular, sem distribuição", mas o repositório no GitHub é **público**, então as texturas,
@@ -953,7 +987,7 @@ Todos andam a 0,2. Os esqueletos têm 80% dos números dos vivos.
 | bluff | EntityBluff | espreita como pedra; pancada, fenda e voo aonde não se anda | M |
 | elokosa, elokosa_howler | EntityElokosa, EntityElokosaHowler | de dia cochila e foge; à noite cerca, salta, se agarra a paredes e copas; a Uivante chama o bando | G |
 
-### Ice and Fire (Forge 1.20.1, Citadel e modelos em poses) — 30 (6 feitas na fatia 21, 11 na 22)
+### Ice and Fire (Forge 1.20.1, Citadel e modelos em poses) — 30 (6 feitas na fatia 21, 11 na 22, 13 na 23)
 
 | criatura | original | comportamento (feito) | tam. |
 |---|---|---|---|
@@ -971,6 +1005,19 @@ Todos andam a 0,2. Os esqueletos têm 80% dos números dos vivos.
 | death_worm | EntityDeathWorm | vive dentro da areia e salta de baixo; choca, cresce e se deixa montar com a vara; engole dinamite | G |
 | sea_serpent | EntitySeaSerpent | nada com o corpo em cadeia, salta, morde, sopra bolhas e parte barcos; sete cores e a anciã | G |
 | hydra | EntityHydra | de uma a nove cabeças que mordem e cospem; a cortada volta em duas, a queimada não | G |
+| dread_thrall | EntityDreadThrall | esqueleto do pavor, com pedaços de armadura de oito feitios | M |
+| dread_ghoul | EntityDreadGhoul | arranha com um braço e depois com o outro; a boca abre quando ataca | M |
+| dread_beast | EntityDreadBeast | corre baixo e morde | M |
+| dread_scuttler | EntityDreadScuttler | aranha do pavor, sobe pela parede | M |
+| dread_knight | EntityDreadKnight | espada e, às vezes, escudo; pode vir a cavalo | M |
+| dread_lich | EntityDreadLich | chama os outros e atira caveiras | M |
+| dread_queen | EntityDreadQueen | chefe: dorme no mausoléu até a chave; espada, caveiras, cravos, chamado e nevasca | G |
+| myrmex_worker | EntityMyrmexWorker | carrega ovos e larvas, colhe, junta e guarda; só briga se a atacam | M |
+| myrmex_soldier | EntityMyrmexSoldier | escolta uma operária; morde e ferroa | M |
+| myrmex_sentinel | EntityMyrmexSentinel | enterra-se à espera; agarra, rói, corta e ferroa | M |
+| myrmex_royal | EntityMyrmexRoyal | voa, casa-se e vira rainha | M |
+| myrmex_queen | EntityMyrmexQueen | põe os ovos e cava a colônia | G |
+| myrmex_swarmer | EntityMyrmexSwarmer | o enxame em item, do lado de quem o soltou | M |
 | hippocampus | EntityHippocampus | come alga da mão e fica de quem a deu; de sela, nada depressa e deixa o dono respirar debaixo d'água | M |
 
 ### The Orcs (Fabric 1.20, GeckoLib; `PathfinderMob`) — 4
@@ -1308,5 +1355,12 @@ com a textura do original. Sem saque (o original só soltava o que ela levava).
 - `BeastGameTest`: os números, os saques, a memória, os golpes e os olhares das outras criaturas do Ice and Fire; a estátua, a venda, os
   ovos podres, a casa e o jarro da pixie, o baú e a terra do cemitério. As que dependem do sol esperam a luz do céu chegar à arena.
 - `BeastClientTest` (cliente): fotos delas em todos os estados, das estátuas, das casas, dos crânios e dos itens.
+
+- `DreadGameTest`: os golpes, os gestos e os saques dos sete, o limite de servos, a chave, a rainha ferida e o que some com ela.
+- `DreadClientTest` (cliente): fotos dos sete em cada pose, do cavaleiro montado, das caveiras e dos itens.
+- `MyrmexGameTest`: as fases, os ovos, a confiança, os golpes, o trabalho da operária, o casamento, o enxame, as trocas, a rainha que
+  cava e o formigueiro grande, com todo ponto da planta conferido.
+- `MyrmexClientTest` (cliente): fotos das castas das duas raças, da infância, do enxame, dos blocos e dos itens.
+- `DwellingClientTest` (cliente): as moradas da fatia 23 num mundo de semente fixa, como em `HomeClientTest`.
 
 Filtros: `./gradlew runGameTest -PtestesServidor=MobAttributes` e `./gradlew runClientGameTest -PtestesCliente=Showcase`.

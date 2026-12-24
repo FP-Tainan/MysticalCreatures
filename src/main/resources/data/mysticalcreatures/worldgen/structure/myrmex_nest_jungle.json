@@ -1,0 +1,7 @@
+{
+  "type": "mysticalcreatures:beast_lair",
+  "biomes": "#mysticalcreatures:has_structure/myrmex_nest_jungle",
+  "spawn_overrides": {},
+  "step": "underground_structures",
+  "home": "myrmex_nest_jungle"
+}

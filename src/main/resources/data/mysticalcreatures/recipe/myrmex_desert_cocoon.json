@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RCR",
+    "R R",
+    "RCR"
+  ],
+  "key": {
+    "R": "mysticalcreatures:myrmex_desert_resin",
+    "C": "mysticalcreatures:myrmex_desert_chitin"
+  },
+  "result": {
+    "id": "mysticalcreatures:myrmex_desert_cocoon"
+  }
+}

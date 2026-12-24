@@ -1,0 +1,79 @@
+package net.mysticalcreatures.client.ice;
+
+import net.minecraft.client.model.geom.ModelPart;
+
+/** A pose do ModelMyrmexSoldier do original, traduzida por tools/ModeloCitadel.js e acertada à mão. */
+public final class MyrmexSoldierModel extends CitadelModel {
+    private final ModelPart legTopR3, legMidR3, legTopR1_1, legMidR1_1, legBottomR1_1, legTopR1, legBottomR3, legTopR2, Body4, Body5, Tail1, Tail2,
+            Stinger, legMidR2, legBottomR2, Neck1, HeadBase, legTopR3_1, legMidR3_1, legMidR1, legBottomR1, legTopR2_1, legMidR2_1, legBottomR2_1,
+            MandibleL, legBottomR3_1, MandibleR;
+
+    public MyrmexSoldierModel(ModelPart root) {
+        super(root, "ice_myrmex_soldier");
+        legTopR3 = part("legTopR3");
+        legMidR3 = part("legMidR3");
+        legTopR1_1 = part("legTopR1_1");
+        legMidR1_1 = part("legMidR1_1");
+        legBottomR1_1 = part("legBottomR1_1");
+        legTopR1 = part("legTopR1");
+        legBottomR3 = part("legBottomR3");
+        legTopR2 = part("legTopR2");
+        Body4 = part("Body4");
+        Body5 = part("Body5");
+        Tail1 = part("Tail1");
+        Tail2 = part("Tail2");
+        Stinger = part("Stinger");
+        legMidR2 = part("legMidR2");
+        legBottomR2 = part("legBottomR2");
+        Neck1 = part("Neck1");
+        HeadBase = part("HeadBase");
+        legTopR3_1 = part("legTopR3_1");
+        legMidR3_1 = part("legMidR3_1");
+        legMidR1 = part("legMidR1");
+        legBottomR1 = part("legBottomR1");
+        legTopR2_1 = part("legTopR2_1");
+        legMidR2_1 = part("legMidR2_1");
+        legBottomR2_1 = part("legBottomR2_1");
+        MandibleL = part("MandibleL");
+        legBottomR3_1 = part("legBottomR3_1");
+        MandibleR = part("MandibleR");
+    }
+
+    @Override
+    protected void move(float f, float f1, float age, float yaw, float pitch) {
+        keys("bite");
+        keys("sting");
+        ModelPart[] GASTER = {Body4, Body5, Tail1, Tail2, Stinger};
+        ModelPart[] NECK = {Neck1, HeadBase};
+        ModelPart[] LEGR1 = {legTopR1, legMidR1, legBottomR1};
+        ModelPart[] LEGR2 = {legTopR2, legMidR2, legBottomR2};
+        ModelPart[] LEGR3 = {legTopR3, legMidR3, legBottomR3};
+        ModelPart[] LEGL1 = {legTopR1_1, legMidR1_1, legBottomR1_1};
+        ModelPart[] LEGL2 = {legTopR2_1, legMidR2_1, legBottomR2_1};
+        ModelPart[] LEGL3 = {legTopR3_1, legMidR3_1, legBottomR3_1};
+        float speed_walk = 0.9F;
+        float speed_idle = 0.05F;
+        float degree_walk = 0.3F;
+        float degree_idle = 0.25F;
+        if (!ice.carrying) {
+            faceTarget(yaw, pitch, 2.0F, NECK);
+        }
+        chainWave(GASTER, speed_idle, degree_idle * 0.25F, 0.0, age, 1.0F);
+        chainWave(NECK, speed_idle, degree_idle * -0.15F, 2.0, age, 1.0F);
+        swing(MandibleR, speed_idle * 2.0F, degree_idle * -0.75F, false, 1.0F, 0.2F, age, 1.0F);
+        swing(MandibleL, speed_idle * 2.0F, degree_idle * -0.75F, true, 1.0F, 0.2F, age, 1.0F);
+        animateLeg(LEGR1, speed_walk, degree_walk, false, 0.0F, 1.0F, f, f1);
+        animateLeg(LEGR3, speed_walk, degree_walk, false, 0.0F, 1.0F, f, f1);
+        animateLeg(LEGR2, speed_walk, degree_walk, true, 0.0F, 1.0F, f, f1);
+        animateLeg(LEGL1, speed_walk, degree_walk, false, 1.0F, -1.0F, f, f1);
+        animateLeg(LEGL3, speed_walk, degree_walk, false, 1.0F, -1.0F, f, f1);
+        animateLeg(LEGL2, speed_walk, degree_walk, true, 1.0F, -1.0F, f, f1);
+    }
+
+    private static void animateLeg(ModelPart[] models, float speed, float degree, boolean reverse, float offset, float weight, float f, float f1) {
+        flap(models[0], speed, degree * 0.4F, reverse, offset, weight * 0.2F, f, f1);
+        flap(models[1], speed, degree * 2.0F, reverse, offset, weight * -0.4F, f, f1);
+        flap(models[1], speed, -degree * 1.2F, reverse, offset, weight * 0.5F, f, f1);
+        walk(models[0], speed, degree, reverse, offset, 0.0F, f, f1);
+    }
+}

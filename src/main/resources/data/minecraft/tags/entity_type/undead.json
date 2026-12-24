@@ -14,6 +14,14 @@
     "mysticalcreatures:swamp_zombie",
     "mysticalcreatures:fire_ghost",
     "mysticalcreatures:graveyard_ghost",
-    "mysticalcreatures:gorgon"
+    "mysticalcreatures:gorgon",
+    "mysticalcreatures:dread_thrall",
+    "mysticalcreatures:dread_ghoul",
+    "mysticalcreatures:dread_beast",
+    "mysticalcreatures:dread_scuttler",
+    "mysticalcreatures:dread_knight",
+    "mysticalcreatures:dread_lich",
+    "mysticalcreatures:dread_queen",
+    "mysticalcreatures:dread_horse"
   ]
 }

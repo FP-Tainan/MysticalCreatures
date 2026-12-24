@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "R",
+    "G"
+  ],
+  "key": {
+    "R": "mysticalcreatures:myrmex_desert_resin",
+    "G": "minecraft:glow_berries"
+  },
+  "result": {
+    "id": "mysticalcreatures:myrmex_desert_biolight",
+    "count": 2
+  }
+}

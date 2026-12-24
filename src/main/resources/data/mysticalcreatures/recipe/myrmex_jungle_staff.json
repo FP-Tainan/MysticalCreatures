@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " TC",
+    " ST",
+    "S  "
+  ],
+  "key": {
+    "T": "mysticalcreatures:myrmex_stinger",
+    "C": "mysticalcreatures:myrmex_jungle_chitin",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "mysticalcreatures:myrmex_jungle_staff"
+  }
+}

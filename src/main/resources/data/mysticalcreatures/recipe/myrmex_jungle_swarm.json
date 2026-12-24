@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CRC",
+    "RTR",
+    "CRC"
+  ],
+  "key": {
+    "T": "mysticalcreatures:myrmex_stinger",
+    "C": "mysticalcreatures:myrmex_jungle_chitin",
+    "R": "mysticalcreatures:myrmex_jungle_resin"
+  },
+  "result": {
+    "id": "mysticalcreatures:myrmex_jungle_swarm",
+    "count": 2
+  }
+}

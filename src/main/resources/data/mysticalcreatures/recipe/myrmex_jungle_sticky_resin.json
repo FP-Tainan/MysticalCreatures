@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "RSR"
+  ],
+  "key": {
+    "R": "mysticalcreatures:myrmex_jungle_resin",
+    "S": "minecraft:slime_ball"
+  },
+  "result": {
+    "id": "mysticalcreatures:myrmex_jungle_sticky_resin"
+  }
+}

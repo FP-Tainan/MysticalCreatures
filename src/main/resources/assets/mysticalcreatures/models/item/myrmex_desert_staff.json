@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "mysticalcreatures:item/myrmex_desert_staff"
+  }
+}

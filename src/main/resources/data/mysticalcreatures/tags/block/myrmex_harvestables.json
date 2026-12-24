@@ -1,0 +1,23 @@
+{
+  "values": [
+    "minecraft:pumpkin",
+    "minecraft:melon",
+    "minecraft:dead_bush",
+    "minecraft:short_grass",
+    "minecraft:tall_grass",
+    "minecraft:fern",
+    "minecraft:large_fern",
+    "minecraft:cactus",
+    "minecraft:sweet_berry_bush",
+    "minecraft:dried_kelp_block",
+    "minecraft:sugar_cane",
+    "minecraft:bamboo",
+    "minecraft:cocoa",
+    "minecraft:brown_mushroom",
+    "minecraft:red_mushroom",
+    "#minecraft:leaves",
+    "#minecraft:flowers",
+    "#minecraft:saplings",
+    "#minecraft:crops"
+  ]
+}

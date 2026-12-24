@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "RR",
+    "RR"
+  ],
+  "key": {
+    "R": "mysticalcreatures:myrmex_jungle_resin"
+  },
+  "result": {
+    "id": "mysticalcreatures:myrmex_jungle_resin_block"
+  }
+}

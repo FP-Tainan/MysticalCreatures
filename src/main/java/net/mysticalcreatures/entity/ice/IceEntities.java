@@ -1,6 +1,7 @@
 package net.mysticalcreatures.entity.ice;
 
 import java.util.function.UnaryOperator;
+import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -21,6 +22,9 @@ public final class IceEntities {
     public static EntityType<ThrownEgg> THROWN_EGG;
     public static EntityType<StymphalianFeather> STYMPHALIAN_FEATHER;
     public static EntityType<BeastShot> SERPENT_BUBBLES, HYDRA_BREATH;
+    public static EntityType<DreadHorse> DREAD_HORSE;
+    public static EntityType<DreadSkull> DREAD_SKULL;
+    public static EntityType<MyrmexEgg> MYRMEX_EGG;
 
     private IceEntities() {}
 
@@ -38,6 +42,10 @@ public final class IceEntities {
         STYMPHALIAN_FEATHER = add("stymphalian_feather", StymphalianFeather::new, 0.5F, 0.5F, type -> type.clientTrackingRange(4).updateInterval(1));
         SERPENT_BUBBLES = add("sea_serpent_bubbles", BeastShot::new, 0.9F, 0.9F, type -> type.clientTrackingRange(8).updateInterval(2));
         HYDRA_BREATH = add("hydra_breath", BeastShot::new, 0.9F, 0.9F, type -> type.clientTrackingRange(8).updateInterval(2));
+        DREAD_HORSE = add("dread_horse", DreadHorse::new, 1.4F, 1.6F, type -> type.eyeHeight(1.52F).passengerAttachments(1.31875F).clientTrackingRange(10));
+        FabricDefaultAttributeRegistry.register(DREAD_HORSE, DreadHorse.attributes());
+        DREAD_SKULL = add("dread_lich_skull", DreadSkull::new, 0.5F, 0.5F, type -> type.fireImmune().clientTrackingRange(8).updateInterval(2));
+        MYRMEX_EGG = add("myrmex_egg", MyrmexEgg::new, 0.45F, 0.55F, type -> type.clientTrackingRange(10));
         BreathParticle.register();
         TintParticle.register();
         IceParticles.register();

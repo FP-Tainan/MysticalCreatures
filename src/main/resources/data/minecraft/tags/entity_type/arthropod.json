@@ -1,6 +1,13 @@
 {
   "values": [
     "mysticalcreatures:mother_spider",
-    "mysticalcreatures:baby_spider"
+    "mysticalcreatures:baby_spider",
+    "mysticalcreatures:dread_scuttler",
+    "mysticalcreatures:myrmex_worker",
+    "mysticalcreatures:myrmex_soldier",
+    "mysticalcreatures:myrmex_sentinel",
+    "mysticalcreatures:myrmex_royal",
+    "mysticalcreatures:myrmex_queen",
+    "mysticalcreatures:myrmex_swarmer"
   ]
 }

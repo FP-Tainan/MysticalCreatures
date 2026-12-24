@@ -27,12 +27,14 @@ import net.mysticalcreatures.entity.ice.Cyclops;
 import net.mysticalcreatures.entity.ice.DeathWorm;
 import net.mysticalcreatures.entity.ice.Dragon;
 import net.mysticalcreatures.entity.ice.DragonLook;
+import net.mysticalcreatures.entity.ice.Dread;
 import net.mysticalcreatures.entity.ice.Element;
 import net.mysticalcreatures.entity.ice.Ghost;
 import net.mysticalcreatures.entity.ice.Gorgon;
 import net.mysticalcreatures.entity.ice.IceCreature;
 import net.mysticalcreatures.entity.ice.IceEntities;
 import net.mysticalcreatures.entity.ice.IceMenu;
+import net.mysticalcreatures.entity.ice.Myrmex;
 import net.mysticalcreatures.entity.ice.Pixie;
 import net.mysticalcreatures.entity.ice.Siren;
 import net.mysticalcreatures.entity.mowz.MowzAnim;
@@ -53,6 +55,8 @@ public final class IceRenderers {
         }
         DragonRenderers.register();
         BeastRenderers.register(r);
+        DreadRenderers.register(r);
+        MyrmexRenderers.register(r);
         EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, IceEntities.HIPPOGRYPH_EGG, ThrownItemRenderer::new);
         MenuScreens.ScreenConstructor<IceMenu, IceScreen> screen = IceScreen::new;
         Registry.register(BuiltInClientRegistries.MENU_SCREEN, BuiltInRegistries.MENU.getKey(IceMenu.TYPE), screen);
@@ -74,6 +78,8 @@ public final class IceRenderers {
             case FIRE_DRAGON, ICE_DRAGON, LIGHTNING_DRAGON -> renderer.addMowzLayer(new DragonLayer(renderer, context, Element.of(species)));
             case HYDRA -> renderer.addMowzLayer(new HydraHeads(renderer, context));
             case TROLL, GHOST, PIXIE, GORGON, SEA_SERPENT -> renderer.addMowzLayer(new BeastLayer(renderer, species));
+            case DREAD_THRALL, DREAD_GHOUL, DREAD_BEAST, DREAD_SCUTTLER, DREAD_KNIGHT, DREAD_LICH, DREAD_QUEEN -> renderer.addMowzLayer(new DreadRenderers.Layer(renderer, context, species));
+            case MYRMEX_WORKER -> renderer.addMowzLayer(new MyrmexRenderers.MouthLayer(renderer));
             default -> { }
         }
     }
@@ -100,6 +106,8 @@ public final class IceRenderers {
         } else if (entity instanceof Cyclops cyclops && cyclops.isBlind()) {
             state.mowz.texture = "ice/cyclops_" + Math.floorMod(entity.getVariant(), 4) + "_injured";
         } else if (state.ice.blink) state.mowz.texture = entity.kind().variants.get(Math.floorMod(entity.getVariant(), entity.kind().variants.size())) + "_blink";
+        if (entity instanceof Dread dread) DreadRenderers.extract(dread, state, items);
+        if (entity instanceof Myrmex myrmex) MyrmexRenderers.extract(myrmex, state, items);
         if (entity instanceof Pixie pixie) items.updateForLiving(state.boneItems.computeIfAbsent(BeastLayer.HELD, key -> new ItemStackRenderState()), pixie.getMainHandItem(), ItemDisplayContext.FIXED, pixie);
         // enterrado na areia, o verme fica com a luz de cima
         if (entity instanceof DeathWorm worm && worm.isBuried()) state.lightCoords = LightCoordsUtil.pack(worm.light(LightLayer.BLOCK), worm.light(LightLayer.SKY));
@@ -107,8 +115,9 @@ public final class IceRenderers {
         if (entity instanceof Ghost) state.lightCoords = LightCoordsUtil.FULL_BRIGHT;
     }
 
-    /** Qual dos modelos da espécie é o de agora: o segundo é o do filhote. */
+    /** Qual dos modelos da espécie é o de agora: o segundo é o do filhote; nos myrmex, o segundo é a larva e o terceiro a pupa. */
     public static int model(CreatureRenderState state) {
+        if (state.ice.stage != Myrmex.Stage.ADULT.ordinal()) return state.ice.stage + 1;
         return state.ice.baby ? 1 : 0;
     }
 
@@ -136,6 +145,9 @@ public final class IceRenderers {
             case CYCLOPS -> 2.25F;
             case HYDRA -> 1.75F;
             case COCKATRICE -> state.ice.baby ? 0.5F : 1.0F;
+            case DREAD_THRALL, DREAD_KNIGHT, DREAD_LICH, DREAD_GHOUL -> 0.95F;
+            case DREAD_QUEEN -> 1.15F;
+            case MYRMEX_WORKER, MYRMEX_SOLDIER, MYRMEX_SENTINEL, MYRMEX_ROYAL, MYRMEX_QUEEN, MYRMEX_SWARMER -> MyrmexRenderers.size(species, state.ice.stage);
             default -> 1.0F;
         } * state.ice.size;
         if (size != 1.0F) poseStack.scale(size, size, size);

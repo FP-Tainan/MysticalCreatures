@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "tip=true": {
+      "model": "mysticalcreatures:block/myrmex_desert_biolight_bottom"
+    },
+    "tip=false": {
+      "model": "mysticalcreatures:block/myrmex_desert_biolight_top"
+    }
+  }
+}
