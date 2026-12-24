@@ -53,6 +53,7 @@
       "net.mysticalcreatures.test.IceClientTest",
       "net.mysticalcreatures.test.DragonClientTest",
       "net.mysticalcreatures.test.LairClientTest",
+      "net.mysticalcreatures.test.HomeClientTest",
       "net.mysticalcreatures.test.BeastClientTest",
       "net.mysticalcreatures.test.SculptorClientTest",
       "net.mysticalcreatures.test.MonasteryClientTest",

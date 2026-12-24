@@ -14,7 +14,8 @@
       "type": "minecraft:game_rules",
       "rules": {
         "minecraft:spawn_mobs": true,
-        "minecraft:spawn_monsters": true
+        "minecraft:spawn_monsters": true,
+        "minecraft:advance_time": false
       }
     }
   ]

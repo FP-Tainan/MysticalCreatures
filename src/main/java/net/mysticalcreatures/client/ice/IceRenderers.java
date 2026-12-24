@@ -15,6 +15,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.level.LightLayer;
 import net.mysticalcreatures.Kind;
 import net.mysticalcreatures.MysticalCreatures;
 import net.mysticalcreatures.client.CreatureRenderState;
@@ -22,6 +23,8 @@ import net.mysticalcreatures.client.CreatureRenderer;
 import net.mysticalcreatures.client.JsonModels;
 import net.mysticalcreatures.client.MysticalCreaturesClient;
 import net.mysticalcreatures.entity.ice.Cockatrice;
+import net.mysticalcreatures.entity.ice.Cyclops;
+import net.mysticalcreatures.entity.ice.DeathWorm;
 import net.mysticalcreatures.entity.ice.Dragon;
 import net.mysticalcreatures.entity.ice.DragonLook;
 import net.mysticalcreatures.entity.ice.Element;
@@ -69,7 +72,8 @@ public final class IceRenderers {
             case HIPPOGRYPH -> renderer.addMowzLayer(new IceLayer(renderer, "hippogryph_gear"));
             case HIPPOCAMPUS -> renderer.addMowzLayer(new IceLayer(renderer, "hippocampus_gear"));
             case FIRE_DRAGON, ICE_DRAGON, LIGHTNING_DRAGON -> renderer.addMowzLayer(new DragonLayer(renderer, context, Element.of(species)));
-            case TROLL, GHOST, PIXIE, GORGON -> renderer.addMowzLayer(new BeastLayer(renderer, species));
+            case HYDRA -> renderer.addMowzLayer(new HydraHeads(renderer, context));
+            case TROLL, GHOST, PIXIE, GORGON, SEA_SERPENT -> renderer.addMowzLayer(new BeastLayer(renderer, species));
             default -> { }
         }
     }
@@ -93,8 +97,12 @@ public final class IceRenderers {
             state.mowz.texture = entity.isDeadOrDying() ? "ice/gorgon_dead" : entity.anim() == MowzAnim.GORGON_SCARE ? "ice/gorgon_active" : "ice/gorgon";
         } else if (entity instanceof Siren siren) {
             state.mowz.texture = "ice/siren_" + Math.floorMod(siren.getVariant(), 3) + (siren.isAggressive() ? "_aggressive" : "");
+        } else if (entity instanceof Cyclops cyclops && cyclops.isBlind()) {
+            state.mowz.texture = "ice/cyclops_" + Math.floorMod(entity.getVariant(), 4) + "_injured";
         } else if (state.ice.blink) state.mowz.texture = entity.kind().variants.get(Math.floorMod(entity.getVariant(), entity.kind().variants.size())) + "_blink";
         if (entity instanceof Pixie pixie) items.updateForLiving(state.boneItems.computeIfAbsent(BeastLayer.HELD, key -> new ItemStackRenderState()), pixie.getMainHandItem(), ItemDisplayContext.FIXED, pixie);
+        // enterrado na areia, o verme fica com a luz de cima
+        if (entity instanceof DeathWorm worm && worm.isBuried()) state.lightCoords = LightCoordsUtil.pack(worm.light(LightLayer.BLOCK), worm.light(LightLayer.SKY));
         // o fantasma se vê no escuro como de dia
         if (entity instanceof Ghost) state.lightCoords = LightCoordsUtil.FULL_BRIGHT;
     }
@@ -125,6 +133,8 @@ public final class IceRenderers {
             case PIXIE -> 0.55F;
             case GORGON -> 0.85F;
             case STYMPHALIAN_BIRD -> 0.75F;
+            case CYCLOPS -> 2.25F;
+            case HYDRA -> 1.75F;
             case COCKATRICE -> state.ice.baby ? 0.5F : 1.0F;
             default -> 1.0F;
         } * state.ice.size;

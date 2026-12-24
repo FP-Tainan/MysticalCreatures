@@ -42,6 +42,7 @@ public class BeastClientTest extends IceClientTest {
         server.runCommand("time set 6000");
         this.wanderers(context, server);
         this.maidens(context, server);
+        this.giants(context, server);
         this.statues(context, server);
         this.homes(context, server);
         this.skulls(context, server);
@@ -143,6 +144,52 @@ public class BeastClientTest extends IceClientTest {
             context.takeScreenshot("mowz_fera_susto_" + (i + 1));
             context.waitTicks(20);
         }
+    }
+
+    private static BiConsumer<MowzieCreature, ServerLevel> worm(int variant, float size, double high) {
+        return color(variant).andThen((mob, level) -> ((DeathWorm) mob).grow(size, 5)).andThen(floating(variant, high));
+    }
+
+    private static BiConsumer<MowzieCreature, ServerLevel> serpent(int variant, float size, boolean ancient, int marks) {
+        return floating(variant, 1.2).andThen((mob, level) -> {
+            ((SeaSerpent) mob).grow(size, ancient);
+            // sem isto ela se arqueia, como no salto para fora da água
+            mob.setOnGround(marks == 0);
+            if (marks != 0) call(mob, "mark", marks, true);
+        });
+    }
+
+    private static BiConsumer<MowzieCreature, ServerLevel> heads(int variant, int heads) {
+        return marked(variant, 0, 0).andThen((mob, level) -> ((Hydra) mob).setHeads(heads));
+    }
+
+    /** O ciclope com o que faz e cego, o verme de três cores, a serpente de cada feitio e a hidra de uma a nove cabeças. */
+    private void giants(ClientGameTestContext context, TestServerContext server) {
+        String cyclops = "cyclops", worm = "death_worm", serpent = "sea_serpent", hydra = "hydra";
+        MowzAnim none = MowzAnim.NONE;
+        this.row(context, server, "fera_ciclope_1", 5.0, 17.0, List.of(pose(cyclops, none, 0, 215, color(0)), pose(cyclops, none, 0, 180, color(1)), pose(cyclops, none, 0, 145, color(2).andThen((mob, level) -> call(mob, "mark", 16, true)))));
+        this.row(context, server, "fera_ciclope_2", 5.0, 17.0, List.of(pose(cyclops, MowzAnim.CYCLOPS_STOMP, 10, 215, color(3)), pose(cyclops, MowzAnim.CYCLOPS_KICK, 10, 215, color(0)), pose(cyclops, MowzAnim.CYCLOPS_ROAR, 14, 145, color(1))));
+        this.effect(context, server, "fera_ciclope_3", 20.0, 5.5, 24, level -> {
+            Cyclops one = spawn(level, Kind.byId(cyclops).type(), 0.0, 215.0F);
+            Mob husk = spawn(level, EntityTypes.HUSK, 3.0, 90.0F);
+            husk.startRiding(one, true, true);
+            one.animate(MowzAnim.CYCLOPS_EATPLAYER);
+        });
+        this.row(context, server, "fera_verme", 3.0, 7.0, List.of(pose(worm, none, 0, 235, worm(0, 1.0F, 0.0)), pose(worm, MowzAnim.DEATHWORM_BITE, 5, 235, worm(1, 1.0F, 0.0)), pose(worm, none, 0, 125, worm(2, 2.0F, 0.0))));
+        this.row(context, server, "fera_serpente_1", 5.0, 13.0, List.of(pose(serpent, none, 0, 250, serpent(0, 2.0F, false, 0)), pose(serpent, MowzAnim.SERPENT_BITE, 8, 250, serpent(3, 2.0F, false, 0)), pose(serpent, MowzAnim.SERPENT_ROAR, 20, 110, serpent(5, 2.0F, false, 0))));
+        this.row(context, server, "fera_serpente_2", 7.0, 15.0, List.of(pose(serpent, none, 0, 250, serpent(6, 3.0F, true, 0)), pose(serpent, none, 0, 110, serpent(1, 2.5F, false, 32))));
+        this.row(context, server, "fera_hidra_1", 6.0, 13.0, List.of(pose(hydra, none, 0, 215, heads(0, 3)), pose(hydra, none, 0, 180, heads(1, 9)), pose(hydra, none, 0, 145, heads(2, 1))));
+        this.effect(context, server, "fera_hidra_2", 9.0, 2.0, 12, level -> {
+            Hydra one = spawn(level, Kind.byId(hydra).type(), 0.0, 180.0F);
+            one.setHeads(5);
+            call(one, "act", 0, 0, true);
+            call(one, "act", 9, 2, true);
+            call(one, "setSevered", 4);
+        });
+        this.effect(context, server, "fera_estatuas_3", 20.0, 5.0, 12, level -> {
+            Stone.turn(level, spawn(level, Kind.byId(hydra).type(), 4.0, 180.0F));
+            Stone.turn(level, spawn(level, Kind.byId(cyclops).type(), -3.0, 180.0F));
+        });
     }
 
     @SuppressWarnings("unchecked")

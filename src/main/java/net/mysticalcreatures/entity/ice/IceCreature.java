@@ -1,8 +1,10 @@
 package net.mysticalcreatures.entity.ice;
 
+import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -12,6 +14,8 @@ import net.minecraft.world.entity.npc.villager.AbstractVillager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.mysticalcreatures.Kind;
@@ -45,6 +49,10 @@ public abstract class IceCreature extends MowzieCreature {
             case GORGON -> Gorgon::new;
             case SIREN -> Siren::new;
             case STYMPHALIAN_BIRD -> StymphalianBird::new;
+            case CYCLOPS -> Cyclops::new;
+            case DEATH_WORM -> DeathWorm::new;
+            case SEA_SERPENT -> SeaSerpent::new;
+            case HYDRA -> Hydra::new;
             default -> throw new IllegalArgumentException("sem espécie");
         };
     }
@@ -124,6 +132,22 @@ public abstract class IceCreature extends MowzieCreature {
         boolean hit = target.hurtServer(level, this.damageSources().mobAttack(this), (int) (this.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE) * share));
         if (hit) this.setLastHurtMob(target);
         return hit;
+    }
+
+    /** Derruba o que não aguenta a passagem dela, se as criaturas puderem mexer no mundo. */
+    protected final void clear(ServerLevel level, AABB box, Predicate<BlockState> weak) {
+        if (!level.getGameRules().get(GameRules.MOB_GRIEFING)) return;
+        for (BlockPos pos : BlockPos.betweenClosed(BlockPos.containing(box.minX, box.minY, box.minZ), BlockPos.containing(box.maxX, box.maxY, box.maxZ))) {
+            BlockState state = level.getBlockState(pos);
+            if (!state.isAir() && weak.test(state) && !state.getShape(level, pos).isEmpty()) level.destroyBlock(pos, true, this);
+        }
+    }
+
+    /** Embica conforme sobe ou desce no salto, e se endireita quando ele acaba. */
+    protected final void tilt() {
+        Vec3 way = this.getDeltaMovement();
+        if (way.y * way.y < 0.1 && this.getXRot() != 0.0F) this.setXRot(this.getXRot() * 0.2F);
+        else if (way.lengthSqr() > 1.0E-6) this.setXRot((float) (Math.signum(-way.y) * Math.acos(Math.min(1.0, way.horizontalDistance() / way.length())) * Mth.RAD_TO_DEG));
     }
 
     /** Quem o cavaleiro tem na mira a até {@code reach} blocos: a caixa de cada um conta com mais dois de folga. */

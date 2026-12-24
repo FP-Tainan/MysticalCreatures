@@ -36,6 +36,11 @@ public final class BodyPart extends Entity {
 
         /** Quanto do golpe dado neste pedaço chega ao corpo. */
         float partShare(int index);
+
+        /** O golpe que acertou este pedaço. */
+        default boolean hurtPart(ServerLevel level, DamageSource source, float damage, int index) {
+            return ((Entity) this).hurtServer(level, source, damage * this.partShare(index));
+        }
     }
 
     private static final EntityDataAccessor<Integer> OWNER = SynchedEntityData.defineId(BodyPart.class, EntityDataSerializers.INT);
@@ -47,9 +52,14 @@ public final class BodyPart extends Entity {
         this.setNoGravity(true);
     }
 
-    /** Põe os pedaços que faltam no mundo; {@code parts} é onde o dono os guarda. */
+    /** Põe os pedaços que faltam no mundo e tira os que sobram; {@code parts} é onde o dono os guarda. */
     static <T extends Entity & Body> void attach(ServerLevel level, T body, BodyPart[] parts) {
         for (int i = 0; i < parts.length; i++) {
+            if (i >= body.partCount()) {
+                if (parts[i] != null) parts[i].discard();
+                parts[i] = null;
+                continue;
+            }
             if (parts[i] != null && !parts[i].isRemoved()) continue;
             BodyPart part = new BodyPart(IceEntities.BODY_PART, level);
             part.entityData.set(OWNER, body.getId());
@@ -125,7 +135,7 @@ public final class BodyPart extends Entity {
     @Override
     public boolean hurtServer(ServerLevel level, DamageSource source, float damage) {
         Entity owner = this.owner();
-        return owner instanceof Body body && source.getEntity() != owner && owner.hurtServer(level, source, damage * body.partShare(this.index()));
+        return owner instanceof Body body && source.getEntity() != owner && this.index() < body.partCount() && body.hurtPart(level, source, damage, this.index());
     }
 
     @Override

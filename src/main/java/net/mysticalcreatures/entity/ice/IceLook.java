@@ -20,6 +20,10 @@ public final class IceLook {
     public float size = 1.0F;
     /** A camada colorida do hipocampo com nome de arco-íris: 0 = sem. */
     public int rainbow;
+    /** A serpente ancestral, quanto ela subiu no último tick, e para onde apontava nos cinco últimos. */
+    public boolean ancient;
+    public float rise;
+    public final float[] trailYaw = new float[5], trailPitch = new float[5];
     /** Qual das poses a sereia escolheu para cantar. */
     public int pose;
     /** A arma do troll, na ordem delas. */
@@ -62,7 +66,10 @@ public final class IceLook {
         this.tail = this.roll = this.pitch = 0.0F;
         this.size = 1.0F;
         this.beam = null;
-        this.paper = false;
+        this.paper = this.ancient = false;
+        this.rise = 0.0F;
+        Arrays.fill(this.trailYaw, 0.0F);
+        Arrays.fill(this.trailPitch, 0.0F);
         this.weapon = 0;
         this.dragon.reset();
         this.heads.reset();

@@ -84,7 +84,7 @@ public class PrimGameTest {
     /** Com a cabeça ligada, mas sem metas: só faz o que a prova mandar. */
     private static <T extends Creature> T puppet(GameTestHelper helper, String id, double x, double z) {
         T mob = born(helper, id, x, z);
-        mob.removeFreeWill();
+        Will.remove(mob);
         return mob;
     }
 
@@ -283,6 +283,7 @@ public class PrimGameTest {
 
     @GameTest(environment = DAY, maxTicks = 80, skyAccess = true)
     public void trollTurnsToStoneInTheSun(GameTestHelper helper) {
+        Skylight.settle(helper);
         Trollager bare = puppet(helper, "trollager", 1.5, 1.5), helmeted = puppet(helper, "trollager", 6.5, 1.5), helped = puppet(helper, "trollager", 4.0, 6.0);
         helmeted.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.IRON_HELMET));
         call(helped, "support");

@@ -103,7 +103,7 @@ public class FangGameTest {
     /** Com a cabeça ligada, mas sem metas: só faz o que a prova mandar. */
     private static <T extends Creature> T puppet(GameTestHelper helper, String id, double x, double z) {
         T mob = born(helper, id, x, z);
-        mob.removeFreeWill();
+        Will.remove(mob);
         return mob;
     }
 

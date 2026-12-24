@@ -1,0 +1,6 @@
+{
+  "type": "mysticalcreatures:wild_beasts",
+  "creature": "stymphalian_bird",
+  "min": 4,
+  "max": 7
+}

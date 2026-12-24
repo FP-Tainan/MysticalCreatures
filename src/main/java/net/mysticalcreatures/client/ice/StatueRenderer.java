@@ -41,6 +41,7 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.mysticalcreatures.MysticalCreatures;
 import net.mysticalcreatures.entity.ice.StoneStatue;
+import net.mysticalcreatures.entity.ice.Hydra;
 import net.mysticalcreatures.entity.ice.Troll;
 import org.joml.Quaternionf;
 import org.jspecify.annotations.Nullable;
@@ -84,8 +85,8 @@ final class StatueRenderer extends EntityRenderer<StoneStatue, StatueRenderer.St
         body.isInvisible = false;
         body.hasRedOverlay = false;
         state.captive = body;
-        // o troll tem a textura dele de pedra
-        state.stone = captive instanceof Troll troll ? IceRenderers.texture("troll_" + Troll.BREEDS.get(Math.floorMod(troll.getVariant(), Troll.BREEDS.size())) + "_stone") : null;
+        // o troll e a hidra têm a textura deles de pedra
+        state.stone = captive instanceof Hydra ? IceRenderers.texture("hydra_stone") : captive instanceof Troll troll ? IceRenderers.texture("troll_" + Troll.BREEDS.get(Math.floorMod(troll.getVariant(), Troll.BREEDS.size())) + "_stone") : null;
     }
 
     @Override
@@ -134,12 +135,13 @@ final class StatueRenderer extends EntityRenderer<StoneStatue, StatueRenderer.St
         }
     }
 
-    /** Fica só com o corpo, o primeiro modelo que a criatura desenha, e troca a tinta dele; roupas, itens e brilhos não viram pedra. */
+    /** Fica só com o corpo, o primeiro modelo que a criatura desenha (e as cabeças da hidra), e troca a tinta dele; roupas, itens e brilhos não viram pedra. */
     private static final class Mason implements SubmitNodeCollector {
         private final SubmitNodeCollector real;
         private final RenderType stone;
         private final int cracks;
-        private boolean done;
+        @Nullable
+        private Model<?> last;
 
         Mason(SubmitNodeCollector real, RenderType stone, int cracks) {
             this.real = real;
@@ -154,8 +156,9 @@ final class StatueRenderer extends EntityRenderer<StoneStatue, StatueRenderer.St
 
         @Override
         public <S> void submitModel(Model<? super S> model, S state, PoseStack poseStack, RenderType type, int light, int overlay, int tint, @Nullable UvMapping uv, int outline) {
-            if (this.done) return;
-            this.done = true;
+            // o brilho dos olhos vem com a mesma cabeça outra vez
+            if (this.last != null && (model == this.last || !(model instanceof HydraHeadModel))) return;
+            this.last = model;
             this.real.submitModel(model, state, poseStack, this.stone, light, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, -1, null, outline);
             if (this.cracks > 0) this.real.order(1).submitCrumblingOverlay(model, state, poseStack, this.stone, light, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, -1,
                     new ModelFeatureRenderer.CrumblingOverlay(Math.min(this.cracks, 10) - 1, poseStack.last().copy()));

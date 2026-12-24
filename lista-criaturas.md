@@ -1,4 +1,4 @@
-# Mystical Creatures: lista de criaturas (212)
+# Mystical Creatures: lista de criaturas (216)
 
 | id | Nome | Nome em inglês |
 |---|---|---|
@@ -181,6 +181,10 @@
 | gorgon | Górgona | Gorgon |
 | siren | Sereia | Siren |
 | stymphalian_bird | Ave Estinfália | Stymphalian Bird |
+| cyclops | Ciclope | Cyclops |
+| death_worm | Verme da Morte | Death Worm |
+| sea_serpent | Serpente Marinha | Sea Serpent |
+| hydra | Hidra | Hydra |
 | elokosa_howler | Elokosa Uivante | Elokosa Howler |
 | elokosa | Elokosa | Elokosa |
 | sculptor | Tongbi, o Escultor | Tongbi, the Sculptor |

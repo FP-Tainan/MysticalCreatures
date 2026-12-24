@@ -20,6 +20,7 @@ public final class IceEntities {
     public static EntityType<StoneStatue> STONE_STATUE;
     public static EntityType<ThrownEgg> THROWN_EGG;
     public static EntityType<StymphalianFeather> STYMPHALIAN_FEATHER;
+    public static EntityType<BeastShot> SERPENT_BUBBLES, HYDRA_BREATH;
 
     private IceEntities() {}
 
@@ -35,6 +36,8 @@ public final class IceEntities {
         STONE_STATUE = add("stone_statue", StoneStatue::new, 0.6F, 1.8F, type -> type.fireImmune().clientTrackingRange(10));
         THROWN_EGG = add("thrown_egg", ThrownEgg::new, 0.5F, 0.5F, type -> type.clientTrackingRange(4).updateInterval(10));
         STYMPHALIAN_FEATHER = add("stymphalian_feather", StymphalianFeather::new, 0.5F, 0.5F, type -> type.clientTrackingRange(4).updateInterval(1));
+        SERPENT_BUBBLES = add("sea_serpent_bubbles", BeastShot::new, 0.9F, 0.9F, type -> type.clientTrackingRange(8).updateInterval(2));
+        HYDRA_BREATH = add("hydra_breath", BeastShot::new, 0.9F, 0.9F, type -> type.clientTrackingRange(8).updateInterval(2));
         BreathParticle.register();
         TintParticle.register();
         IceParticles.register();
@@ -42,6 +45,7 @@ public final class IceEntities {
         Alarm.register();
         Ghost.register();
         Siren.register();
+        Cyclops.register();
     }
 
     private static <T extends Entity> EntityType<T> add(String id, EntityType.EntityFactory<T> factory, float width, float height, UnaryOperator<EntityType.Builder<T>> more) {

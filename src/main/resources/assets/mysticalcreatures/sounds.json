@@ -5104,5 +5104,292 @@
       }
     ],
     "subtitle": "subtitles.mysticalcreatures.ice.gorgon_attack"
+  },
+  "entity.ice.hydra_regen_head": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/hydra/regen_head",
+        "volume": 0.4
+      }
+    ]
+  },
+  "entity.ice.hydra_spit": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/hydra/spit_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/hydra/spit_1",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.hydra_spit"
+  },
+  "entity.ice.hydra_idle": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/hydra/idle_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/hydra/idle_1",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/hydra/idle_2",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.hydra_idle"
+  },
+  "entity.ice.hydra_hurt": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/hydra/hurt_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/hydra/hurt_1",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/hydra/hurt_2",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.hydra_hurt"
+  },
+  "entity.ice.hydra_die": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/hydra/die",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.hydra_die"
+  },
+  "entity.ice.sea_serpent_breath": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/sea_serpent/breath",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.sea_serpent_breath"
+  },
+  "entity.ice.sea_serpent_bite": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/sea_serpent/bite",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.sea_serpent_bite"
+  },
+  "entity.ice.sea_serpent_splash": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/sea_serpent/splash",
+        "volume": 0.4
+      }
+    ]
+  },
+  "entity.ice.sea_serpent_roar": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/sea_serpent/roar",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.sea_serpent_roar"
+  },
+  "entity.ice.sea_serpent_idle": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/sea_serpent/idle_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/sea_serpent/idle_1",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.sea_serpent_idle"
+  },
+  "entity.ice.sea_serpent_hurt": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/sea_serpent/hurt_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/sea_serpent/hurt_1",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/sea_serpent/hurt_2",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.sea_serpent_hurt"
+  },
+  "entity.ice.sea_serpent_die": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/sea_serpent/die",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.sea_serpent_die"
+  },
+  "entity.ice.deathworm_giant_idle": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/deathworm/giant/idle_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/deathworm/giant/idle_1",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.deathworm_idle"
+  },
+  "entity.ice.deathworm_giant_attack": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/deathworm/giant/attack_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/deathworm/giant/attack_1",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.deathworm_attack"
+  },
+  "entity.ice.deathworm_giant_hurt": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/deathworm/giant/hurt_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/deathworm/giant/hurt_1",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.deathworm_hurt"
+  },
+  "entity.ice.deathworm_giant_die": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/deathworm/giant/die",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.deathworm_die"
+  },
+  "entity.ice.deathworm_idle": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/deathworm/idle_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/deathworm/idle_1",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.deathworm_idle"
+  },
+  "entity.ice.deathworm_attack": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/deathworm/attack_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/deathworm/attack_1",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.deathworm_attack"
+  },
+  "entity.ice.deathworm_hurt": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/deathworm/hurt_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/deathworm/hurt_1",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.deathworm_hurt"
+  },
+  "entity.ice.deathworm_die": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/deathworm/die",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.deathworm_die"
+  },
+  "entity.ice.cyclops_idle": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/cyclops/idle",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.cyclops_idle"
+  },
+  "entity.ice.cyclops_hurt": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/cyclops/hurt_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/cyclops/hurt_1",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.cyclops_hurt"
+  },
+  "entity.ice.cyclops_die": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/cyclops/hurt_0",
+        "volume": 0.4
+      },
+      {
+        "name": "mysticalcreatures:ice/cyclops/hurt_1",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.cyclops_die"
+  },
+  "entity.ice.cyclops_bite": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/cyclops/bite",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.cyclops_bite"
+  },
+  "entity.ice.cyclops_blinded": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:ice/cyclops/blinded",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.mysticalcreatures.ice.cyclops_blinded"
   }
 }

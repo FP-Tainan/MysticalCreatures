@@ -4,7 +4,8 @@
     {
       "type": "minecraft:game_rules",
       "rules": {
-        "minecraft:mob_griefing": true
+        "minecraft:mob_griefing": true,
+        "minecraft:advance_time": false
       }
     }
   ]

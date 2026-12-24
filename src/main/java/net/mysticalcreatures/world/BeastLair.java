@@ -1,0 +1,86 @@
+package net.mysticalcreatures.world;
+
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.Locale;
+import java.util.Optional;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.util.RandomSource;
+import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.structure.StructureType;
+import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
+import net.mysticalcreatures.MysticalCreatures;
+
+/** Onde moram as outras criaturas: a caverna do ciclope, a toca da hidra, a vila das pixies, a ilha das sereias, o templo da górgona e o cemitério. */
+public final class BeastLair extends Structure {
+    public enum Home implements StringRepresentable {
+        /** O raio de cada uma, quanto o chão pode variar debaixo dela e quanto ela desce por baixo dele. */
+        CYCLOPS_CAVE(16, 6, 4), HYDRA_CAVE(10, 4, 4), PIXIE_VILLAGE(28, 10, 4), SIREN_ISLAND(20, 64, 4), GORGON_TEMPLE(12, 5, 14), GRAVEYARD(9, 3, 4);
+
+        public static final Codec<Home> CODEC = StringRepresentable.fromEnum(Home::values);
+        final int radius, slope, deep;
+
+        Home(int radius, int slope, int deep) {
+            this.radius = radius;
+            this.slope = slope;
+            this.deep = deep;
+        }
+
+        @Override
+        public String getSerializedName() {
+            return this.name().toLowerCase(Locale.ROOT);
+        }
+    }
+
+    public static final MapCodec<BeastLair> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(settingsCodec(i), Home.CODEC.fieldOf("home").forGetter(lair -> lair.home)).apply(i, BeastLair::new));
+    public static StructureType<BeastLair> TYPE;
+    /** Nenhuma fica a menos disto do centro do mundo, onde o jogador nasce; a vila das pixies não faz mal a ninguém. */
+    private static final int CALM = 400;
+    private final Home home;
+
+    public BeastLair(StructureSettings settings, Home home) {
+        super(settings);
+        this.home = home;
+    }
+
+    public static void register() {
+        TYPE = Registry.register(BuiltInRegistries.STRUCTURE_TYPE, MysticalCreatures.id("beast_lair"), () -> CODEC);
+        BeastHome.TYPE = Registry.register(BuiltInRegistries.STRUCTURE_PIECE, MysticalCreatures.id("beast_home"), (StructurePieceType.ContextlessType) BeastHome::new);
+    }
+
+    @Override
+    public StructureType<?> type() {
+        return TYPE;
+    }
+
+    @Override
+    public Optional<GenerationStub> findGenerationPoint(GenerationContext context) {
+        int x = context.chunkPos().getMinBlockX() + 8, z = context.chunkPos().getMinBlockZ() + 8;
+        if (this.home != Home.PIXIE_VILLAGE && (long) x * x + (long) z * z < (long) CALM * CALM) return Optional.empty();
+        boolean sea = this.home == Home.SIREN_ISLAND;
+        int surface = height(context, x, z, Heightmap.Types.WORLD_SURFACE_WG), low = surface, high = surface, step = this.home.radius - 4;
+        for (int dx = -step; dx <= step; dx += step) {
+            for (int dz = -step; dz <= step; dz += step) {
+                int ground = height(context, x + dx, z + dz, Heightmap.Types.OCEAN_FLOOR_WG), top = height(context, x + dx, z + dz, Heightmap.Types.WORLD_SURFACE_WG);
+                // a ilha quer mar em volta; a toca da hidra aceita a água rasa do pântano; as outras, chão seco
+                if (this.home == Home.HYDRA_CAVE ? top > ground + 3 : sea != top > ground) return Optional.empty();
+                low = Math.min(low, ground);
+                high = Math.max(high, ground);
+            }
+        }
+        if (high - low > this.home.slope || sea && surface - low < 6) return Optional.empty();
+        RandomSource random = context.random();
+        BlockPos at = new BlockPos(x, sea ? surface - 1 : surface, z);
+        int floor = low;
+        return Optional.of(new GenerationStub(at, builder -> builder.addPiece(new BeastHome(this.home, at, floor, random.nextLong()))));
+    }
+
+    private static int height(GenerationContext context, int x, int z, Heightmap.Types type) {
+        return context.chunkGenerator().getFirstFreeHeight(x, z, type, context.heightAccessor(), context.randomState());
+    }
+}

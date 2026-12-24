@@ -72,6 +72,8 @@ public final class MysticalCreatures implements ModInitializer {
         net.mysticalcreatures.world.DwarfVillageStructure.register();
         net.mysticalcreatures.world.NestFeature.register();
         net.mysticalcreatures.world.DragonLair.register();
+        net.mysticalcreatures.world.BeastLair.register();
+        net.mysticalcreatures.world.WildBeasts.register();
         net.mysticalcreatures.world.DragonBones.register();
         net.mysticalcreatures.world.GnomeFarmProcessor.register();
         net.mysticalcreatures.world.ContainerLootProcessor.register();

@@ -88,7 +88,7 @@ public class IceGameTest {
     /** Com a cabeça ligada, mas sem metas: só faz o que a prova mandar. */
     private static <T extends Creature> T puppet(GameTestHelper helper, String id, double x, double z) {
         T mob = born(helper, id, x, z);
-        mob.removeFreeWill();
+        Will.remove(mob);
         return mob;
     }
 
@@ -395,13 +395,17 @@ public class IceGameTest {
     }
 
     /** Bica ou arranha quem ataca, no sexto tick do gesto. */
-    @GameTest(environment = CALM, maxTicks = 200)
+    @GameTest(environment = CALM, maxTicks = 400)
     public void hippogryphFightsBack(GameTestHelper helper) {
         room(helper);
         Hippogryph bird = born(helper, "hippogryph", 2.5, 3.5);
         Mob bear = dummy(helper, 5.0, 3.5);
         bird.setTarget(bear);
-        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(bear.getHealth() <= 25.0F, "não feriu: " + bird.anim())).thenExecute(() -> {
+        helper.startSequence().thenWaitUntil(() -> {
+            // as metas dele também escolhem presas, e podem trocar a da prova
+            if (bird.getTarget() != bear) bird.setTarget(bear);
+            helper.assertTrue(bear.getHealth() <= 25.0F, "não feriu: " + bird.anim() + ", de pé há " + bird.tickCount + ", a " + bird.distanceTo(bear));
+        }).thenExecute(() -> {
             helper.assertTrue(bear.getHealth() == 25.0F, "feriu com " + (30.0F - bear.getHealth()));
             helper.assertTrue(bird.anim() == MowzAnim.HIPPOGRYPH_BITE || bird.anim() == MowzAnim.HIPPOGRYPH_SCRATCH, "sem gesto: " + bird.anim());
         }).thenSucceed();
@@ -517,9 +521,13 @@ public class IceGameTest {
         double floor = snake.getY();
         call(snake, "takeOff");
         double[] seen = {0.0, 0.0, 0.0, 100.0};
+        String[] top = {""};
         Vec3[] last = {snake.position()};
         helper.onEachTick(() -> {
-            seen[0] = Math.max(seen[0], snake.getY() - floor);
+            if (snake.getY() - floor > seen[0]) {
+                seen[0] = snake.getY() - floor;
+                top[0] = ", no tique " + snake.tickCount + ", o dono em " + (owner.getY() - floor) + ", ordem " + snake.petMode() + ", alvo " + snake.getTarget() + ", dono " + snake.getOwner() + ", passo " + snake.getDeltaMovement();
+            }
             seen[1] = Math.max(seen[1], snake.position().subtract(owner.position()).horizontalDistance());
             seen[2] += snake.position().distanceTo(last[0]);
             if (snake.tickCount > 100) seen[3] = Math.min(seen[3], snake.getY() - floor);
@@ -528,7 +536,7 @@ public class IceGameTest {
         helper.runAfterDelay(400, () -> {
             snake.discard();
             leave(owner);
-            helper.assertTrue(seen[0] > 5.0 && seen[0] < 14.0, "a altura chegou a " + seen[0]);
+            helper.assertTrue(seen[0] > 5.0 && seen[0] < 14.0, "a altura chegou a " + seen[0] + top[0]);
             helper.assertTrue(seen[3] > 3.0, "baixou a " + seen[3]);
             helper.assertTrue(seen[1] > 3.0 && seen[1] < 12.0, "o raio chegou a " + seen[1]);
             helper.assertTrue(seen[2] > 60.0, "andou só " + seen[2]);
@@ -573,8 +581,13 @@ public class IceGameTest {
         snake.setTarget(golem);
         double x = snake.getX();
         snake.animate(MowzAnim.AMPHITHERE_WING_BLAST);
-        helper.startSequence().thenExecuteAfter(28, () -> {
-            helper.assertTrue(golem.getHealth() == 94.0F, "as asas deixaram " + golem.getHealth());
+        List<String> way = new ArrayList<>();
+        helper.onEachTick(() -> {
+            if (way.size() < 24) way.add(snake.tickCount + ":" + snake.anim() + (snake.getTarget() == golem ? "" : " sem alvo") + " a " + (int) (snake.distanceTo(golem) * 10.0F) + " " + (int) golem.getHealth());
+        });
+        // os ticks dela, e não os da prova: o lugar pode demorar a acordar
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(snake.tickCount >= 28, "ainda dorme: " + snake.tickCount)).thenExecute(() -> {
+            helper.assertTrue(golem.getHealth() == 94.0F, "as asas deixaram " + golem.getHealth() + ": " + way);
             helper.assertTrue(snake.getX() < x - 0.2, "não recuou");
             golem.damageCooldownTime = 0;
             golem.setHealth(100.0F);

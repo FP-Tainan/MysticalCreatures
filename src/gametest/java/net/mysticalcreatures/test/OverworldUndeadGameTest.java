@@ -201,7 +201,10 @@ public class OverworldUndeadGameTest {
         for (Undead undead : List.of(skeleton, zombie)) undead.setItemSlot(EquipmentSlot.HEAD, ItemStack.EMPTY);
         helper.onEachTick(() -> helper.assertFalse(miner.isOnFire(), "o mineiro queimou de capacete"));
         helper.startSequence()
-                .thenWaitUntil(() -> helper.assertTrue(skeleton.isOnFire() && zombie.isOnFire(), "não pegaram fogo"))
+                .thenWaitUntil(() -> {
+                    Skylight.settle(helper);
+                    helper.assertTrue(skeleton.isOnFire() && zombie.isOnFire(), "não pegaram fogo: " + Skylight.describe(helper));
+                })
                 .thenIdle(60)
                 .thenSucceed();
     }
@@ -298,7 +301,7 @@ public class OverworldUndeadGameTest {
         Undead zombie = still(helper, "dark_oak_zombie", 3.5, 3.5);
         Villager villager = target(helper, 6.5, 6.5);
         // o céu só escurece alguns ticks depois de o ambiente marcar meia-noite
-        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(level.getSkyDarken() >= 10, "o céu ainda está claro")).thenExecute(() -> {
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(level.getSkyDarken() >= 10, "o céu ainda está claro: " + Skylight.describe(helper))).thenExecute(() -> {
             // uma laje larga na altura dele, para o sorteio achar chão
             List<BlockPos> slab = new ArrayList<>();
             for (int x = -16; x <= 16; x++) {

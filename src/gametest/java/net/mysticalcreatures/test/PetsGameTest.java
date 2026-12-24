@@ -221,7 +221,10 @@ public class PetsGameTest {
             helper.assertTrue(ghost.getMainHandItem().isEmpty(), "o totem não foi gasto");
             helper.assertFalse(Pets.saveWithGhostTotem(player), "salvou duas vezes com um totem");
             ghost.discard();
-            helper.assertFalse(Pets.holdsChunk(helper.getLevel(), chunk), "o chunk ficou preso depois que o fantasma sumiu");
+            // na arena do lado pode haver outro fantasma domado no mesmo chunk, e aí ele continua preso, como deve
+            boolean shared = !helper.getLevel().getEntitiesOfClass(Creature.class, ghost.getBoundingBox().inflate(32.0), other -> other != ghost && other.isAlive()
+                    && other.kind().pet == Kind.Pet.GHOST && other.getOwnerReference() != null && other.chunkPosition().pack() == chunk).isEmpty();
+            helper.assertTrue(shared || !Pets.holdsChunk(helper.getLevel(), chunk), "o chunk ficou preso depois que o fantasma sumiu");
             // o chunk da prova é forçado pelo servidor de provas: o fantasma não pode desfazer isso ao sumir
             helper.assertTrue(helper.getLevel().getForceLoadedChunks().contains(chunk), "o fantasma desfez o chunk forçado da prova");
             helper.succeed();

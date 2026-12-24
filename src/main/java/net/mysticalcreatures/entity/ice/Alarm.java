@@ -27,12 +27,13 @@ public final class Alarm {
         if (victim.level().isClientSide() || victim == attacker) return;
         if (victim.is(CHICKENS)) call(Cockatrice.class, victim, attacker, 32.0, 10.0);
         else if (victim instanceof PathfinderMob mob && Fright.isVillager(mob)) call(Amphithere.class, victim, attacker, 48.0, 48.0);
+        else if (victim.is(Cyclops.SHEEP) && attacker instanceof Player) call(Cyclops.class, victim, attacker, 17.0, 17.0);
     }
 
     private static <T extends IceCreature> void call(Class<T> guards, LivingEntity victim, LivingEntity attacker, double range, double height) {
         if (guards.isInstance(attacker) || attacker instanceof Player player && (player.isCreative() || player.isSpectator())) return;
         for (Mob guard : victim.level().getEntitiesOfClass(guards, victim.getBoundingBox().inflate(range, height, range))) {
-            if (!guard.isAlliedTo(attacker)) guard.setTarget(attacker);
+            if (!guard.isAlliedTo(attacker) && !(guard instanceof Cyclops cyclops && cyclops.isBlind())) guard.setTarget(attacker);
         }
     }
 }

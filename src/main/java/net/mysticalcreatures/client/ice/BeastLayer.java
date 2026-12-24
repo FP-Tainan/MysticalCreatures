@@ -58,6 +58,9 @@ final class BeastLayer extends RenderLayer<CreatureRenderState, EntityModel<Crea
             case GORGON -> {
                 if (state.mowz.anim == MowzAnim.GORGON_SCARE || state.mowz.anim == MowzAnim.GORGON_HIT) this.glow("gorgon_eyes", poseStack, collector, light, state);
             }
+            case SEA_SERPENT -> {
+                if (look.ancient) collector.order(1).submitModel(this.getParentModel(), state, poseStack, RenderTypes.entityCutout(IceRenderers.texture("ancient_overlay" + (look.blink ? "_blink" : ""))), light, OverlayTexture.NO_OVERLAY, state.outlineColor);
+            }
             default -> { }
         }
     }

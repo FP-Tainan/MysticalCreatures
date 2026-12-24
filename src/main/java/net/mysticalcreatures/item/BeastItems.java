@@ -36,6 +36,8 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.food.FoodProperties;
@@ -62,8 +64,10 @@ import net.minecraft.world.phys.Vec3;
 import net.mysticalcreatures.Kind;
 import net.mysticalcreatures.MysticalCreatures;
 import net.mysticalcreatures.entity.ice.Cockatrice;
+import net.mysticalcreatures.entity.ice.DeathWorm;
 import net.mysticalcreatures.entity.ice.Gaze;
 import net.mysticalcreatures.entity.ice.IceMount;
+import net.mysticalcreatures.entity.ice.SeaSerpent;
 import net.mysticalcreatures.entity.ice.Stone;
 import net.mysticalcreatures.entity.ice.StoneStatue;
 import net.mysticalcreatures.entity.ice.ThrownEgg;
@@ -74,7 +78,9 @@ public final class BeastItems {
     /** Os couros do troll, na ordem das raças dele. */
     public static final List<Item> TROLL_LEATHERS = new java.util.ArrayList<>();
     public static final Map<Troll.Weapon, Item> TROLL_WEAPONS = new EnumMap<>(Troll.Weapon.class);
-    public static Item TROLL_TUSK, SAPPHIRE_GEM, ECTOPLASM, GHOST_INGOT, PIXIE_DUST, PIXIE_WINGS, WITHERBONE, COCKATRICE_EYE, ROTTEN_EGG, STONE_STATUE, BLINDFOLD, EARPLUGS, GORGON_HEAD, SIREN_TEAR, STYMPHALIAN_FEATHER;
+    public static Item TROLL_TUSK, SAPPHIRE_GEM, ECTOPLASM, GHOST_INGOT, PIXIE_DUST, PIXIE_WINGS, WITHERBONE, COCKATRICE_EYE, ROTTEN_EGG, STONE_STATUE, BLINDFOLD, EARPLUGS, GORGON_HEAD, SIREN_TEAR, STYMPHALIAN_FEATHER, CYCLOPS_EYE, DEATHWORM_TONGUE, DEATHWORM_EGG, GIANT_DEATHWORM_EGG, HYDRA_FANG, HYDRA_HEART, SERPENT_FANG;
+    /** As placas do verme e as escamas da serpente, na ordem das cores de cada um. */
+    public static final List<Item> DEATHWORM_CHITINS = new java.util.ArrayList<>(), SERPENT_SCALES = new java.util.ArrayList<>();
     /** Quem está na estátua, e o tamanho dela. */
     public static DataComponentType<Captive> CAPTIVE;
     /** Uma em tantas botadas, a galinha bota também um ovo podre. */
@@ -116,6 +122,15 @@ public final class BeastItems {
         GORGON_HEAD = IceItems.register("gorgon_head", GorgonHead::new, lore(new Item.Properties().stacksTo(1), "gorgon_head"));
         SIREN_TEAR = plain("siren_tear");
         STYMPHALIAN_FEATHER = plain("stymphalian_bird_feather");
+        CYCLOPS_EYE = IceItems.register("cyclops_eye", CyclopsEye::new, lore(new Item.Properties().durability(500), "cyclops_eye"));
+        for (String color : DeathWorm.COLORS) DEATHWORM_CHITINS.add(plain("deathworm_chitin_" + color));
+        DEATHWORM_TONGUE = plain("deathworm_tongue");
+        DEATHWORM_EGG = IceItems.register("deathworm_egg", properties -> new Egg((level, egg) -> hatchWorm(level, egg, 1.0F), properties), new Item.Properties().stacksTo(1));
+        GIANT_DEATHWORM_EGG = IceItems.register("deathworm_egg_giant", properties -> new Egg((level, egg) -> hatchWorm(level, egg, 4.0F), properties), new Item.Properties().stacksTo(1));
+        HYDRA_FANG = plain("hydra_fang");
+        HYDRA_HEART = IceItems.register("hydra_heart", HydraHeart::new, lore(new Item.Properties().stacksTo(1), "hydra_heart"));
+        for (String color : SeaSerpent.COLORS) SERPENT_SCALES.add(plain("sea_serpent_scales_" + color));
+        SERPENT_FANG = plain("sea_serpent_fang");
         LootTableEvents.MODIFY.register((key, table, source, registries) -> {
             if (key.equals(BuiltInLootTables.CHICKEN_LAY)) table.withPool(LootPool.lootPool().when(LootItemRandomChanceCondition.randomChance(1.0F / ROTTEN)).add(LootItem.lootTableItem(ROTTEN_EGG)));
         });
@@ -148,6 +163,17 @@ public final class BeastItems {
             if (egg.getOwner() instanceof Player player) chick.tame(player);
             level.addFreshEntity(chick);
         }
+    }
+
+    /** O verme que nasce do ovo é de quem o arremessou, e cresce ali mesmo. */
+    private static void hatchWorm(ServerLevel level, ThrownEgg egg, float size) {
+        if (!(Kind.byId("death_worm").type().create(level, EntitySpawnReason.TRIGGERED) instanceof DeathWorm worm)) return;
+        worm.snapTo(egg.getX(), egg.getY(), egg.getZ(), egg.getYRot(), 0.0F);
+        worm.setVariant(level.getRandom().nextInt(DeathWorm.COLORS.size()));
+        worm.grow(DeathWorm.birthSize(level.getRandom()) * size, 1);
+        if (egg.getOwner() instanceof Player player) worm.tame(player);
+        worm.setHome(worm.position());
+        level.addFreshEntity(worm);
     }
 
     /** O que sai de um ovo arremessado. */
@@ -194,6 +220,36 @@ public final class BeastItems {
         @Override
         public void inventoryTick(ItemStack stack, ServerLevel level, Entity owner, @org.jspecify.annotations.Nullable EquipmentSlot slot) {
             if (slot == EquipmentSlot.HEAD && owner instanceof LivingEntity body) body.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 50, 0, false, false));
+        }
+    }
+
+    /** Na mão, enfraquece os monstros em volta, e vai se gastando enquanto há algum. */
+    private static final class CyclopsEye extends Item {
+        CyclopsEye(Properties properties) {
+            super(properties);
+        }
+
+        @Override
+        public void inventoryTick(ItemStack stack, ServerLevel level, Entity owner, @org.jspecify.annotations.Nullable EquipmentSlot slot) {
+            if (slot != EquipmentSlot.MAINHAND && slot != EquipmentSlot.OFFHAND || !(owner instanceof LivingEntity body)) return;
+            List<Mob> foes = level.getEntitiesOfClass(Mob.class, body.getBoundingBox().inflate(15.0), foe -> foe != body && foe.isAlive() && foe instanceof Enemy && !foe.isAlliedTo(body));
+            for (Mob foe : foes) foe.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 10, 1), body);
+            if (!foes.isEmpty() && body.tickCount % 120 == 0) stack.hurtAndBreak(1, body, slot);
+        }
+    }
+
+    /** Na barra de atalhos, cura quem o carrega, tanto mais depressa quanto menos vida resta. */
+    private static final class HydraHeart extends Item {
+        HydraHeart(Properties properties) {
+            super(properties);
+        }
+
+        @Override
+        public void inventoryTick(ItemStack stack, ServerLevel level, Entity owner, @org.jspecify.annotations.Nullable EquipmentSlot slot) {
+            if (!(owner instanceof Player player) || player.getHealth() >= player.getMaxHealth() || player.hasEffect(MobEffects.REGENERATION)) return;
+            boolean atHand = false;
+            for (int i = 0; i < 9 && !atHand; i++) atHand = player.getInventory().getItem(i) == stack;
+            if (atHand) player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 900, 3 - Math.min(3, (int) (player.getHealth() / player.getMaxHealth() * 4.0F)), true, false));
         }
     }
 

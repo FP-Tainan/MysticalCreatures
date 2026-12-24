@@ -40,7 +40,9 @@ final class BeastParticles {
     private BeastParticles() {}
 
     static void register() {
-        ParticleProviderRegistry.getInstance().register(TintParticle.PIXIE_DUST, Dust.Provider::new);
+        ParticleProviderRegistry.getInstance().register(TintParticle.PIXIE_DUST, sprites -> new Dust.Provider(sprites, 8.0));
+        ParticleProviderRegistry.getInstance().register(TintParticle.HYDRA_VENOM, sprites -> new Dust.Provider(sprites, 4.0));
+        ParticleProviderRegistry.getInstance().register(IceParticles.SERPENT_BUBBLE, sprites -> (type, level, x, y, z, xd, yd, zd, random) -> new Bubble(level, x, y, z, sprites));
         ParticleProviderRegistry.getInstance().register(TintParticle.GHOST_SCARE, new Scare.Provider(false));
         ParticleProviderRegistry.getInstance().register(TintParticle.SIREN_FACE, new Scare.Provider(true));
         ParticleProviderRegistry.getInstance().register(IceParticles.BLOOD, sprites -> (type, level, x, y, z, xd, yd, zd, random) -> new Blood(level, x, y, z, sprites));
@@ -50,7 +52,7 @@ final class BeastParticles {
 
     /** Um grão que nasce miúdo, cresce logo e brilha até sumir. */
     private static final class Dust extends SingleQuadParticle {
-        private Dust(int color, ClientLevel level, double x, double y, double z, SpriteSet sprites, RandomSource random) {
+        private Dust(int color, ClientLevel level, double x, double y, double z, SpriteSet sprites, double life, RandomSource random) {
             super(level, x, y, z, 0.0, 0.0, 0.0, sprites.get(random));
             this.xd *= 0.1F;
             this.yd *= 0.1F;
@@ -59,7 +61,7 @@ final class BeastParticles {
             this.rCol = (random.nextFloat() * 0.2F + 0.8F) * ARGB.redFloat(color) * shade;
             this.gCol = (random.nextFloat() * 0.2F + 0.8F) * ARGB.greenFloat(color) * shade;
             this.bCol = (random.nextFloat() * 0.2F + 0.8F) * ARGB.blueFloat(color) * shade;
-            this.lifetime = (int) (8.0 / (random.nextDouble() * 0.8 + 0.2));
+            this.lifetime = (int) (life / (random.nextDouble() * 0.8 + 0.2));
         }
 
         @Override
@@ -77,11 +79,29 @@ final class BeastParticles {
             return SingleQuadParticle.Layer.TRANSLUCENT;
         }
 
-        private record Provider(SpriteSet sprites) implements ParticleProvider<TintParticle> {
+        private record Provider(SpriteSet sprites, double life) implements ParticleProvider<TintParticle> {
             @Override
             public Particle createParticle(TintParticle dust, ClientLevel level, double x, double y, double z, double xd, double yd, double zd, RandomSource random) {
-                return new Dust(dust.tint(), level, x, y, z, this.sprites, random);
+                return new Dust(dust.tint(), level, x, y, z, this.sprites, this.life, random);
             }
+        }
+    }
+
+    /** A bolha grande da serpente, que se vê no fundo escuro. */
+    private static final class Bubble extends SingleQuadParticle {
+        private Bubble(ClientLevel level, double x, double y, double z, SpriteSet sprites) {
+            super(level, x, y, z, 0.0, 0.0, 0.0, sprites.first());
+            this.quadSize = 0.3F;
+        }
+
+        @Override
+        protected int getLightCoords(float partialTick) {
+            return LightCoordsUtil.FULL_BRIGHT;
+        }
+
+        @Override
+        protected SingleQuadParticle.Layer getLayer() {
+            return SingleQuadParticle.Layer.TRANSLUCENT;
         }
     }
 

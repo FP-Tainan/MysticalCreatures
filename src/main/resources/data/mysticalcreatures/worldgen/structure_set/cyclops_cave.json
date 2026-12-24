@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "mysticalcreatures:cyclops_cave",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 30,
+    "separation": 14,
+    "salt": 570341
+  }
+}

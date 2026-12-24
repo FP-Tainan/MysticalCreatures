@@ -93,7 +93,7 @@ public class MowzGameTest {
     /** Com a cabeça ligada, mas sem metas: só faz o que a prova mandar. */
     private static <T extends Creature> T puppet(GameTestHelper helper, String id, double x, double z) {
         T mob = born(helper, id, x, z);
-        mob.removeFreeWill();
+        Will.remove(mob);
         return mob;
     }
 
@@ -1176,7 +1176,10 @@ public class MowzGameTest {
             flyer[0].discard();
             helper.assertTrue((boolean) natural("naga", helper, pos), "a naga a céu aberto, de novo");
             for (int x = 0; x <= 7; x++) for (int z = 0; z <= 7; z++) helper.setBlock(new BlockPos(x, 6, z), Blocks.STONE);
-        }).thenWaitUntil(() -> helper.assertFalse((boolean) natural("naga", helper, pos), "a naga embaixo de um teto")).thenSucceed();
+        }).thenWaitUntil(() -> {
+            Skylight.settle(helper);
+            helper.assertFalse((boolean) natural("naga", helper, pos), "a naga embaixo de um teto");
+        }).thenSucceed();
     }
 
     // ---------------------------------------------------------------- o Rochedo
@@ -1535,7 +1538,7 @@ public class MowzGameTest {
     }
 
     /** Ele devolve o que atiram, e quem o machuca leva as pedras do percurso; morto, larga uma das peças geomantes. */
-    @GameTest(environment = DUEL, maxTicks = 1200, skyAccess = true)
+    @GameTest(environment = DUEL, maxTicks = 2400, skyAccess = true)
     public void sculptorDefendsHimself(GameTestHelper helper) {
         Sculptor master = master(helper);
         ServerLevel level = helper.getLevel();

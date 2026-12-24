@@ -22,6 +22,7 @@ import net.minecraft.client.renderer.blockentity.state.ChestRenderState;
 import net.minecraft.client.renderer.entity.ArrowRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.client.renderer.entity.state.ArrowRenderState;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
@@ -57,7 +58,7 @@ final class BeastRenderers {
     private BeastRenderers() {}
 
     static void register(MysticalCreaturesClient.Registrar r) {
-        for (String name : new String[] {"troll", "ghost", "pixie", "cockatrice", "cockatrice_chick", "pixie_house", "gorgon", "siren", "gorgon_head", "gorgon_head_active", "cyclops", "stymphalian_bird", "sea_serpent", "hydra_head"}) r.layer(JsonModels.location("ice_" + name), () -> JsonModels.layer("ice_" + name));
+        for (String name : new String[] {"troll", "ghost", "pixie", "cockatrice", "cockatrice_chick", "pixie_house", "gorgon", "siren", "gorgon_head", "gorgon_head_active", "cyclops", "stymphalian_bird", "sea_serpent", "death_worm", "hydra_body", "hydra_head"}) r.layer(JsonModels.location("ice_" + name), () -> JsonModels.layer("ice_" + name));
         r.kind("troll", 0.9F, JsonModels.location("ice_troll"), TrollModel::new);
         r.kind("graveyard_ghost", 0.0F, JsonModels.location("ice_ghost"), GhostModel::new);
         r.kind("pixie", 0.2F, JsonModels.location("ice_pixie"), PixieModel::new);
@@ -65,6 +66,12 @@ final class BeastRenderers {
         r.kind("gorgon", 0.4F, JsonModels.location("ice_gorgon"), GorgonModel::new);
         r.kind("siren", 0.8F, JsonModels.location("ice_siren"), SirenModel::new);
         r.kind("stymphalian_bird", 0.6F, JsonModels.location("ice_stymphalian_bird"), StymphalianBirdModel::new);
+        r.kind("cyclops", 1.6F, JsonModels.location("ice_cyclops"), CyclopsModel::new);
+        r.kind("death_worm", 0.35F, JsonModels.location("ice_death_worm"), DeathWormModel::new);
+        r.kind("sea_serpent", 1.0F, JsonModels.location("ice_sea_serpent"), SeaSerpentModel::new);
+        r.kind("hydra", 1.2F, JsonModels.location("ice_hydra_body"), HydraBodyModel::new);
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, IceEntities.SERPENT_BUBBLES, NoopRenderer::new);
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, IceEntities.HYDRA_BREATH, NoopRenderer::new);
         EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, IceEntities.STYMPHALIAN_FEATHER, FeatherRenderer::new);
         EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, IceEntities.STONE_STATUE, StatueRenderer::new);
         EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, IceEntities.THROWN_EGG, ThrownItemRenderer::new);

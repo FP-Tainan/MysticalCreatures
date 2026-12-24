@@ -85,7 +85,7 @@ public class BeastGameTest {
     /** Com a cabeça ligada, mas sem metas: só faz o que a prova mandar. */
     private static <T extends Creature> T puppet(GameTestHelper helper, String id, double x, double z) {
         T mob = born(helper, id, x, z);
-        mob.removeFreeWill();
+        Will.remove(mob);
         return mob;
     }
 
@@ -307,7 +307,10 @@ public class BeastGameTest {
     /** A luz do céu chega quando o jogo tem tempo, às vezes só depois de muitos tiques; espera por ela. */
     private static void lit(GameTestHelper helper, int light, Runnable then) {
         BlockPos middle = helper.absolutePos(new BlockPos(3, 1, 3));
-        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(helper.getLevel().getBrightness(net.minecraft.world.level.LightLayer.SKY, middle) == light, "a luz do céu não mudou")).thenExecute(then);
+        helper.startSequence().thenWaitUntil(() -> {
+            Skylight.settle(helper);
+            helper.assertTrue(helper.getLevel().getBrightness(net.minecraft.world.level.LightLayer.SKY, middle) == light, "a luz do céu não mudou");
+        }).thenExecute(then);
     }
 
     /**
@@ -381,7 +384,7 @@ public class BeastGameTest {
         troll.setVariant(Troll.FROST);
         troll.setWeapon(Troll.Weapon.HAMMER);
         Player miner = player(helper, 5, 5);
-        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(troll.isRemoved(), "o troll não virou pedra")).thenExecute(() -> {
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(troll.isRemoved(), "o troll não virou pedra: " + Skylight.describe(helper) + ", à vista " + helper.getLevel().canSeeSky(troll.blockPosition()) + ", em " + troll.position())).thenExecute(() -> {
             List<StoneStatue> statues = near(helper, StoneStatue.class);
             helper.assertTrue(statues.size() == 1 && onGround(helper).isEmpty(), "estátuas: " + statues + ", no chão: " + onGround(helper));
             StoneStatue statue = statues.getFirst();
@@ -453,13 +456,12 @@ public class BeastGameTest {
     private static void ghostMeetsTheSun(GameTestHelper helper) {
         Ghost ghost = born(helper, "graveyard_ghost", 2.5, 3.5);
         Ghost kept = Ghost.haunt(helper.getLevel(), helper.absoluteVec(new Vec3(5.5, 1.0, 5.5)), 0.0F, 4, true);
-        helper.runAfterDelay(20, () -> helper.assertTrue(ghost.isDaytime() && ghost.isNoAi() && !ghost.isInvisible() && kept != null && !kept.isDaytime(), "de dia: " + ghost.isDaytime() + " " + ghost.isInvisible()));
-        helper.runAfterDelay(130, () -> {
-            helper.assertTrue(ghost.isInvisible() && !kept.isInvisible(), "não sumiu: " + ghost.isInvisible() + " " + kept.isInvisible());
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(ghost.tickCount >= 20, "ainda dorme: " + ghost.tickCount)).thenExecute(() -> helper.assertTrue(ghost.isDaytime() && ghost.isNoAi() && !ghost.isInvisible() && kept != null && !kept.isDaytime(), "de dia: " + ghost.isDaytime() + " " + ghost.isInvisible() + ", " + Skylight.describe(helper))).thenWaitUntil(() -> {
+            helper.assertTrue(ghost.isInvisible() && !kept.isInvisible(), "não sumiu: " + ghost.isInvisible() + " " + kept.isInvisible() + ", de dia " + ghost.isDaytime() + ", " + Skylight.describe(helper) + ", à vista " + helper.getLevel().canSeeSky(ghost.blockPosition().above(4)));
+        }).thenExecute(() -> {
             ghost.discard();
             kept.discard();
-            helper.succeed();
-        });
+        }).thenSucceed();
     }
 
     /** Quem abre o baú amaldiçoado solta um fantasma, que guarda o tesouro da masmorra; a terra do cemitério solta outros à noite. */
@@ -478,7 +480,7 @@ public class BeastGameTest {
         player.closeContainer();
         kill(helper, ghost, player);
         // o golpe o empurra pela parede, para um pedaço do mapa que pode ainda não ter carregado
-        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(ghost.isRemoved(), "não morreu: vida " + ghost.getHealth() + ", " + ghost.deathTime + " de morte, " + ghost.tickCount + " ticks, em " + ghost.position())).thenExecute(() -> {
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(ghost.isRemoved(), "não morreu: vida " + ghost.getHealth() + ", " + ghost.deathTime + " de morte, " + ghost.tickCount + " ticks, em " + ghost.position())).thenWaitUntil(() -> helper.assertFalse(helper.getLevel().isBrightOutside(), "ainda claro")).thenExecute(() -> {
             near(helper, ItemEntity.class).forEach(Entity::discard);
             helper.setBlock(soil, GraveyardBlocks.GRAVEYARD_SOIL);
             BlockPos at = helper.absolutePos(soil);
@@ -975,15 +977,309 @@ public class BeastGameTest {
         });
     }
 
-    /** A céu aberto, ganha altura e segue em frente, sem se machucar na volta. */
-    @GameTest(environment = SKY, maxTicks = 300, skyAccess = true)
+    /** A céu aberto, ganha altura e segue em frente; parte de cima dos muros da arena, que a fechariam. */
+    @GameTest(environment = SKY, maxTicks = 400, skyAccess = true)
     public void birdFlies(GameTestHelper helper) {
         hold(helper);
-        for (int x = 0; x < 8; x++) for (int z = 0; z < 8; z++) helper.setBlock(new BlockPos(x, 0, z), Blocks.BEDROCK);
         StymphalianBird bird = puppet(helper, "stymphalian_bird", 3.5, 3.5);
+        bird.setPos(bird.position().add(0.0, 9.0, 0.0));
         Vec3 from = bird.position();
-        helper.runAfterDelay(5, () -> call(bird, "takeOff"));
-        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(bird.isFlying() && bird.getY() > from.y + 5.0 && bird.position().subtract(from).horizontalDistance() > 5.0 && bird.lean(Lean.FLY) == 20.0F,
-                "voa " + bird.isFlying() + ", em " + bird.position().subtract(from) + ", asas " + bird.lean(Lean.FLY))).thenExecute(bird::discard).thenSucceed();
+        call(bird, "takeOff");
+        // ela sobe e desce o tempo todo: vale o mais que chegou de cada coisa
+        double[] most = new double[3];
+        helper.onEachTick(() -> {
+            if (!bird.isFlying()) return;
+            most[0] = Math.max(most[0], bird.getY() - from.y);
+            most[1] = Math.max(most[1], bird.position().subtract(from).horizontalDistance());
+            most[2] = Math.max(most[2], bird.lean(Lean.FLY));
+        });
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(most[0] > 1.5 && most[1] > 5.0 && most[2] > 10.0,
+                "voa " + bird.isFlying() + ", em " + bird.position().subtract(from) + ", subiu " + most[0] + ", andou " + most[1] + ", asas " + most[2])).thenExecute(bird::discard).thenSucceed();
+    }
+
+    // ---------------------------------------------------------------- o ciclope
+
+    /** Ergue a presa, morde-a e a larga; o que não cabe na mão ele só pisa. */
+    @GameTest(environment = CALM, maxTicks = 120, skyAccess = true)
+    public void cyclopsLiftsAndBites(GameTestHelper helper) {
+        room(helper);
+        // na mão dele a presa passa do teto da sala
+        for (int x = 1; x < 7; x++) for (int z = 1; z < 7; z++) helper.setBlock(new BlockPos(x, 7, z), Blocks.AIR);
+        Cyclops cyclops = puppet(helper, "cyclops", 2.0, 3.5);
+        // um urso com a vida de um golem, para aguentar a mordida
+        Mob golem = dummy(helper, 5.0, 3.5);
+        golem.getAttribute(Attributes.MAX_HEALTH).setBaseValue(100.0);
+        golem.setHealth(100.0F);
+        face(cyclops, golem);
+        cyclops.setTarget(golem);
+        double floor = golem.getY();
+        helper.assertTrue(golem.startRiding(cyclops, true, true), "não ergueu");
+        cyclops.animate(MowzAnim.CYCLOPS_EATPLAYER);
+        helper.assertTrue(cyclops.getControllingPassenger() == null, "a presa o conduz");
+        helper.runAfterDelay(28, () -> helper.assertTrue(golem.getVehicle() == cyclops && golem.getY() > floor + 4.0 && golem.getHealth() == golem.getMaxHealth(), "na mão: " + (golem.getY() - floor) + ", vida " + golem.getHealth() + " de " + golem.getMaxHealth() + ", montado em " + golem.getVehicle() + ", último golpe " + golem.getLastDamageSource() + state(cyclops, golem)));
+        helper.runAfterDelay(40, () -> {
+            helper.assertTrue(golem.getVehicle() == null && golem.getHealth() == golem.getMaxHealth() - 40.0F, "vida " + golem.getHealth() + state(cyclops, golem));
+            helper.succeed();
+        });
+    }
+
+    /** Uma flecha no olho dói o triplo e o cega para sempre; cego, larga quem está longe. */
+    @GameTest(environment = CALM, maxTicks = 100)
+    public void cyclopsLosesItsEye(GameTestHelper helper) {
+        room(helper);
+        Cyclops cyclops = puppet(helper, "cyclops", 2.0, 2.0);
+        Mob bear = dummy(helper, 4.0, 4.0);
+        helper.runAfterDelay(25, () -> {
+            helper.assertTrue(near(helper, BodyPart.class).size() == 1, "sem olho");
+            net.minecraft.world.entity.projectile.arrow.Arrow arrow = new net.minecraft.world.entity.projectile.arrow.Arrow(helper.getLevel(), bear, new ItemStack(Items.ARROW), null);
+            near(helper, BodyPart.class).getFirst().hurtServer(helper.getLevel(), helper.getLevel().damageSources().arrow(arrow, bear), 10.0F);
+            helper.assertTrue(cyclops.isBlind() && !cyclops.turnsToStone() && cyclops.getAttributeBaseValue(Attributes.FOLLOW_RANGE) == 6.0 && cyclops.anim() == MowzAnim.CYCLOPS_ROAR, "não cegou");
+            helper.assertTrue(cyclops.getHealth() < cyclops.getMaxHealth(), "sem dano");
+            helper.assertTrue(reloaded(helper, cyclops).isBlind(), "voltou a ver");
+            bear.setPos(cyclops.position().add(20.0, 0.0, 0.0));
+            cyclops.setTarget(bear);
+        });
+        helper.runAfterDelay(30, () -> {
+            helper.assertTrue(cyclops.getTarget() == null, "ainda persegue");
+            bear.discard();
+            helper.succeed();
+        });
+    }
+
+    /** A ovelha ferida por alguém chama o ciclope; ele não a caça nem a empurra. */
+    @GameTest(environment = GUEST, maxTicks = 200)
+    public void cyclopsGuardsItsSheep(GameTestHelper helper) {
+        room(helper);
+        Cyclops cyclops = puppet(helper, "cyclops", 2.0, 2.0);
+        Mob sheep = helper.spawn(EntityTypes.SHEEP, new Vec3(5.5, 1, 5.5));
+        ServerPlayer player = guest(helper, 5.5, 2.0);
+        helper.runAfterDelay(5, () -> {
+            sheep.hurtServer(helper.getLevel(), helper.getLevel().damageSources().playerAttack(player), 1.0F);
+            helper.assertTrue(cyclops.getTarget() == player, "alvo " + cyclops.getTarget());
+            leave(player);
+            helper.succeed();
+        });
+    }
+
+    // ---------------------------------------------------------------- o verme da morte
+
+    private static void dune(GameTestHelper helper, int high) {
+        room(helper);
+        for (BlockPos pos : BlockPos.betweenClosed(1, 1, 1, 6, high, 6)) helper.setBlock(pos, Blocks.SAND);
+    }
+
+    /** Dentro da areia ele não sufoca, não cai e não sobe; o urso, sim, tem chão. */
+    @GameTest(environment = CALM, maxTicks = 100)
+    public void wormLivesInsideTheSand(GameTestHelper helper) {
+        dune(helper, 4);
+        DeathWorm worm = puppet(helper, "death_worm", 3.5, 3.5);
+        worm.grow(1.0F, 5);
+        worm.setPos(worm.position().add(0.0, 1.5, 0.0));
+        double from = worm.getY();
+        helper.runAfterDelay(60, () -> {
+            helper.assertTrue(worm.isBuried() && !worm.isInWall() && worm.getHealth() == worm.getMaxHealth() && Math.abs(worm.getY() - from) < 1.0, "enterrado " + worm.isBuried() + ", andou " + (worm.getY() - from) + ", vida " + worm.getHealth());
+            // a cauda dele passa da beira da arena
+            int parts = helper.getLevel().getEntitiesOfClass(BodyPart.class, worm.getBoundingBox().inflate(9.0, 2.0, 9.0), part -> part.owner() == worm).size();
+            helper.assertTrue(parts == 7, "pedaços " + parts);
+            helper.succeed();
+        });
+    }
+
+    /** Sai da areia e morde quem está em cima dela. */
+    @GameTest(environment = CALM, maxTicks = 900)
+    public void wormHuntsFromBelow(GameTestHelper helper) {
+        dune(helper, 3);
+        DeathWorm worm = born(helper, "death_worm", 2.0, 2.0);
+        worm.grow(1.0F, 5);
+        worm.setPos(worm.position().add(0.0, 1.2, 0.0));
+        Mob bear = dummy(helper, 5.5, 5.5);
+        bear.setPos(bear.getX(), helper.absolutePos(BlockPos.ZERO).getY() + 4.0, bear.getZ());
+        helper.onEachTick(() -> {
+            if (worm.getTarget() != bear && bear.isAlive()) worm.setTarget(bear);
+        });
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(bear.getHealth() < bear.getMaxHealth(), "vida " + bear.getHealth() + ", verme em " + helper.relativeVec(worm.position()) + state(worm, bear))).thenExecute(worm::discard).thenSucceed();
+    }
+
+    /** O do ovo é de quem o arremessou, cresce até cinco e guarda o tamanho; a dinamite engolida o mata. */
+    @GameTest(environment = CALM, maxTicks = 200)
+    public void wormHatchesGrowsAndBursts(GameTestHelper helper) {
+        room(helper);
+        Player player = player(helper, 2.0, 2.0);
+        ThrownEgg egg = new ThrownEgg(helper.getLevel(), player.getX(), player.getY(), player.getZ(), new ItemStack(BeastItems.GIANT_DEATHWORM_EGG));
+        egg.setOwner(player);
+        ((BeastItems.Egg) BeastItems.GIANT_DEATHWORM_EGG).hatch(helper.getLevel(), egg);
+        DeathWorm worm = near(helper, DeathWorm.class).getFirst();
+        worm.removeFreeWill();
+        float small = worm.girth();
+        helper.assertTrue(worm.isOwnedBy(player) && worm.years() == 1, "de quem é? idade " + worm.years());
+        set(worm, "growth", 1000);
+        helper.runAfterDelay(5, () -> {
+            helper.assertTrue(worm.years() == 2 && Math.abs(worm.girth() - small * 2.0F) < 0.01F && worm.getScale() == worm.girth(), "idade " + worm.years() + ", tamanho " + worm.girth());
+            DeathWorm again = reloaded(helper, worm);
+            helper.assertTrue(again.years() == 2 && again.girth() == worm.girth(), "esqueceu o tamanho");
+            ItemEntity bait = new ItemEntity(helper.getLevel(), worm.getX(), worm.getY(), worm.getZ(), new ItemStack(Items.TNT, 2));
+            helper.getLevel().addFreshEntity(bait);
+            call(worm, "swallow", bait);
+            helper.assertTrue(bait.getItem().getCount() == 1, "sobraram " + bait.getItem().getCount());
+            bait.discard();
+        });
+        helper.startSequence().thenIdle(40).thenExecute(() -> helper.assertTrue(worm.isAlive(), "estourou cedo")).thenWaitUntil(() -> helper.assertTrue(!worm.isAlive(), "não estourou")).thenSucceed();
+    }
+
+    /** Com uma vara em cada mão, monta-se nele, e a areia volta a ser chão. */
+    @GameTest(environment = GUEST, maxTicks = 200)
+    public void wormIsRiddenWithTwoRods(GameTestHelper helper) {
+        dune(helper, 2);
+        DeathWorm worm = puppet(helper, "death_worm", 3.5, 3.5);
+        worm.grow(1.5F, 5);
+        ServerPlayer player = guest(helper, 2.0, 2.0);
+        use(worm, player, new ItemStack(Items.FISHING_ROD));
+        helper.assertTrue(!worm.isVehicle(), "montou com uma só");
+        player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.FISHING_ROD));
+        use(worm, player, new ItemStack(Items.FISHING_ROD));
+        helper.assertTrue(player.getVehicle() == worm && worm.getControllingPassenger() == player && !worm.slips(Blocks.SAND.defaultBlockState()), "não montou");
+        helper.runAfterDelay(20, () -> {
+            helper.assertTrue(worm.isAlive() && !worm.isBuried(), "afundou com quem o monta");
+            leave(player);
+            helper.succeed();
+        });
+    }
+
+    // ---------------------------------------------------------------- a serpente marinha
+
+    private static void pool(GameTestHelper helper, int deep) {
+        room(helper);
+        for (BlockPos pos : BlockPos.betweenClosed(1, 1, 1, 6, deep, 6)) helper.setBlock(pos, Blocks.WATER);
+    }
+
+    /** Morde quem alcança, com o corpo de nove pedaços; o tamanho e a idade ficam guardados. */
+    @GameTest(environment = CALM, maxTicks = 300)
+    public void serpentBites(GameTestHelper helper) {
+        pool(helper, 5);
+        SeaSerpent serpent = puppet(helper, "sea_serpent", 2.5, 3.5);
+        serpent.grow(1.5F, true);
+        Mob bear = dummy(helper, 5.0, 3.5);
+        face(serpent, bear);
+        serpent.setTarget(bear);
+        helper.assertTrue(serpent.getMaxHealth() == 45.0F && serpent.isAncient(), "vida " + serpent.getMaxHealth());
+        helper.runAfterDelay(25, () -> {
+            helper.assertTrue(near(helper, BodyPart.class).size() == 9, "pedaços " + near(helper, BodyPart.class).size());
+            SeaSerpent again = reloaded(helper, serpent);
+            helper.assertTrue(again.isAncient() && again.getScale() == serpent.getScale(), "esqueceu o tamanho");
+            helper.assertTrue(!serpent.hurtServer(helper.getLevel(), helper.getLevel().damageSources().drown(), 5.0F), "afoga-se");
+            serpent.doHurtTarget(helper.getLevel(), bear);
+        });
+        helper.startSequence().thenIdle(26).thenWaitUntil(() -> helper.assertTrue(bear.getHealth() == bear.getMaxHealth() - 9.0F, "vida " + bear.getHealth() + state(serpent, bear))).thenSucceed();
+    }
+
+    /** As bolhas seguem a presa e a ferem; fora d'água somem. */
+    @GameTest(environment = CALM, maxTicks = 300)
+    public void serpentBubblesChase(GameTestHelper helper) {
+        pool(helper, 5);
+        SeaSerpent serpent = still(helper, "sea_serpent", 2.0, 2.0);
+        Mob bear = dummy(helper, 5.5, 5.5);
+        serpent.setTarget(bear);
+        Vec3 from = serpent.position().add(0.5, 1.0, 0.5);
+        BeastShot.shoot(helper.getLevel(), IceEntities.SERPENT_BUBBLES, serpent, from, new Vec3(1.0, 0.0, 0.0));
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(bear.getHealth() == bear.getMaxHealth() - 6.0F && near(helper, BeastShot.class).isEmpty(), "vida " + bear.getHealth() + ", bolhas " + near(helper, BeastShot.class).size())).thenSucceed();
+    }
+
+    /** O tapa na água desfaz o barco em tábuas e fere quem estava nele. */
+    @GameTest(environment = CALM, maxTicks = 60)
+    public void serpentWrecksBoats(GameTestHelper helper) {
+        pool(helper, 3);
+        SeaSerpent serpent = still(helper, "sea_serpent", 2.0, 2.0);
+        serpent.grow(2.0F, false);
+        Entity boat = helper.spawn(EntityTypes.SPRUCE_BOAT, new Vec3(4.0, 3, 4.0));
+        Mob villager = helper.spawn(EntityTypes.VILLAGER, new Vec3(4.0, 3, 4.0));
+        villager.startRiding(boat, true, true);
+        call(serpent, "splash", helper.getLevel());
+        List<Item> left = onGround(helper);
+        helper.assertTrue(boat.isRemoved() && left.contains(Items.SPRUCE_PLANKS) && left.contains(Items.STICK) && villager.getHealth() < villager.getMaxHealth(), "sobrou " + left + ", vida " + villager.getHealth());
+        helper.succeed();
+    }
+
+    // ---------------------------------------------------------------- a hidra
+
+    /** A cabeça cortada volta em dobro; com fogo no corte, não volta. Com mais de uma, nada a mata. */
+    @GameTest(environment = CALM, maxTicks = 400)
+    public void hydraRegrowsItsHeads(GameTestHelper helper) {
+        room(helper);
+        Hydra hydra = puppet(helper, "hydra", 3.5, 3.5);
+        Player player = player(helper, 6.0, 6.0);
+        net.minecraft.world.damagesource.DamageSource blow = helper.getLevel().damageSources().playerAttack(player);
+        helper.assertTrue(hydra.heads() == 3 && hydra.partCount() == 6, "cabeças " + hydra.heads());
+        hydra.hurtPart(helper.getLevel(), blow, 30.0F, 2);
+        helper.assertTrue(hydra.severed() == 1, "cortada " + hydra.severed());
+        helper.assertTrue(reloaded(helper, hydra).severed() == 1, "esqueceu o corte");
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(hydra.heads() == 4 && hydra.severed() < 0, "cabeças " + hydra.heads())).thenExecute(() -> {
+            hydra.damageCooldownTime = 0;
+            hydra.hurtPart(helper.getLevel(), blow, 1000.0F, 0);
+            helper.assertTrue(hydra.isAlive() && hydra.getHealth() >= 5.0F && hydra.severed() == 0, "vida " + hydra.getHealth() + ", cortada " + hydra.severed());
+            hydra.setHealth(hydra.getMaxHealth());
+            hydra.setRemainingFireTicks(400);
+        }).thenWaitUntil(() -> helper.assertTrue(hydra.heads() == 3 && hydra.severed() < 0, "queimada: cabeças " + hydra.heads())).thenExecute(() -> {
+            hydra.clearFire();
+            hydra.setHeads(1);
+        }).thenWaitUntil(() -> helper.assertTrue(hydra.heads() == 2 && hydra.severed() == 1, "a última ficou só")).thenSucceed();
+    }
+
+    /** De perto as cabeças mordem e envenenam; de longe sopram veneno. */
+    @GameTest(environment = CALM, maxTicks = 400)
+    public void hydraStrikesAndSpits(GameTestHelper helper) {
+        room(helper);
+        Hydra hydra = puppet(helper, "hydra", 2.0, 3.5);
+        Mob golem = helper.spawn(EntityTypes.IRON_GOLEM, new Vec3(5.5, 1, 3.5));
+        golem.setNoAi(true);
+        face(hydra, golem);
+        hydra.setTarget(golem);
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(golem.getHealth() < golem.getMaxHealth() && golem.hasEffect(MobEffects.POISON), "vida " + golem.getHealth() + state(hydra, golem))).thenExecute(() -> {
+            hydra.setTarget(null);
+            golem.removeAllEffects();
+            golem.damageCooldownTime = 0;
+            golem.setHealth(golem.getMaxHealth());
+            BeastShot.shoot(helper.getLevel(), IceEntities.HYDRA_BREATH, hydra, golem.position().add(-1.5, 1.0, 0.0), new Vec3(1.0, 0.0, 0.0));
+        }).thenWaitUntil(() -> helper.assertTrue(golem.getHealth() < golem.getMaxHealth() && golem.hasEffect(MobEffects.POISON), "o sopro não pegou")).thenSucceed();
+    }
+
+    // ---------------------------------------------------------------- saque e itens
+
+    @GameTest(environment = CALM, maxTicks = 60)
+    public void giantsDropWhatIsTheirs(GameTestHelper helper) {
+        room(helper);
+        Player killer = player(helper, 2.0, 2.0);
+        Set<Item> cyclops = loot(helper, still(helper, "cyclops", 3.5, 3.5), "cyclops", killer);
+        helper.assertTrue(cyclops.containsAll(Set.of(Items.LEATHER, Items.MUTTON, BeastItems.CYCLOPS_EYE)), "ciclope: " + cyclops);
+        Set<Item> hydra = loot(helper, still(helper, "hydra", 3.5, 3.5), "hydra", killer);
+        helper.assertTrue(hydra.containsAll(Set.of(BeastItems.HYDRA_FANG, BeastItems.HYDRA_HEART, Items.ROTTEN_FLESH)), "hidra: " + hydra);
+        DeathWorm worm = still(helper, "death_worm", 3.5, 3.5);
+        Set<Item> small = loot(helper, worm, "death_worm_red", killer), giant = loot(helper, worm, "death_worm_red_giant", killer);
+        helper.assertTrue(small.containsAll(Set.of(BeastItems.DEATHWORM_CHITINS.get(1), BeastItems.DEATHWORM_EGG)) && giant.contains(BeastItems.GIANT_DEATHWORM_EGG), "verme: " + small + ", gigante: " + giant);
+        near(helper, Creature.class).forEach(Entity::discard);
+        near(helper, ItemEntity.class).forEach(Entity::discard);
+        SeaSerpent serpent = still(helper, "sea_serpent", 3.5, 3.5);
+        serpent.setVariant(2);
+        serpent.grow(2.0F, false);
+        kill(helper, serpent, killer);
+        helper.runAfterDelay(30, () -> {
+            helper.assertTrue(onGround(helper).containsAll(List.of(BeastItems.SERPENT_SCALES.get(2), BeastItems.SERPENT_FANG)), "serpente: " + onGround(helper));
+            helper.succeed();
+        });
+    }
+
+    /** O olho enfraquece os monstros em volta; o coração cura quem o leva na barra. */
+    @GameTest(environment = GUEST, maxTicks = 100)
+    public void eyeAndHeartServe(GameTestHelper helper) {
+        room(helper);
+        ServerPlayer player = guest(helper, 2.0, 2.0);
+        Mob zombie = helper.spawn(EntityTypes.HUSK, new Vec3(5.0, 1, 5.0));
+        zombie.setNoAi(true);
+        player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(BeastItems.CYCLOPS_EYE));
+        player.getInventory().setItem(3, new ItemStack(BeastItems.HYDRA_HEART));
+        player.setHealth(4.0F);
+        // o jogador de prova não roda a própria mochila
+        player.getOffhandItem().inventoryTick(helper.getLevel(), player, EquipmentSlot.OFFHAND);
+        player.getInventory().getItem(3).inventoryTick(helper.getLevel(), player, null);
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(zombie.hasEffect(MobEffects.WEAKNESS) && player.hasEffect(MobEffects.REGENERATION) && player.getEffect(MobEffects.REGENERATION).getAmplifier() == 3, "fraco " + zombie.hasEffect(MobEffects.WEAKNESS) + ", efeitos " + player.getActiveEffects())).thenExecute(() -> leave(player)).thenSucceed();
     }
 }

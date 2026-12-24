@@ -1,6 +1,6 @@
 # Porte das criaturas para o 26.4
 
-O Mystical Creatures junta 212 criaturas de 18 mods (lista em `lista-criaturas.md`) numa entidade só, `Creature`,
+O Mystical Creatures junta 216 criaturas de 18 mods (lista em `lista-criaturas.md`) numa entidade só, `Creature`,
 guiada pelos dados de cada `Kind` (lista em `Kinds.java`). Este arquivo diz de onde vem cada uma, o que já está pronto,
 o que falta e em que ordem o trabalho vai.
 
@@ -14,8 +14,10 @@ O resumo que importa está aqui.
 **100% (560 de 560 pontos)** da lista de 89 criaturas. A fatia 11 trouxe as quatro estruturas: o acampamento orc, a
 estátua dos gnomos, o acampamento dos homens-lagarto e o acampamento goblin.
 
-**Na conta geral, 62% (1269 de 2040).** A fatia 22 passou da metade: vieram o troll, o fantasma do cemitério, a pixie, a cocatriz,
-a górgona, a sereia e a ave estinfália (42 pontos), com a cabeça que petrifica, o canto que puxa quem ouve, a estátua de pedra, as armas do troll, o baú e a terra do cemitério, as casas e o jarro da pixie.
+**Na conta geral, 64% (1301 de 2040).** A fatia 22 trouxe a segunda parte do Ice and Fire (74 pontos): o troll, o fantasma do
+cemitério, a pixie, a cocatriz, a górgona, a sereia, a ave estinfália, o ciclope, o verme da morte, a serpente marinha e a hidra,
+com a cabeça que petrifica, o canto que puxa quem ouve, a estátua de pedra, as armas do troll, o baú e a terra do cemitério, as
+casas e o jarro da pixie, o olho do ciclope e o coração da hidra, e as seis moradas onde elas nascem.
 
 Antes da fatia 22: **60% (1227 de 2040).** A fatia 21 trouxe a primeira parte do Ice and Fire (56 pontos): os dragões de fogo,
 de gelo e de raio, com tudo o que vem com eles (ovo, crescimento, montaria, sopro, armadura, chifre, flauta, crânio, sangue e
@@ -145,7 +147,7 @@ Se uma peça sair (por exemplo, se a licença não deixar portar os discos), ela
 | 19 | **Mowzie's Mobs, parte 1**: o Forjonauta, a Congedíbula, o Umvuthi, o Escultor e a Naga, com os ataques, as máscaras e as quatro estruturas | 4 + 40 | feita |
 | 20 | **Mowzie's Mobs, parte 2**: a Foliata, o Grutáceo, o Lanterno, o Rochedo, a tribo umvuthana e a Elokosa | 48 | feita |
 | 21 | **Ice and Fire, parte 1**: a base dos dragões e os 3 dragões; anfíptero, hipogrifo e hipocampo | 10 + 46 | feita |
-| 22 | **Ice and Fire, parte 2**: serpente marinha, hidra, ciclope, verme da morte, górgona, sereia, cocatriz, ave estinfália, pixie, troll e fantasma | 74 | em andamento (42 feitos) |
+| 22 | **Ice and Fire, parte 2**: serpente marinha, hidra, ciclope, verme da morte, górgona, sereia, cocatriz, ave estinfália, pixie, troll e fantasma | 74 | feita |
 | 23 | **Ice and Fire, parte 3**: a colônia dos myrmex e as 7 criaturas do pavor | 4 + 82 | a fazer |
 | 24 | **Saint's Dragons**: os 9 dragões, a mercadora e o Moop | 6 + 82 | a fazer |
 | 25 | **Mar**: Thalassophobia e o dragão do oceano e o mermorph do Sea Dwellers | 100 | a fazer |
@@ -750,10 +752,25 @@ Goblins da taverna e da caravana do Goblins Tyranny:
 - **Ave estinfália.** A prova da linha de visão do original estava ao contrário (só atirava através de paredes), e a do voo também; aqui
   as duas estão certas. Quem mata uma passa a ser temido pelo bando inteiro.
 - **Aparições na tela.** A do fantasma e a da sereia contam com a câmera do jogo de hoje, que olha para o outro lado.
-- **Estátua.** Fica com a textura da própria criatura, preenchida de pedra; no original era uma pedra lisa esticada. O troll usa a
-  textura de pedra que o autor fez para ele.
-- **Onde moram.** A vila das pixies, o cemitério e as outras moradas entram no fim da fatia; até lá, a pixie e o fantasma vêm do ovo, do
-  jarro e dos blocos do cemitério, e a górgona, a sereia e a ave estinfália, do ovo.
+- **Ciclope.** Só escolhe um golpe quando está parado de fazer outro, e não vira o corpo enquanto come. Uma flecha no olho o cega para
+  sempre: daí em diante só percebe quem está a até seis blocos. Quem fere uma ovelha perto dele arranja briga.
+- **Verme da morte.** A dinamite engolida explode uma vez e o mata (no original explodia a cada tick). A areia que ele levanta continua
+  sendo o bloco que era, e fica firme enquanto alguém o monta. Dentro dela ele não pesa nada.
+- **Serpente marinha.** O salto tem mesmo um intervalo, as bolhas funcionam e perseguem o alvo, e escamas e presas saem conforme o
+  tamanho dela. O barco que ela parte devolve três tábuas da madeira dele e dois gravetos.
+- **Hidra.** As cabeças abrem em leque por uma conta só, de uma a nove. Enquanto tiver mais de uma, golpe nenhum a mata; o corte
+  queimado não cresce de volta, e a última cabeça sempre brota em duas.
+- **Olho e coração.** Na mão, o olho do ciclope enfraquece os monstros a até quinze blocos e se gasta aos poucos. O coração da hidra
+  cura da barra de atalhos, mais depressa quanto mais ferido está o dono.
+- **Estátua.** Fica com a textura da própria criatura, preenchida de pedra; no original era uma pedra lisa esticada. O troll e a hidra
+  usam a textura de pedra que o autor fez para eles.
+- **Onde moram.** As seis moradas têm planta própria deste mod, feita em código (`BeastLair` e `BeastHome`), e não os arquivos de
+  estrutura do original: a caverna do ciclope, com curral e tesouro; a toca da hidra, no pântano; a vila das pixies, no bosque; a
+  ilha das sereias; o templo da górgona, com a cripta e gente de pedra; e o cemitério, com o jazigo do baú amaldiçoado. O que há nos
+  baús também foi escolhido aqui.
+- **As que nascem com o mundo.** O verme no deserto, a serpente no mar, o bando de aves no pântano e o ciclope com as ovelhas dele nos
+  campos vêm com o pedaço do mundo em que moram (`WildBeasts`), e não somem. Nem elas nem as moradas perigosas ficam a menos de 400
+  blocos do centro do mundo.
 
 ## Licenças dos mods de origem (lidas em 23/12/2026)
 
@@ -936,7 +953,7 @@ Todos andam a 0,2. Os esqueletos têm 80% dos números dos vivos.
 | bluff | EntityBluff | espreita como pedra; pancada, fenda e voo aonde não se anda | M |
 | elokosa, elokosa_howler | EntityElokosa, EntityElokosaHowler | de dia cochila e foge; à noite cerca, salta, se agarra a paredes e copas; a Uivante chama o bando | G |
 
-### Ice and Fire (Forge 1.20.1, Citadel e modelos em poses) — 30 (6 feitas na fatia 21, 7 na 22)
+### Ice and Fire (Forge 1.20.1, Citadel e modelos em poses) — 30 (6 feitas na fatia 21, 11 na 22)
 
 | criatura | original | comportamento (feito) | tam. |
 |---|---|---|---|
@@ -950,6 +967,10 @@ Todos andam a 0,2. Os esqueletos têm 80% dos números dos vivos.
 | gorgon | EntityGorgon | o olhar petrifica; de perto, veneno; a cabeça cai na hora e petrifica de novo | M |
 | siren | EntitySiren | canta em três poses e puxa quem ouve; nada, sobe na margem; três cabelos e o rosto furioso | M |
 | stymphalian_bird | EntityStymphalianBird | bando com líder; atira penas em voo e bica de perto; teme quem matou uma delas | M |
+| cyclops | EntityCyclops | pisa, chuta, urra e ergue a presa para morder; uma flecha no olho o cega; guarda as ovelhas | G |
+| death_worm | EntityDeathWorm | vive dentro da areia e salta de baixo; choca, cresce e se deixa montar com a vara; engole dinamite | G |
+| sea_serpent | EntitySeaSerpent | nada com o corpo em cadeia, salta, morde, sopra bolhas e parte barcos; sete cores e a anciã | G |
+| hydra | EntityHydra | de uma a nove cabeças que mordem e cospem; a cortada volta em duas, a queimada não | G |
 | hippocampus | EntityHippocampus | come alga da mão e fica de quem a deu; de sela, nada depressa e deixa o dono respirar debaixo d'água | M |
 
 ### The Orcs (Fabric 1.20, GeckoLib; `PathfinderMob`) — 4
@@ -1116,6 +1137,8 @@ com a textura do original. Sem saque (o original só soltava o que ela levava).
   natural cai em algum bioma.
 - `CreatureBaseGameTest`: só as hostis agem como monstro, menos os goblins.
 - `ShowcaseClientTest` (cliente): foto de cada criatura.
+- `BeastGameTest` e `BeastClientTest`: as onze feras da fatia 22, golpe a golpe, e as fotos de cada pose.
+- `HomeClientTest` (cliente): as seis moradas num mundo de semente fixa, cada uma com quem mora nela; fotos de fora, de cima e de dentro.
 - `AbilitiesGameTest`: imunidade a veneno dos orcs; rugido e golpe do grunt; flecha do batedor; poção do xamã;
   lacaios do lorde com recarga; lacaio que some em 12 s; lorde que nasce ancestral (uns 10%); Resistência do halloweed
   que a enxada tira; imunidades e alcance fixo do MCreator.

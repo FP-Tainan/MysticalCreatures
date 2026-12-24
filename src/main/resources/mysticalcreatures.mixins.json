@@ -4,6 +4,7 @@
   "compatibilityLevel": "JAVA_25",
   "mixins": [
     "CarvedPumpkinMixin",
+    "EntityCollisionContextMixin",
     "IronGolemMixin",
     "LingeringPotionMixin",
     "LivingEntityMixin",
@@ -18,7 +19,8 @@
     "ThrownTridentMixin"
   ],
   "client": [
-    "CameraMixin"
+    "CameraMixin",
+    "HumanoidMobRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1
