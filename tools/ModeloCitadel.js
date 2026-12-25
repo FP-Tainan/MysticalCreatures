@@ -13,6 +13,7 @@ const {execFileSync} = require('child_process');
 const args = process.argv.slice(2).filter(a => a !== '--dai');
 const [source, target, classTarget, prefix, side = 'ice'] = args;
 if (!prefix) throw new Error('uso: node tools/ModeloCitadel.js <Modelo.java> <saída.json> <Classe>:<saída.java> <PREFIXO> [pacote]');
+let grown;
 let text = fs.readFileSync(source, 'utf8').replace(/\r/g, '').replace(/\bthis\./g, '');
 
 function close(s, open) {
@@ -65,6 +66,14 @@ for (const m of [...text.matchAll(/\n   private void (\w+)\(\) \{/g)]) {
     text = text.slice(0, from) + text.slice(end + 1);
     text = text.replace(new RegExp('\\b' + m[1] + '\\(\\);', 'g'), () => body);
 }
+// o Alex's Mobs: os ângulos vêm em graus pelo Maths.rad, e o tamanho extra das caixas vem no construtor (a base é a de zero)
+text = calls(text, 'Maths.rad', a => /^[-+.\d]+F?$/.test(a[0]) ? `(${Number(a[0].replace('F', '')) * Math.PI / 180}F)` : `((float) Math.PI / 180.0F * (${a[0]}))`);
+text = text.replace(/(\n   public \w+\()float (\w+)\) \{/, (all, head, name, at) => {
+    const open = at + all.length - 1, end = close(text, open), body = text.slice(open, end + 1);
+    grown = [body, body.replace(new RegExp('\\b' + name + '\\b', 'g'), '0.0F')];
+    return head + ') {';
+});
+if (grown) text = text.replace(grown[0], () => grown[1]);
 const axes = ['X', 'Y', 'Z'];
 // a ajuda dos myrmex: o ângulo em graus, somado ao descanso (rotate) ou contado a partir do zero (rotateFrom)
 text = text.replace(/\bModelUtils\.rotateFrom\(animator, /g, 'rotateMinus(animator, ').replace(/\bModelUtils\.rotate\(animator, /g, 'rotate(animator, ').replace(/\bvoid m_6973_\(/, 'void setupAnim(');
@@ -89,7 +98,7 @@ const rows = [], marks = [];
 for (const [name, [, , full]] of Object.entries(kinds)) {
     text = calls(text, name, a => {
         const id = rows.length;
-        rows.push({name, part: a[0], progress: a[1], to: a.slice(2, 5), full: full === null ? a[5] : full + '.0F'});
+        rows.push({name, part: a[0], progress: a[1], to: a.slice(2, 5), full: a[5] ?? full + '.0F'});
         return `@lean${id}@`;
     });
 }

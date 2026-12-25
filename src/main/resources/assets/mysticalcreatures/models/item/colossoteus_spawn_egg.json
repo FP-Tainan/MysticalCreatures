@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "mysticalcreatures:item/colossoteus_spawn_egg"
+  }
+}

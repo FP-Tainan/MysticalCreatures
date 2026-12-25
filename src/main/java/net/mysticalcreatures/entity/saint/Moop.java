@@ -186,7 +186,7 @@ public final class Moop extends IceCreature implements Bucketable {
 
         @Override
         public void tick() {
-            if (Moop.this.tickCount % 10 == 0 || Moop.this.navigation.isDone()) Moop.this.navigation.moveTo(this.leader, 1.3);
+            if (Moop.this.tickCount % 10 < 2 || Moop.this.navigation.isDone()) Moop.this.navigation.moveTo(this.leader, 1.3);
         }
 
         @Override

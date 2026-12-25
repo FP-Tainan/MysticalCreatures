@@ -1,6 +1,8 @@
 {
   "values": [
     "mysticalcreatures:raw_moop",
-    "mysticalcreatures:cooked_moop"
+    "mysticalcreatures:cooked_moop",
+    "mysticalcreatures:raw_fish_meat",
+    "mysticalcreatures:cooked_fish_meat"
   ]
 }

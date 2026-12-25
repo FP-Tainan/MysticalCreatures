@@ -6505,5 +6505,169 @@
       "mysticalcreatures:saint/mossback/toxin"
     ],
     "subtitle": "subtitles.mysticalcreatures.saint.mossback"
+  },
+  "entity.sea.colossoteus_idle": {
+    "sounds": [
+      "mysticalcreatures:sea/water_ambient1",
+      "mysticalcreatures:sea/water_ambient3",
+      "mysticalcreatures:sea/water_ambient4",
+      "mysticalcreatures:sea/water_ambient5"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.sea.idle"
+  },
+  "entity.sea.colossoteus_hurt": {
+    "sounds": [
+      "mysticalcreatures:sea/colossoteus_hurt1",
+      "mysticalcreatures:sea/colossoteus_hurt2",
+      "mysticalcreatures:sea/colossoteus_hurt3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.sea.hurt"
+  },
+  "entity.sea.colossoteus_die": {
+    "sounds": [
+      "mysticalcreatures:sea/colossoteus_death"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.sea.die"
+  },
+  "entity.sea.colossoteus_roar": {
+    "sounds": [
+      "mysticalcreatures:sea/colossoteus_roar3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.sea.roar"
+  },
+  "entity.sea.colossoteus_roar_far": {
+    "sounds": [
+      "mysticalcreatures:sea/colossoteus_roar",
+      "mysticalcreatures:sea/colossoteus_roar2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.sea.roar"
+  },
+  "entity.sea.colossoteus_sonar": {
+    "sounds": [
+      "mysticalcreatures:sea/colossoteus_shoot"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.sea.sonar"
+  },
+  "entity.sea.alpha_reaverfish_roar": {
+    "sounds": [
+      "mysticalcreatures:sea/alpha_reaverfish_roar1",
+      "mysticalcreatures:sea/alpha_reaverfish_roar2",
+      "mysticalcreatures:sea/alpha_reaverfish_roar3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.sea.roar"
+  },
+  "entity.sea.sea_phantom_idle": {
+    "sounds": [
+      "mysticalcreatures:sea/sea_phantom_idle1",
+      "mysticalcreatures:sea/sea_phantom_idle2",
+      "mysticalcreatures:sea/sea_phantom_idle3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.sea.idle"
+  },
+  "entity.sea.sea_phantom_hurt": {
+    "sounds": [
+      "mysticalcreatures:sea/sea_phantom_hurt1",
+      "mysticalcreatures:sea/sea_phantom_hurt2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.sea.hurt"
+  },
+  "entity.sea.sea_phantom_die": {
+    "sounds": [
+      "mysticalcreatures:sea/sea_phantom_death"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.sea.die"
+  },
+  "entity.sea.cnidaria_hurt": {
+    "sounds": [
+      "mysticalcreatures:sea/jellyfish_hurt_1",
+      "mysticalcreatures:sea/jellyfish_hurt_2",
+      "mysticalcreatures:sea/jellyfish_hurt_3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.sea.hurt"
+  },
+  "entity.sea.cnidaria_die": {
+    "sounds": [
+      "mysticalcreatures:sea/jellyfish_death_1",
+      "mysticalcreatures:sea/jellyfish_death_2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.sea.die"
+  },
+  "entity.sea.vertebrat_idle": {
+    "sounds": [
+      "mysticalcreatures:sea/vertebrat_growl"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.sea.idle"
+  },
+  "entity.sea.vertebrat_hurt": {
+    "sounds": [
+      "mysticalcreatures:sea/vertebrat_hurt"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.sea.hurt"
+  },
+  "entity.sea.vertebrat_die": {
+    "sounds": [
+      "mysticalcreatures:sea/vertebrat_death"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.sea.die"
+  },
+  "entity.sea.riffhead_idle": {
+    "sounds": [
+      "mysticalcreatures:sea/riffhead_idle1",
+      "mysticalcreatures:sea/riffhead_idle2",
+      "mysticalcreatures:sea/riffhead_idle3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.sea.idle"
+  },
+  "entity.sea.riffhead_hurt": {
+    "sounds": [
+      "mysticalcreatures:sea/riffhead_hurt1",
+      "mysticalcreatures:sea/riffhead_hurt2",
+      "mysticalcreatures:sea/riffhead_hurt3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.sea.hurt"
+  },
+  "entity.sea.riffhead_die": {
+    "sounds": [
+      "mysticalcreatures:sea/riffhead_death"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.sea.die"
+  },
+  "entity.sea.sea_sludge_idle": {
+    "sounds": [
+      "mysticalcreatures:sea/leech_idle"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.sea.idle"
+  },
+  "entity.sea.sea_sludge_hurt": {
+    "sounds": [
+      "mysticalcreatures:sea/leech_hurt"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.sea.hurt"
+  },
+  "entity.sea.sea_sludge_die": {
+    "sounds": [
+      "mysticalcreatures:sea/leech_death"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.sea.die"
+  },
+  "entity.sea.shock": {
+    "sounds": [
+      "mysticalcreatures:sea/shock_1",
+      "mysticalcreatures:sea/shock_2",
+      "mysticalcreatures:sea/shock_3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.sea.shock"
+  },
+  "entity.sea.echo_shell": {
+    "sounds": [
+      "mysticalcreatures:sea/echoshell_use"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.sea.echo_shell"
+  },
+  "entity.sea.gran_maja_roar": {
+    "sounds": [
+      "mysticalcreatures:sea/elgranmaja_roar"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.sea.roar"
   }
 }

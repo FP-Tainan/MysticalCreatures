@@ -173,7 +173,7 @@ final class DwarfGoals {
 
         @Override
         public boolean canContinueToUse() {
-            return this.phase < 4 && this.dwarf.isCalm() && (this.dwarf.tickCount % 20 != 0 || this.isSafe());
+            return this.phase < 4 && this.dwarf.isCalm() && (this.dwarf.tickCount % 20 > 1 || this.isSafe());
         }
 
         @Override
@@ -405,7 +405,7 @@ final class DwarfGoals {
             BlockPos drum = this.dwarf.called();
             if (drum == null) return;
             if (drum.distToCenterSqr(this.dwarf.position()) <= 9.0) this.dwarf.answered();
-            else if (this.dwarf.tickCount % 10 == 0 || this.dwarf.getNavigation().isDone()) this.dwarf.getNavigation().moveTo(drum.getX() + 0.5, drum.getY(), drum.getZ() + 0.5, 1.0);
+            else if (this.dwarf.tickCount % 10 < 2 || this.dwarf.getNavigation().isDone()) this.dwarf.getNavigation().moveTo(drum.getX() + 0.5, drum.getY(), drum.getZ() + 0.5, 1.0);
         }
 
         @Override
@@ -764,7 +764,7 @@ final class DwarfGoals {
             BlockPos drum = this.dwarf.drum();
             if (drum == null) return;
             if (drum.distToCenterSqr(this.dwarf.position()) <= 16.0) this.dwarf.returning = 0;
-            else if (this.dwarf.getNavigation().isDone() || this.dwarf.tickCount % 20 == 0) this.dwarf.getNavigation().moveTo(drum.getX() + 0.5, drum.getY(), drum.getZ() + 0.5, 1.4);
+            else if (this.dwarf.getNavigation().isDone() || this.dwarf.tickCount % 20 < 2) this.dwarf.getNavigation().moveTo(drum.getX() + 0.5, drum.getY(), drum.getZ() + 0.5, 1.4);
         }
 
         @Override

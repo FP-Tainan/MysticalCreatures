@@ -173,7 +173,12 @@ public class MyrmexWorker extends Myrmex {
             if (MyrmexWorker.this.getBoundingBox().inflate(this.range()).contains(at)) {
                 this.arrive(this.goal);
                 this.goal = null;
-            } else if (this.spent++ % 10 == 0) MyrmexWorker.this.getNavigation().moveTo(at.x, at.y, at.z, 1.0);
+            } else if (this.spent++ % 10 == 0) {
+                MyrmexWorker.this.getNavigation().moveTo(at.x, at.y, at.z, 1.0);
+                net.minecraft.world.level.pathfinder.Path path = MyrmexWorker.this.getNavigation().getPath();
+                // o que está atrás de uma parede ela larga logo
+                if (path == null || !path.canReach()) this.spent += 20;
+            }
         }
     }
 

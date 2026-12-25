@@ -45,9 +45,10 @@ public final class SaintModel extends EntityModel<CreatureRenderState> {
     public SaintModel(String name) {
         super(JsonModels.bake(name));
         Map<String, ModelPart> parts = JsonModels.parts(this.root(), name);
-        this.head = parts.get("head");
-        this.neck = parts.get("neck1");
         Map<String, String> tree = JsonModels.partTree(name);
+        // nos peixes grandes o corpo todo pende da cabeça: girá-la giraria o bicho
+        this.head = holdsBody(tree) ? null : parts.get("head");
+        this.neck = parts.get("neck1");
         for (String part = "rightArmItemLocator"; parts.containsKey(part); part = tree.getOrDefault(part, "")) this.hand.addFirst(parts.get(part));
         for (Map.Entry<String, AnimationDefinition> entry : JsonModels.animations(name).entrySet()) {
             AnimationDefinition definition = entry.getValue();
@@ -59,6 +60,14 @@ public final class SaintModel extends EntityModel<CreatureRenderState> {
             });
             this.clips.put(entry.getKey(), new Clip(definition.bake(this.root()), (long) (definition.lengthInSeconds() * 1000.0F), definition.looping(), channels));
         }
+    }
+
+    private static boolean holdsBody(Map<String, String> tree) {
+        for (String part : tree.keySet()) {
+            if (!part.startsWith("body")) continue;
+            for (String above = tree.get(part); above != null && !above.isEmpty(); above = tree.get(above)) if (above.equals("head")) return true;
+        }
+        return false;
     }
 
     /** A pose que este corpo tem; o filhote não tem todas as do adulto. */

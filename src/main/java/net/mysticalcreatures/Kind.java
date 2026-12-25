@@ -73,6 +73,8 @@ public final class Kind {
     public static final List<ResourceKey<Biome>> MOUNTAINS = List.of(Biomes.WINDSWEPT_HILLS, Biomes.STONY_PEAKS, Biomes.JAGGED_PEAKS, Biomes.WINDSWEPT_FOREST, Biomes.WINDSWEPT_GRAVELLY_HILLS);
     public static final List<ResourceKey<Biome>> SHORES = List.of(Biomes.BEACH, Biomes.STONY_SHORE);
     public static final List<ResourceKey<Biome>> OCEANS = List.of(Biomes.OCEAN, Biomes.DEEP_OCEAN, Biomes.LUKEWARM_OCEAN, Biomes.DEEP_LUKEWARM_OCEAN, Biomes.COLD_OCEAN, Biomes.DEEP_COLD_OCEAN, Biomes.WARM_OCEAN);
+    /** Os mares fundos, onde cabem os maiores. */
+    public static final List<ResourceKey<Biome>> DEEPS = List.of(Biomes.DEEP_OCEAN, Biomes.DEEP_COLD_OCEAN, Biomes.DEEP_LUKEWARM_OCEAN);
     public static final List<ResourceKey<Biome>> NETHER = List.of(Biomes.NETHER_WASTES, Biomes.CRIMSON_FOREST, Biomes.WARPED_FOREST, Biomes.SOUL_SAND_VALLEY, Biomes.BASALT_DELTAS);
     public static final List<ResourceKey<Biome>> CRIMSON = List.of(Biomes.CRIMSON_FOREST);
     public static final List<ResourceKey<Biome>> WARPED = List.of(Biomes.WARPED_FOREST);
@@ -277,7 +279,15 @@ public final class Kind {
         DREAD_THRALL, DREAD_GHOUL, DREAD_BEAST, DREAD_SCUTTLER, DREAD_KNIGHT, DREAD_LICH, DREAD_QUEEN,
         MYRMEX_WORKER, MYRMEX_SOLDIER, MYRMEX_SENTINEL, MYRMEX_ROYAL, MYRMEX_QUEEN, MYRMEX_SWARMER,
         // o Saint's Dragons (fatia 24)
-        ATROXIIA, CINDERVANE, IGNIVORUS, NULLJAW, RAEVYX, STEGONAUT, VARASUCHUS, VOLITANS, IVY, MOOP, MOSSBACK;
+        ATROXIIA, CINDERVANE, IGNIVORUS, NULLJAW, RAEVYX, STEGONAUT, VARASUCHUS, VOLITANS, IVY, MOOP, MOSSBACK,
+        // o mar: o Thalassophobia e o Sea Dwellers (fatia 25)
+        COLOSSOTEUS, GRAN_MAJA, ALPHA_REAVERFISH, REAVERFISH, BATHOTRAP, CNIDARIA, MAKA_MAKA,
+        MEGASTAR, OCTUS, RIFFHEAD, SEA_PHANTOM, SEA_SLUDGE, VERTEBRAT, ZAPFIN, OCEAN_DRAGON, MERMORPH;
+
+        /** As criaturas do mar da fatia 25. */
+        public boolean isSea() {
+            return this.ordinal() >= COLOSSOTEUS.ordinal();
+        }
 
         /** As raças de dragão do Saint's Dragons. */
         public boolean isSaint() {

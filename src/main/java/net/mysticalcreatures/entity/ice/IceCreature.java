@@ -77,6 +77,22 @@ public abstract class IceCreature extends MowzieCreature {
             case IVY -> net.mysticalcreatures.entity.saint.Ivy::new;
             case MOOP -> net.mysticalcreatures.entity.saint.Moop::new;
             case MOSSBACK -> net.mysticalcreatures.entity.saint.Mossback::new;
+            case COLOSSOTEUS -> net.mysticalcreatures.entity.sea.Colossoteus::new;
+            case GRAN_MAJA -> net.mysticalcreatures.entity.sea.GranMaja::new;
+            case ALPHA_REAVERFISH -> net.mysticalcreatures.entity.sea.AlphaReaverfish::new;
+            case REAVERFISH -> net.mysticalcreatures.entity.sea.Reaverfish::new;
+            case BATHOTRAP -> net.mysticalcreatures.entity.sea.Bathotrap::new;
+            case CNIDARIA -> net.mysticalcreatures.entity.sea.Cnidaria::new;
+            case MAKA_MAKA -> net.mysticalcreatures.entity.sea.MakaMaka::new;
+            case MEGASTAR -> net.mysticalcreatures.entity.sea.Megastar::new;
+            case OCTUS -> net.mysticalcreatures.entity.sea.Octus::new;
+            case RIFFHEAD -> net.mysticalcreatures.entity.sea.Riffhead::new;
+            case SEA_PHANTOM -> net.mysticalcreatures.entity.sea.SeaPhantom::new;
+            case SEA_SLUDGE -> net.mysticalcreatures.entity.sea.SeaSludge::new;
+            case VERTEBRAT -> net.mysticalcreatures.entity.sea.Vertebrat::new;
+            case ZAPFIN -> net.mysticalcreatures.entity.sea.Zapfin::new;
+            case OCEAN_DRAGON -> net.mysticalcreatures.entity.sea.OceanDragon::new;
+            case MERMORPH -> net.mysticalcreatures.entity.sea.Mermorph::new;
             default -> throw new IllegalArgumentException("sem espécie");
         };
     }
@@ -86,7 +102,7 @@ public abstract class IceCreature extends MowzieCreature {
         return switch (kind.ice) {
             case AMPHITHERE -> Amphithere.mayBeBorn(level, pos);
             case TROLL -> Troll.mayBeBorn(level, pos);
-            default -> true;
+            default -> !kind.ice.isSea() || net.mysticalcreatures.entity.sea.SeaCreature.mayBeBorn(kind, level, pos);
         };
     }
 

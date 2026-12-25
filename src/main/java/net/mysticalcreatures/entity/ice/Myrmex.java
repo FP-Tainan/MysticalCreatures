@@ -472,7 +472,8 @@ public abstract class Myrmex extends IceCreature implements Merchant {
         @Override
         public boolean canUse() {
             Hive hive = Myrmex.this.hive();
-            if (hive == null || Myrmex.this.tickCount % 10 != 0) return false;
+            // o jogo só pergunta tick sim, tick não: a conta tem de valer para os dois
+            if (hive == null || Myrmex.this.tickCount % 10 > 1) return false;
             this.foe = hive.foe(Myrmex.this, RANGE, Myrmex.this.level().getGameTime());
             return this.foe != null && this.canAttack(this.foe, net.minecraft.world.entity.ai.targeting.TargetingConditions.DEFAULT.copy().range(RANGE).ignoreLineOfSight());
         }

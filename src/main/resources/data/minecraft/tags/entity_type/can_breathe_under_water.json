@@ -2,6 +2,22 @@
   "values": [
     "mysticalcreatures:moop",
     "mysticalcreatures:varasuchus",
-    "mysticalcreatures:volitans"
+    "mysticalcreatures:volitans",
+    "mysticalcreatures:colossoteus",
+    "mysticalcreatures:gran_maja",
+    "mysticalcreatures:alpha_reaverfish",
+    "mysticalcreatures:reaverfish",
+    "mysticalcreatures:bathotrap",
+    "mysticalcreatures:cnidaria",
+    "mysticalcreatures:maka_maka",
+    "mysticalcreatures:megastar",
+    "mysticalcreatures:octus",
+    "mysticalcreatures:riffhead",
+    "mysticalcreatures:sea_phantom",
+    "mysticalcreatures:sea_sludge",
+    "mysticalcreatures:vertebrat",
+    "mysticalcreatures:zapfin",
+    "mysticalcreatures:ocean_dragon",
+    "mysticalcreatures:mermorph"
   ]
 }

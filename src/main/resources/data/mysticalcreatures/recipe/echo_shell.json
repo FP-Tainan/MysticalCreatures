@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "mysticalcreatures:sonar_organ",
+    "minecraft:nautilus_shell"
+  ],
+  "result": {
+    "id": "mysticalcreatures:echo_shell"
+  }
+}

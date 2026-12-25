@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aa",
+    "aa"
+  ],
+  "key": {
+    "a": "mysticalcreatures:sea_shell"
+  },
+  "result": {
+    "id": "minecraft:nautilus_shell"
+  }
+}

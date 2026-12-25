@@ -132,7 +132,7 @@ final class GoblinCombat extends Goal {
         if (this.role == Role.ROBOT && this.mob.isShiftKeyDown()) return false;
         if (this.role == Role.SHAMAN && this.findPatient() != null && this.time() >= this.nextHeal) return true;
         if (this.mob.level().getDifficulty() == Difficulty.PEACEFUL) return false;
-        if (this.role == Role.ROBOT && !this.validEnemy(this.mob.getTarget()) && this.mob.tickCount % 10 == 0) {
+        if (this.role == Role.ROBOT && !this.validEnemy(this.mob.getTarget()) && this.mob.tickCount % 10 < 2) {
             this.mob.setTarget(this.mob.level().getEntitiesOfClass(LivingEntity.class, this.mob.getBoundingBox().inflate(24.0), this::robotEnemy).stream()
                     .filter(this.mob::hasLineOfSight)
                     .min(Comparator.comparingDouble(this.mob::distanceToSqr))

@@ -39,7 +39,9 @@ import net.mysticalcreatures.entity.ice.Myrmex;
 import net.mysticalcreatures.entity.ice.Pixie;
 import net.mysticalcreatures.entity.ice.Siren;
 import net.mysticalcreatures.entity.mowz.MowzAnim;
+import net.mysticalcreatures.client.sea.SeaRenderers;
 import net.mysticalcreatures.entity.saint.SaintDragon;
+import net.mysticalcreatures.entity.sea.SeaCreature;
 
 /** O desenho das criaturas do Ice and Fire, a tela do inventário delas e as teclas de quem monta. */
 public final class IceRenderers {
@@ -60,6 +62,7 @@ public final class IceRenderers {
         DreadRenderers.register(r);
         MyrmexRenderers.register(r);
         SaintRenderers.register();
+        SeaRenderers.register();
         EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, IceEntities.HIPPOGRYPH_EGG, ThrownItemRenderer::new);
         MenuScreens.ScreenConstructor<IceMenu, IceScreen> screen = IceScreen::new;
         Registry.register(BuiltInClientRegistries.MENU_SCREEN, BuiltInRegistries.MENU.getKey(IceMenu.TYPE), screen);
@@ -85,7 +88,9 @@ public final class IceRenderers {
             case MYRMEX_WORKER -> renderer.addMowzLayer(new MyrmexRenderers.MouthLayer(renderer));
             case ATROXIIA, CINDERVANE, IGNIVORUS, NULLJAW, RAEVYX, STEGONAUT, VARASUCHUS, VOLITANS -> renderer.addMowzLayer(new SaintRenderers.Layer(renderer));
             case IVY -> renderer.addMowzLayer(new SaintRenderers.SwordLayer(renderer));
-            default -> { }
+            default -> {
+                if (species.isSea()) renderer.addMowzLayer(new SeaRenderers.Glow(renderer));
+            }
         }
     }
 
@@ -112,6 +117,7 @@ public final class IceRenderers {
             state.mowz.texture = "ice/cyclops_" + Math.floorMod(entity.getVariant(), 4) + "_injured";
         } else if (state.ice.blink) state.mowz.texture = entity.kind().variants.get(Math.floorMod(entity.getVariant(), entity.kind().variants.size())) + "_blink";
         if (entity instanceof SaintDragon dragon) SaintRenderers.extract(dragon, state);
+        if (entity instanceof SeaCreature creature) SeaRenderers.extract(creature, state);
         if (entity instanceof net.mysticalcreatures.entity.saint.Mossback && state.ice.baby) {
             state.mowz.texture = "saint/baby_mossback";
             state.ageScale = 1.0F;
@@ -125,8 +131,9 @@ public final class IceRenderers {
         if (entity instanceof Ghost) state.lightCoords = LightCoordsUtil.FULL_BRIGHT;
     }
 
-    /** Qual dos modelos da espécie é o de agora: o segundo é o do filhote; nos myrmex, o segundo é a larva e o terceiro a pupa. */
+    /** Qual dos modelos da espécie é o de agora: o segundo é o do filhote; nos myrmex, o segundo é a larva e o terceiro a pupa; as que mudam de forma dizem qual. */
     public static int model(CreatureRenderState state) {
+        if (state.ice.form != 0) return state.ice.form;
         if (state.ice.stage != Myrmex.Stage.ADULT.ordinal()) return state.ice.stage + 1;
         return state.ice.baby ? 1 : 0;
     }
@@ -146,6 +153,7 @@ public final class IceRenderers {
 
     public static void scale(Kind.Ice species, CreatureRenderState state, PoseStack poseStack) {
         if (species.isSaint()) SaintRenderers.scale(state, poseStack);
+        if (species.isSea()) SeaRenderers.scale(state, poseStack);
         // o dragão embica com o corpo todo
         if (state.ice.pitch != 0.0F && species.isDragon()) poseStack.rotateDegrees(Axis.XP, state.ice.pitch);
         float size = switch (species) {

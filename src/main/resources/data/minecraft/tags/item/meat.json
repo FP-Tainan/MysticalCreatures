@@ -1,6 +1,8 @@
 {
   "values": [
     "mysticalcreatures:raw_mossback",
-    "mysticalcreatures:cooked_mossback"
+    "mysticalcreatures:cooked_mossback",
+    "mysticalcreatures:raw_fish_meat",
+    "mysticalcreatures:cooked_fish_meat"
   ]
 }

@@ -1,0 +1,7 @@
+{
+  "type": "mysticalcreatures:beast_lair",
+  "biomes": "#mysticalcreatures:has_structure/dragon_grotto",
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "home": "dragon_grotto"
+}

@@ -1,0 +1,22 @@
+{
+  "values": [
+    "#minecraft:leaves",
+    "#minecraft:logs",
+    "#minecraft:planks",
+    "#minecraft:wooden_doors",
+    "#minecraft:wooden_trapdoors",
+    "#minecraft:wooden_fences",
+    "#minecraft:fence_gates",
+    "#minecraft:wooden_stairs",
+    "#minecraft:wooden_slabs",
+    "#minecraft:impermeable",
+    "#minecraft:coral_blocks",
+    "#minecraft:coral_plants",
+    "#minecraft:ice",
+    "minecraft:sea_lantern",
+    "minecraft:glass_pane",
+    "minecraft:iron_bars",
+    "minecraft:kelp",
+    "minecraft:kelp_plant"
+  ]
+}

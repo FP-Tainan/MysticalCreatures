@@ -1,6 +1,6 @@
 # Porte das criaturas para o 26.4
 
-O Mystical Creatures junta 240 criaturas de 19 mods (lista em `lista-criaturas.md`) numa entidade só, `Creature`,
+O Mystical Creatures junta 256 criaturas de 21 mods (lista em `lista-criaturas.md`) numa entidade só, `Creature`,
 guiada pelos dados de cada `Kind` (lista em `Kinds.java`). Este arquivo diz de onde vem cada uma, o que já está pronto,
 o que falta e em que ordem o trabalho vai.
 
@@ -14,7 +14,11 @@ O resumo que importa está aqui.
 **100% (560 de 560 pontos)** da lista de 89 criaturas. A fatia 11 trouxe as quatro estruturas: o acampamento orc, a
 estátua dos gnomos, o acampamento dos homens-lagarto e o acampamento goblin.
 
-**Na conta geral, 72% (1471 de 2040).** A fatia 24 trouxe o Saint's Dragons inteiro (88 pontos): os oito dragões grandes
+**Na conta geral, 77% (1571 de 2040).** A fatia 25 trouxe o mar (100 pontos): as catorze criaturas do Thalassophobia, dos três
+leviatãs (Colossoteus, com o filhote, El Gran Maja e Alpha Reaverfish) aos peixes pequenos, com os itens, os baldes e o choque
+elétrico; e, com modelos próprios, o dragão do oceano e o mermorfo, com a gruta de um e a vila do outro no fundo do mar.
+
+Antes da fatia 25: **72% (1471 de 2040).** A fatia 24 trouxe o Saint's Dragons inteiro (88 pontos): os oito dragões grandes
 (Atroxiia, Cindervane, Ignivorus, Nulljaw, Raevyx, Stegonaut, Varasuchus e Volitans), com a doma, a montaria no chão, no ar e na água,
 os golpes, os ovos e os filhotes; o Mossback, o Moop e a Ivy, a mercadora que vira companheira; e três moradas.
 
@@ -159,7 +163,7 @@ Se uma peça sair (por exemplo, se a licença não deixar portar os discos), ela
 | 22 | **Ice and Fire, parte 2**: serpente marinha, hidra, ciclope, verme da morte, górgona, sereia, cocatriz, ave estinfália, pixie, troll e fantasma | 74 | feita |
 | 23 | **Ice and Fire, parte 3**: a colônia dos myrmex e as 7 criaturas do pavor | 4 + 82 | feita |
 | 24 | **Saint's Dragons**: os 9 dragões, a mercadora e o Moop | 6 + 82 | feita |
-| 25 | **Mar**: Thalassophobia e o dragão do oceano e o mermorph do Sea Dwellers | 100 | a fazer |
+| 25 | **Mar**: Thalassophobia e o dragão do oceano e o mermorph do Sea Dwellers | 100 | feita |
 | 26 | **Alex's Mobs, parte 1**: os 5 grandes e alguns médios | 64 | a fazer |
 | 27 | **Alex's Mobs, parte 2** | 64 | a fazer |
 | 28 | **Alex's Mobs, parte 3** | 64 | a fazer |
@@ -839,6 +843,34 @@ Goblins da taverna e da caravana do Goblins Tyranny:
 - **Crédito.** O Saint's Dragons é de Leon Saint, com licença MIT (https://github.com/LilRicefield/saints-dragons). Modelos, texturas e
   sons são dele; o comportamento foi reescrito.
 
+## O que a fatia 25 decidiu (24/12/2026, pode ser revisto)
+
+- **Sea Dwellers.** O mod reserva todos os direitos, então dele ficou só a ideia de um dragão do oceano que faz pedidos e de um povo do mar
+  que troca coisas. Os modelos, as texturas, as animações, os pedidos, as trocas e as moradas são deste mod, desenhados por programa.
+- **Thalassophobia.** O próprio jar declara a Academic Free License 3.0. Vieram os modelos, as texturas e os sons das catorze; o
+  comportamento foi reescrito. Os outros animais marinhos dele (peixes, baleias e répteis reais) não são míticos e ficaram fora.
+- **Leviatãs.** Os três rondam o fundo, um a cada 192 blocos e nunca a menos de 400 do centro do mundo. Eles cercam a presa, investem, mordem
+  todos os que couberem na boca, passam reto e voltam. Partem barcos e, onde o mundo deixa, quebram vidro e coisas fracas. Quem mata uma
+  presa fica um minuto sem caçar.
+- **Colossoteus.** O sonar só anda dentro d'água. Perto da tona ele salta. Quem fere o filhote fica marcado, e a mãe ouve de longe. No
+  original o filhote era outra criatura; aqui é o mesmo bicho, que cresce em três dias de jogo.
+- **Seco.** Quem é peixe perde o fôlego fora d'água. O dragão e o mermorfo aguentam, e o mermorfo se arrasta.
+- **Maka maka, megastar, bathotrap e lesma** nascem no fundo, e não no meio da água. No original várias delas tinham uma criatura à parte só
+  para nascer ou para outra pose; aqui é uma só, que muda de forma.
+- **Fantasma do mar.** Some de dia quando não há ninguém perto, a não ser que tenha nome ou já seja de alguém.
+- **Dragão do oceano.** Dez pedidos, um depois do outro, cada um pago. Quem cumpre todos vira amigo: ele não o ataca mais e lhe dá o poder do
+  canal enquanto estiver perto.
+- **Mermorfos.** Três povos (água quente, temperada e fria) e seis ofícios. Cada um compra uma coisa e vende outras, até
+  dezesseis vezes seguidas, e recupera uma por minuto.
+  Bater num deles ou quebrar o que é da vila deixa os de perto com raiva por cinco minutos. O Coração do Mar transforma um aldeão em
+  mermorfo, e um mermorfo em aldeão.
+- **Moradas.** A vila dos mermorfos, com as quatro cúpulas, e a gruta do dragão, as duas com a planta deste mod. Querem o fundo quase plano e
+  onze blocos de água por cima.
+- **Raridade.** Como na fatia 24, os pesos são um terço dos do original.
+- **Ficaram fora** os fósseis e os crânios de enfeite que o Thalassophobia põe no mundo como criaturas; aqui eles são só itens.
+- **Volitans.** O dragão do mar da fatia 24 nunca nascia sozinho, porque o jogo procurava chão firme para ele. Corrigido: toda criatura cuja
+  regra é a água agora nasce dentro dela.
+
 ## Licenças dos mods de origem (lidas em 23/12/2026)
 
 O `fabric.mod.json` diz "porte particular, sem distribuição", mas o repositório no GitHub é **público**, então as texturas,
@@ -1070,6 +1102,32 @@ Todos: animação própria para cada golpe, brilho, e uma hora de dormir. Os gra
 | ivy | Ivy | mercadora e companheira | M |
 | mossback | Mossback | vai na mão, é atirado e solta uma nuvem | G |
 | moop | Moop | peixe de cardume, vai no balde | P |
+
+### Thalassophobia (Forge 1.20.1, MCreator + GeckoLib) — 14 (feitas na fatia 25)
+
+| criatura | original | o que tem de seu | tam. |
+|---|---|---|---|
+| colossoteus | Colossoteus | leviatã; sonar, salto fora d'água, e o filhote que chama a mãe | G |
+| gran_maja | El Gran Maja | leviatã; a mordida empurra para o fundo | G |
+| alpha_reaverfish | Alpha Reaverfish | leviatã; fortalece e cura os reaverfish em volta | M |
+| reaverfish | Reaverfish | caçador das águas abertas, duas cores | P |
+| bathotrap | Bathotrap | preso no fundo; suga quem passa e morde | M |
+| cnidaria | Cnidaria | água-viva; queima e dá choque em quem encosta | M |
+| maka_maka | Maka Maka | enterrado, de pé e nadando; sara quando se enterra | M |
+| megastar | Megastar | estrela gigante; fecha os braços em quem a toca, seis cores | M |
+| octus | Octus | foge ferido e solta tinta; vai no balde | M |
+| riffhead | Riffhead | leva um recife nas costas, manso | M |
+| sea_phantom | Sea Phantom | sai de noite, choque forte | M |
+| sea_sludge | Sea Sludge | troca capim-do-mar por bola de slime; vai no balde | M |
+| vertebrat | Vertebrat | cardume que caça junto; vai no balde | M |
+| zapfin | Zapfin | peixe elétrico, revida com choque; vai no balde | M |
+
+### Sea Dwellers (NeoForge 1.21.1) — 2 (feitas na fatia 25, com modelos próprios)
+
+| criatura | original | o que tem de seu | tam. |
+|---|---|---|---|
+| ocean_dragon | Ocean Dragon | os dez pedidos e a amizade | G |
+| mermorph | Mermorph | três povos, seis ofícios, as trocas e a raiva da maré | M |
 
 ### The Orcs (Fabric 1.20, GeckoLib; `PathfinderMob`) — 4
 
@@ -1418,5 +1476,11 @@ com a textura do original. Sem saque (o original só soltava o que ela levava).
   voo em volta do lar, o que cada raça tem de seu, a Ivy, o Mossback, o Moop, os saques e as três moradas em oito sementes.
 - `SaintClientTest` (cliente): fotos das onze em cada pose, dos filhotes, de quem monta, dos golpes, dos ovos e dos itens.
 - `SaintHomeClientTest` (cliente): as três moradas num mundo de semente fixa, como em `HomeClientTest`.
+
+- `SeaGameTest`: onde nascem, a caçada de cada uma, o barco, o sonar, o filhote e a mãe, o salto, a matilha, os blocos fracos, o fôlego, as
+  formas do maka maka, os baldes, os dez pedidos, as trocas de cada ofício, a raiva, o Coração do Mar, os itens, os saques e as duas
+  moradas em seis sementes.
+- `SeaClientTest` (cliente): fotos das dezesseis paradas e nadando, dos golpes, dos itens, e de várias delas dentro d'água.
+- `SeaHomeClientTest` (cliente): as duas moradas num mundo de semente fixa, como em `HomeClientTest`.
 
 Filtros: `./gradlew runGameTest -PtestesServidor=MobAttributes` e `./gradlew runClientGameTest -PtestesCliente=Showcase`.

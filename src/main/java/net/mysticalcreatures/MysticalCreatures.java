@@ -94,6 +94,7 @@ public final class MysticalCreatures implements ModInitializer {
         net.mysticalcreatures.entity.mowz.MowzEntities.register();
         net.mysticalcreatures.entity.ice.IceEntities.register();
         net.mysticalcreatures.entity.saint.SaintEntities.register();
+        net.mysticalcreatures.entity.sea.SeaEntities.register();
         net.minecraft.core.Registry.register(BuiltInRegistries.FEATURE_TYPE, id("wyvern_tree"), net.mysticalcreatures.world.WyvernTreeFeature.CODEC);
         // o totem na mão de um fantasma salva o dono da morte, antes do totem do próprio jogador
         net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.ALLOW_DEATH.register((entity, source, amount) ->
@@ -131,7 +132,8 @@ public final class MysticalCreatures implements ModInitializer {
             EntityType<Creature> type = Registry.register(BuiltInRegistries.ENTITY_TYPE, key, builder.build(key));
             kind.bind(type);
             FabricDefaultAttributeRegistry.register(type, Creature.attributes(kind).build());
-            if (kind.move == Kind.Move.SWIM) SpawnPlacements.register(type, SpawnPlacementTypes.IN_WATER, Heightmap.Types.OCEAN_FLOOR, Creature::checkSpawnRules);
+            // também as que andam no fundo: quem nasce na água nasce dentro dela
+            if (kind.move == Kind.Move.SWIM || kind.spawnRule == Kind.SpawnRule.WATER) SpawnPlacements.register(type, SpawnPlacementTypes.IN_WATER, Heightmap.Types.OCEAN_FLOOR, Creature::checkSpawnRules);
             else if (kind.spawnRule == Kind.SpawnRule.LAVA) SpawnPlacements.register(type, SpawnPlacementTypes.IN_LAVA, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Creature::checkSpawnRules);
             else if (kind.spawnRule == Kind.SpawnRule.TREETOP) SpawnPlacements.register(type, SpawnPlacementTypes.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING, Creature::checkSpawnRules);
             else SpawnPlacements.register(type, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Creature::checkSpawnRules);
@@ -144,6 +146,7 @@ public final class MysticalCreatures implements ModInitializer {
         }
 
         net.mysticalcreatures.item.SaintItems.registerBucket();
+        net.mysticalcreatures.item.SeaItems.registerBuckets();
         net.mysticalcreatures.entity.SkeletonDwarf.registerPatrols();
 
         Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, ResourceKey.create(Registries.CREATIVE_MODE_TAB, id("main")),

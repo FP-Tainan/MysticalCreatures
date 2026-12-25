@@ -1,0 +1,7 @@
+{
+  "type": "mysticalcreatures:beast_lair",
+  "biomes": "#mysticalcreatures:has_structure/mermorph_reef",
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "home": "mermorph_reef"
+}

@@ -1,4 +1,4 @@
-# Mystical Creatures: lista de criaturas (240)
+# Mystical Creatures: lista de criaturas (256)
 
 | id | Nome | Nome em inglês |
 |---|---|---|
@@ -209,6 +209,22 @@
 | ivy | Ivy | Ivy |
 | mossback | Mossback | Mossback |
 | moop | Moop | Moop |
+| colossoteus | Colossoteus | Colossoteus |
+| gran_maja | Gran Maja | Gran Maja |
+| alpha_reaverfish | Reaverfish Alfa | Alpha Reaverfish |
+| reaverfish | Reaverfish | Reaverfish |
+| bathotrap | Bathotrap | Bathotrap |
+| cnidaria | Cnidária | Cnidaria |
+| maka_maka | Maka Maka | Maka Maka |
+| megastar | Megastar | Megastar |
+| octus | Octus | Octus |
+| riffhead | Riffhead | Riffhead |
+| sea_phantom | Fantasma do Mar | Sea Phantom |
+| sea_sludge | Lesma-do-mar | Sea Sludge |
+| vertebrat | Vertebrat | Vertebrat |
+| zapfin | Zapfin | Zapfin |
+| ocean_dragon | Dragão do Oceano | Ocean Dragon |
+| mermorph | Mermorfo | Mermorph |
 | elokosa_howler | Elokosa Uivante | Elokosa Howler |
 | elokosa | Elokosa | Elokosa |
 | sculptor | Tongbi, o Escultor | Tongbi, the Sculptor |

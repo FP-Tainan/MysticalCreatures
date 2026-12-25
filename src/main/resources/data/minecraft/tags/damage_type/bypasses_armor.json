@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "mysticalcreatures:root_attack"
+    "mysticalcreatures:root_attack",
+    "mysticalcreatures:shock"
   ]
 }

@@ -26,6 +26,8 @@ public final class IceLook {
     public final float[] trailYaw = new float[5], trailPitch = new float[5];
     /** Qual das poses a sereia escolheu para cantar. */
     public int pose;
+    /** Qual dos corpos ela tem agora, para as que mudam de forma; 0 = o de sempre. */
+    public int form;
     /** A arma do troll, na ordem delas. */
     public int weapon;
     /** O fantasma que é só uma lista de compras. */
@@ -68,7 +70,7 @@ public final class IceLook {
         Arrays.fill(this.leans, 0.0F);
         this.baby = this.flying = this.hovering = this.inWater = this.saddled = this.ridden = this.chested = this.blink = false;
         this.onGround = this.male = true;
-        this.variant = this.armor = this.air = this.rainbow = this.pose = 0;
+        this.variant = this.armor = this.air = this.rainbow = this.pose = this.form = 0;
         this.tail = this.roll = this.pitch = 0.0F;
         this.size = 1.0F;
         this.beam = null;

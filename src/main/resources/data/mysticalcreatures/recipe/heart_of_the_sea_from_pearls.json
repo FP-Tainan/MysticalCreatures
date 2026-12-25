@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "bcb",
+    "aba"
+  ],
+  "key": {
+    "a": "minecraft:diamond",
+    "b": "mysticalcreatures:sea_pearl",
+    "c": "mysticalcreatures:black_pearl"
+  },
+  "result": {
+    "id": "minecraft:heart_of_the_sea"
+  }
+}

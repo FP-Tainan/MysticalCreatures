@@ -112,9 +112,7 @@ public class HoundCharge extends Goal {
         if (!this.hasAttacked && !this.shouldStop && this.hound.level() instanceof ServerLevel level) {
             double spread = this.hound.getBbWidth() / 4.0F;
             level.sendParticles(ParticleTypes.CLOUD, this.hound.getX(), this.hound.getY(), this.hound.getZ(), 5, spread, 0.0, spread, 0.01);
-            if (level.getGameTime() % 2L == 0L) {
-                this.hound.playOwnSound("step", 0.5F, (this.hound.getRandom().nextFloat() - this.hound.getRandom().nextFloat()) * 0.2F + 1.0F);
-            }
+            this.hound.playOwnSound("step", 0.5F, (this.hound.getRandom().nextFloat() - this.hound.getRandom().nextFloat()) * 0.2F + 1.0F);
         }
         double reach = this.hound.strikeReachSqr(target);
         if (reach / 2.0 < distance) {

@@ -369,13 +369,14 @@ public class MyrmexGameTest {
         Hive hive = hive(helper), rival = hive(helper, true, new BlockPos(5, 1, 5), Nest.Spot.QUEEN);
         MyrmexWorker worker = ant(helper, "worker", 2.0, 2.0, hive);
         worker.setNoAi(true);
-        MyrmexSoldier soldier = ant(helper, "soldier", 5.5, 2.0, hive), stranger = ant(helper, "soldier", 2.0, 5.5, rival);
+        // dois seguidos: o jogo só pensa pelos de número par num tick e pelos de ímpar no outro
+        MyrmexSoldier soldier = ant(helper, "soldier", 5.5, 2.0, hive), other = ant(helper, "soldier", 4.0, 1.8, hive), stranger = ant(helper, "soldier", 2.0, 5.5, rival);
         stranger.setNoAi(true);
         Mob zombie = helper.spawn(EntityTypes.ZOMBIE, new Vec3(5.5, 1, 5.5));
         zombie.setNoAi(true);
         helper.assertTrue(soldier.isAlliedTo(worker) && !soldier.isAlliedTo(stranger) && !soldier.canAttack(worker) && soldier.canAttack(stranger), "trocou amigo por rival");
         worker.hurtServer(helper.getLevel(), helper.getLevel().damageSources().mobAttack(zombie), 1.0F);
-        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(soldier.getTarget() == zombie, "o soldado mira " + soldier.getTarget())).thenWaitUntil(() -> helper.assertTrue(zombie.getHealth() < zombie.getMaxHealth(), "não bateu"))
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(soldier.getTarget() == zombie && other.getTarget() == zombie, "os soldados miram " + soldier.getTarget() + " e " + other.getTarget())).thenWaitUntil(() -> helper.assertTrue(zombie.getHealth() < zombie.getMaxHealth(), "não bateu"))
                 .thenExecute(() -> {
                     helper.assertTrue(stranger.getTarget() != zombie, "o rival tomou as dores");
                     over(helper, hive);
@@ -425,7 +426,7 @@ public class MyrmexGameTest {
     }
 
     /** Do lado de fora, de dia, ela corta as plantas e fica com o que elas dão. */
-    @GameTest(environment = DIG, maxTicks = 1500)
+    @GameTest(environment = DIG, maxTicks = 1500, padding = 16)
     public void myrmexWorkerHarvests(GameTestHelper helper) {
         room(helper);
         for (int x = 1; x <= 6; x++) for (int z : new int[] {1, 6}) helper.setBlock(new BlockPos(x, 1, z), Blocks.PUMPKIN);
@@ -547,7 +548,7 @@ public class MyrmexGameTest {
     }
 
     /** Sem ninguém por perto, a sentinela se enterra; quando a presa chega, sai de uma vez. */
-    @GameTest(environment = SKY, maxTicks = 2500, skyAccess = true)
+    @GameTest(environment = SKY, maxTicks = 2500, skyAccess = true, padding = 24)
     public void myrmexSentinelLiesInWait(GameTestHelper helper) {
         yard(helper);
         Hive hive = hive(helper, false, new BlockPos(3, -40, 3), Nest.Spot.QUEEN, new BlockPos(3, 1, 3), Nest.Spot.GATE);
@@ -556,7 +557,7 @@ public class MyrmexGameTest {
         helper.startSequence().thenWaitUntil(() -> helper.assertTrue(sentinel.isHiding(), "não se enterrou, mirando " + sentinel.getTarget())).thenExecuteAfter(20, () -> {
             helper.assertTrue(sentinel.isHiding(), "saiu sozinha");
             prey[0] = dummy(helper, sentinel.getX() - helper.absoluteVec(Vec3.ZERO).x > 3.5 ? 1.8 : 5.8, 3.5);
-        }).thenWaitUntil(() -> helper.assertTrue(!sentinel.isHiding() && prey[0].getHealth() < prey[0].getMaxHealth(), "não atacou")).thenExecute(() -> over(helper, hive)).thenSucceed();
+        }).thenWaitUntil(() -> helper.assertTrue(!sentinel.isHiding() && prey[0] != null && prey[0].getHealth() < prey[0].getMaxHealth(), "não atacou")).thenExecute(() -> over(helper, hive)).thenSucceed();
     }
 
     /** A resina grudenta segura quem não é da casa; a bioluz só fica pendurada; o casulo guarda e larga o que tem. */
