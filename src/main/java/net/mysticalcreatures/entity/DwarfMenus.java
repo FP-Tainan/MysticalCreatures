@@ -10,32 +10,43 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ChestMenu;
 import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.inventory.MerchantMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.ItemLore;
+import net.minecraft.world.item.trading.ItemCost;
+import net.minecraft.world.item.trading.Merchant;
+import net.minecraft.world.item.trading.MerchantOffer;
+import net.minecraft.world.item.trading.MerchantOffers;
 import net.mysticalcreatures.Kind;
+import net.mysticalcreatures.MysticalCreatures;
 import net.mysticalcreatures.item.DwarfItems;
 import org.jspecify.annotations.Nullable;
 
 /**
  * As telas dos anões (Dwarfs Tyranny, fatia 14): a loja do ferreiro, do estalajadeiro e do joalheiro, que vende quatro
- * coisas por dia e cobra em reputação, e o quadro de missões do rei. No original eram telas próprias; aqui são quadros de
- * 27 casas em que cada item é um botão, com o preço e a recompensa na descrição.
+ * coisas por dia e cobra em reputação, e o quadro de missões do rei. No original eram telas próprias; aqui a loja é a tela
+ * de troca dos aldeões, com a reputação do jogador em fichas na casa do pagamento, e as missões são um quadro de 27 casas
+ * em que cada item é um botão, com a recompensa na descrição.
  */
 public final class DwarfMenus {
     /** Uma oferta da loja: o item, a quantidade e o preço em reputação. */
     public record Offer(Item item, int count, int price) {}
 
-    private static final int[] OFFER_SLOTS = {10, 12, 14, 16}, QUEST_SLOTS = {11, 13, 15};
+    private static final int[] QUEST_SLOTS = {11, 13, 15};
     private static final int REPUTATION_SLOT = 4;
 
     private DwarfMenus() {}
@@ -79,41 +90,57 @@ public final class DwarfMenus {
         for (Item item : items) all.add(new Offer(item, count, price));
     }
 
-    /** As quatro ofertas do dia deste vendedor. */
+    /**
+     * As quatro ofertas do dia deste vendedor, da mais barata para a mais cara. A ordem importa: sem escolha feita, a tela
+     * dos aldeões oferece a primeira troca que o pagamento cobre, e assim ela nunca pula para outra da lista.
+     */
     public static List<Offer> offers(Dwarf seller) {
         List<Offer> all = stock(seller.job());
         UUID id = seller.getUUID();
         long day = seller.level().getOverworldClockTime() / 24000L;
         java.util.Collections.shuffle(all, new Random(id.getMostSignificantBits() ^ id.getLeastSignificantBits() ^ day * -7046029254386353131L));
-        return all.subList(0, Math.min(4, all.size()));
+        List<Offer> today = new ArrayList<>(all.subList(0, Math.min(4, all.size())));
+        today.sort(java.util.Comparator.comparingInt(Offer::price));
+        return today;
     }
 
-    /** Compra a oferta: precisa de reputação acima de zero e do preço dela. */
-    public static boolean buy(Player player, Offer offer) {
+    /** A reputação do jogador como item: uma ficha por ponto inteiro ou, sem nenhum, um aviso vermelho que não paga nada. */
+    static ItemStack token(Player player) {
         double reputation = DwarfReputation.of(player);
-        if (reputation <= 0.0 || reputation < offer.price()) return false;
-        DwarfReputation.add(player, -offer.price());
-        player.getInventory().placeItemBackInInventory(new ItemStack(offer.item(), offer.count()), net.minecraft.util.Prediction.SERVER_ONLY);
-        return true;
+        int points = (int) Math.floor(reputation);
+        ItemStack stack = points > 0 ? new ItemStack(DwarfItems.REPUTATION, points) : new ItemStack(Items.BARRIER);
+        if (points <= 0) stack.set(DataComponents.ITEM_MODEL, MysticalCreatures.id("dwarf_disrepute"));
+        stack.set(DataComponents.CUSTOM_NAME, line("reputation", points > 0 ? ChatFormatting.GREEN : ChatFormatting.RED, DwarfReputation.number(reputation)));
+        stack.set(DataComponents.LORE, DwarfItems.lore("dwarf_reputation.quests", "dwarf_reputation.gems"));
+        return stack;
     }
 
     // ---------------------------------------------------------------- telas
 
     static void openShop(Dwarf seller, ServerPlayer player) {
-        open(seller, player, seller.getDisplayName(), (id, inventory) -> new Shop(id, inventory, seller));
+        Counter counter = new Counter(seller, player);
+        open(seller, player, seller.getDisplayName(), (id, inventory) -> new Shop(id, inventory, counter))
+                .ifPresent(id -> player.sendMerchantOffers(id, counter.getOffers(), 0, 0, false, false));
     }
 
     static void openQuests(Dwarf king, ServerPlayer player) {
         open(king, player, Component.translatable("gui.mysticalcreatures.dwarfs.quests"), (id, inventory) -> new Quests(id, inventory, king));
     }
 
-    private static void open(Dwarf dwarf, ServerPlayer player, Component title, java.util.function.BiFunction<Integer, Inventory, Board> factory) {
-        if (player.openMenu(new SimpleMenuProvider((id, inventory, viewer) -> factory.apply(id, inventory), title)).isPresent()) dwarf.customer = player;
+    private static java.util.OptionalInt open(Dwarf dwarf, ServerPlayer player, Component title, java.util.function.BiFunction<Integer, Inventory, AbstractContainerMenu> factory) {
+        java.util.OptionalInt opened = player.openMenu(new SimpleMenuProvider((id, inventory, viewer) -> factory.apply(id, inventory), title));
+        if (opened.isPresent()) dwarf.customer = player;
+        return opened;
     }
 
     /** O jogador ainda está com a tela deste anão aberta. */
     static boolean isOpen(Player player, Dwarf dwarf) {
-        return player.containerMenu instanceof Board board && board.dwarf == dwarf;
+        return player.containerMenu instanceof Board board && board.dwarf == dwarf || player.containerMenu instanceof Shop shop && shop.counter.seller == dwarf;
+    }
+
+    /** O anão continua atendendo: vivo, sem briga nem alarme, com o jogador por perto e acima da reputação mais baixa que aceita. */
+    private static boolean attends(Dwarf dwarf, Player player, double lowest) {
+        return dwarf.isAlive() && dwarf.getTarget() == null && !DwarfColony.isAlarmed(dwarf) && dwarf.distanceToSqr(player) <= 64.0 && DwarfReputation.of(player) > lowest;
     }
 
     private static Component line(String key, ChatFormatting color, Object... args) {
@@ -151,7 +178,7 @@ public final class DwarfMenus {
 
         protected void redraw() {
             this.getContainer().clearContent();
-            this.show(REPUTATION_SLOT, new ItemStack(Items.GOLDEN_HELMET), line("reputation", ChatFormatting.GOLD, DwarfReputation.number(DwarfReputation.of(this.viewer))), List.of());
+            this.getContainer().setItem(REPUTATION_SLOT, token(this.viewer));
             this.fill();
             this.broadcastChanges();
         }
@@ -183,8 +210,7 @@ public final class DwarfMenus {
 
         @Override
         public boolean stillValid(Player player) {
-            return this.dwarf.isAlive() && this.dwarf.getTarget() == null && !DwarfColony.isAlarmed(this.dwarf) && this.dwarf.distanceToSqr(player) <= 64.0
-                    && DwarfReputation.of(player) > this.lowest();
+            return attends(this.dwarf, player, this.lowest());
         }
 
         @Override
@@ -194,35 +220,151 @@ public final class DwarfMenus {
         }
     }
 
-    /** A loja: quatro ofertas do dia. */
-    public static final class Shop extends Board {
-        private final List<Offer> offers;
+    /** O balcão: as ofertas do dia de um vendedor para um freguês, cobradas em reputação. */
+    private static final class Counter implements Merchant {
+        private final Dwarf seller;
+        private final Player customer;
+        private MerchantOffers offers = new MerchantOffers();
 
-        Shop(int id, Inventory inventory, Dwarf seller) {
-            super(id, inventory, seller);
-            this.offers = List.copyOf(DwarfMenus.offers(seller));
-            this.redraw();
-        }
-
-        @Override
-        protected double lowest() {
-            return -2.0;
-        }
-
-        @Override
-        protected void fill() {
-            double reputation = DwarfReputation.of(this.viewer);
-            for (int i = 0; i < this.offers.size(); i++) {
-                Offer offer = this.offers.get(i);
-                boolean affordable = reputation > 0.0 && reputation >= offer.price();
-                this.show(OFFER_SLOTS[i], new ItemStack(offer.item(), offer.count()), null, List.of(line("price", ChatFormatting.GOLD, offer.price()),
-                        affordable ? line("buy", ChatFormatting.GREEN) : line("too_poor", ChatFormatting.RED)));
+        Counter(Dwarf seller, Player customer) {
+            this.seller = seller;
+            this.customer = customer;
+            for (Offer offer : DwarfMenus.offers(seller)) {
+                this.offers.add(new MerchantOffer(new ItemCost(DwarfItems.REPUTATION, offer.price()), new ItemStack(offer.item(), offer.count()), Integer.MAX_VALUE, 0, 0.0F));
             }
         }
 
         @Override
-        protected void press(int slot, boolean right) {
-            for (int i = 0; i < this.offers.size(); i++) if (OFFER_SLOTS[i] == slot) buy(this.viewer, this.offers.get(i));
+        public void setTradingPlayer(@Nullable Player player) {
+            if (player == null && this.seller.customer == this.customer) this.seller.customer = null;
+        }
+
+        @Override
+        public Player getTradingPlayer() {
+            return this.customer;
+        }
+
+        @Override
+        public MerchantOffers getOffers() {
+            return this.offers;
+        }
+
+        @Override
+        public void overrideOffers(MerchantOffers offers) {
+            this.offers = offers;
+        }
+
+        /** O jogo já tirou as fichas da casa do pagamento; aqui sai a reputação de verdade. */
+        @Override
+        public void notifyTrade(MerchantOffer offer) {
+            offer.increaseUses();
+            DwarfReputation.add(this.customer, -offer.getCostA().getCount());
+            this.seller.playSound(this.getNotifyTradeSound(), 0.9F, 1.0F);
+        }
+
+        @Override
+        public void notifyTradeUpdated(ItemStack stack) {
+        }
+
+        @Override
+        public int getVillagerXp() {
+            return 0;
+        }
+
+        @Override
+        public void overrideXp(int xp) {
+        }
+
+        @Override
+        public boolean showProgressBar() {
+            return false;
+        }
+
+        @Override
+        public SoundEvent getNotifyTradeSound() {
+            return SoundEvents.AMETHYST_BLOCK_CHIME;
+        }
+
+        @Override
+        public boolean isClientSide() {
+            return false;
+        }
+
+        @Override
+        public boolean stillValid(Player player) {
+            return player == this.customer && attends(this.seller, player, -2.0);
+        }
+    }
+
+    /**
+     * A loja, na tela de troca dos aldeões. A casa do pagamento já vem com a reputação do jogador em fichas, que são só um
+     * desenho dela: não saem dali, não entram outras e não voltam para a mochila.
+     */
+    public static final class Shop extends MerchantMenu {
+        private final Counter counter;
+        /** A reputação que as fichas mostram agora. */
+        private double shown;
+
+        Shop(int id, Inventory inventory, Counter counter) {
+            super(id, inventory, counter);
+            this.counter = counter;
+            for (int i = 0; i < RESULT_SLOT; i++) {
+                Slot open = this.slots.get(i);
+                Slot fixed = new Slot(open.container, i, open.x, open.y, Slot.Section.INPUT) {
+                    @Override
+                    public boolean mayPlace(ItemStack stack) {
+                        return false;
+                    }
+
+                    @Override
+                    public boolean mayPickup(Player player) {
+                        return false;
+                    }
+                };
+                fixed.index = i;
+                this.slots.set(i, fixed);
+            }
+            this.pay();
+        }
+
+        private void pay() {
+            this.shown = DwarfReputation.of(this.counter.customer);
+            this.slots.getFirst().container.setItem(0, token(this.counter.customer));
+        }
+
+        @Override
+        public void broadcastChanges() {
+            if (DwarfReputation.of(this.counter.customer) != this.shown) this.pay();
+            super.broadcastChanges();
+        }
+
+        /** O jogador escolheu uma troca na lista: o jogo levaria o pagamento da mochila, mas as fichas já estão na casa. */
+        @Override
+        public void tryMoveItems(int trade) {
+            // o cliente já mexeu nos itens dele: manda tudo de novo
+            this.sendAllDataToRemote();
+        }
+
+        /** Como o do jogo, sem o som dele (que só serve a um vendedor que seja criatura) e sem perder o que não coube. */
+        @Override
+        public ItemStack quickMoveStack(Player player, int index) {
+            if (index < RESULT_SLOT) return ItemStack.EMPTY;
+            if (index > RESULT_SLOT) return super.quickMoveStack(player, index);
+            Slot result = this.slots.get(index);
+            ItemStack stack = result.getItem(), bought = stack.copy();
+            if (stack.isEmpty() || !this.moveItemStackTo(stack, RESULT_SLOT + 1, this.slots.size(), true)) return ItemStack.EMPTY;
+            ItemStack left = stack.copy();
+            result.onQuickCraft(left, bought);
+            result.setByPlayer(ItemStack.EMPTY);
+            result.onTake(player, stack);
+            if (!left.isEmpty()) player.getInventory().placeItemBackInInventory(left, Prediction.SERVER_ONLY);
+            return bought;
+        }
+
+        @Override
+        public void removed(Player player) {
+            this.slots.getFirst().container.setItem(0, ItemStack.EMPTY);
+            super.removed(player);
         }
     }
 

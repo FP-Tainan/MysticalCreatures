@@ -34,6 +34,8 @@ public final class DwarfItems {
     /** As gemas de cada valor: incomuns (1), raras (2) e épicas (3). */
     public static final List<Item> UNCOMMON_GEMS = new ArrayList<>(), RARE_GEMS = new ArrayList<>(), EPIC_GEMS = new ArrayList<>();
     public static Item MINE_RUNE, COMBAT_RUNE, COLLECT_RUNE, BROKEN_CROWN;
+    /** A ficha que mostra um ponto de reputação nas telas dos anões; não existe fora delas. */
+    public static Item REPUTATION;
     /** Elmo, peitoral, calças e botas. */
     public static final List<Item> ARMOR = new ArrayList<>(), RUSTY_ARMOR = new ArrayList<>();
 
@@ -47,6 +49,7 @@ public final class DwarfItems {
         COMBAT_RUNE = rune("combat_rune");
         COLLECT_RUNE = rune("collect_rune");
         BROKEN_CROWN = ModItems.register("broken_crown", BrokenCrown::new, new Item.Properties().stacksTo(1).rarity(Rarity.RARE).component(DataComponents.LORE, lore("broken_crown")));
+        REPUTATION = ModItems.registerHidden("dwarf_reputation", Item::new, new Item.Properties());
         // defesa 2/6/5/2 como a do original, sem conserto; a enferrujada perde um ponto no peitoral e um nas calças e dura metade
         armor("dwarf", ARMOR, 2, 6, 5, 2, 1);
         armor("rusty_dwarf", RUSTY_ARMOR, 2, 5, 4, 2, 2);

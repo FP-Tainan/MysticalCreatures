@@ -21,6 +21,7 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ContainerInput;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -181,6 +182,12 @@ public class DwarfsGameTest {
         });
     }
 
+    /** O que o servidor faz quando o jogador escolhe uma troca na lista. */
+    private static void choose(DwarfMenus.Shop shop, int trade) {
+        shop.setSelectionHint(trade);
+        shop.tryMoveItems(trade);
+    }
+
     @GameTest(environment = CALM)
     public void shopSellsForReputation(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
@@ -196,16 +203,61 @@ public class DwarfsGameTest {
             DwarfReputation.set(player, 5.0);
             use(smith, player, ItemStack.EMPTY);
             helper.assertTrue(player.containerMenu instanceof DwarfMenus.Shop, "a loja não abriu");
-            DwarfMenus.Offer offer = offers.getFirst();
-            player.containerMenu.clicked(10, 0, ContainerInput.PICKUP, player);
-            helper.assertTrue(DwarfReputation.of(player) == 5.0 - offer.price(), "não cobrou " + offer.price());
-            helper.assertTrue(player.getInventory().countItem(offer.item()) == offer.count(), "não entregou " + offer.item());
-            helper.assertTrue(player.containerMenu.getCarried().isEmpty(), "o item da vitrine ficou na mão");
-            player.containerMenu.clicked(10, 0, ContainerInput.QUICK_MOVE, player);
-            player.containerMenu.clicked(12, 0, ContainerInput.THROW, player);
-            helper.assertTrue(player.getInventory().countItem(offer.item()) == offer.count(), "tirou o item da vitrine");
+            DwarfMenus.Shop shop = (DwarfMenus.Shop) player.containerMenu;
+            Slot payment = shop.getSlot(0), result = shop.getSlot(2);
+            helper.assertTrue(shop.getOffers().size() == 4, "a tela não mostra as quatro ofertas");
+            helper.assertTrue(payment.getItem().is(DwarfItems.REPUTATION) && payment.getItem().getCount() == 5, "o pagamento não mostra a reputação: " + payment.getItem());
+            // cada escolha da lista põe à venda o item dela, e só o que a reputação cobre
+            for (int i = 0; i < 4; i++) {
+                choose(shop, i);
+                helper.assertTrue(result.getItem().is(offers.get(i).item()) && result.getItem().getCount() == offers.get(i).count(), "a escolha " + i + " põe à venda " + result.getItem());
+            }
+            DwarfMenus.Offer dear = offers.getLast(), cheap = offers.getFirst();
+            shop.clicked(2, 0, ContainerInput.PICKUP, player);
+            shop.broadcastChanges();
+            helper.assertTrue(DwarfReputation.of(player) == 5.0 - dear.price(), "não cobrou " + dear.price());
+            helper.assertTrue(shop.getCarried().is(dear.item()) && shop.getCarried().getCount() == dear.count(), "não entregou " + dear.item());
+            helper.assertTrue(5 - dear.price() == 0 ? payment.getItem().is(Items.BARRIER) : payment.getItem().getCount() == 5 - dear.price(), "as fichas não baixaram: " + payment.getItem());
+            // as fichas não saem da casa, e nada entra no lugar delas
+            DwarfReputation.set(player, 3.5);
+            shop.setCarried(ItemStack.EMPTY);
+            shop.broadcastChanges();
+            for (ContainerInput input : List.of(ContainerInput.PICKUP, ContainerInput.QUICK_MOVE, ContainerInput.THROW, ContainerInput.SWAP)) shop.clicked(0, 0, input, player);
+            helper.assertTrue(shop.getCarried().isEmpty() && player.getInventory().isEmpty(), "a ficha saiu do pagamento");
+            shop.setCarried(new ItemStack(Items.DIRT));
+            shop.clicked(0, 0, ContainerInput.PICKUP, player);
+            shop.clicked(1, 0, ContainerInput.PICKUP, player);
+            helper.assertTrue(shop.getCarried().is(Items.DIRT) && payment.getItem().is(DwarfItems.REPUTATION) && payment.getItem().getCount() == 3, "outro item entrou no pagamento");
+            shop.setCarried(ItemStack.EMPTY);
+            // o que não chega para o preço não vende, e a tela não pula para outra oferta
+            for (int i = 0; i < 4; i++) {
+                DwarfReputation.set(player, offers.get(i).price() - 0.5);
+                shop.broadcastChanges();
+                choose(shop, i);
+                helper.assertTrue(result.getItem().isEmpty(), "vendeu fiado: " + result.getItem());
+                shop.clicked(2, 0, ContainerInput.QUICK_MOVE, player);
+            }
             DwarfReputation.set(player, 0.0);
-            helper.assertFalse(DwarfMenus.buy(player, offers.getLast()), "vendeu fiado");
+            shop.broadcastChanges();
+            helper.assertTrue(payment.getItem().is(Items.BARRIER) && player.getInventory().isEmpty(), "sem reputação, o pagamento mostra " + payment.getItem());
+            // com a mochila cheia a compra com shift não sai; com lugar, compra enquanto houver reputação
+            DwarfReputation.set(player, 5.0);
+            shop.broadcastChanges();
+            choose(shop, 0);
+            for (int i = 0; i < 36; i++) player.getInventory().setItem(i, new ItemStack(Items.DIRT, 64));
+            shop.clicked(2, 0, ContainerInput.QUICK_MOVE, player);
+            helper.assertTrue(DwarfReputation.of(player) == 5.0, "cobrou por uma compra que não coube");
+            player.getInventory().clearContent();
+            shop.clicked(2, 0, ContainerInput.QUICK_MOVE, player);
+            int times = 5 / cheap.price();
+            helper.assertTrue(DwarfReputation.of(player) == 5.0 - times * cheap.price(), "o shift deixou " + DwarfReputation.of(player) + " de reputação");
+            helper.assertTrue(player.getInventory().countItem(cheap.item()) == times * cheap.count(), "o shift entregou " + player.getInventory().countItem(cheap.item()));
+            DwarfReputation.set(player, 2.0);
+            shop.broadcastChanges();
+            player.closeContainer();
+            helper.assertTrue(player.getInventory().countItem(DwarfItems.REPUTATION) == 0 && player.getInventory().countItem(Items.BARRIER) == 0, "as fichas foram para a mochila");
+            use(smith, player, ItemStack.EMPTY);
+            helper.assertTrue(player.containerMenu instanceof DwarfMenus.Shop, "a loja não abriu de novo");
             player.closeContainer();
             // malvisto não é atendido
             DwarfReputation.set(player, -2.0);

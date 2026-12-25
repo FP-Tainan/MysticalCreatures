@@ -7,6 +7,7 @@ import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.minecraft.client.gui.screens.inventory.MerchantScreen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -15,7 +16,9 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.MerchantMenu;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
@@ -23,6 +26,7 @@ import net.mysticalcreatures.Kind;
 import net.mysticalcreatures.block.ModBlocks;
 import net.mysticalcreatures.entity.Creature;
 import net.mysticalcreatures.entity.Dwarf;
+import net.mysticalcreatures.entity.DwarfReputation;
 import net.mysticalcreatures.entity.GolemMole;
 import net.mysticalcreatures.entity.SkeletonDwarf;
 import net.mysticalcreatures.item.DwarfItems;
@@ -129,7 +133,8 @@ public class DwarfsClientTest implements FabricClientGameTest {
 
     /** A loja e as missões como o servidor as abre para o jogador, e a tela do golem. */
     private void menus(ClientGameTestContext context, TestServerContext server) {
-        for (String id : List.of("dwarf_blacksmith", "dwarf_king", "golem_mole")) {
+        this.shop(context, server);
+        for (String id : List.of("dwarf_king", "golem_mole")) {
             server.runOnServer(s -> {
                 ServerLevel level = s.overworld();
                 ServerPlayer player = s.getPlayerList().getPlayers().getFirst();
@@ -151,6 +156,69 @@ public class DwarfsClientTest implements FabricClientGameTest {
             context.waitTicks(3);
             this.clear(context, server);
         }
+    }
+
+    /** Compra na loja com o mouse, como o jogador: escolhe a última troca da lista, leva o item e a reputação baixa. */
+    private void shop(ClientGameTestContext context, TestServerContext server) {
+        for (String id : List.of("dwarf_blacksmith", "dwarf_innkeeper", "dwarf_jeweler")) {
+            double reputation = id.equals("dwarf_innkeeper") ? 0.0 : 5.0;
+            server.runOnServer(s -> {
+                ServerPlayer player = s.getPlayerList().getPlayers().getFirst();
+                player.getInventory().clearContent();
+                DwarfReputation.set(player, reputation);
+                Creature mob = (Creature) Kind.byId(id).type().create(s.overworld(), EntitySpawnReason.COMMAND);
+                mob.snapTo(0.0, Y, -1.0, 180.0F, 0.0F);
+                mob.setNoAi(true);
+                s.overworld().addFreshEntity(mob);
+                player.interactOn(mob, net.minecraft.world.InteractionHand.MAIN_HAND, mob.position());
+            });
+            context.waitTicks(10);
+            context.runOnClient(minecraft -> {
+                if (!(minecraft.gui.screen() instanceof MerchantScreen)) throw new AssertionError(id + ": a loja não abriu na tela dos aldeões");
+            });
+            context.takeScreenshot("anoes_loja_" + id);
+            // a quarta troca da lista, e depois a casa do que se leva
+            this.click(context, 49, 88);
+            context.waitTicks(5);
+            MerchantOffer chosen = context.computeOnClient(minecraft -> ((MerchantMenu) minecraft.player.containerMenu).getOffers().get(3));
+            ItemStack shown = context.computeOnClient(minecraft -> minecraft.player.containerMenu.getSlot(2).getItem().copy());
+            boolean sells = reputation > 0.0;
+            if (sells != ItemStack.matches(shown, chosen.getResult())) throw new AssertionError(id + ": com " + reputation + " de reputação a tela oferece " + shown);
+            context.takeScreenshot("anoes_loja_" + id + "_escolha");
+            this.click(context, 228, 45);
+            context.waitTicks(5);
+            double left = server.computeOnServer(s -> DwarfReputation.of(s.getPlayerList().getPlayers().getFirst()));
+            if (left != (sells ? reputation - chosen.getCostA().getCount() : reputation)) throw new AssertionError(id + ": sobrou " + left + " de reputação");
+            String seen = context.computeOnClient(minecraft -> minecraft.player.containerMenu.getCarried() + " / " + minecraft.player.containerMenu.getSlot(0).getItem());
+            String real = server.computeOnServer(s -> {
+                ServerPlayer player = s.getPlayerList().getPlayers().getFirst();
+                return player.containerMenu.getCarried() + " / " + player.containerMenu.getSlot(0).getItem();
+            });
+            if (!seen.equals(real)) throw new AssertionError(id + ": o cliente vê " + seen + ", o servidor tem " + real);
+            context.takeScreenshot("anoes_loja_" + id + "_comprou");
+            // clicar nas fichas não as tira da casa, nem na tela
+            if (!sells) {
+                this.click(context, 144, 45);
+                context.waitTicks(5);
+                boolean held = context.computeOnClient(minecraft -> minecraft.player.containerMenu.getCarried().isEmpty() && !minecraft.player.containerMenu.getSlot(0).getItem().isEmpty());
+                if (!held) throw new AssertionError(id + ": o aviso saiu da casa do pagamento na tela");
+            }
+            server.runOnServer(s -> s.getPlayerList().getPlayers().getFirst().closeContainer());
+            context.waitTicks(3);
+            this.clear(context, server);
+        }
+        server.runOnServer(s -> s.getPlayerList().getPlayers().getFirst().getInventory().clearContent());
+    }
+
+    /** Clica num ponto da tela de troca, contado do canto dela. */
+    private void click(ClientGameTestContext context, int x, int y) {
+        double[] at = context.computeOnClient(minecraft -> {
+            double scale = minecraft.getWindow().getGuiScale();
+            return new double[] {((minecraft.getWindow().getGuiScaledWidth() - 276) / 2 + x) * scale, ((minecraft.getWindow().getGuiScaledHeight() - 166) / 2 + y) * scale};
+        });
+        context.getInput().setCursorPos(at[0], at[1]);
+        context.waitTick();
+        context.getInput().pressMouse(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT);
     }
 
     private void row(ClientGameTestContext context, TestServerContext server, List<String> ids, Consumer<Creature> setup, String name) {

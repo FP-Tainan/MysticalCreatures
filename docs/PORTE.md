@@ -622,8 +622,11 @@ Goblins da taverna e da caravana do Goblins Tyranny:
   o disco dele, o Relic do jogo.
 - **Reputação.** Vai de -5 a 5 e fica gravada no jogador. No original há uma barra fixa na tela; aqui a mudança aparece por
   cima da barra de itens e o número está na loja e no quadro de missões.
-- **Telas do jogo.** Loja e missões usam o baú do jogo, com o que cada casa faz escrito no item, em vez das telas
-  próprias do original. A tela do golem é a do original.
+- **Telas do jogo.** A loja abre na tela de troca dos aldeões (pedido do usuário em 25/12/2026; antes era o baú do jogo).
+  O preço segue em reputação: a casa do pagamento já vem com a do jogador em fichas (`dwarf_reputation`, um item que só
+  existe ali), que não saem dela nem voltam para a mochila; sem um ponto inteiro, aparece um aviso vermelho. As ofertas vão
+  da mais barata para a mais cara, para a tela não pular de uma para outra quando a reputação não chega. As missões do rei
+  usam o baú do jogo, com o que cada casa faz escrito no item, e a tela do golem é a do original.
 - **Ferir e matar.** Levar um anão à metade da vida custa 1 ponto, e matá-lo, mais 1; ferir o rei leva a reputação ao
   fundo. O morto deixa um ovo se quem o matou ainda tem zero ou mais depois da primeira perda, e volta como esqueleto se
   tem -4 ou menos, como no original. Os vivos e o golem não soltam nada, também como lá.
@@ -1657,8 +1660,8 @@ com a textura do original. Sem saque (o original só soltava o que ela levava).
   submerso.
 
 - `DwarfsGameTest`: os números e o equipamento das 13, as 23 gemas e as 85 missões só com ids que existem; reputação presa
-  entre -5 e 5; a gema pedida vale reputação e volta como recompensa; a loja cobra, entrega, não vende fiado, não deixa
-  tirar da vitrine e recusa o malvisto; aceitar, abandonar e cumprir missão; o ferido senta e se cura; dois anões
+  entre -5 e 5; a gema pedida vale reputação e volta como recompensa; a loja, na tela dos aldeões, vende a
+  troca escolhida, cobra, não vende fiado, não solta as fichas, compra com shift só o que cabe e recusa o malvisto; aceitar, abandonar e cumprir missão; o ferido senta e se cura; dois anões
   conversam; o morto deixa o ovo ou volta como esqueleto; cada ovo choca o anão dele; o guarda só ataca monstro e odiado; o
   soco do rei no chão; o mensageiro soa o alarme; o tambor reúne; a patrulha segue e defende o rei; os esqueletos saem do
   chão antes de lutar; martelo, barril e fuga; o rei esqueleto chama 2 guardas uma vez só; a coroa quebrada; a ronda some de
