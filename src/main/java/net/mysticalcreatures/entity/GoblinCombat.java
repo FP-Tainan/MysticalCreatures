@@ -593,6 +593,7 @@ final class GoblinCombat extends Goal {
     }
 
     private void move(LivingEntity target, boolean visible) {
+        if (this.role == Role.ROBOT && visible && !this.inMeleeRange(target)) this.mob.closeIn(target, 1.0);
         if (this.time() < this.nextPath) return;
         this.nextPath = this.time() + 10L + this.mob.getRandom().nextInt(7);
         if (this.mob.distanceToSqr(this.lastProgress) < 0.04) this.stalled += 15;

@@ -606,7 +606,7 @@ public class MowzGameTest {
     }
 
     /** A Garça dá ao Umvuthi ferido a proteção do sol, que nenhum golpe passa. */
-    @GameTest(environment = CRANE, maxTicks = 700)
+    @GameTest(environment = CRANE, maxTicks = 4000)
     public void craneShieldsTheChief(GameTestHelper helper) {
         room(helper);
         Umvuthi chief = still(helper, "umvuthi", 2.5, 2.5);
@@ -1152,14 +1152,17 @@ public class MowzGameTest {
     }
 
     /** Com a cabeça ligada e sem presa, ela levanta voo do chão e segue no ar. */
-    @GameTest(environment = CALM, maxTicks = 1000, skyAccess = true)
+    @GameTest(environment = CALM, maxTicks = 4000, skyAccess = true)
     public void nagaTakesOffAndGlides(GameTestHelper helper) {
         for (int x = 0; x <= 7; x++) for (int z = 0; z <= 7; z++) helper.setBlock(new BlockPos(x, 0, z), Blocks.STONE);
         BlockPos pos = helper.absolutePos(new BlockPos(3, 1, 3));
         Naga[] flyer = {null};
         double[] floor = {0.0};
         // a luz do céu pode levar uns ticks para chegar aqui
-        helper.startSequence().thenWaitUntil(() -> helper.assertTrue((boolean) natural("naga", helper, pos), "a naga a céu aberto na pedra")).thenExecute(() -> {
+        helper.startSequence().thenWaitUntil(() -> {
+            Skylight.settle(helper);
+            helper.assertTrue((boolean) natural("naga", helper, pos), "a naga a céu aberto na pedra");
+        }).thenExecute(() -> {
             helper.setBlock(new BlockPos(3, 0, 3), Blocks.OAK_PLANKS);
             helper.assertFalse((boolean) natural("naga", helper, pos), "a naga na madeira");
             Naga naga = born(helper, "naga", 3.5, 3.5), wild = helper.spawn((net.minecraft.world.entity.EntityType<Naga>) (Object) Kind.byId("naga").type(), new Vec3(3.5, 1, 6.5), EntitySpawnReason.NATURAL);

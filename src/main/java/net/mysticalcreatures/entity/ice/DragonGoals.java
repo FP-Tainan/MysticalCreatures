@@ -213,6 +213,7 @@ final class DragonGoals {
             }
             if (this.rest > 0) this.rest--;
             double reach = 4.0 * this.dragon.getBbWidth() * this.dragon.getBbWidth() + target.getBbWidth();
+            if (far > reach) this.dragon.closeIn(target, 1.5);
             if (far > reach || this.rest > 0) return;
             this.rest = 20;
             this.dragon.doHurtTarget(level, target);

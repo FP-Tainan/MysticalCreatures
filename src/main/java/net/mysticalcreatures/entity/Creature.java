@@ -974,6 +974,27 @@ public class Creature extends Monster implements net.minecraft.world.entity.mons
         return hurt;
     }
 
+    /**
+     * O último passo: o caminho do jogo termina no bloco vizinho ao do alvo, e daí o golpe de quem mede a distância entre os corpos pode
+     * não alcançar quem está parado. Com o caminho feito, segue em linha reta até encostar.
+     */
+    public final void closeIn(LivingEntity target, double speed) {
+        net.minecraft.world.level.pathfinder.Path path = this.navigation.getPath();
+        if (path == null || !path.isDone() || !path.canReach() || !path.getTarget().closerThan(target.blockPosition(), 2.0)) return;
+        if (!this.onGround() && !this.isInWater() || Math.abs(target.getY() - this.getY()) > 1.5) return;
+        this.moveControl.setWantedPosition(target.getX(), target.getY(), target.getZ(), speed);
+    }
+
+    @Override
+    protected void customServerAiStep(ServerLevel level) {
+        super.customServerAiStep(level);
+        LivingEntity target = this.getTarget();
+        if (target == null || !this.navigation.isDone() || this.isWithinMeleeAttackRange(target)) return;
+        for (var goal : this.goalSelector.getAvailableGoals()) {
+            if (goal.isRunning() && goal.getGoal() instanceof MeleeAttackGoal) this.closeIn(target, 1.2);
+        }
+    }
+
     /** O molde do MCreator acerta a uma distância fixa, medida entre os pés, e não pela caixa. */
     @Override
     public boolean isWithinMeleeAttackRange(LivingEntity target) {

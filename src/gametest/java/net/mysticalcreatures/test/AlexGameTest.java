@@ -820,8 +820,8 @@ public class AlexGameTest {
         helper.startSequence().thenIdle(10).thenExecute(() -> {
             worm.openWay(level, exit);
             helper.assertTrue(about(helper, VoidPortal.class, 40.0).size() == 2, "abriu " + about(helper, VoidPortal.class, 40.0).size());
-        }).thenWaitUntil(() -> helper.assertTrue(there[0], "não atravessou: " + worm.position().distanceTo(exit))).thenIdle(20).thenExecute(() -> {
-            helper.assertTrue(widest[0] > 10.0, "o corpo não ficou dividido entre os dois lados: " + widest[0]);
+        }).thenWaitUntil(() -> helper.assertTrue(there[0], "não atravessou: " + worm.position().distanceTo(exit)))
+                .thenWaitUntil(() -> helper.assertTrue(widest[0] > 10.0, "o corpo não ficou dividido entre os dois lados: " + widest[0])).thenExecute(() -> {
             worm.discard();
             about(helper, VoidPortal.class, 60.0).forEach(Entity::discard);
         }).thenSucceed();
@@ -1490,7 +1490,9 @@ public class AlexGameTest {
         field(helper, Blocks.NETHERRACK);
         ServerLevel level = helper.getLevel();
         BlockPos here = helper.absolutePos(new BlockPos(4, 1, 4));
-        var was = level.getBiome(here);
+        // o do pedaço dele mesmo: o jogo mistura as beiradas com as do vizinho
+        java.util.function.Supplier<net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome>> biome = () -> level.getChunkAt(here).getBiome(here.getX(), here.getY(), here.getZ());
+        var was = biome.get();
         Mungus full = still(helper, "mungus", 4.0, 4.0), healer = born(helper, "mungus", 5.0, 5.0);
         healer.carry(Mungus.Shroom.RED, 0);
         full.carry(Mungus.Shroom.WARPED, 5);
@@ -1501,10 +1503,14 @@ public class AlexGameTest {
             int soil = 0;
             for (BlockPos pos : BlockPos.betweenClosed(here.offset(-3, -2, -3), here.offset(3, 0, 3))) if (level.getBlockState(pos).is(Blocks.WARPED_NYLIUM)) soil++;
             helper.assertTrue(soil >= 3, "só " + soil + " blocos viraram");
-            helper.assertTrue(level.getBiome(here).is(net.minecraft.world.level.biome.Biomes.WARPED_FOREST), "o bioma é " + level.getBiome(here));
+            helper.assertTrue(biome.get().is(net.minecraft.world.level.biome.Biomes.WARPED_FOREST), "o bioma é " + biome.get());
             healer.snapTo(Vec3.atBottomCenterOf(here), 0.0F, 0.0F);
             use(healer, player, new ItemStack(Items.POISONOUS_POTATO));
-        }).thenWaitUntil(() -> helper.assertTrue(level.getBiome(here).is(was), "o bioma ainda é " + level.getBiome(here))).thenExecute(() -> {
+        }).thenWaitUntil(() -> {
+            // passeando, ele desfaria o do pedaço vizinho
+            healer.snapTo(Vec3.atBottomCenterOf(here), 0.0F, 0.0F);
+            helper.assertTrue(biome.get().is(was), "o bioma ainda é " + biome.get());
+        }).thenExecute(() -> {
             about(helper, Mungus.class, 24.0).forEach(Entity::discard);
         }).thenSucceed();
     }
@@ -2195,8 +2201,11 @@ public class AlexGameTest {
         });
         helper.startSequence().thenWaitUntil(() -> helper.assertTrue(bearLeft(foe) > 20.0F && blows.contains(MowzAnim.TUSKLIN_FLING) && (blows.contains(MowzAnim.TUSKLIN_GORE_L) || blows.contains(MowzAnim.TUSKLIN_GORE_R)), "dano " + bearLeft(foe) + ", golpes " + blows)).thenExecute(() -> {
             foe.discard();
+            // o segundo passeou enquanto o primeiro brigava, e um par só se vê a oito blocos; o cogumelo marrom é para não caçarem o jogador
+            pair.getLast().snapTo(pair.getFirst().position().add(3.0, 0.0, 0.0));
             for (Tusklin pig : pair) {
                 pig.setTarget(null);
+                use(pig, player, new ItemStack(Items.BROWN_MUSHROOM));
                 use(pig, player, new ItemStack(Items.RED_MUSHROOM));
                 helper.assertTrue(pig.isInLove(), "o cogumelo não agradou");
             }
@@ -2213,6 +2222,28 @@ public class AlexGameTest {
             hoglins.forEach(Entity::discard);
             about(helper, Tusklin.class, 24.0).forEach(Entity::discard);
             about(helper, ItemEntity.class, 24.0).forEach(Entity::discard);
+        }).thenSucceed();
+    }
+
+    /** O caminho do jogo termina a um bloco do alvo: quem mede a distância entre os corpos dá o último passo e acerta quem está parado no canto do bloco. */
+    @GameTest(environment = CALM, maxTicks = 4000, skyAccess = true, padding = 24)
+    public void alexHuntersReachStandingPrey(GameTestHelper helper) {
+        field(helper, Blocks.STONE);
+        List<Creature> hunters = List.of(born(helper, "tusklin", 11.0, 10.0), born(helper, "skeleton_dwarf_villager", -3.0, 10.0));
+        List<Mob> prey = List.of(sturdy(helper, 5.0, 1.0, 5.0), sturdy(helper, -9.0, 1.0, 5.0));
+        helper.onEachTick(() -> {
+            for (int i = 0; i < 2; i++) {
+                if (hunters.get(i).isRemoved() || prey.get(i).isRemoved()) continue;
+                hunters.get(i).clearFire();
+                if (hunters.get(i).getTarget() != prey.get(i)) hunters.get(i).setTarget(prey.get(i));
+                prey.get(i).snapTo(helper.absoluteVec(new Vec3(i == 0 ? 5.0 : -9.0, 1.0, 5.0)), 0.0F, 0.0F);
+            }
+        });
+        helper.startSequence().thenWaitUntil(() -> {
+            for (int i = 0; i < 2; i++) helper.assertTrue(bearLeft(prey.get(i)) > 0.0F, hunters.get(i).kind().id + " não alcançou: a " + hunters.get(i).distanceTo(prey.get(i)));
+        }).thenExecute(() -> {
+            hunters.forEach(Entity::discard);
+            prey.forEach(Entity::discard);
         }).thenSucceed();
     }
 

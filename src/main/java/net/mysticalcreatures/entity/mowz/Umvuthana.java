@@ -508,7 +508,8 @@ public class Umvuthana extends MowzieCreature implements Merchant {
             BlockPos at = center.offset((int) (Math.cos(angle) * radius), Mth.nextInt(this.random, 0, 15) * Mth.nextInt(this.random, -1, 1), (int) (Math.sin(angle) * radius));
             Vec3 spot = Vec3.atBottomCenterOf(at);
             AABB box = this.getBoundingBox().move(spot.subtract(this.position()));
-            if (!this.level().isLoaded(at) || !this.level().getBlockState(at.below()).isSolid() || !this.level().noCollision(this, box) || !this.level().getEntitiesOfClass(Umvuthi.class, box.inflate(7.0)).isEmpty()) continue;
+            // carregado não basta: onde o mundo não anda, ela pararia no meio do pulo
+            if (!(this.level() instanceof ServerLevel level) || !level.isPositionEntityTicking(at) || !this.level().getBlockState(at.below()).isSolid() || !this.level().noCollision(this, box) || !this.level().getEntitiesOfClass(Umvuthi.class, box.inflate(7.0)).isEmpty()) continue;
             this.destination = spot;
             if (this.attempts >= 3) found = true;
             if (!this.level().getEntitiesOfClass(Umvuthana.class, box.inflate(5.0), one -> one != this && one.role == Role.CRANE).isEmpty()) continue;

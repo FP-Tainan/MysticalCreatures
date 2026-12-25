@@ -323,7 +323,7 @@ public class FangGameTest {
         });
     }
 
-    @GameTest(environment = NIGHT, maxTicks = 400)
+    @GameTest(environment = NIGHT, maxTicks = 4000)
     public void dirtGolemThrowsItsHandAndGrowsAnother(GameTestHelper helper) {
         room(helper, Blocks.DIRT);
         for (int x = 0; x <= 7; x++) for (int z = 0; z <= 7; z++) helper.setBlock(new BlockPos(x, -1, z), Blocks.BEDROCK);

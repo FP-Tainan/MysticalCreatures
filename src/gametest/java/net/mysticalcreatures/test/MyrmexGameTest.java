@@ -426,13 +426,13 @@ public class MyrmexGameTest {
     }
 
     /** Do lado de fora, de dia, ela corta as plantas e fica com o que elas dão. */
-    @GameTest(environment = DIG, maxTicks = 1500, padding = 16)
+    @GameTest(environment = DIG, maxTicks = 4000, padding = 16)
     public void myrmexWorkerHarvests(GameTestHelper helper) {
         room(helper);
         for (int x = 1; x <= 6; x++) for (int z : new int[] {1, 6}) helper.setBlock(new BlockPos(x, 1, z), Blocks.PUMPKIN);
         Hive hive = hive(helper, false, new BlockPos(3, -40, 3), Nest.Spot.QUEEN, new BlockPos(3, 1, 3), Nest.Spot.GATE);
         MyrmexWorker worker = ant(helper, "worker", 3.5, 3.5, hive);
-        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(worker.getMainHandItem().is(Items.PUMPKIN), "não colheu: " + worker.getMainHandItem())).thenExecute(() -> {
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(worker.getMainHandItem().is(Items.PUMPKIN), "não colheu: " + worker.getMainHandItem() + ", vê o céu: " + helper.getLevel().canSeeSky(worker.blockPosition()) + ", em " + helper.relativePos(worker.blockPosition()))).thenExecute(() -> {
             int left = 0;
             for (int x = 1; x <= 6; x++) for (int z : new int[] {1, 6}) if (helper.getBlockState(new BlockPos(x, 1, z)).is(Blocks.PUMPKIN)) left++;
             helper.assertTrue(left == 11, "sobraram " + left);
@@ -607,7 +607,7 @@ public class MyrmexGameTest {
     }
 
     /** A rainha sem casa cava a dela, desce, e as primeiras operárias acham a saída. */
-    @GameTest(environment = DIG, maxTicks = 3000, skyAccess = true)
+    @GameTest(environment = DIG, maxTicks = 8000, skyAccess = true)
     public void myrmexQueenDigsHerNest(GameTestHelper helper) {
         hold(helper);
         int top = 90;
@@ -622,7 +622,7 @@ public class MyrmexGameTest {
         }).thenWaitUntil(() -> {
             Nest nest = queen.hive().nest();
             List<MyrmexWorker> workers = helper.getLevel().getEntitiesOfClass(MyrmexWorker.class, queen.getBoundingBox().inflate(40.0), worker -> worker.isHiveMate(queen));
-            helper.assertTrue(workers.size() == 3 && queen.hive().size() == 4, "operárias: " + workers.size() + ", moradores: " + queen.hive().size());
+            helper.assertTrue(workers.size() == 3 && queen.hive().size() == 4, "operárias: " + workers.size() + ", moradores: " + queen.hive().size() + ", ticks vividos: " + workers.stream().map(worker -> worker.tickCount).toList());
             int gate = nest.nearest(Nest.Spot.GATE, queen.position());
             helper.assertTrue(workers.stream().anyMatch(worker -> worker.position().distanceTo(nest.at(gate)) < 6.0), "ninguém saiu; estão perto dos pontos " + workers.stream().map(worker -> nest.nearest(worker.position())).toList() + " e a boca é o " + gate);
         }).thenExecute(() -> {

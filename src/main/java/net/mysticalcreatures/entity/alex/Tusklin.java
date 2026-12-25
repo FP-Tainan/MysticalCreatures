@@ -273,6 +273,8 @@ public final class Tusklin extends AlexCreature {
         } else if (--this.path <= 0) {
             this.path = 8;
             this.navigation.moveTo(target, 1.25);
+        } else if (this.idle() && this.reach() >= REACH) {
+            this.closeIn(target, 1.25);
         }
     }
 
