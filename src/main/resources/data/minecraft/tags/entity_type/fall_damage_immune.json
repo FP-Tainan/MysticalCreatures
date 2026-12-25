@@ -51,6 +51,15 @@
     "mysticalcreatures:end_whale",
     "mysticalcreatures:bee_guard",
     "mysticalcreatures:tamed_bee",
-    "mysticalcreatures:meadow_pixie"
+    "mysticalcreatures:meadow_pixie",
+    "mysticalcreatures:fire_phoenix",
+    "mysticalcreatures:cloud_phoenix",
+    "mysticalcreatures:desert_phoenix",
+    "mysticalcreatures:ender_phoenix",
+    "mysticalcreatures:nether_phoenix",
+    "mysticalcreatures:skeleton_phoenix",
+    "mysticalcreatures:snowy_phoenix",
+    "mysticalcreatures:twilight_phoenix",
+    "mysticalcreatures:water_phoenix"
   ]
 }

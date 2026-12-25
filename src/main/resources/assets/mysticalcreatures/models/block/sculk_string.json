@@ -1,0 +1,94 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "mysticalcreatures:block/sculk_string",
+    "string": "mysticalcreatures:block/sculk_string"
+  },
+  "elements": [
+    {
+      "from": [
+        -3.3137,
+        0,
+        8
+      ],
+      "to": [
+        19.3137,
+        16,
+        8
+      ],
+      "light_emission": 15,
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          8
+        ],
+        "axis": "y",
+        "angle": -45
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#string"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#string"
+        }
+      }
+    },
+    {
+      "from": [
+        -3.3137,
+        0,
+        8
+      ],
+      "to": [
+        19.3137,
+        16,
+        8
+      ],
+      "light_emission": 15,
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          8
+        ],
+        "axis": "y",
+        "angle": 45
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#string"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#string"
+        }
+      }
+    }
+  ]
+}

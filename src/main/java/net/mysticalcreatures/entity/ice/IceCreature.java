@@ -136,6 +136,19 @@ public abstract class IceCreature extends MowzieCreature {
             case MEADOW_PIXIE -> net.mysticalcreatures.entity.small.MeadowPixie::new;
             case BEE_GUARD -> net.mysticalcreatures.entity.small.BeeGuard::new;
             case TAMED_BEE -> net.mysticalcreatures.entity.small.TamedBee::new;
+            case FIRE_PHOENIX, CLOUD_PHOENIX, DESERT_PHOENIX, ENDER_PHOENIX, NETHER_PHOENIX, SKELETON_PHOENIX, SNOWY_PHOENIX, TWILIGHT_PHOENIX, WATER_PHOENIX -> net.mysticalcreatures.entity.brood.Phoenix::new;
+            case CAVERN_SPIDER -> net.mysticalcreatures.entity.brood.CavernSpider::new;
+            case DESERT_SPIDER -> net.mysticalcreatures.entity.brood.DesertSpider::new;
+            case ICE_SPIDER -> net.mysticalcreatures.entity.brood.IceSpider::new;
+            case JUNGLE_SPIDER -> net.mysticalcreatures.entity.brood.JungleSpider::new;
+            case MUSHROOM_SPIDER -> net.mysticalcreatures.entity.brood.MushroomSpider::new;
+            case SPIDER_CRAB -> net.mysticalcreatures.entity.brood.SpiderCrab::new;
+            case SCULK_SPIDER -> net.mysticalcreatures.entity.brood.SculkSpider::new;
+            case TAIGA_SPIDER -> net.mysticalcreatures.entity.brood.TaigaSpider::new;
+            case BIRCH_SPIDER -> net.mysticalcreatures.entity.brood.BirchSpider::new;
+            case SAVANNA_SPIDER -> net.mysticalcreatures.entity.brood.SavannaSpider::new;
+            case SWAMP_SPIDER -> net.mysticalcreatures.entity.brood.SwampSpider::new;
+            case REALISTIC_SPIDER -> net.mysticalcreatures.entity.brood.RealisticSpider::new;
             default -> throw new IllegalArgumentException("sem espécie");
         };
     }
@@ -148,6 +161,7 @@ public abstract class IceCreature extends MowzieCreature {
             default -> {
                 if (kind.ice.isSea()) yield net.mysticalcreatures.entity.sea.SeaCreature.mayBeBorn(kind, level, pos);
                 if (kind.ice.isSmall()) yield net.mysticalcreatures.entity.small.SmallCreature.mayBeBorn(kind, level, pos);
+                if (kind.ice.isBrood()) yield net.mysticalcreatures.entity.brood.WebSpider.mayBeBorn(kind, level, pos);
                 yield !kind.ice.isAlex() || net.mysticalcreatures.entity.alex.AlexCreature.mayBeBorn(kind, level, pos);
             }
         };

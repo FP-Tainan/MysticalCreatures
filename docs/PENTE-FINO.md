@@ -62,7 +62,7 @@ criaturas, 41 pontos), e não para as 254 de fora. Era 507 de 2041 (25%) depois 
 ### As variantes de monstros do jogo (entram)
 
 São 44 variantes de monstros do próprio jogo: os 15 zumbis e esqueletos de bioma do Luminous Overworld, os 21
-endermen do Enderman Overhaul, as 7 aranhas do Spider Overhaul e a do Realistic Spider. Ficaram em dúvida até
+endermen do Enderman Overhaul, as aranhas do Spider Overhaul (7 na conta de então; são 11) e a do Realistic Spider. Ficaram em dúvida até
 20/12/2026, quando você decidiu que entram ("pode adicionar sim"); por isso a conta é a de 2082 pontos. Sem elas,
 seriam 1859 pontos, e o pronto, 30% (560 de 1859).
 
@@ -437,7 +437,9 @@ que portar delas, e a conta geral foi de 2086 para 2048.
 | warped_forest_enderman | Warped Forest Enderman | M |  |
 | windswept_hills_enderman | Windswept Hills Enderman | M |  |
 
-### Spider Overhaul: 7 criaturas, 30 pontos
+### Spider Overhaul: 11 criaturas, 46 pontos (eram 7, com 30, no pente fino)
+
+**Corrigido em 25/12/2026, na fatia 30.** Faltavam a da taiga, a da bétula, a da savana e a do brejo. A conta geral foi de 2040 para 2056.
 
 | id original | nome | tam. | nota |
 |---|---|---|---|
@@ -448,6 +450,10 @@ que portar delas, e a conta geral foi de 2086 para 2048.
 | mushroom_spider | Mushroom Spider | P |  |
 | ocean_spider | Ocean Spider | P |  |
 | sculk_spider | Sculk Spider | P |  |
+| taiga_spider | Taiga Spider | P |  |
+| birch_spider | Birch Spider | P |  |
+| savanna_spider | Savanna Spider | P |  |
+| swamp_spider | Swamp Spider | P |  |
 
 ### Realistic Spider: 1 criatura, 6 pontos
 

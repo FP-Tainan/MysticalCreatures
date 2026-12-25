@@ -14,6 +14,18 @@
     "mysticalcreatures:endergrade",
     "mysticalcreatures:centipede",
     "mysticalcreatures:bee_guard",
-    "mysticalcreatures:tamed_bee"
+    "mysticalcreatures:tamed_bee",
+    "mysticalcreatures:cavern_spider",
+    "mysticalcreatures:desert_spider",
+    "mysticalcreatures:ice_spider",
+    "mysticalcreatures:jungle_spider",
+    "mysticalcreatures:mushroom_spider",
+    "mysticalcreatures:spider_crab",
+    "mysticalcreatures:sculk_spider",
+    "mysticalcreatures:taiga_spider",
+    "mysticalcreatures:birch_spider",
+    "mysticalcreatures:savanna_spider",
+    "mysticalcreatures:swamp_spider",
+    "mysticalcreatures:realistic_spider"
   ]
 }

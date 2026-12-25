@@ -144,7 +144,7 @@ public abstract class SmallCreature extends AlexCreature {
 
     // ---------------------------------------------------------------- pose e voz
 
-    protected final boolean moves() {
+    public final boolean moves() {
         double x = this.getX() - this.xo, z = this.getZ() - this.zo;
         return x * x + z * z > 2.0E-5;
     }

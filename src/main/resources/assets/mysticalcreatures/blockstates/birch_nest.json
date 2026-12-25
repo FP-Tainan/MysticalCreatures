@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "active=true,blink=true,facing=north": {
+      "model": "mysticalcreatures:block/birch_nest_empty"
+    },
+    "active=true,blink=false,facing=north": {
+      "model": "mysticalcreatures:block/birch_nest"
+    },
+    "active=false,blink=true,facing=north": {
+      "model": "mysticalcreatures:block/birch_nest_empty"
+    },
+    "active=false,blink=false,facing=north": {
+      "model": "mysticalcreatures:block/birch_nest_empty"
+    },
+    "active=true,blink=true,facing=east": {
+      "model": "mysticalcreatures:block/birch_nest_empty",
+      "y": 90
+    },
+    "active=true,blink=false,facing=east": {
+      "model": "mysticalcreatures:block/birch_nest",
+      "y": 90
+    },
+    "active=false,blink=true,facing=east": {
+      "model": "mysticalcreatures:block/birch_nest_empty",
+      "y": 90
+    },
+    "active=false,blink=false,facing=east": {
+      "model": "mysticalcreatures:block/birch_nest_empty",
+      "y": 90
+    },
+    "active=true,blink=true,facing=south": {
+      "model": "mysticalcreatures:block/birch_nest_empty",
+      "y": 180
+    },
+    "active=true,blink=false,facing=south": {
+      "model": "mysticalcreatures:block/birch_nest",
+      "y": 180
+    },
+    "active=false,blink=true,facing=south": {
+      "model": "mysticalcreatures:block/birch_nest_empty",
+      "y": 180
+    },
+    "active=false,blink=false,facing=south": {
+      "model": "mysticalcreatures:block/birch_nest_empty",
+      "y": 180
+    },
+    "active=true,blink=true,facing=west": {
+      "model": "mysticalcreatures:block/birch_nest_empty",
+      "y": 270
+    },
+    "active=true,blink=false,facing=west": {
+      "model": "mysticalcreatures:block/birch_nest",
+      "y": 270
+    },
+    "active=false,blink=true,facing=west": {
+      "model": "mysticalcreatures:block/birch_nest_empty",
+      "y": 270
+    },
+    "active=false,blink=false,facing=west": {
+      "model": "mysticalcreatures:block/birch_nest_empty",
+      "y": 270
+    }
+  }
+}

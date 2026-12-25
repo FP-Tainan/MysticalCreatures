@@ -1,0 +1,1 @@
+{"texW":16,"texH":16,"scale":1,"parts":[{"name":"blade","pos":[0,0,0],"rot":[0,0,0],"cubes":[{"uv":[0,0],"inflate":0,"mirror":false,"from":[-1,-3,0],"size":[2,6,0]}]},{"name":"cross","pos":[0,0,0],"rot":[0,1.5708,0],"cubes":[{"uv":[0,0],"inflate":0,"mirror":false,"from":[-1,-3,0],"size":[2,6,0]}]}],"anims":{}}

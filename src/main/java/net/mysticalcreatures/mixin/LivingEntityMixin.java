@@ -6,6 +6,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.mysticalcreatures.entity.alex.AlexEffects;
+import net.mysticalcreatures.entity.brood.BroodEffects;
 import net.mysticalcreatures.entity.fangs.FangEffects;
 import net.mysticalcreatures.entity.mowz.EarthPower;
 import net.mysticalcreatures.entity.mowz.MowzEffects;
@@ -42,6 +43,17 @@ abstract class LivingEntityMixin {
         EarthItems.landed((LivingEntity) (Object) this, distance);
     }
 
+    /** Preso na teia, ninguém pula. */
+    @Inject(method = "jumpFromGround", at = @At("HEAD"), cancellable = true)
+    private void mysticalcreatures$webbed(CallbackInfo info) {
+        if (BroodEffects.isStuck((LivingEntity) (Object) this)) info.cancel();
+    }
+
+    @Inject(method = "swing(Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/item/component/SwingAnimation;Z)Z", at = @At("HEAD"))
+    private void mysticalcreatures$struggle(CallbackInfoReturnable<Boolean> result) {
+        BroodEffects.swung((LivingEntity) (Object) this);
+    }
+
     @Inject(method = "jumpFromGround", at = @At("TAIL"))
     private void mysticalcreatures$pillar(CallbackInfo info) {
         EarthPower.jumped((LivingEntity) (Object) this);
@@ -50,6 +62,7 @@ abstract class LivingEntityMixin {
     @Inject(method = "tickEffects", at = @At("HEAD"))
     private void mysticalcreatures$eclipse(CallbackInfo info) {
         MowzEffects.eclipse((LivingEntity) (Object) this);
+        BroodEffects.tick((LivingEntity) (Object) this);
         AlexEffects.tick((LivingEntity) (Object) this);
         RockRoll.tick((LivingEntity) (Object) this);
     }

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#mysticalcreatures:phoenix_eggs"
+  ],
+  "result": {
+    "id": "mysticalcreatures:dormant_phoenix_egg"
+  }
+}

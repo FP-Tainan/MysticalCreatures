@@ -7650,5 +7650,23 @@
         "attenuation_distance": 40
       }
     ]
+  },
+  "entity.small.phoenix_call": {
+    "sounds": [
+      "mysticalcreatures:small/phoenix_call"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.small.phoenix_call"
+  },
+  "entity.small.phoenix_flame": {
+    "sounds": [
+      "mysticalcreatures:small/phoenix_flame"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.small.phoenix_flame"
+  },
+  "entity.small.phoenix_flap": {
+    "sounds": [
+      "mysticalcreatures:small/phoenix_flap"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.small.phoenix_flap"
   }
 }

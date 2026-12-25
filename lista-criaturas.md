@@ -1,4 +1,4 @@
-# Mystical Creatures: lista de criaturas (299)
+# Mystical Creatures: lista de criaturas (320)
 
 | id | Nome | Nome em inglês |
 |---|---|---|
@@ -268,6 +268,27 @@
 | meadow_pixie | Fada do Prado | Meadow Pixie |
 | bee_guard | Abelha Guardiã | Guardian Bee |
 | tamed_bee | Abelha Domada | Tamed Bee |
+| fire_phoenix | Fênix de Fogo | Flame Phoenix |
+| cloud_phoenix | Fênix das Nuvens | Cloud Phoenix |
+| desert_phoenix | Fênix do Deserto | Desert Phoenix |
+| ender_phoenix | Fênix do End | Ender Phoenix |
+| nether_phoenix | Fênix do Nether | Nether Phoenix |
+| skeleton_phoenix | Fênix Esqueleto | Skeleton Phoenix |
+| snowy_phoenix | Fênix da Neve | Snowy Phoenix |
+| twilight_phoenix | Fênix do Crepúsculo | Twilight Phoenix |
+| water_phoenix | Fênix da Água | Water Phoenix |
+| cavern_spider | Aranha das Grutas | Cavern Spider |
+| desert_spider | Aranha do Deserto | Desert Spider |
+| ice_spider | Aranha do Gelo | Ice Spider |
+| jungle_spider | Aranha da Selva | Jungle Spider |
+| mushroom_spider | Aranha-Cogumelo | Mushroom Spider |
+| spider_crab | Caranguejo-Aranha | Spider Crab |
+| sculk_spider | Aranha do Sculk | Sculk Spider |
+| taiga_spider | Aranha da Taiga | Taiga Spider |
+| birch_spider | Aranha da Bétula | Birch Spider |
+| savanna_spider | Aranha da Savana | Savanna Spider |
+| swamp_spider | Aranha do Brejo | Swamp Spider |
+| realistic_spider | Aranha Realista | Realistic Spider |
 | elokosa_howler | Elokosa Uivante | Elokosa Howler |
 | elokosa | Elokosa | Elokosa |
 | sculptor | Tongbi, o Escultor | Tongbi, the Sculptor |

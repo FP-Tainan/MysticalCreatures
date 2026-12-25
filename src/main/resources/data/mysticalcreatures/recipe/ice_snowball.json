@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:snowball",
+    "mysticalcreatures:ice_shard"
+  ],
+  "result": {
+    "id": "mysticalcreatures:ice_snowball"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/dragon_egg",
+  "textures": {
+    "all": "mysticalcreatures:block/dormant_phoenix_egg",
+    "particle": "mysticalcreatures:block/dormant_phoenix_egg"
+  }
+}

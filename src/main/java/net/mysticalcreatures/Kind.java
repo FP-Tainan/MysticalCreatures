@@ -288,7 +288,11 @@ public final class Kind {
         ENDERIOPHAGE, ENDERGRADE, COSMAW, MIMICUBE, WARPED_TOAD, SPECTRE, MURMUR, UNDERMINER, SKREECHER, MUNGUS, COSMIC_COD,
         BUNFUNGUS, CENTIPEDE, DROPBEAR, FLUTTER, FROSTSTALKER, GUSTER, ROCKY_ROLLER, SEA_BEAR, SKELEWAG, SUNBIRD, TUSKLIN,
         // o Creatures and Beasts e os pequenos: Ribbits, Snuffles, Familiar Fauna e Bee Queen (fatia 29)
-        END_WHALE, CACTEM, CINDERSHELL, LILYTAD, MINIPAD, SPORELING, GLACIER_YETI, RIBBIT, SNUFFLE, MEADOW_PIXIE, BEE_GUARD, TAMED_BEE;
+        END_WHALE, CACTEM, CINDERSHELL, LILYTAD, MINIPAD, SPORELING, GLACIER_YETI, RIBBIT, SNUFFLE, MEADOW_PIXIE, BEE_GUARD, TAMED_BEE,
+        // as fênix do Exotic Birds, as aranhas do Spider Overhaul e a do Realistic Spider (fatia 30)
+        FIRE_PHOENIX, CLOUD_PHOENIX, DESERT_PHOENIX, ENDER_PHOENIX, NETHER_PHOENIX, SKELETON_PHOENIX, SNOWY_PHOENIX, TWILIGHT_PHOENIX, WATER_PHOENIX,
+        CAVERN_SPIDER, DESERT_SPIDER, ICE_SPIDER, JUNGLE_SPIDER, MUSHROOM_SPIDER, SPIDER_CRAB, SCULK_SPIDER, TAIGA_SPIDER, BIRCH_SPIDER, SAVANNA_SPIDER, SWAMP_SPIDER,
+        REALISTIC_SPIDER;
 
         /** As criaturas do mar da fatia 25. */
         public boolean isSea() {
@@ -302,7 +306,17 @@ public final class Kind {
 
         /** As criaturas do Creatures and Beasts e dos mods pequenos. */
         public boolean isSmall() {
-            return this.ordinal() >= END_WHALE.ordinal();
+            return this.ordinal() >= END_WHALE.ordinal() && this.ordinal() <= TAMED_BEE.ordinal();
+        }
+
+        /** As fênix e as aranhas da fatia 30. */
+        public boolean isBrood() {
+            return this.ordinal() >= FIRE_PHOENIX.ordinal() && this.ordinal() <= REALISTIC_SPIDER.ordinal();
+        }
+
+        /** Só as nove fênix. */
+        public boolean isPhoenix() {
+            return this.ordinal() >= FIRE_PHOENIX.ordinal() && this.ordinal() <= WATER_PHOENIX.ordinal();
         }
 
         /** As raças de dragão do Saint's Dragons. */

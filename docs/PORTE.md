@@ -1,6 +1,6 @@
 # Porte das criaturas para o 26.4
 
-O Mystical Creatures junta 299 criaturas de 27 mods (lista em `lista-criaturas.md`) numa entidade só, `Creature`,
+O Mystical Creatures junta 320 criaturas de 30 mods (lista em `lista-criaturas.md`) numa entidade só, `Creature`,
 guiada pelos dados de cada `Kind` (lista em `Kinds.java`). Este arquivo diz de onde vem cada uma, o que já está pronto,
 o que falta e em que ordem o trabalho vai.
 
@@ -14,7 +14,11 @@ O resumo que importa está aqui.
 **100% (560 de 560 pontos)** da lista de 89 criaturas. A fatia 11 trouxe as quatro estruturas: o acampamento orc, a
 estátua dos gnomos, o acampamento dos homens-lagarto e o acampamento goblin.
 
-**Na conta geral, 90% (1835 de 2040).** A fatia 29 trouxe o Creatures and Beasts e quatro mods pequenos (72 pontos): a baleia do End, o cactem, o
+**Na conta geral, 94% (1931 de 2056).** A fatia 30 trouxe as nove fênix do Exotic Birds e as aranhas (92 pontos): as onze do Spider Overhaul e a do Realistic
+Spider. A conta subiu de 2040 para 2056, porque o Spider Overhaul tem onze aranhas, e não sete.
+O pronto ganhou também 4 pontos que faltavam na soma desde a fatia 23: ela valia 86 (4 da base da colônia dos myrmex e 82 das criaturas) e entrou como 82.
+
+Antes da fatia 30: **90% (1835 de 2040).** A fatia 29 trouxe o Creatures and Beasts e quatro mods pequenos (72 pontos): a baleia do End, o cactem, o
 cindershell, o lilytad, o minipad, o sporeling e o yeti das geleiras; os ribbits, com a banda e a vila do brejo; o snuffle; a fada do prado; e as
 duas abelhas do Bee Queen.
 
@@ -184,13 +188,13 @@ Se uma peça sair (por exemplo, se a licença não deixar portar os discos), ela
 | 27 | **Alex's Mobs, parte 2**: os do End, o sapo distorcido, os das cavernas e o mungo | 64 | feita |
 | 28 | **Alex's Mobs, parte 3**: do bunfungo ao tusklin, com os círculos na areia | 66 | feita |
 | 29 | **Creatures and Beasts** e os pequenos (Ribbits, Snuffles, Familiar Fauna, Bee Queen), com a vila do brejo dos ribbits | 72 | feita |
-| 30 | **Exotic Birds** e as aranhas (Spider Overhaul, Realistic Spider) | 2 + 74 | a fazer |
+| 30 | **Exotic Birds** e as aranhas (Spider Overhaul, Realistic Spider), com os ninhos das fênix e os das bétulas | 2 + 90 | feita |
 | 31 | **Enderman Overhaul, parte 1** | 3 + 59 | a fazer |
 | 32 | **Enderman Overhaul, parte 2** | 63 | a fazer |
 
 O creepling vai inteiro na fatia 7, porque o que falta nele é quase todo a parte domada.
 
-As fatias 12 a 32 (plano de 20/12/2026) contam sobre os pontos da conta geral (2082 no plano, 2048 desde a fatia 18, 2040 desde a 21); ao fim de cada uma, ela fica
+As fatias 12 a 32 (plano de 20/12/2026) contam sobre os pontos da conta geral (2082 no plano, 2048 desde a fatia 18, 2040 desde a 21, 2056 desde a 30); ao fim de cada uma, ela fica
 em 30, 34, 37, 41, 45, 49, 53, 56, 58, 61, 65, 69, 73, 78, 81, 84, 87, 90, 94, 97 e 100%. Os pontos são a
 estimativa do pente fino; o levantamento de cada mod acerta o número antes da fatia dele. A ordem começa pelo que
 já tem base (os restos dos 9 mods, os anões ao lado dos goblins), põe o Ice and Fire depois que a montaria e o voo
@@ -952,6 +956,19 @@ Goblins da taverna e da caravana do Goblins Tyranny:
   O lagarto larápio e as montarias que buscam comida no chão às vezes paravam a um bloco do item e ficavam olhando: agora vão até ele. E o ovo de
   criatura usado num adulto não fazia nada nas criaturas que cruzam: agora dá um filhote da mesma cor.
 
+## O que a fatia 30 decidiu (25/12/2026, pode ser revisto)
+
+- **As quatro aranhas que faltavam na conta.** A da taiga, a da bétula, a da savana e a do brejo também são do Spider Overhaul e entraram: mais 16
+  pontos na conta geral.
+- **As fênix.** A do Luminous Beasts continua sendo outra ave. As daqui são mansas, põem-se à sela, voam com quem monta e têm filhote com
+  ambrosia. Só há fênix onde há ninho, e o ninho é raro. O ovo adormecido está no
+  ninho, ou sai da bancada, de qualquer ovo de fênix; a que nasce dele depende do lugar em que choca, e a do crepúsculo só sai na noite de lua cheia.
+- **As aranhas do jogo ficam.** O original troca as aranhas comuns pelas dele em cada bioma; aqui as novas nascem ao lado das comuns, com peso
+  menor. O modelo com cara de aranha do jogo, que é opção de configuração lá, ficou fora.
+- **Ninho na bétula.** No original vem em árvores prontas; aqui ele se crava nos troncos de bétula que o mundo já tem.
+- **Aranha realista.** Vem adulta. O estágio de filhote, os sacos de ovos e a versão de brincadeira ficaram fora.
+- **Ícone da necrose** e as receitas da poção do escorregão são deste mod.
+
 ## Licenças dos mods de origem (lidas em 23/12/2026)
 
 O `fabric.mod.json` diz "porte particular, sem distribuição", mas o repositório no GitHub é **público**, então as texturas,
@@ -1267,6 +1284,39 @@ Todos: animação própria para cada golpe, brilho, e uma hora de dormir. Os gra
 | meadow_pixie | Pixie (Familiar Fauna) | voa pelas flores e mora no viveiro | M |
 | bee_guard | Queen Bee Guard (Bee Queen) | paira sobre as flores e defende as abelhas e os ninhos cheios de mel; a ferroada envenena e murcha | M |
 | tamed_bee | Queen Bee Tamed (Bee Queen) | a abelha comum que cheirou o feromônio; segue o dono, usa flor e armadura | P |
+
+### Exotic Birds (Forge 1.20.1, modelo codificado) — 9 (feitas na fatia 30)
+
+As nove dividem o corpo, a sela, o voo e o ninho; muda o que cada uma larga, solta de partícula e suporta.
+
+| daqui | no original | o que faz | tamanho |
+|---|---|---|---|
+| fire_phoenix | Fire Phoenix | a base das nove: nasce no ninho de qualquer lugar sem dona própria; não queima e sofre na água | M |
+| cloud_phoenix | Cloud Phoenix | a do alto das montanhas; respira debaixo d'água | P |
+| desert_phoenix | Desert Phoenix | a do deserto; não queima | P |
+| ender_phoenix | Ender Phoenix | a do End; sofre na água, e foge dela teleportando | P |
+| nether_phoenix | Nether Phoenix | a do Nether; não queima e sofre na água | P |
+| skeleton_phoenix | Skeleton Phoenix | a das cavernas; não queima e respira debaixo d'água | P |
+| snowy_phoenix | Snowy Phoenix | a da neve; deixa neve onde pisa e não congela | P |
+| twilight_phoenix | Twilight Phoenix | a do ovo adormecido que choca na noite de lua cheia | P |
+| water_phoenix | Water Phoenix | a do mar; mergulha com quem monta | P |
+
+### Spider Overhaul e Realistic Spider — 12 (feitas na fatia 30)
+
+| daqui | no original | o que faz | tamanho |
+|---|---|---|---|
+| cavern_spider | Cavern Spider | três cores de pedra, que ela solta; às vezes enreda | M |
+| desert_spider | Desert Spider | espeta quem bate nela; morta, solta espinhos em volta | P |
+| ice_spider | Ice Spider | o chão fica escorregadio para quem ela pica | P |
+| jungle_spider | Jungle Spider | envenena; o pólen dela engrossa o bambu | P |
+| mushroom_spider | Mushroom Spider | mansa; planta cogumelos onde morre | P |
+| spider_crab | Ocean Spider | pula na presa e tira o fôlego debaixo d'água | P |
+| sculk_spider | Sculk Spider | pende de um fio no fundo escuro e cai em quem faz barulho duas vezes | P |
+| taiga_spider | Taiga Spider | caça em bando, e o bando bate mais forte | P |
+| birch_spider | Birch Spider | mora no ninho da bétula e sai de noite | P |
+| savanna_spider | Savanna Spider | a mais veloz | P |
+| swamp_spider | Swamp Spider | esconde-se debaixo da vitória-régia; afunda quem ela pica | P |
+| realistic_spider | Realistic Spider | chama as outras aranhas, faz teias e necrosa | M |
 
 ### The Orcs (Fabric 1.20, GeckoLib; `PathfinderMob`) — 4
 
@@ -1649,5 +1699,12 @@ com a textura do original. Sem saque (o original só soltava o que ela levava).
   brasa, as receitas e o ovo usado num adulto. `PrimGameTest` ganhou a gosma-cérebro num jogador.
 - `SmallClientTest` (cliente): fotos de todas paradas, dos golpes, dos filhotes, dos ofícios e dos instrumentos, dos blocos e itens, do sporeling na
   mochila, da baleia montada, e a banda tocando as faixas certas. `SmallHomeClientTest`: a vila do brejo nascida no mundo.
+
+- `BroodGameTest`: das 21, números, saques, receitas e o que guardam ao salvar; os ovos que chocam conforme o lugar, a sela, o voo, a ambrosia, a água e a
+  neve das fênix; o que cada picada deixa, a caça no escuro, os espinhos, os cogumelos, o bando da taiga, as pedras das aranhas das grutas, o pólen no
+  bambu, a teia, o escorregão e o lodo; a do sculk pendurada, o pulo do caranguejo, as regras da realista; os ninhos das fênix e das bétulas e a
+  vitória-régia.
+- `BroodClientTest` (cliente): fotos de todas, dos golpes, dos olhos no escuro, dos ovos, itens e projéteis, do jogador enredado por fora e por dentro,
+  da fênix montada e do ninho em sete lugares.
 
 Filtros: `./gradlew runGameTest -PtestesServidor=MobAttributes` e `./gradlew runClientGameTest -PtestesCliente=Showcase`.
