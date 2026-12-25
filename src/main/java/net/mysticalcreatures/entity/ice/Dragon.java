@@ -248,6 +248,12 @@ public final class Dragon extends IceMount implements BodyPart.Body {
         this.refreshDimensions();
     }
 
+    /** O dele sai do ovo de dragão e cresce pela idade em dias. */
+    @Override
+    protected boolean raisesYoung() {
+        return false;
+    }
+
     @Override
     public float getAgeScale() {
         return Math.min(this.size() * 0.35F, 7.0F);

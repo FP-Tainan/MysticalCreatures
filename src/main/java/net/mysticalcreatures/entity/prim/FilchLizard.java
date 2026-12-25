@@ -142,7 +142,7 @@ public class FilchLizard extends PrimCreature {
         @Override
         public void tick() {
             if (this.prize == null) return;
-            this.lizard.getNavigation().moveTo(this.prize, 1.2);
+            this.lizard.getNavigation().moveTo(this.prize, 0, 1.2);
             this.lizard.getLookControl().setLookAt(this.prize, 30.0F, 30.0F);
             if (this.lizard.distanceToSqr(this.prize) > 1.5) return;
             this.lizard.take(this.prize.getItem().copy());
@@ -190,7 +190,7 @@ public class FilchLizard extends PrimCreature {
         @Override
         public void tick() {
             if (this.victim == null) return;
-            this.lizard.getNavigation().moveTo(this.victim, 0.8);
+            this.lizard.getNavigation().moveTo(this.victim, 0, 0.8);
             this.lizard.getLookControl().setLookAt(this.victim, 30.0F, 30.0F);
             if (this.lizard.distanceToSqr(this.victim) > 2.5) return;
             int slot = this.slotOf(this.victim);

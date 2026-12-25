@@ -88,6 +88,7 @@ public final class IceItems {
         SaintItems.register();
         SeaItems.register();
         AlexItems.register();
+        SmallItems.register();
     }
 
     private static void registerDragons() {

@@ -40,6 +40,9 @@
     "mysticalcreatures:pixie_house_spruce",
     "mysticalcreatures:ghost_chest",
     "mysticalcreatures:myrmex_desert_cocoon",
-    "mysticalcreatures:myrmex_jungle_cocoon"
+    "mysticalcreatures:myrmex_jungle_cocoon",
+    "mysticalcreatures:brown_toadstool",
+    "mysticalcreatures:red_toadstool",
+    "mysticalcreatures:toadstool_stem"
   ]
 }

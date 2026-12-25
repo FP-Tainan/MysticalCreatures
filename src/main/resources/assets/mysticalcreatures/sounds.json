@@ -7313,5 +7313,342 @@
       "mysticalcreatures:alex/tusklin_idle_3"
     ],
     "subtitle": "subtitles.mysticalcreatures.alex.tusklin_idle"
+  },
+  "entity.small.cactem_idle": {
+    "sounds": [
+      "mysticalcreatures:small/cactem_ambient",
+      "mysticalcreatures:small/cactem_ambient_2",
+      "mysticalcreatures:small/cactem_ambient_3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.small.cactem_idle"
+  },
+  "entity.small.cactem_hurt": {
+    "sounds": [
+      "mysticalcreatures:small/cactem_hurt",
+      "mysticalcreatures:small/cactem_hurt_2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.small.cactem_hurt"
+  },
+  "entity.small.cactem_heal": {
+    "sounds": [
+      "mysticalcreatures:small/cactem_heal"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.small.cactem_heal"
+  },
+  "entity.small.cactem_spear_throw": {
+    "sounds": [
+      "mysticalcreatures:small/cactem_spear_throw"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.small.cactem_spear_throw"
+  },
+  "entity.small.heal_spell_book": {
+    "sounds": [
+      "mysticalcreatures:small/heal_spell_book_player_heal"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.small.heal_spell_book"
+  },
+  "entity.small.cindershell_idle": {
+    "sounds": [
+      "mysticalcreatures:small/cindershell_ambient",
+      "mysticalcreatures:small/cindershell_ambient_1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.small.cindershell_idle"
+  },
+  "entity.small.cindershell_hurt": {
+    "sounds": [
+      "mysticalcreatures:small/cindershell_hurt"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.small.cindershell_hurt"
+  },
+  "entity.small.cindershell_eat": {
+    "sounds": [
+      "mysticalcreatures:small/cindershell_adult_eat"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.small.cindershell_eat"
+  },
+  "entity.small.cindershell_baby_eat": {
+    "sounds": [
+      "mysticalcreatures:small/cindershell_baby_eat"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.small.cindershell_baby_eat"
+  },
+  "entity.small.lilytad_idle": {
+    "sounds": [
+      "mysticalcreatures:small/lilytad_ambient",
+      "mysticalcreatures:small/lilytad_ambient_1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.small.lilytad_idle"
+  },
+  "entity.small.lilytad_hurt": {
+    "sounds": [
+      "mysticalcreatures:small/lilytad_hurt",
+      "mysticalcreatures:small/lilytad_hurt_1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.small.lilytad_hurt"
+  },
+  "entity.small.lilytad_die": {
+    "sounds": [
+      "mysticalcreatures:small/lilytad_death"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.small.lilytad_die"
+  },
+  "entity.small.minipad_hurt": {
+    "sounds": [
+      "mysticalcreatures:small/minipad_hurt",
+      "mysticalcreatures:small/minipad_hurt_2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.small.minipad_hurt"
+  },
+  "entity.small.minipad_step": {
+    "sounds": [
+      "mysticalcreatures:small/minipad_step",
+      "mysticalcreatures:small/minipad_step_2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.small.minipad_step"
+  },
+  "entity.small.minipad_swim": {
+    "sounds": [
+      "mysticalcreatures:small/minipad_swim",
+      "mysticalcreatures:small/minipad_swim_2",
+      "mysticalcreatures:small/minipad_swim_3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.small.minipad_swim"
+  },
+  "entity.small.sporeling_idle": {
+    "sounds": [
+      "mysticalcreatures:small/sporeling_overworld_ambient",
+      "mysticalcreatures:small/sporeling_overworld_ambient_1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.small.sporeling_idle"
+  },
+  "entity.small.sporeling_hurt": {
+    "sounds": [
+      "mysticalcreatures:small/sporeling_overworld_hurt",
+      "mysticalcreatures:small/sporeling_overworld_hurt_1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.small.sporeling_hurt"
+  },
+  "entity.small.nether_sporeling_idle": {
+    "sounds": [
+      "mysticalcreatures:small/sporeling_nether_ambient",
+      "mysticalcreatures:small/sporeling_nether_ambient_1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.small.nether_sporeling_idle"
+  },
+  "entity.small.nether_sporeling_hurt": {
+    "sounds": [
+      "mysticalcreatures:small/sporeling_nether_hurt",
+      "mysticalcreatures:small/sporeling_nether_hurt_1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.small.nether_sporeling_hurt"
+  },
+  "entity.small.fungus_sporeling_idle": {
+    "sounds": [
+      "mysticalcreatures:small/sporeling_warped_ambient",
+      "mysticalcreatures:small/sporeling_warped_ambient_1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.small.fungus_sporeling_idle"
+  },
+  "entity.small.fungus_sporeling_hurt": {
+    "sounds": [
+      "mysticalcreatures:small/sporeling_warped_hurt",
+      "mysticalcreatures:small/sporeling_warped_hurt_1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.small.fungus_sporeling_hurt"
+  },
+  "entity.small.sporeling_bite": {
+    "sounds": [
+      "mysticalcreatures:small/sporeling_bite"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.small.sporeling_bite"
+  },
+  "entity.small.glacier_yeti_idle": {
+    "sounds": [
+      "mysticalcreatures:small/yeti_ambient",
+      "mysticalcreatures:small/yeti_ambient_1",
+      "mysticalcreatures:small/yeti_ambient_2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.small.glacier_yeti_idle"
+  },
+  "entity.small.glacier_yeti_hurt": {
+    "sounds": [
+      "mysticalcreatures:small/yeti_hurt",
+      "mysticalcreatures:small/yeti_hurt_1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.small.glacier_yeti_hurt"
+  },
+  "entity.small.glacier_yeti_step": {
+    "sounds": [
+      "mysticalcreatures:small/yeti_step",
+      "mysticalcreatures:small/yeti_step_1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.small.glacier_yeti_step"
+  },
+  "entity.small.glacier_yeti_hit": {
+    "sounds": [
+      "mysticalcreatures:small/yeti_hit"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.small.glacier_yeti_hit"
+  },
+  "entity.small.glacier_yeti_eat": {
+    "sounds": [
+      "mysticalcreatures:small/yeti_adult_eat"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.small.glacier_yeti_eat"
+  },
+  "entity.small.glacier_yeti_baby_eat": {
+    "sounds": [
+      "mysticalcreatures:small/yeti_baby_eat"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.small.glacier_yeti_baby_eat"
+  },
+  "entity.small.end_whale_idle": {
+    "sounds": [
+      "mysticalcreatures:small/end_whale_ambient",
+      "mysticalcreatures:small/end_whale_ambient_2",
+      "mysticalcreatures:small/end_whale_ambient_3",
+      "mysticalcreatures:small/end_whale_ambient_4"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.small.end_whale_idle"
+  },
+  "entity.small.ribbit_idle": {
+    "sounds": [
+      "mysticalcreatures:small/ribbit_ambient1",
+      "mysticalcreatures:small/ribbit_ambient2",
+      "mysticalcreatures:small/ribbit_ambient3",
+      "mysticalcreatures:small/ribbit_ambient4",
+      "mysticalcreatures:small/ribbit_ambient5"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.small.ribbit_idle"
+  },
+  "entity.small.ribbit_hurt": {
+    "sounds": [
+      "mysticalcreatures:small/ribbit_hurt1",
+      "mysticalcreatures:small/ribbit_hurt2",
+      "mysticalcreatures:small/ribbit_hurt3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.small.ribbit_hurt"
+  },
+  "entity.small.ribbit_die": {
+    "sounds": [
+      "mysticalcreatures:small/ribbit_death1",
+      "mysticalcreatures:small/ribbit_death2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.small.ribbit_die"
+  },
+  "entity.small.ribbit_magic": {
+    "sounds": [
+      "mysticalcreatures:small/ribbit_magic"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.small.ribbit_magic"
+  },
+  "entity.small.ribbit_step": {
+    "sounds": [
+      "mysticalcreatures:small/ribbit_step1",
+      "mysticalcreatures:small/ribbit_step2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.small.ribbit_step"
+  },
+  "entity.small.snuffle_idle": {
+    "sounds": [
+      "mysticalcreatures:small/snuffle_idle1",
+      "mysticalcreatures:small/snuffle_idle2",
+      "mysticalcreatures:small/snuffle_idle3",
+      "mysticalcreatures:small/snuffle_idle4"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.small.snuffle_idle"
+  },
+  "entity.small.snuffle_hurt": {
+    "sounds": [
+      "mysticalcreatures:small/snuffle_hurt1",
+      "mysticalcreatures:small/snuffle_hurt2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.small.snuffle_hurt"
+  },
+  "entity.small.snuffle_die": {
+    "sounds": [
+      "mysticalcreatures:small/snuffle_death1",
+      "mysticalcreatures:small/snuffle_death2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.small.snuffle_die"
+  },
+  "entity.small.snuffle_slurp": {
+    "sounds": [
+      "mysticalcreatures:small/snuffle_slurp1",
+      "mysticalcreatures:small/snuffle_slurp2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.small.snuffle_slurp"
+  },
+  "entity.small.snuffle_shake": {
+    "sounds": [
+      "mysticalcreatures:small/snuffle_shake1",
+      "mysticalcreatures:small/snuffle_shake2",
+      "mysticalcreatures:small/snuffle_shake3",
+      "mysticalcreatures:small/snuffle_shake4"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.small.snuffle_shake"
+  },
+  "entity.small.snuffle_style": {
+    "sounds": [
+      "mysticalcreatures:small/snuffle_style"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.small.snuffle_style"
+  },
+  "entity.small.meadow_pixie_idle": {
+    "sounds": [
+      "mysticalcreatures:small/meadow_pixie_idle"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.small.meadow_pixie_idle"
+  },
+  "entity.small.meadow_pixie_hurt": {
+    "sounds": [
+      "mysticalcreatures:small/meadow_pixie_hurt"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.small.meadow_pixie_hurt"
+  },
+  "entity.small.music_bass": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:small/ribbit_bass",
+        "preload": true,
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "entity.small.music_bongo": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:small/ribbit_bongo",
+        "preload": true,
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "entity.small.music_flute": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:small/ribbit_flute",
+        "preload": true,
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "entity.small.music_guitar": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:small/ribbit_guitar",
+        "preload": true,
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "entity.small.music_maraca": {
+    "sounds": [
+      {
+        "name": "mysticalcreatures:small/maraca",
+        "preload": true,
+        "attenuation_distance": 40
+      }
+    ]
   }
 }

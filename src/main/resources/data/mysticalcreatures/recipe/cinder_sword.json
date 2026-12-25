@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "X",
+    "X",
+    "#"
+  ],
+  "key": {
+    "X": "mysticalcreatures:cindershell_shell_shard",
+    "#": "minecraft:nether_brick"
+  },
+  "result": {
+    "id": "mysticalcreatures:cinder_sword"
+  }
+}

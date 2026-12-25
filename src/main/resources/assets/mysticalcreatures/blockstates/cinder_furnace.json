@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mysticalcreatures:block/cinder_furnace"
+    },
+    "facing=east": {
+      "model": "mysticalcreatures:block/cinder_furnace",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "mysticalcreatures:block/cinder_furnace",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "mysticalcreatures:block/cinder_furnace",
+      "y": 270
+    }
+  }
+}

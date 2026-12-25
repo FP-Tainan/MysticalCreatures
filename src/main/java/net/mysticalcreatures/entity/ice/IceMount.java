@@ -20,6 +20,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -120,6 +121,22 @@ public abstract class IceMount extends IceCreature {
     public void setAge(int age) {
         this.age = age;
         this.mark(BABY, age < 0);
+    }
+
+    /** Quem cruza tem filhote. */
+    protected boolean raisesYoung() {
+        return this.goalSelector.getAvailableGoals().stream().anyMatch(goal -> goal.getGoal() instanceof Mate);
+    }
+
+    /** O jogo só sabe fazer filhotes dos animais dele; assim o ovo usado num adulto também dá um daqui. */
+    @Override
+    public void setBaby(boolean baby) {
+        if (baby != this.isBaby() && (!baby || this.raisesYoung())) this.setAge(baby ? -CHILDHOOD : 0);
+    }
+
+    @Override
+    protected void onOffspringSpawnedFromEgg(Player player, Mob offspring) {
+        if (offspring instanceof IceMount young) young.setVariant(this.getVariant());
     }
 
     @Override
@@ -494,7 +511,7 @@ public abstract class IceMount extends IceCreature {
 
         @Override
         public void start() {
-            if (this.food != null) this.self.getNavigation().moveTo(this.food.getX(), this.food.getY(), this.food.getZ(), 1.0);
+            if (this.food != null) this.self.getNavigation().moveTo(this.food, 0, 1.0);
         }
 
         @Override

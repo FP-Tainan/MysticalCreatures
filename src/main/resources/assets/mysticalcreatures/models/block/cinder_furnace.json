@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "mysticalcreatures:block/cinder_furnace_front",
+    "down": "mysticalcreatures:block/cinder_furnace_top",
+    "up": "mysticalcreatures:block/cinder_furnace_top",
+    "north": "mysticalcreatures:block/cinder_furnace_front",
+    "east": "mysticalcreatures:block/cinder_furnace_right",
+    "south": "mysticalcreatures:block/cinder_furnace_back",
+    "west": "mysticalcreatures:block/cinder_furnace_left"
+  }
+}

@@ -2,6 +2,8 @@
   "replace": false,
   "values": [
     "mysticalcreatures:scarecrow_trophy",
-    "mysticalcreatures:wyvern_leaves"
+    "mysticalcreatures:wyvern_leaves",
+    "mysticalcreatures:snuffle_fluff",
+    "mysticalcreatures:frosty_fluff"
   ]
 }

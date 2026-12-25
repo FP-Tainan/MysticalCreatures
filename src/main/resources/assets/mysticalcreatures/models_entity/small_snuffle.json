@@ -1,0 +1,372 @@
+{
+  "texW": 128,
+  "texH": 64,
+  "scale": 1,
+  "parts": [
+    {
+      "name": "body",
+      "pos": [
+        0,
+        14,
+        0
+      ],
+      "rot": [
+        -0.0436,
+        0,
+        0
+      ],
+      "cubes": []
+    },
+    {
+      "name": "hump",
+      "parent": "body",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "cubes": [
+        {
+          "uv": [
+            56,
+            30
+          ],
+          "from": [
+            -9,
+            -8,
+            -6
+          ],
+          "size": [
+            18,
+            2,
+            13
+          ],
+          "mirror": false,
+          "inflate": 0
+        }
+      ]
+    },
+    {
+      "name": "torso",
+      "parent": "body",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "cubes": [
+        {
+          "uv": [
+            0,
+            25
+          ],
+          "from": [
+            -9,
+            -6,
+            -10
+          ],
+          "size": [
+            18,
+            11,
+            20
+          ],
+          "mirror": false,
+          "inflate": 0
+        }
+      ]
+    },
+    {
+      "name": "tongue",
+      "parent": "body",
+      "pos": [
+        0,
+        4,
+        -10
+      ],
+      "rot": [
+        0.3927,
+        0,
+        0
+      ],
+      "cubes": [
+        {
+          "uv": [
+            80,
+            16
+          ],
+          "from": [
+            -6,
+            0,
+            -7
+          ],
+          "size": [
+            12,
+            1,
+            8
+          ],
+          "mirror": false,
+          "inflate": 0
+        }
+      ]
+    },
+    {
+      "name": "fluff",
+      "parent": "body",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "cubes": [
+        {
+          "uv": [
+            0,
+            0
+          ],
+          "from": [
+            -9,
+            5,
+            -10
+          ],
+          "size": [
+            18,
+            5,
+            20
+          ],
+          "mirror": false,
+          "inflate": 0
+        }
+      ]
+    },
+    {
+      "name": "horns",
+      "parent": "body",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "cubes": []
+    },
+    {
+      "name": "right_horn",
+      "parent": "horns",
+      "pos": [
+        -9,
+        -4,
+        -6
+      ],
+      "rot": [
+        0.0873,
+        0,
+        0
+      ],
+      "cubes": [
+        {
+          "uv": [
+            102,
+            0
+          ],
+          "from": [
+            -3,
+            -7,
+            -6
+          ],
+          "size": [
+            3,
+            8,
+            8
+          ],
+          "mirror": false,
+          "inflate": 0
+        }
+      ]
+    },
+    {
+      "name": "left_horn",
+      "parent": "horns",
+      "pos": [
+        9,
+        -4,
+        -6
+      ],
+      "rot": [
+        0.0873,
+        0,
+        0
+      ],
+      "cubes": [
+        {
+          "uv": [
+            80,
+            0
+          ],
+          "from": [
+            0,
+            -7,
+            -6
+          ],
+          "size": [
+            3,
+            8,
+            8
+          ],
+          "mirror": false,
+          "inflate": 0
+        }
+      ]
+    },
+    {
+      "name": "right_front_leg",
+      "pos": [
+        -4.5,
+        17,
+        -5.5
+      ],
+      "rot": [
+        0,
+        0.0873,
+        0
+      ],
+      "cubes": [
+        {
+          "uv": [
+            0,
+            0
+          ],
+          "from": [
+            -2.5,
+            0,
+            -2.5
+          ],
+          "size": [
+            5,
+            7,
+            5
+          ],
+          "mirror": true,
+          "inflate": 0
+        }
+      ]
+    },
+    {
+      "name": "left_front_leg",
+      "pos": [
+        4.5,
+        17,
+        -5.5
+      ],
+      "rot": [
+        0,
+        -0.0873,
+        0
+      ],
+      "cubes": [
+        {
+          "uv": [
+            0,
+            0
+          ],
+          "from": [
+            -2.5,
+            0,
+            -2.5
+          ],
+          "size": [
+            5,
+            7,
+            5
+          ],
+          "mirror": false,
+          "inflate": 0
+        }
+      ]
+    },
+    {
+      "name": "right_hind_leg",
+      "pos": [
+        -4.5,
+        17,
+        5.5
+      ],
+      "rot": [
+        0,
+        0.0873,
+        0
+      ],
+      "cubes": [
+        {
+          "uv": [
+            0,
+            0
+          ],
+          "from": [
+            -2.5,
+            0,
+            -2.5
+          ],
+          "size": [
+            5,
+            7,
+            5
+          ],
+          "mirror": true,
+          "inflate": 0
+        }
+      ]
+    },
+    {
+      "name": "left_hind_leg",
+      "pos": [
+        4.5,
+        17,
+        5.5
+      ],
+      "rot": [
+        0,
+        -0.0873,
+        0
+      ],
+      "cubes": [
+        {
+          "uv": [
+            0,
+            0
+          ],
+          "from": [
+            -2.5,
+            0,
+            -2.5
+          ],
+          "size": [
+            5,
+            7,
+            5
+          ],
+          "mirror": false,
+          "inflate": 0
+        }
+      ]
+    }
+  ]
+}

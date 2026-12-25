@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.2
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "mysticalcreatures:cactem_spear"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.085
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "mysticalcreatures:heal_spell_book_1"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "mysticalcreatures:entities/cactem_elder"
+}

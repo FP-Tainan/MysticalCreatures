@@ -26,7 +26,7 @@ import net.mysticalcreatures.entity.saint.SaintLook;
 import net.mysticalcreatures.entity.saint.SaintPose;
 
 /** O corpo dos dragões do Saint's Dragons: as poses de fundo se misturam pelo peso de cada uma, e o golpe toma aos poucos os ossos que mexe. */
-public final class SaintModel extends EntityModel<CreatureRenderState> {
+public class SaintModel extends EntityModel<CreatureRenderState> {
     private record Clip(KeyframeAnimation animation, long length, boolean loop, Map<ModelPart, Set<AnimationChannel.Target>> channels) {
         void play(float seconds, float weight) {
             long time = (long) (seconds * 1000.0F);
@@ -39,13 +39,16 @@ public final class SaintModel extends EntityModel<CreatureRenderState> {
     private final Map<String, Clip> clips = new HashMap<>();
     private final Map<ModelPart, PartPose> kept = new HashMap<>();
     private final @Nullable ModelPart head, neck;
+    /** As peças pelo nome, e em qual cada uma se prende. */
+    protected final Map<String, ModelPart> parts;
+    protected final Map<String, String> tree;
     /** Do tronco à mão direita. */
     private final List<ModelPart> hand = new ArrayList<>();
 
     public SaintModel(String name) {
         super(JsonModels.bake(name));
-        Map<String, ModelPart> parts = JsonModels.parts(this.root(), name);
-        Map<String, String> tree = JsonModels.partTree(name);
+        this.parts = JsonModels.parts(this.root(), name);
+        this.tree = JsonModels.partTree(name);
         // nos peixes grandes o corpo todo pende da cabeça: girá-la giraria o bicho
         this.head = holdsBody(tree) ? null : parts.get("head");
         this.neck = parts.get("neck1");
@@ -91,10 +94,14 @@ public final class SaintModel extends EntityModel<CreatureRenderState> {
         float seconds = state.ageInTicks / 20.0F;
         if (look.role != null) this.stand(look, seconds);
         else this.settle(look.poses, seconds);
+        this.cover(look.over, seconds);
         this.act(state.mowz, state.deathTime > 0.0F);
         if (state.deathTime > 0.0F || look.closed) return;
-        // só uma parte do olhar vai na cabeça; o resto fica no pescoço
-        float yaw = Math.clamp(state.yRot, -60.0F, 60.0F) * Mth.DEG_TO_RAD, pitch = Math.clamp(state.xRot, -40.0F, 40.0F) * Mth.DEG_TO_RAD;
+        this.gaze(Math.clamp(state.yRot, -60.0F, 60.0F) * Mth.DEG_TO_RAD, Math.clamp(state.xRot, -40.0F, 40.0F) * Mth.DEG_TO_RAD);
+    }
+
+    /** Só uma parte do olhar vai na cabeça; o resto fica no pescoço. */
+    protected void gaze(float yaw, float pitch) {
         if (this.neck != null) {
             this.neck.yRot += yaw * 0.35F;
             this.neck.xRot += pitch * 0.25F;
@@ -103,6 +110,14 @@ public final class SaintModel extends EntityModel<CreatureRenderState> {
             this.head.yRot += yaw * 0.4F;
             this.head.xRot += pitch * 0.45F;
         }
+    }
+
+    /** A que cobre só parte do corpo: os ossos dela largam a pose de fundo. */
+    private void cover(@Nullable String over, float seconds) {
+        Clip clip = over == null ? null : this.clips.get(over);
+        if (clip == null) return;
+        clip.channels().forEach(SaintModel::clear);
+        clip.play(seconds, 1.0F);
     }
 
     private void settle(float[] poses, float seconds) {

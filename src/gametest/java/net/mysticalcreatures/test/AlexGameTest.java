@@ -2200,7 +2200,7 @@ public class AlexGameTest {
                 use(pig, player, new ItemStack(Items.RED_MUSHROOM));
                 helper.assertTrue(pig.isInLove(), "o cogumelo não agradou");
             }
-        }).thenWaitUntil(() -> helper.assertTrue(about(helper, Tusklin.class, 24.0).size() == 3, "sem filhote")).thenExecute(() -> {
+        }).thenWaitUntil(() -> helper.assertTrue(about(helper, Tusklin.class, 24.0).size() == 3, "sem filhote: distância " + pair.getFirst().distanceTo(pair.getLast()) + ", alvos " + pair.getFirst().getTarget() + " e " + pair.getLast().getTarget() + ", namoro " + pair.getFirst().isInLove() + " e " + pair.getLast().isInLove())).thenExecute(() -> {
             Tusklin baby = about(helper, Tusklin.class, 24.0).stream().filter(Tusklin::isBaby).findFirst().orElseThrow(() -> new AssertionError("o terceiro não é filhote"));
             use(baby, player, new ItemStack(Items.SADDLE));
             helper.assertTrue(!baby.isSaddled(), "selou o filhote");

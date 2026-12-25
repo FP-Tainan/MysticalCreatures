@@ -124,6 +124,18 @@ public abstract class IceCreature extends MowzieCreature {
             case SKELEWAG -> net.mysticalcreatures.entity.alex.Skelewag::new;
             case SUNBIRD -> net.mysticalcreatures.entity.alex.Sunbird::new;
             case TUSKLIN -> net.mysticalcreatures.entity.alex.Tusklin::new;
+            case END_WHALE -> net.mysticalcreatures.entity.small.EndWhale::new;
+            case CACTEM -> net.mysticalcreatures.entity.small.Cactem::new;
+            case CINDERSHELL -> net.mysticalcreatures.entity.small.Cindershell::new;
+            case LILYTAD -> net.mysticalcreatures.entity.small.Lilytad::new;
+            case MINIPAD -> net.mysticalcreatures.entity.small.Minipad::new;
+            case SPORELING -> net.mysticalcreatures.entity.small.Sporeling::new;
+            case GLACIER_YETI -> net.mysticalcreatures.entity.small.GlacierYeti::new;
+            case RIBBIT -> net.mysticalcreatures.entity.small.Ribbit::new;
+            case SNUFFLE -> net.mysticalcreatures.entity.small.Snuffle::new;
+            case MEADOW_PIXIE -> net.mysticalcreatures.entity.small.MeadowPixie::new;
+            case BEE_GUARD -> net.mysticalcreatures.entity.small.BeeGuard::new;
+            case TAMED_BEE -> net.mysticalcreatures.entity.small.TamedBee::new;
             default -> throw new IllegalArgumentException("sem espécie");
         };
     }
@@ -133,7 +145,11 @@ public abstract class IceCreature extends MowzieCreature {
         return switch (kind.ice) {
             case AMPHITHERE -> Amphithere.mayBeBorn(level, pos);
             case TROLL -> Troll.mayBeBorn(level, pos);
-            default -> kind.ice.isSea() ? net.mysticalcreatures.entity.sea.SeaCreature.mayBeBorn(kind, level, pos) : !kind.ice.isAlex() || net.mysticalcreatures.entity.alex.AlexCreature.mayBeBorn(kind, level, pos);
+            default -> {
+                if (kind.ice.isSea()) yield net.mysticalcreatures.entity.sea.SeaCreature.mayBeBorn(kind, level, pos);
+                if (kind.ice.isSmall()) yield net.mysticalcreatures.entity.small.SmallCreature.mayBeBorn(kind, level, pos);
+                yield !kind.ice.isAlex() || net.mysticalcreatures.entity.alex.AlexCreature.mayBeBorn(kind, level, pos);
+            }
         };
     }
 

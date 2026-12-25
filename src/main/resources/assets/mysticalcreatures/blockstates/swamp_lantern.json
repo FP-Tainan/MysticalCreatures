@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "mysticalcreatures:block/swamp_lantern"
+    },
+    "hanging=true": {
+      "model": "mysticalcreatures:block/swamp_lantern_hanging"
+    }
+  }
+}

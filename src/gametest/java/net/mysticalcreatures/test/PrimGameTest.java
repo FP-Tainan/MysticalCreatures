@@ -425,6 +425,23 @@ public class PrimGameTest {
         });
     }
 
+    /** Num jogador também, que o jogo por regra não deixa ninguém montar; ferida, ela o larga. */
+    @GameTest(environment = GUEST, maxTicks = 2000)
+    public void brainSlimeFeedsOnPlayers(GameTestHelper helper) {
+        room(helper);
+        ServerPlayer player = guest(helper, 3.5, 3.5);
+        BrainSlime eater = puppet(helper, "brain_slime", 2.0, 2.0);
+        eater.setSize(1, true);
+        helper.startSequence().thenWaitUntil(() -> {
+            if (eater.getVehicle() == null) call(eater, "latch", player);
+            helper.assertTrue(eater.getVehicle() == player && player.getHealth() < player.getMaxHealth(), "em " + eater.getVehicle() + ", vida " + player.getHealth());
+        }).thenExecute(() -> {
+            eater.hurtServer(helper.getLevel(), helper.getLevel().damageSources().generic(), 0.1F);
+            helper.assertTrue(eater.getVehicle() == null, "ferida, não largou");
+            player.level().getServer().getPlayerList().remove(player);
+        }).thenSucceed();
+    }
+
     @GameTest(environment = CALM, maxTicks = 80)
     public void treasureSlimeCarriesItsPrize(GameTestHelper helper) {
         room(helper);

@@ -1,4 +1,4 @@
-# Mystical Creatures: lista de criaturas (287)
+# Mystical Creatures: lista de criaturas (299)
 
 | id | Nome | Nome em inglês |
 |---|---|---|
@@ -256,6 +256,18 @@
 | skelewag | Skelewag | Skelewag |
 | sunbird | Pássaro-Sol | Sunbird |
 | tusklin | Tusklin | Tusklin |
+| end_whale | Baleia do End | End Whale |
+| cactem | Cactem | Cactem |
+| cindershell | Cindershell | Cindershell |
+| lilytad | Lilytad | Lilytad |
+| minipad | Minipad | Minipad |
+| sporeling | Sporeling | Sporeling |
+| glacier_yeti | Yeti das Geleiras | Glacier Yeti |
+| ribbit | Ribbit | Ribbit |
+| snuffle | Snuffle | Snuffle |
+| meadow_pixie | Fada do Prado | Meadow Pixie |
+| bee_guard | Abelha Guardiã | Guardian Bee |
+| tamed_bee | Abelha Domada | Tamed Bee |
 | elokosa_howler | Elokosa Uivante | Elokosa Howler |
 | elokosa | Elokosa | Elokosa |
 | sculptor | Tongbi, o Escultor | Tongbi, the Sculptor |

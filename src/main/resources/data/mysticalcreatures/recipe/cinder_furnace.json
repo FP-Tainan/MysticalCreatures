@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "XXX",
+    "X X",
+    "GXG"
+  ],
+  "key": {
+    "X": "minecraft:nether_bricks",
+    "G": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "mysticalcreatures:cinder_furnace"
+  }
+}

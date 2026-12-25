@@ -1,6 +1,6 @@
 # Porte das criaturas para o 26.4
 
-O Mystical Creatures junta 287 criaturas de 22 mods (lista em `lista-criaturas.md`) numa entidade só, `Creature`,
+O Mystical Creatures junta 299 criaturas de 27 mods (lista em `lista-criaturas.md`) numa entidade só, `Creature`,
 guiada pelos dados de cada `Kind` (lista em `Kinds.java`). Este arquivo diz de onde vem cada uma, o que já está pronto,
 o que falta e em que ordem o trabalho vai.
 
@@ -14,7 +14,11 @@ O resumo que importa está aqui.
 **100% (560 de 560 pontos)** da lista de 89 criaturas. A fatia 11 trouxe as quatro estruturas: o acampamento orc, a
 estátua dos gnomos, o acampamento dos homens-lagarto e o acampamento goblin.
 
-**Na conta geral, 86% (1763 de 2040).** A fatia 28 trouxe a terceira e última parte do Alex's Mobs (66 pontos): o bunfungo, a centopeia
+**Na conta geral, 90% (1835 de 2040).** A fatia 29 trouxe o Creatures and Beasts e quatro mods pequenos (72 pontos): a baleia do End, o cactem, o
+cindershell, o lilytad, o minipad, o sporeling e o yeti das geleiras; os ribbits, com a banda e a vila do brejo; o snuffle; a fada do prado; e as
+duas abelhas do Bee Queen.
+
+Antes da fatia 29: **86% (1763 de 2040).** A fatia 28 trouxe a terceira e última parte do Alex's Mobs (66 pontos): o bunfungo, a centopeia
 das cavernas, o drop bear, o flutter, o espreitador do gelo, o guster, o rolador rochoso, o urso-do-mar, o skelewag, o pássaro do sol e o tusklin.
 Com ela, as 31 criaturas míticas desse mod estão todas aqui.
 
@@ -179,7 +183,7 @@ Se uma peça sair (por exemplo, se a licença não deixar portar os discos), ela
 | 26 | **Alex's Mobs, parte 1**: os 5 grandes, o mosquito carmesim, o abutre das almas, o straddler e o stradpole | 62 | feita |
 | 27 | **Alex's Mobs, parte 2**: os do End, o sapo distorcido, os das cavernas e o mungo | 64 | feita |
 | 28 | **Alex's Mobs, parte 3**: do bunfungo ao tusklin, com os círculos na areia | 66 | feita |
-| 29 | **Creatures and Beasts** e os pequenos (Ribbits, Snuffles, Familiar Fauna, Bee Queen) | 72 | a fazer |
+| 29 | **Creatures and Beasts** e os pequenos (Ribbits, Snuffles, Familiar Fauna, Bee Queen), com a vila do brejo dos ribbits | 72 | feita |
 | 30 | **Exotic Birds** e as aranhas (Spider Overhaul, Realistic Spider) | 2 + 74 | a fazer |
 | 31 | **Enderman Overhaul, parte 1** | 3 + 59 | a fazer |
 | 32 | **Enderman Overhaul, parte 2** | 63 | a fazer |
@@ -932,6 +936,22 @@ Goblins da taverna e da caravana do Goblins Tyranny:
   encolhem e têm a cabeça maior, como no original. O minerador fantasma, com o presente na mão, às vezes subia até o teto da caverna e não achava
   o minério: agora atravessa a pedra até ele.
 
+## O que a fatia 29 decidiu (25/12/2026, pode ser revisto)
+
+- **Baleia do End.** Só o dono monta nela e tira a sela.
+- **Yeti das Geleiras.** Leva esse nome para não se confundir com o yeti do Luminous Beasts, que já estava aqui.
+- **Ribbits.** Só nascem na vila do brejo. A planta da vila é deste mod, não os arquivos do original: seis casas de cogumelo em volta de uma praça
+  de tábuas sobre estacas, com horta e tanque, longe das vilas do jogo, e baús com conteúdo próprio. A distância entre elas é a do original. Da banda se ouvem
+  só os instrumentos que alguém está tocando ali perto, e a maraca do jogador entra junto.
+- **Abelhas do Bee Queen.** O mod reserva os direitos, então a guardiã e a domada têm modelo, animações e texturas feitos aqui, por script. O
+  feromônio da rainha tem receita deste mod (favo, garrafa de mel e uma flor), e um ninho cheio de mel derrubado pode soltar uma guardiã.
+- **Pesos de nascimento** foram trazidos para a medida das tabelas daqui, para essas criaturas não tomarem o lugar das outras.
+- **Ficaram fora** as peles de brincadeira do sporeling, a variante e o chapéu comemorativos dos ribbits e os blocos e itens que nenhuma criatura
+  usa (portas, cercas, escadas, vitória-régia gigante e outros). O mergulhão e o lagarto do Creatures and Beasts são bichos comuns, não míticos.
+- **Consertos nas fatias de antes.** O jogo não deixa nada subir num jogador, então a gosma-cérebro (fatia 17) nunca grudava na cabeça dele: agora gruda.
+  O lagarto larápio e as montarias que buscam comida no chão às vezes paravam a um bloco do item e ficavam olhando: agora vão até ele. E o ovo de
+  criatura usado num adulto não fazia nada nas criaturas que cruzam: agora dá um filhote da mesma cor.
+
 ## Licenças dos mods de origem (lidas em 23/12/2026)
 
 O `fabric.mod.json` diz "porte particular, sem distribuição", mas o repositório no GitHub é **público**, então as texturas,
@@ -1225,6 +1245,28 @@ Todos: animação própria para cada golpe, brilho, e uma hora de dormir. Os gra
 | skelewag | Skelewag | investe com a espada; às vezes traz um afogado | M |
 | sunbird | Sunbird | abençoa quem fica embaixo e queima os mortos-vivos | M |
 | tusklin | Tusklin | montaria que corcoveia; no Nether vira hoglin | M |
+
+### Creatures and Beasts (Forge 1.19, GeckoLib) — 7 (feitas na fatia 29)
+
+| daqui | no original | o que faz | tamanho |
+|---|---|---|---|
+| end_whale | End Whale | montaria voadora do End, domada com fruta do coro | G |
+| cactem | Cactem | tribo do deserto; atira a lança, e o ancião cura e troca por um totem | M |
+| cindershell | Cindershell | anda na lava e leva uma fornalha no casco | M |
+| lilytad | Lilytad | assenta na água, floresce e dá a flor na tesoura | M |
+| minipad | Minipad | boia e brilha de noite | P |
+| sporeling | Sporeling | os da superfície tiram a maldição dos itens e viajam na mochila; os do Nether mordem | M |
+| glacier_yeti | Yeti | guarda os filhotes; criado de pequeno, confia no jogador | M |
+
+### Ribbits, Snuffles, Familiar Fauna e Bee Queen — 5 (feitas na fatia 29)
+
+| daqui | no original | o que faz | tamanho |
+|---|---|---|---|
+| ribbit | Ribbit (Ribbits) | cinco ofícios, trocas, banda e guarda-chuva | G |
+| snuffle | Snuffle (Snuffles) | penteados, tosquia e pelo que congela | M |
+| meadow_pixie | Pixie (Familiar Fauna) | voa pelas flores e mora no viveiro | M |
+| bee_guard | Queen Bee Guard (Bee Queen) | paira sobre as flores e defende as abelhas e os ninhos cheios de mel; a ferroada envenena e murcha | M |
+| tamed_bee | Queen Bee Tamed (Bee Queen) | a abelha comum que cheirou o feromônio; segue o dono, usa flor e armadura | P |
 
 ### The Orcs (Fabric 1.20, GeckoLib; `PathfinderMob`) — 4
 
@@ -1599,5 +1641,13 @@ com a textura do original. Sem saque (o original só soltava o que ela levava).
   queima e o farol do pássaro do sol; o corcoveio, a investida e os filhotes do tusklin; a areia de bolso.
 - `AlexLastClientTest` (cliente): fotos dos onze parados, dos golpes, da centopeia na curva, do rolador e do guster em ação, do brilho, do fundo do
   mar com o círculo, dos tiros, das armaduras, dos itens, do jogador rolando e montado no tusklin, e dos filhotes que encolheram.
+
+- `SmallGameTest`: das doze, números, onde nascem, saques e o que guardam ao salvar; a doma, o voo e a fruta do coro da baleia; a lança, a cura, o
+  totem e a troca de ancião dos cactems; a fornalha, a lava e a ninhada do cindershell; as flores do lilytad e do minipad; a mochila, a maldição tirada e
+  a mordida do sporeling; o filhote que o yeti guarda; a banda, os ofícios, as trocas, a bênção e o guarda-chuva dos ribbits; a vila de pé, com todos
+  chegando à praça; o pelo e o gelo do snuffle; o viveiro da fada; a guarda e a companhia das abelhas; a bigorna, os livros de cura, a espada de
+  brasa, as receitas e o ovo usado num adulto. `PrimGameTest` ganhou a gosma-cérebro num jogador.
+- `SmallClientTest` (cliente): fotos de todas paradas, dos golpes, dos filhotes, dos ofícios e dos instrumentos, dos blocos e itens, do sporeling na
+  mochila, da baleia montada, e a banda tocando as faixas certas. `SmallHomeClientTest`: a vila do brejo nascida no mundo.
 
 Filtros: `./gradlew runGameTest -PtestesServidor=MobAttributes` e `./gradlew runClientGameTest -PtestesCliente=Showcase`.

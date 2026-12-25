@@ -1,0 +1,106 @@
+{
+  "texW": 64,
+  "texH": 32,
+  "scale": 1,
+  "parts": [
+    {
+      "name": "body",
+      "pos": [
+        -2,
+        16,
+        -2
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "cubes": [
+        {
+          "uv": [
+            0,
+            0
+          ],
+          "from": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            4,
+            4,
+            4
+          ],
+          "mirror": true,
+          "inflate": 0
+        }
+      ]
+    },
+    {
+      "name": "left_wing",
+      "pos": [
+        2,
+        15,
+        2
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "cubes": [
+        {
+          "uv": [
+            32,
+            0
+          ],
+          "from": [
+            0,
+            0,
+            -1
+          ],
+          "size": [
+            0,
+            4,
+            7
+          ],
+          "mirror": false,
+          "inflate": 0
+        }
+      ]
+    },
+    {
+      "name": "right_wing",
+      "pos": [
+        -2,
+        15,
+        2
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "cubes": [
+        {
+          "uv": [
+            50,
+            0
+          ],
+          "from": [
+            0,
+            0,
+            -1
+          ],
+          "size": [
+            0,
+            4,
+            7
+          ],
+          "mirror": false,
+          "inflate": 0
+        }
+      ]
+    }
+  ]
+}

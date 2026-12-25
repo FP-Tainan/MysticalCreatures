@@ -42,8 +42,11 @@ import net.mysticalcreatures.entity.ice.Pixie;
 import net.mysticalcreatures.entity.ice.Siren;
 import net.mysticalcreatures.entity.mowz.MowzAnim;
 import net.mysticalcreatures.client.sea.SeaRenderers;
+import net.mysticalcreatures.client.small.SmallLayer;
+import net.mysticalcreatures.client.small.SmallRenderers;
 import net.mysticalcreatures.entity.saint.SaintDragon;
 import net.mysticalcreatures.entity.sea.SeaCreature;
+import net.mysticalcreatures.entity.small.SmallCreature;
 
 /** O desenho das criaturas do Ice and Fire, a tela do inventário delas e as teclas de quem monta. */
 public final class IceRenderers {
@@ -66,6 +69,7 @@ public final class IceRenderers {
         SaintRenderers.register();
         SeaRenderers.register();
         AlexRenderers.register(r);
+        SmallRenderers.register(r);
         EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, IceEntities.HIPPOGRYPH_EGG, ThrownItemRenderer::new);
         MenuScreens.ScreenConstructor<IceMenu, IceScreen> screen = IceScreen::new;
         Registry.register(BuiltInClientRegistries.MENU_SCREEN, BuiltInRegistries.MENU.getKey(IceMenu.TYPE), screen);
@@ -94,6 +98,7 @@ public final class IceRenderers {
             default -> {
                 if (species.isSea()) renderer.addMowzLayer(new SeaRenderers.Glow(renderer));
                 if (species.isAlex()) AlexRenderers.layers(renderer, context, species);
+                if (species.isSmall()) renderer.addMowzLayer(new SmallLayer(renderer, species));
             }
         }
     }
@@ -119,10 +124,11 @@ public final class IceRenderers {
             state.mowz.texture = "ice/siren_" + Math.floorMod(siren.getVariant(), 3) + (siren.isAggressive() ? "_aggressive" : "");
         } else if (entity instanceof Cyclops cyclops && cyclops.isBlind()) {
             state.mowz.texture = "ice/cyclops_" + Math.floorMod(entity.getVariant(), 4) + "_injured";
-        } else if (state.ice.blink && !entity.kind().ice.isAlex()) state.mowz.texture = entity.kind().variants.get(Math.floorMod(entity.getVariant(), entity.kind().variants.size())) + "_blink";
+        } else if (state.ice.blink && !entity.kind().ice.isAlex() && !entity.kind().ice.isSmall()) state.mowz.texture = entity.kind().variants.get(Math.floorMod(entity.getVariant(), entity.kind().variants.size())) + "_blink";
         if (entity instanceof SaintDragon dragon) SaintRenderers.extract(dragon, state);
         if (entity instanceof SeaCreature creature) SeaRenderers.extract(creature, state);
         if (entity.kind().ice.isAlex()) AlexRenderers.extract(entity, state, items);
+        if (entity instanceof SmallCreature creature) SmallRenderers.extract(creature, state, items, partialTick);
         if (entity instanceof net.mysticalcreatures.entity.saint.Mossback && state.ice.baby) {
             state.mowz.texture = "saint/baby_mossback";
             state.ageScale = 1.0F;
@@ -160,6 +166,7 @@ public final class IceRenderers {
     public static void scale(Kind.Ice species, CreatureRenderState state, PoseStack poseStack) {
         if (species.isSaint()) SaintRenderers.scale(state, poseStack);
         if (species.isSea()) SeaRenderers.scale(state, poseStack);
+        if (species.isSmall()) SmallRenderers.scale(species, state, poseStack);
         // o dragão embica com o corpo todo
         if (state.ice.pitch != 0.0F && species.isDragon()) poseStack.rotateDegrees(Axis.XP, state.ice.pitch);
         float size = switch (species) {

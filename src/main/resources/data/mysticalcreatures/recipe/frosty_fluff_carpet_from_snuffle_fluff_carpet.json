@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "#X#",
+    "###"
+  ],
+  "key": {
+    "#": "mysticalcreatures:snuffle_fluff_carpet",
+    "X": "minecraft:powder_snow_bucket"
+  },
+  "result": {
+    "id": "mysticalcreatures:frosty_fluff_carpet",
+    "count": 8
+  }
+}

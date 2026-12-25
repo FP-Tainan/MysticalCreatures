@@ -36,6 +36,7 @@
       "net.mysticalcreatures.test.SaintGameTest",
       "net.mysticalcreatures.test.SeaGameTest",
       "net.mysticalcreatures.test.AlexGameTest",
+      "net.mysticalcreatures.test.SmallGameTest",
       "net.mysticalcreatures.test.TavernGameTest"
     ],
     "fabric-client-gametest": [
@@ -75,6 +76,8 @@
       "net.mysticalcreatures.test.AlexClientTest",
       "net.mysticalcreatures.test.AlexOthersClientTest",
       "net.mysticalcreatures.test.AlexLastClientTest",
+      "net.mysticalcreatures.test.SmallClientTest",
+      "net.mysticalcreatures.test.SmallHomeClientTest",
       "net.mysticalcreatures.test.ShowcaseClientTest",
       "net.mysticalcreatures.test.StructuresClientTest",
       "net.mysticalcreatures.test.TavernClientTest",

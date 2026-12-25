@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "##"
+  ],
+  "key": {
+    "#": "mysticalcreatures:snuffle_fluff"
+  },
+  "result": {
+    "id": "mysticalcreatures:snuffle_fluff_carpet",
+    "count": 3
+  }
+}

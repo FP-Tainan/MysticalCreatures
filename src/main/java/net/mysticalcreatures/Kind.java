@@ -286,7 +286,9 @@ public final class Kind {
         // o Alex's Mobs (fatias 26 a 28)
         BONE_SERPENT, FARSEER, LAVIATHAN, VOID_WORM, WARPED_MOSCO, CRIMSON_MOSQUITO, SOUL_VULTURE, STRADDLER, STRADPOLE,
         ENDERIOPHAGE, ENDERGRADE, COSMAW, MIMICUBE, WARPED_TOAD, SPECTRE, MURMUR, UNDERMINER, SKREECHER, MUNGUS, COSMIC_COD,
-        BUNFUNGUS, CENTIPEDE, DROPBEAR, FLUTTER, FROSTSTALKER, GUSTER, ROCKY_ROLLER, SEA_BEAR, SKELEWAG, SUNBIRD, TUSKLIN;
+        BUNFUNGUS, CENTIPEDE, DROPBEAR, FLUTTER, FROSTSTALKER, GUSTER, ROCKY_ROLLER, SEA_BEAR, SKELEWAG, SUNBIRD, TUSKLIN,
+        // o Creatures and Beasts e os pequenos: Ribbits, Snuffles, Familiar Fauna e Bee Queen (fatia 29)
+        END_WHALE, CACTEM, CINDERSHELL, LILYTAD, MINIPAD, SPORELING, GLACIER_YETI, RIBBIT, SNUFFLE, MEADOW_PIXIE, BEE_GUARD, TAMED_BEE;
 
         /** As criaturas do mar da fatia 25. */
         public boolean isSea() {
@@ -295,7 +297,12 @@ public final class Kind {
 
         /** As criaturas do Alex's Mobs. */
         public boolean isAlex() {
-            return this.ordinal() >= BONE_SERPENT.ordinal();
+            return this.ordinal() >= BONE_SERPENT.ordinal() && this.ordinal() <= TUSKLIN.ordinal();
+        }
+
+        /** As criaturas do Creatures and Beasts e dos mods pequenos. */
+        public boolean isSmall() {
+            return this.ordinal() >= END_WHALE.ordinal();
         }
 
         /** As raças de dragão do Saint's Dragons. */

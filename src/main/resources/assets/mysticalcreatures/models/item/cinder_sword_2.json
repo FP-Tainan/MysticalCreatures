@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "mysticalcreatures:item/cinder_sword_2"
+  }
+}

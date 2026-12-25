@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " c ",
+    "cbc",
+    " f "
+  ],
+  "key": {
+    "c": "minecraft:honeycomb",
+    "b": "minecraft:honey_bottle",
+    "f": "#minecraft:small_flowers"
+  },
+  "result": {
+    "id": "mysticalcreatures:queen_pheromones"
+  }
+}

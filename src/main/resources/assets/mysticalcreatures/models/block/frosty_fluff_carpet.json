@@ -1,0 +1,7 @@
+{
+  "parent": "mysticalcreatures:block/carpet_with_tassels",
+  "textures": {
+    "fluff": "mysticalcreatures:block/frosty_fluff",
+    "tassels": "mysticalcreatures:block/frosty_fluff_carpet_tassels"
+  }
+}

@@ -14,6 +14,8 @@ public final class SaintLook {
     /** As criaturas pequenas têm uma pose só por vez, e a de antes que se desfaz; nada = é dragão, e valem os pesos. */
     public @Nullable String role, before;
     public float blend, roleSeconds;
+    /** A pose que cobre só parte do corpo, por cima da de fundo; nada = nenhuma. */
+    public @Nullable String over;
     /** O raio, da boca até onde acerta, a partir dos pés; nada = não há. */
     public @Nullable Vec3 beamFrom, beamTo;
 
@@ -21,7 +23,7 @@ public final class SaintLook {
         Arrays.fill(this.poses, 0.0F);
         this.breed = Breed.RAEVYX;
         this.female = this.glowing = this.closed = this.mound = this.armed = false;
-        this.role = this.before = null;
+        this.role = this.before = this.over = null;
         this.blend = 1.0F;
         this.roleSeconds = 0.0F;
         this.beamFrom = this.beamTo = null;

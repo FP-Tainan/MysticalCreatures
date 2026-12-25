@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "mysticalcreatures:yeti_antler"
+  ],
+  "result": {
+    "id": "minecraft:bone_meal",
+    "count": 12
+  }
+}

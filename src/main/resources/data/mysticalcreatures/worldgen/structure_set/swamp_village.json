@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "mysticalcreatures:swamp_village",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 25,
+    "separation": 8,
+    "salt": 570355,
+    "exclusion_zone": {
+      "other_set": "minecraft:villages",
+      "chunk_count": 6
+    }
+  }
+}

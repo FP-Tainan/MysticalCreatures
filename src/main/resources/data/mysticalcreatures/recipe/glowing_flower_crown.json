@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "FFF"
+  ],
+  "key": {
+    "F": "#mysticalcreatures:glowing_minipad_flowers"
+  },
+  "result": {
+    "id": "mysticalcreatures:glowing_flower_crown"
+  }
+}

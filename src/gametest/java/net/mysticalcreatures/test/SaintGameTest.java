@@ -1009,7 +1009,8 @@ public class SaintGameTest {
         ServerLevel level = helper.getLevel();
         BlockPos at = helper.absolutePos(new BlockPos(3, 1, 3));
         Set<Boolean> eggs = new HashSet<>();
-        for (long seed = 1; seed <= 8; seed++) {
+        // o ovo vem em 4 de cada 10 ninhos, conforme o lugar: se as oito primeiras saírem iguais, sorteia mais
+        for (long seed = 1; seed <= 8 || seed <= 40 && eggs.size() < 2 && !owner.equals("ivy"); seed++) {
             SaintHome piece = new SaintHome(home, at, at.getY(), seed);
             BoundingBox box = piece.getBoundingBox();
             piece.postProcess(level, null, null, level.getRandom(), box, null, at);

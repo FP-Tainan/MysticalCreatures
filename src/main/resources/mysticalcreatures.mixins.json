@@ -3,8 +3,10 @@
   "package": "net.mysticalcreatures.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
+    "AnvilMenuMixin",
     "CarvedPumpkinMixin",
     "EntityCollisionContextMixin",
+    "EntityMixin",
     "IronGolemMixin",
     "LingeringPotionMixin",
     "LivingEntityMixin",

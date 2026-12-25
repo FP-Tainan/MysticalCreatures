@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "##"
+  ],
+  "key": {
+    "#": "mysticalcreatures:frosty_fluff"
+  },
+  "result": {
+    "id": "mysticalcreatures:frosty_fluff_carpet",
+    "count": 3
+  }
+}
