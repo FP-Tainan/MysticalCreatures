@@ -61,6 +61,12 @@ public abstract class AlexCreature extends IceMount {
             case FARSEER -> Farseer.mayBeBorn(level, pos);
             case SOUL_VULTURE -> SoulVulture.mayBeBorn(level, pos);
             case SKREECHER -> Skreecher.mayBeBorn(level, pos);
+            case FLUTTER -> Flutter.mayBeBorn(level, pos);
+            case FROSTSTALKER -> Froststalker.mayBeBorn(level, pos);
+            case GUSTER -> Guster.mayBeBorn(level, pos);
+            case ROCKY_ROLLER -> RockyRoller.mayBeBorn(level, pos);
+            case SKELEWAG -> Skelewag.mayBeBorn(level, pos);
+            case TUSKLIN -> Tusklin.mayBeBorn(level, pos);
             default -> true;
         };
     }

@@ -25,6 +25,9 @@ public final class LaviathanModel extends CitadelModel {
 
     @Override
     protected void move(float f, float f1, float age, float yaw, float pitch) {
+        if (ice.baby) {
+            scale(part("head"), 1.45F);
+        }
         float clampedNeckRot = Math.clamp(-ice.alex.headHeight / 3.0F, -1.0F, 1.0F), headYaw = ice.alex.headYaw;
         float headStillProgress = 1.0F - Math.abs(clampedNeckRot);
         float swimProgress = ice.lean(Lean.SWIM);

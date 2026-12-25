@@ -29,6 +29,8 @@
     "mysticalcreatures:myrmex_desert_resin_block",
     "mysticalcreatures:myrmex_desert_sticky_resin",
     "mysticalcreatures:myrmex_jungle_resin_block",
-    "mysticalcreatures:myrmex_jungle_sticky_resin"
+    "mysticalcreatures:myrmex_jungle_sticky_resin",
+    "mysticalcreatures:sand_circle",
+    "mysticalcreatures:red_sand_circle"
   ]
 }

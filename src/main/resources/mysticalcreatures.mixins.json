@@ -11,6 +11,7 @@
     "MobAccessor",
     "MobMixin",
     "MonsterRoomMixin",
+    "PlayerMixin",
     "SinglePoolElementMixin",
     "SnowGolemMixin",
     "SplashPotionMixin",
@@ -20,7 +21,8 @@
   ],
   "client": [
     "CameraMixin",
-    "HumanoidMobRendererMixin"
+    "HumanoidMobRendererMixin",
+    "LivingEntityRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

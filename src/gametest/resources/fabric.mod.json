@@ -74,6 +74,7 @@
       "net.mysticalcreatures.test.RareBeastsClientTest",
       "net.mysticalcreatures.test.AlexClientTest",
       "net.mysticalcreatures.test.AlexOthersClientTest",
+      "net.mysticalcreatures.test.AlexLastClientTest",
       "net.mysticalcreatures.test.ShowcaseClientTest",
       "net.mysticalcreatures.test.StructuresClientTest",
       "net.mysticalcreatures.test.TavernClientTest",

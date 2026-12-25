@@ -22,6 +22,12 @@ public final class MungusModel extends CitadelModel {
 
     @Override
     protected void move(float f, float f1, float age, float yaw, float pitch) {
+        if (ice.baby) {
+            scale(part("eye"), 1.5F);
+            scale(part("nose"), 1.5F);
+            scale(part("leg_left"), 1.3F);
+            scale(part("leg_right"), 1.3F);
+        }
         float walkSpeed = 0.7F;
         float walkDegree = 0.6F;
         float idleSpeed = 0.1F;

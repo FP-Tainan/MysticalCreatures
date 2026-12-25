@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.23
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "mysticalcreatures:froststalker_horn"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "mysticalcreatures:entities/froststalker"
+}

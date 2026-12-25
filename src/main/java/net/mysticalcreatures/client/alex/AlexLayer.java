@@ -98,6 +98,17 @@ final class AlexLayer extends RenderLayer<CreatureRenderState, EntityModel<Creat
             case ENDERGRADE -> {
                 if (state.ice.saddled) this.over(1, RenderTypes.entityCutout(AlexRenderers.texture("endergrade_saddle")), light, -1, state, poseStack, collector);
             }
+            case DROPBEAR -> this.over(1, RenderTypes.eyes(AlexRenderers.texture("dropbear_eyes")), LightCoordsUtil.FULL_BRIGHT, -1, state, poseStack, collector);
+            case CENTIPEDE -> this.over(1, RenderTypes.eyes(AlexRenderers.texture("centipede_eyes")), LightCoordsUtil.FULL_BRIGHT, -1, state, poseStack, collector);
+            case GUSTER -> this.over(1, RenderTypes.eyes(AlexRenderers.texture(Math.floorMod(state.variant, 3) == 2 ? "guster_eye_soul" : "guster_eye")), LightCoordsUtil.FULL_BRIGHT, -1, state, poseStack, collector);
+            case SUNBIRD -> {
+                if (look.swing > 0.0F) this.glow("sunbird_glow", look.swing, state, poseStack, collector);
+            }
+            case TUSKLIN -> {
+                if (look.helmet) this.over(1, RenderTypes.entityCutout(AlexRenderers.texture("tusklin_saddle")), light, -1, state, poseStack, collector);
+                if (look.gear) this.over(2, RenderTypes.entityCutout(AlexRenderers.texture("tusklin_hooves")), light, -1, state, poseStack, collector);
+            }
+            case BUNFUNGUS -> this.carrot(poseStack, collector, light, state);
             case ENDERIOPHAGE -> this.over(1, RenderTypes.eyes(AlexRenderers.texture(SKINS.get(Math.floorMod(state.variant, 3)) + "_glow")), LightCoordsUtil.FULL_BRIGHT, -1, state, poseStack, collector);
             case MIMICUBE -> {
                 this.copied(poseStack, collector, light, state);
@@ -131,6 +142,20 @@ final class AlexLayer extends RenderLayer<CreatureRenderState, EntityModel<Creat
     private static boolean holds(String place, CreatureRenderState state) {
         ItemStackRenderState item = state.boneItems.get(place);
         return item != null && !item.isEmpty();
+    }
+
+    /** O que o bunfungus come, na mão direita. */
+    private void carrot(PoseStack poseStack, SubmitNodeCollector collector, int light, CreatureRenderState state) {
+        if (!holds(AlexRenderers.HELD, state) || !(this.getParentModel() instanceof BunfungusModel body)) return;
+        poseStack.pushPose();
+        body.setupAnim(state);
+        body.to("right_arm", poseStack);
+        poseStack.translate(0.3F, 0.45F, -0.15F);
+        poseStack.rotateDegrees(Axis.YP, 90.0F);
+        poseStack.rotateDegrees(Axis.XP, -90.0F);
+        poseStack.scale(1.15F, 1.15F, 1.15F);
+        item(AlexRenderers.HELD, poseStack, collector, light, state);
+        poseStack.popPose();
     }
 
     /** O bacalhau na ponta da boca do Cosmaw. */

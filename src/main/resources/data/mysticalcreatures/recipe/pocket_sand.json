@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "sss",
+    "lel",
+    "lll"
+  ],
+  "key": {
+    "s": "#minecraft:sand",
+    "l": "minecraft:leather",
+    "e": "mysticalcreatures:guster_eye"
+  },
+  "result": {
+    "id": "mysticalcreatures:pocket_sand"
+  }
+}

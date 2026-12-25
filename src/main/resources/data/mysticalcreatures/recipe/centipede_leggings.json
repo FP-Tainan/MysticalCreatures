@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "lll",
+    "l l",
+    "l l"
+  ],
+  "key": {
+    "l": "mysticalcreatures:centipede_leg"
+  },
+  "result": {
+    "id": "mysticalcreatures:centipede_leggings"
+  }
+}

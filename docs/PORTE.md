@@ -1,6 +1,6 @@
 # Porte das criaturas para o 26.4
 
-O Mystical Creatures junta 276 criaturas de 22 mods (lista em `lista-criaturas.md`) numa entidade só, `Creature`,
+O Mystical Creatures junta 287 criaturas de 22 mods (lista em `lista-criaturas.md`) numa entidade só, `Creature`,
 guiada pelos dados de cada `Kind` (lista em `Kinds.java`). Este arquivo diz de onde vem cada uma, o que já está pronto,
 o que falta e em que ordem o trabalho vai.
 
@@ -14,7 +14,11 @@ O resumo que importa está aqui.
 **100% (560 de 560 pontos)** da lista de 89 criaturas. A fatia 11 trouxe as quatro estruturas: o acampamento orc, a
 estátua dos gnomos, o acampamento dos homens-lagarto e o acampamento goblin.
 
-**Na conta geral, 83% (1697 de 2040).** A fatia 27 trouxe a segunda parte do Alex's Mobs (64 pontos): do End, o enderiófago, o endergrade, o
+**Na conta geral, 86% (1763 de 2040).** A fatia 28 trouxe a terceira e última parte do Alex's Mobs (66 pontos): o bunfungo, a centopeia
+das cavernas, o drop bear, o flutter, o espreitador do gelo, o guster, o rolador rochoso, o urso-do-mar, o skelewag, o pássaro do sol e o tusklin.
+Com ela, as 31 criaturas míticas desse mod estão todas aqui.
+
+Antes da fatia 28: **83% (1697 de 2040).** A fatia 27 trouxe a segunda parte do Alex's Mobs (64 pontos): do End, o enderiófago, o endergrade, o
 cosmaw, o bacalhau cósmico, o espectro e o mimicubo; do Nether, o sapo distorcido; das cavernas, o murmur, o minerador fantasma e o skreecher;
 e o mungo, da ilha dos cogumelos.
 
@@ -174,7 +178,7 @@ Se uma peça sair (por exemplo, se a licença não deixar portar os discos), ela
 | 25 | **Mar**: Thalassophobia e o dragão do oceano e o mermorph do Sea Dwellers | 100 | feita |
 | 26 | **Alex's Mobs, parte 1**: os 5 grandes, o mosquito carmesim, o abutre das almas, o straddler e o stradpole | 62 | feita |
 | 27 | **Alex's Mobs, parte 2**: os do End, o sapo distorcido, os das cavernas e o mungo | 64 | feita |
-| 28 | **Alex's Mobs, parte 3** | 66 | a fazer |
+| 28 | **Alex's Mobs, parte 3**: do bunfungo ao tusklin, com os círculos na areia | 66 | feita |
 | 29 | **Creatures and Beasts** e os pequenos (Ribbits, Snuffles, Familiar Fauna, Bee Queen) | 72 | a fazer |
 | 30 | **Exotic Birds** e as aranhas (Spider Overhaul, Realistic Spider) | 2 + 74 | a fazer |
 | 31 | **Enderman Overhaul, parte 1** | 3 + 59 | a fazer |
@@ -914,6 +918,20 @@ Goblins da taverna e da caravana do Goblins Tyranny:
 - **Ficaram fora**, como itens à parte, o chicote de tendão, o foguete de enderiófago e o bumerangue de sculk; e também as duas texturas de
   brincadeira, a do sapo e a dos sapatos do mungo.
 
+## O que a fatia 28 decidiu (25/12/2026, pode ser revisto)
+
+- **Bunfungo.** Nasce de vez em quando na ilha dos cogumelos, e também de um coelho que recebe os esporos do mungo e cresce.
+- **Centopeia.** É uma cabeça e de cinco a oito pedaços, como a serpente de ossos: ferir qualquer pedaço dói nela inteira.
+- **Guster.** No deserto só nasce com o tempo fechado. O item que soprava, o gustmaker, ficou de fora; a areia de bolso veio.
+- **Urso-do-mar.** Nasce no oceano, mas é muito raro. O círculo se risca na areia com um graveto, em qualquer dia do ano, e o sombreiro tem uma
+  receita deste mod (trigo e corante vermelho).
+- **Tusklin.** Corcoveia depois de três segundos, ou de oito com os sapatos; no Nether vira hoglin.
+- **Pássaro do sol.** A maldição só cai em quem o fere, e o brilho dele soma luz ao que está atrás em vez de cobrir.
+- **Ficaram fora**, como itens à parte, o chapéu de novidade e o gustmaker; e também a textura de brincadeira do guster e a do sombreiro.
+- **Consertos nas fatias de antes.** Os filhotes de laviatã, endergrade, cosmaw, mungo e sapo distorcido eram desenhados do tamanho dos adultos: agora
+  encolhem e têm a cabeça maior, como no original. O minerador fantasma, com o presente na mão, às vezes subia até o teto da caverna e não achava
+  o minério: agora atravessa a pedra até ele.
+
 ## Licenças dos mods de origem (lidas em 23/12/2026)
 
 O `fabric.mod.json` diz "porte particular, sem distribuição", mas o repositório no GitHub é **público**, então as texturas,
@@ -1172,7 +1190,7 @@ Todos: animação própria para cada golpe, brilho, e uma hora de dormir. Os gra
 | ocean_dragon | Ocean Dragon | os dez pedidos e a amizade | G |
 | mermorph | Mermorph | três povos, seis ofícios, as trocas e a raiva da maré | M |
 
-### Alex's Mobs (Forge 1.20.1, Citadel) — 20 de 31 (feitas nas fatias 26 e 27)
+### Alex's Mobs (Forge 1.20.1, Citadel) — 31 (feitas nas fatias 26, 27 e 28)
 
 | criatura | original | o que tem de seu | tam. |
 |---|---|---|---|
@@ -1196,6 +1214,17 @@ Todos: animação própria para cada golpe, brilho, e uma hora de dormir. Os gra
 | underminer | Underminer | mostra onde há minério; some de quem chega perto | M |
 | skreecher | Skreecher | pendurado no teto, bate palmas e chama o guardião | M |
 | mungus | Mungus | cria cogumelos, incha, estoura e muda o bioma | M |
+| bunfungus | Bunfungus | coelho crescido com esporos; guarda os mungos e pede cenoura | M |
+| centipede | Cave Centipede | corpo em pedaços; foge da luz e envenena | M |
+| dropbear | Dropbear | anda pelo teto do Nether e cai em cima da presa | M |
+| flutter | Flutter | domado com flores diferentes; atira pólen e cabe no vaso | M |
+| froststalker | Froststalker | caça em bando; os espinhos de gelo crescem e derretem | M |
+| guster | Guster | levanta e gira a presa; cospe areia | M |
+| rocky_roller | Rocky Roller | rola em cima da presa e treme a caverna | M |
+| sea_bear | Sea Bear | odeia sombreiros; o círculo na areia o detém | M |
+| skelewag | Skelewag | investe com a espada; às vezes traz um afogado | M |
+| sunbird | Sunbird | abençoa quem fica embaixo e queima os mortos-vivos | M |
+| tusklin | Tusklin | montaria que corcoveia; no Nether vira hoglin | M |
 
 ### The Orcs (Fabric 1.20, GeckoLib; `PathfinderMob`) — 4
 
@@ -1563,5 +1592,12 @@ com a textura do original. Sem saque (o original só soltava o que ela levava).
   guardião e a subida do skreecher; o raio, o estouro e o namoro do mungo.
 - `AlexOthersClientTest` (cliente): fotos dos onze parados, da cabeça do murmur, da língua do sapo, do mungo estourando, da guia do espectro, do
   skreecher no teto, do quimono e dos itens.
+
+- `AlexGameTest` ganhou, dos onze: números, onde nascem e os saques; os esporos, a cenoura e a guarda do bunfungo; o veneno da centopeia; a queda e
+  a volta ao teto do drop bear; as flores, o pólen e as azaleias do flutter; os espinhos, o bando e o elmo do espreitador; o giro, a chuva e a
+  seca do guster; o rolar, a caverna que treme e o peitoral; o círculo e o graveto; a estocada, o corte e a espada do skelewag; a bênção, a
+  queima e o farol do pássaro do sol; o corcoveio, a investida e os filhotes do tusklin; a areia de bolso.
+- `AlexLastClientTest` (cliente): fotos dos onze parados, dos golpes, da centopeia na curva, do rolador e do guster em ação, do brilho, do fundo do
+  mar com o círculo, dos tiros, das armaduras, dos itens, do jogador rolando e montado no tusklin, e dos filhotes que encolheram.
 
 Filtros: `./gradlew runGameTest -PtestesServidor=MobAttributes` e `./gradlew runClientGameTest -PtestesCliente=Showcase`.

@@ -24,6 +24,9 @@ public final class EndergradeModel extends CitadelModel {
 
     @Override
     protected void move(float f, float f1, float age, float yaw, float pitch) {
+        if (ice.baby) {
+            scale(part("head"), 1.75F);
+        }
         ModelPart[] bodyParts = {bodyfront, bodymain, tail};
         ModelPart[] legPartsRight = {legfrontR, legmidR, legbackR};
         ModelPart[] legPartsLeft = {legfrontL, legmidL, legbackL};

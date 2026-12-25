@@ -3,11 +3,15 @@ package net.mysticalcreatures.mixin;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.mysticalcreatures.entity.alex.AlexEffects;
 import net.mysticalcreatures.entity.fangs.FangEffects;
 import net.mysticalcreatures.entity.mowz.EarthPower;
 import net.mysticalcreatures.entity.mowz.MowzEffects;
+import net.mysticalcreatures.item.AlexItems;
 import net.mysticalcreatures.item.EarthItems;
+import net.mysticalcreatures.item.RockRoll;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -46,5 +50,14 @@ abstract class LivingEntityMixin {
     @Inject(method = "tickEffects", at = @At("HEAD"))
     private void mysticalcreatures$eclipse(CallbackInfo info) {
         MowzEffects.eclipse((LivingEntity) (Object) this);
+        AlexEffects.tick((LivingEntity) (Object) this);
+        RockRoll.tick((LivingEntity) (Object) this);
+    }
+
+    /** As calças de centopeia sobem qualquer parede. */
+    @Inject(method = "onClimbable", at = @At("HEAD"), cancellable = true)
+    private void mysticalcreatures$crawls(CallbackInfoReturnable<Boolean> result) {
+        LivingEntity self = (LivingEntity) (Object) this;
+        if (self.horizontalCollision && !self.isSpectator() && !self.isInWater() && self.getItemBySlot(EquipmentSlot.LEGS).is(AlexItems.CENTIPEDE_LEGGINGS)) result.setReturnValue(true);
     }
 }

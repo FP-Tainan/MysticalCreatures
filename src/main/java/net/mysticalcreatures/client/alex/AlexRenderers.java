@@ -45,11 +45,12 @@ import org.jspecify.annotations.Nullable;
 /** O desenho das criaturas do Alex's Mobs: os corpos em fila, o vidente e o raio dele, os arreios do laviatã, a cabeça solta do murmur, os rasgos e os tiros. */
 public final class AlexRenderers {
     /** O meio da altura de cada pedaço, em blocos: é em volta dele que o pedaço se inclina. */
-    private static final float BONE_MIDDLE = 0.5F, WORM_MIDDLE = 0.8F;
+    private static final float BONE_MIDDLE = 0.5F, WORM_MIDDLE = 0.8F, RING_MIDDLE = 0.45F;
     private static final float MURMUR = 0.85F;
     /** O item da mão, ou da boca, e o da outra mão. */
     static final String HELD = "alex_held", OTHER = "alex_other";
     private static @Nullable Links bone, worm;
+    private static @Nullable CentipedeLinkModel ring, sting;
     private static @Nullable MurmurHeadModel skull;
     private static @Nullable Model<Unit> neck;
 
@@ -72,7 +73,8 @@ public final class AlexRenderers {
 
     public static void register(MysticalCreaturesClient.Registrar r) {
         for (String name : new String[] {"bone_serpent_head", "crimson_mosquito", "farseer", "farseer_skin", "laviathan", "soul_vulture", "straddler", "stradpole", "void_worm", "warped_mosco",
-                "cosmaw", "cosmic_cod", "endergrade", "enderiophage", "mimicube", "mungus", "murmur_body", "skreecher", "spectre", "underminer_dwarf", "underminer_human", "warped_toad"}) r.layer(JsonModels.location("alex_" + name), () -> JsonModels.layer("alex_" + name));
+                "cosmaw", "cosmic_cod", "endergrade", "enderiophage", "mimicube", "mungus", "murmur_body", "skreecher", "spectre", "underminer_dwarf", "underminer_human", "warped_toad",
+                "bunfungus", "centipede_head", "drop_bear", "flutter", "flutter_potted", "froststalker", "guster", "rocky_roller", "sea_bear", "skelewag", "sunbird", "tusklin"}) r.layer(JsonModels.location("alex_" + name), () -> JsonModels.layer("alex_" + name));
         r.kind("bone_serpent", 0.3F, JsonModels.location("alex_bone_serpent_head"), BoneSerpentHeadModel::new);
         r.kind("farseer", 0.9F, JsonModels.location("alex_farseer"), FarseerModel::new);
         r.kind("laviathan", 2.0F, JsonModels.location("alex_laviathan"), LaviathanModel::new);
@@ -93,7 +95,21 @@ public final class AlexRenderers {
         r.kind("spectre", 0.5F, JsonModels.location("alex_spectre"), SpectreModel::new);
         r.kind("underminer", 0.4F, List.of(JsonModels.location("alex_underminer_dwarf"), JsonModels.location("alex_underminer_human")), List.of(UnderminerModel::dwarf, UnderminerModel::human));
         r.kind("warped_toad", 0.6F, JsonModels.location("alex_warped_toad"), WarpedToadModel::new);
+        r.kind("bunfungus", 0.6F, JsonModels.location("alex_bunfungus"), BunfungusModel::new);
+        r.kind("centipede", 0.4F, JsonModels.location("alex_centipede_head"), CentipedeHeadModel::new);
+        r.kind("dropbear", 0.7F, JsonModels.location("alex_drop_bear"), DropBearModel::new);
+        r.kind("flutter", 0.25F, List.of(JsonModels.location("alex_flutter"), JsonModels.location("alex_flutter_potted")), List.of(FlutterModel::new, FlutterPottedModel::new));
+        r.kind("froststalker", 0.4F, JsonModels.location("alex_froststalker"), FroststalkerModel::new);
+        r.kind("guster", 0.25F, JsonModels.location("alex_guster"), GusterModel::new);
+        r.kind("rocky_roller", 0.7F, JsonModels.location("alex_rocky_roller"), RockyRollerModel::new);
+        r.kind("sea_bear", 1.2F, JsonModels.location("alex_sea_bear"), SeaBearModel::new);
+        r.kind("skelewag", 0.5F, JsonModels.location("alex_skelewag"), SkelewagModel::new);
+        r.kind("sunbird", 0.5F, JsonModels.location("alex_sunbird"), SunbirdModel::new);
+        r.kind("tusklin", 1.0F, JsonModels.location("alex_tusklin"), TusklinModel::new);
         ModelArmorRenderer.registerGeo("armor_unsettling_kimono", "equipment/alex/unsettling_kimono", EquipmentSlot.CHEST, root -> {}, AlexItems.UNSETTLING_KIMONO);
+        ModelArmorRenderer.registerGeo("armor_froststalker_helmet", "equipment/alex/froststalker_helmet", EquipmentSlot.HEAD, root -> {}, AlexItems.FROSTSTALKER_HELMET);
+        ModelArmorRenderer.registerGeo("armor_rocky_chestplate", "equipment/alex/rocky_chestplate", EquipmentSlot.CHEST, root -> {}, AlexItems.ROCKY_CHESTPLATE);
+        ModelArmorRenderer.registerGeo("armor_sombrero", "equipment/alex/sombrero", EquipmentSlot.HEAD, root -> {}, AlexItems.SOMBRERO);
         EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, AlexEntities.VOID_PORTAL, VoidPortalRenderer::new);
         for (AlexShot.Flavor flavor : AlexShot.Flavor.values()) EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, AlexEntities.shot(flavor), context -> new AlexShotRenderer(context, flavor));
     }
@@ -111,26 +127,29 @@ public final class AlexRenderers {
             case MURMUR -> state.ice.lean(Lean.ANGRY) > 0.0F ? "murmur_angry" : "murmur";
             case SPECTRE -> "spectre_bone";
             case WARPED_TOAD -> state.ice.lean(Lean.BLINK) > 0.0F ? "warped_toad_blink" : "warped_toad";
+            case BUNFUNGUS -> state.ice.asleep ? "bunfungus_sleeping" : "bunfungus";
+            case FROSTSTALKER -> look.gear ? "froststalker" : "froststalker_nospikes";
+            case ROCKY_ROLLER -> look.gear ? "rocky_roller_rolling" : look.other ? "rocky_roller_angry" : "rocky_roller";
             default -> null;
         };
         if (skin != null) state.mowz.texture = "alex/" + skin;
-        // o mosquito doente muda de cor, não de modelo
-        if (entity.kind().ice != Kind.Ice.UNDERMINER) state.ice.form = 0;
+        // o mosquito doente muda de cor, não de modelo; os anões e a flutter no vaso, sim
+        if (entity.kind().ice != Kind.Ice.UNDERMINER && entity.kind().ice != Kind.Ice.FLUTTER) state.ice.form = 0;
         switch (entity.kind().ice) {
             case FARSEER -> state.mowz.alpha = Math.min(state.mowz.alpha, look.opacity);
-            case SPECTRE -> state.lightCoords = LightCoordsUtil.pack(15, LightCoordsUtil.sky(state.lightCoords));
+            case SPECTRE, SUNBIRD -> state.lightCoords = LightCoordsUtil.pack(15, LightCoordsUtil.sky(state.lightCoords));
             case UNDERMINER -> {
                 state.mowz.alpha = Math.min(state.mowz.alpha, look.opacity * 0.6F);
                 hold(entity, HELD, look.opacity > 0.4F ? entity.getMainHandItem() : ItemStack.EMPTY, ItemDisplayContext.THIRD_PERSON_RIGHT_HAND, state, items);
             }
-            case COSMAW -> hold(entity, HELD, entity.getMainHandItem(), ItemDisplayContext.GROUND, state, items);
+            case COSMAW, BUNFUNGUS -> hold(entity, HELD, entity.getMainHandItem(), ItemDisplayContext.GROUND, state, items);
             case MIMICUBE -> {
                 look.gear = entity.getMainHandItem().getItem() instanceof ShieldItem;
                 look.loaded = entity.getOffhandItem().getItem() instanceof ShieldItem;
                 hold(entity, HELD, entity.getMainHandItem(), ItemDisplayContext.THIRD_PERSON_RIGHT_HAND, state, items);
                 hold(entity, OTHER, entity.getOffhandItem(), ItemDisplayContext.THIRD_PERSON_RIGHT_HAND, state, items);
             }
-            case ENDERIOPHAGE, MUNGUS -> watch(entity, state);
+            case ENDERIOPHAGE, MUNGUS, FLUTTER -> watch(entity, state);
             default -> { }
         }
     }
@@ -146,8 +165,8 @@ public final class AlexRenderers {
         Vec3 eye = new Vec3(0.0, entity.getEyeHeight(), 0.0), at = look.to != null ? look.to : seer == null ? null : seer.getEyePosition().subtract(entity.position());
         if (at == null) return;
         Vec3 way = at.subtract(eye);
-        if (entity.kind().ice == Kind.Ice.MUNGUS) {
-            look.eyePitch = (float) way.y;
+        if (entity.kind().ice == Kind.Ice.MUNGUS || entity.kind().ice == Kind.Ice.FLUTTER) {
+            look.eyePitch = entity.kind().ice == Kind.Ice.MUNGUS ? (float) way.y : Math.clamp((float) -way.y - 0.5F, -2.0F, 0.0F);
             look.eyeYaw = (float) entity.getViewVector(1.0F).horizontal().dot(way.horizontal().normalize().scale(-1.0).yRot(Mth.HALF_PI));
         } else {
             look.eyeYaw = (float) -Mth.atan2(way.x, way.z) - state.bodyRot * Mth.DEG_TO_RAD;
@@ -161,6 +180,17 @@ public final class AlexRenderers {
             case CRIMSON_MOSQUITO, STRADDLER -> 1.2F;
             case MURMUR -> MURMUR;
             default -> 1.0F;
+        };
+    }
+
+    /** Quanto o filhote é menor que o adulto. */
+    public static float young(Kind.Ice species) {
+        return switch (species) {
+            case ENDERGRADE, WARPED_TOAD -> 0.35F;
+            case TUSKLIN -> 0.45F;
+            // o modelo dela já se encolhe
+            case FLUTTER -> 1.0F;
+            default -> 0.5F;
         };
     }
 
@@ -182,6 +212,10 @@ public final class AlexRenderers {
             }
             case LAVIATHAN -> {
                 if (look.from != null && look.to != null) reins(look.from, look.to, state, poseStack, collector);
+            }
+            case CENTIPEDE -> rings(state, poseStack, collector);
+            case SUNBIRD -> {
+                if (look.swing > 0.0F && !state.isInvisible) shine(look.swing, state, poseStack, collector, camera);
             }
             case MURMUR -> {
                 if (look.from != null && look.to != null && !state.isInvisible) head(look, look.from, look.to, state, poseStack, collector);
@@ -270,6 +304,42 @@ public final class AlexRenderers {
             if (glows && !links.hurt[i]) collector.order(1).submitModel(model, Unit.INSTANCE, poseStack, RenderTypes.eyes(texture(skin + "_glow")), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0);
             poseStack.popPose();
         }
+    }
+
+    /** Os anéis da centopeia, cada um com as patas no seu tempo. */
+    private static void rings(CreatureRenderState state, PoseStack poseStack, SubmitNodeCollector collector) {
+        if (state.isInvisible) return;
+        if (ring == null || sting == null) {
+            ring = new CentipedeLinkModel(false);
+            sting = new CentipedeLinkModel(true);
+        }
+        AlexLook.Links links = state.ice.alex.links;
+        int overlay = LivingEntityRenderer.getOverlayCoords(state, 0.0F);
+        // morrendo, as patas se debatem
+        boolean dying = state.deathTime > 0.0F;
+        for (int i = 0; i < links.count; i++) {
+            poseStack.pushPose();
+            poseStack.translate(links.x[i], links.y[i] + RING_MIDDLE, links.z[i]);
+            poseStack.rotateDegrees(Axis.YP, 180.0F - links.yaw[i]);
+            poseStack.rotateDegrees(Axis.XP, -links.pitch[i]);
+            poseStack.scale(-1.0F, -1.0F, 1.0F);
+            poseStack.translate(0.0F, RING_MIDDLE - 1.5F, 0.0F);
+            collector.submitModel(links.tail[i] ? sting : ring, new CentipedeLinkModel.Step(i, dying ? state.ageInTicks : state.walkAnimationPos, dying ? 1.0F : Math.min(1.0F, state.walkAnimationSpeed), state.ageInTicks),
+                    poseStack, RenderTypes.entityCutout(texture("centipede")), state.lightCoords, overlay, state.outlineColor);
+            poseStack.popPose();
+        }
+    }
+
+    /** O sol que se abre atrás do sunbird e gira. */
+    private static void shine(float power, CreatureRenderState state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
+        float size = (12.0F + Mth.sin(state.ageInTicks * 0.3F)) * power * 0.5F;
+        poseStack.pushPose();
+        poseStack.translate(0.0F, state.boundingBoxHeight * 0.5F, 0.0F);
+        poseStack.rotate(camera.orientation);
+        poseStack.rotateDegrees(Axis.ZP, state.ageInTicks * 8.0F);
+        poseStack.scale(size, size, size);
+        square(poseStack, collector.order(2), RenderTypes.energySwirl(texture("sunbird_shine"), 0.0F, 0.0F), 0xFF646464);
+        poseStack.popPose();
     }
 
     /** O rasgo de onde o vidente sai, sempre virado para quem olha. */

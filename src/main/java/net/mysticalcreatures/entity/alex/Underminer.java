@@ -47,6 +47,8 @@ public final class Underminer extends AlexCreature {
     private static final int SENSE = 12, HIGH = 6;
     /** De quantos em quantos ticks a picareta bate. */
     private static final int BEAT = 10;
+    /** O minério do presente que ainda está fundo demais na pedra. */
+    private @Nullable BlockPos veiled;
     private @Nullable BlockPos work;
     private @Nullable BlockState hides;
     private @Nullable Vec3 course;
@@ -185,11 +187,18 @@ public final class Underminer extends AlexCreature {
         if (this.walked % 14 == 13) this.voice("underminer_step", 0.6F, 0.75F + this.random.nextFloat() * 0.25F);
     }
 
-    /** Desliza à altura do chão, mesmo dentro da pedra. */
+    /** Desliza à altura do chão e sobe degraus; no meio da pedra, fica na altura em que entrou, senão ela o cuspiria lá em cima. */
     private void settle() {
-        double floor = this.ground(this.position().add(0.0, 0.6, 0.0)), up = Math.clamp((floor - this.getY()) * 0.2, -0.15, 0.15);
+        if (this.work == null && this.veiled != null) return;
+        boolean buried = !this.isOpenAt(0.6) && !this.isOpenAt(1.6);
+        double floor = this.ground(this.position().add(0.0, 0.6, 0.0)), up = buried ? 0.0 : Math.clamp((floor - this.getY()) * 0.2, -0.15, 0.15);
         Vec3 way = this.getDeltaMovement();
         this.setDeltaMovement(way.x, this.work != null && this.marked(FLAG) ? 0.0 : up, way.z);
+    }
+
+    private boolean isOpenAt(double high) {
+        BlockPos pos = BlockPos.containing(this.getX(), this.getY() + high, this.getZ());
+        return this.level().getBlockState(pos).getCollisionShape(this.level(), pos).isEmpty();
     }
 
     private void slide(Vec3 to, double speed) {
@@ -231,11 +240,11 @@ public final class Underminer extends AlexCreature {
             return false;
         }
         if (this.work == null) {
-            if (this.tired > 0 || this.random.nextInt(15) != 0) return false;
+            if (this.tired > 0 || this.random.nextInt(15) != 0) return this.burrow(level);
             this.work = this.seam(level);
             if (this.work == null) {
-                this.tired = 60;
-                return false;
+                this.tired = this.veiled != null ? 10 : 60;
+                return this.burrow(level);
             }
             this.hides = level.getBlockState(this.work);
             this.worked = 0;
@@ -264,6 +273,18 @@ public final class Underminer extends AlexCreature {
         return true;
     }
 
+    /** De presente aceito, se só há minério por trás de muita pedra, atravessa-a até chegar perto. */
+    private boolean burrow(ServerLevel level) {
+        if (this.wanted == null || this.veiled == null) return false;
+        Vec3 to = Vec3.atBottomCenterOf(this.veiled);
+        if (!level.getBlockState(this.veiled).is(this.wanted) || to.distanceToSqr(this.position()) < 1.0) {
+            this.veiled = null;
+            return false;
+        }
+        this.glide(to, 0.1, 0.25, 15.0F);
+        return true;
+    }
+
     /** Onde está a pedra que ele escolheu. */
     public @Nullable BlockPos work() {
         return this.work;
@@ -271,7 +292,7 @@ public final class Underminer extends AlexCreature {
 
     private void leave() {
         if (this.level() instanceof ServerLevel level) this.crack(level, -1);
-        this.work = null;
+        this.work = this.veiled = null;
         this.hides = null;
         this.mark(FLAG, false);
     }
@@ -289,6 +310,7 @@ public final class Underminer extends AlexCreature {
         BlockPos best = null, here = this.blockPosition();
         double near = Double.MAX_VALUE;
         int tried = 0;
+        this.veiled = null;
         for (BlockPos at : BlockPos.withinBoxByManhattanDistance(here, SENSE, HIGH, SENSE)) {
             pos.set(at);
             BlockState state = level.getBlockState(pos);
@@ -296,12 +318,17 @@ public final class Underminer extends AlexCreature {
             if (++tried > 24) break;
             BlockHitResult hit = level.clip(new ClipContext(this.getEyePosition(), Vec3.atCenterOf(pos), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this));
             BlockPos front = hit.getBlockPos();
-            if (front.equals(pos) || front.distSqr(pos) > 4.0 || level.isEmptyBlock(front)) continue;
+            if (front.equals(pos) || level.isEmptyBlock(front)) continue;
+            if (front.distSqr(pos) > 4.0) {
+                if (this.wanted != null && this.veiled == null) this.veiled = pos.immutable();
+                continue;
+            }
             double far = front.distToCenterSqr(this.position());
             if (far >= near) continue;
             near = far;
             best = front.immutable();
         }
+        if (best != null) this.veiled = null;
         return best;
     }
 

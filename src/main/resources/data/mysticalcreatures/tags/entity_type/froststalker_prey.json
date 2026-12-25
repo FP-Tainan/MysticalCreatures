@@ -1,0 +1,14 @@
+{
+  "values": [
+    "minecraft:sheep",
+    "minecraft:rabbit",
+    "minecraft:chicken",
+    "minecraft:cow",
+    "minecraft:pig",
+    "minecraft:goat",
+    "minecraft:fox",
+    "minecraft:villager",
+    "minecraft:wandering_trader",
+    "mysticalcreatures:tusklin"
+  ]
+}

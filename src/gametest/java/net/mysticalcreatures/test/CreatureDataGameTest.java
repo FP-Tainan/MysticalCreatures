@@ -45,7 +45,7 @@ public class CreatureDataGameTest {
             }
             if (!existe("textures/item/" + kind.id + "_spawn_egg.png")) faltas.add(kind.id + ": desenho do ovo");
         }
-        if (Kind.all().size() != 276) faltas.add("deviam ser 265 criaturas, há " + Kind.all().size());
+        if (Kind.all().size() != 287) faltas.add("deviam ser 287 criaturas, há " + Kind.all().size());
         if (!faltas.isEmpty()) helper.fail("faltando: " + String.join("; ", faltas));
         helper.succeed();
     }

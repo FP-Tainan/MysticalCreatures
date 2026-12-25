@@ -12,9 +12,11 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import net.mysticalcreatures.MysticalCreatures;
+import net.mysticalcreatures.entity.alex.AlexEffects;
 import net.mysticalcreatures.entity.mowz.MowzieCreature;
 import net.mysticalcreatures.entity.mowz.Sculptor;
 import net.mysticalcreatures.entity.mowz.Shake;
@@ -38,6 +40,7 @@ public final class BossFeel {
         }
     }
 
+    private static final float QUAKE = 0.04F;
     private static final List<Tremor> TREMORS = new ArrayList<>();
     private static @Nullable Theme theme;
     private static @Nullable SculptorTheme sculptor;
@@ -90,10 +93,13 @@ public final class BossFeel {
 
     /** Quanto a câmera sai do lugar agora: para cima, para o lado e de giro, em graus; nada = parada. */
     public static float @Nullable [] tremble(Entity viewer, float partialTick) {
-        if (TREMORS.isEmpty()) return null;
+        // o tremor do rocky roller vem como efeito em quem estava perto
+        boolean quakes = viewer instanceof LivingEntity living && living.hasEffect(AlexEffects.EARTHQUAKE);
+        if (TREMORS.isEmpty() && !quakes) return null;
         float sum = 0.0F, time = viewer.tickCount + partialTick;
         Vec3 eye = viewer.getEyePosition(partialTick);
         for (Tremor tremor : TREMORS) sum += tremor.power(eye, partialTick);
+        if (quakes) sum += QUAKE;
         if (sum <= 0.0F) return null;
         float power = Math.min(sum, 1.0F) * 25.0F;
         return new float[] {power * Mth.cos(time * 3.0F + 2.0F), power * Mth.cos(time * 5.0F + 1.0F), power * Mth.cos(time * 4.0F)};

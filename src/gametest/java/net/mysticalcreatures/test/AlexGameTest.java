@@ -40,6 +40,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.mysticalcreatures.Kind;
 import net.mysticalcreatures.MysticalCreatures;
@@ -54,7 +55,7 @@ import net.mysticalcreatures.item.AlexItems;
 
 /** As criaturas do Alex's Mobs (fatias 26 a 28): onde nascem, como caçam, o que largam, o verme que se parte e os itens deles. */
 public class AlexGameTest {
-    private static final String CALM = "mysticalcreatures:ice", GUEST = "mysticalcreatures:ice_guest", GRIEF = "mysticalcreatures:ice_grief";
+    private static final String CALM = "mysticalcreatures:ice", GUEST = "mysticalcreatures:ice_guest", GRIEF = "mysticalcreatures:ice_grief", NIGHT = "mysticalcreatures:ice_night", RAIN = "mysticalcreatures:ice_rain";
 
     /** Uma caixa que nem a pancada do hobgoblin quebra, com o chão pedido. */
     private static void room(GameTestHelper helper, net.minecraft.world.level.block.Block floor) {
@@ -266,7 +267,9 @@ public class AlexGameTest {
         Object[][] table = {{"bone_serpent", 25.0, 5.0, 0.3, 0.0, 1.2, 1.15}, {"farseer", 70.0, 4.5, 0.35, 6.0, 0.99, 1.5}, {"laviathan", 60.0, 1.0, 0.3, 10.0, 3.3, 2.4}, {"void_worm", 160.0, 5.0, 0.3, 4.0, 3.4, 3.0},
                 {"warped_mosco", 100.0, 10.0, 0.3, 10.0, 1.99, 3.25}, {"crimson_mosquito", 10.0, 5.0, 0.25, 0.0, 1.25, 1.15}, {"soul_vulture", 12.0, 4.0, 0.25, 0.0, 0.9, 1.3}, {"straddler", 28.0, 2.0, 0.3, 5.0, 1.65, 3.0}, {"stradpole", 4.0, 1.0, 0.3, 0.0, 0.5, 0.5},
                 {"enderiophage", 20.0, 2.0, 0.15, 0.0, 0.85, 1.95}, {"endergrade", 20.0, 2.0, 0.15, 0.0, 0.95, 0.85}, {"cosmaw", 20.0, 1.0, 0.3, 0.0, 1.95, 1.8}, {"mimicube", 30.0, 2.0, 0.45, 0.0, 0.9, 0.9}, {"warped_toad", 30.0, 2.0, 0.2, 0.0, 0.9, 1.4}, {"spectre", 50.0, 2.0, 1.0, 0.0, 3.15, 0.8},
-                {"murmur", 30.0, 3.0, 0.2, 0.0, 0.7, 1.45}, {"underminer", 20.0, 3.0, 0.2, 0.0, 0.8, 1.8}, {"skreecher", 2.0, 1.0, 0.2, 0.0, 0.99, 0.95}, {"mungus", 15.0, 1.0, 0.25, 0.0, 0.75, 1.45}, {"cosmic_cod", 4.0, 1.0, 0.35, 0.0, 0.85, 0.4}};
+                {"murmur", 30.0, 3.0, 0.2, 0.0, 0.7, 1.45}, {"underminer", 20.0, 3.0, 0.2, 0.0, 0.8, 1.8}, {"skreecher", 2.0, 1.0, 0.2, 0.0, 0.99, 0.95}, {"mungus", 15.0, 1.0, 0.25, 0.0, 0.75, 1.45}, {"cosmic_cod", 4.0, 1.0, 0.35, 0.0, 0.85, 0.4},
+                {"sunbird", 20.0, 2.0, 0.3, 0.0, 2.75, 1.5}, {"centipede", 35.0, 8.0, 0.22, 6.0, 0.9, 0.9}, {"guster", 16.0, 1.0, 0.2, 0.0, 1.42, 2.35}, {"dropbear", 22.0, 2.0, 0.25, 0.0, 1.65, 1.5}, {"tusklin", 40.0, 9.0, 0.3, 0.0, 2.2, 1.9},
+                {"rocky_roller", 10.0, 2.0, 0.25, 20.0, 1.2, 1.45}, {"flutter", 8.0, 1.0, 0.21, 0.0, 0.5, 0.7}, {"bunfungus", 80.0, 8.0, 0.21, 0.0, 1.85, 2.1}, {"sea_bear", 200.0, 6.0, 0.325, 0.0, 2.4, 1.99}, {"skelewag", 20.0, 3.0, 0.45, 0.0, 2.0, 1.2}, {"froststalker", 24.0, 4.5, 0.3, 12.0, 0.95, 1.15}};
         List<String> wrong = new ArrayList<>();
         for (Object[] row : table) {
             Creature mob = still(helper, (String) row[0], 3.5, 3.5);
@@ -308,7 +311,11 @@ public class AlexGameTest {
                 {"crimson_mosquito", "crimson_mosquito", Set.of(AlexItems.MOSQUITO_PROBOSCIS)}, {"crimson_mosquito", "crimson_mosquito_full", Set.of(AlexItems.MOSQUITO_PROBOSCIS, AlexItems.BLOOD_SAC)}, {"soul_vulture", "soul_vulture", Set.of(Items.BONE, Items.COAL)},
                 {"soul_vulture", "soul_vulture_heart", Set.of(Items.BONE, Items.COAL, AlexItems.SOUL_HEART)}, {"straddler", "straddler", Set.of(AlexItems.STRADDLITE, Items.BASALT)}, {"stradpole", "stradpole", Set.of()},
                 {"enderiophage", "enderiophage", Set.of(AlexItems.CAPSID)}, {"cosmaw", "cosmaw", Set.of(Items.CHORUS_FRUIT)}, {"mimicube", "mimicube", Set.of(AlexItems.MIMICREAM)}, {"warped_toad", "warped_toad", Set.of(Items.SHROOMLIGHT, Items.NETHER_WART)},
-                {"murmur", "murmur", Set.of(AlexItems.UNSETTLING_KIMONO, Blocks.WOOL.pick(net.minecraft.world.item.DyeColor.RED).asItem(), AlexItems.ELASTIC_TENDON)}, {"skreecher", "skreecher", Set.of(AlexItems.SKREECHER_SOUL)}, {"cosmic_cod", "cosmic_cod", Set.of(AlexItems.COSMIC_COD, Items.BONE_MEAL)}};
+                {"murmur", "murmur", Set.of(AlexItems.UNSETTLING_KIMONO, Blocks.WOOL.pick(net.minecraft.world.item.DyeColor.RED).asItem(), AlexItems.ELASTIC_TENDON)}, {"skreecher", "skreecher", Set.of(AlexItems.SKREECHER_SOUL)}, {"cosmic_cod", "cosmic_cod", Set.of(AlexItems.COSMIC_COD, Items.BONE_MEAL)},
+                {"bunfungus", "bunfungus", Set.of(Items.RED_MUSHROOM)}, {"centipede", "centipede", Set.of(AlexItems.CENTIPEDE_LEG)}, {"dropbear", "dropbear", Set.of(AlexItems.DROPBEAR_CLAW)}, {"flutter", "flutter", Set.of(Items.SPORE_BLOSSOM)},
+                {"skelewag", "skelewag", Set.of(AlexItems.SKELEWAG_SWORD, AlexItems.FISH_BONES, Items.BONE)}, {"guster", "guster", Set.of(AlexItems.GUSTER_EYE, Items.SAND)}, {"guster", "guster_red", Set.of(AlexItems.GUSTER_EYE, Items.RED_SAND)}, {"guster", "guster_soul", Set.of(AlexItems.GUSTER_EYE, Items.SOUL_SAND)},
+                {"rocky_roller", "rocky_roller", Set.of(AlexItems.ROCKY_SHELL, Items.TUFF, Items.POINTED_DRIPSTONE)}, {"froststalker", "froststalker", Set.of(AlexItems.FROSTSTALKER_HORN)}, {"froststalker", "froststalker_spikes", Set.of(AlexItems.FROSTSTALKER_HORN, Items.PACKED_ICE, Items.BLUE_ICE)},
+                {"tusklin", "tusklin", Set.of(Items.PORKCHOP, Items.SNOWBALL)}};
         List<String> wrong = new ArrayList<>();
         for (Object[] row : table) {
             Creature mob = still(helper, (String) row[0], 3.5, 3.5);
@@ -772,12 +779,15 @@ public class AlexGameTest {
         VoidWorm worm = VoidWorm.summon(level, helper.absoluteVec(new Vec3(4.0, 40.0, 4.0)));
         Will.remove(worm);
         worm.setStore(30);
-        helper.startSequence().thenIdle(20).thenExecute(() -> {
+        int[] when = {0};
+        // conta pelos ticks do verme: o pedaço do mapa pode demorar a andar
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(worm.tickCount > 20, "espera")).thenExecute(() -> {
+            when[0] = worm.tickCount;
             var blow = level.damageSources().generic();
             helper.assertTrue(worm.hurtPart(level, blow, 20.0F, 10) && worm.pieceHealth(10) == 10.0F, "o pedaço ficou com " + worm.pieceHealth(10));
             helper.assertTrue(worm.getHealth() == worm.getMaxHealth(), "a cabeça sentiu");
             helper.assertTrue(!worm.hurtPart(level, blow, 20.0F, 10), "bateu duas vezes no mesmo instante");
-        }).thenIdle(12).thenExecute(() -> {
+        }).thenWaitUntil(() -> helper.assertTrue(worm.tickCount > when[0] + 12, "espera")).thenExecute(() -> {
             worm.hurtPart(level, level.damageSources().generic(), 20.0F, 10);
             helper.assertTrue(worm.links() == 10, "sobraram " + worm.links());
             List<VoidWorm> half = about(helper, VoidWorm.class, 60.0).stream().filter(VoidWorm::isSplinter).toList();
@@ -1366,7 +1376,7 @@ public class AlexGameTest {
             copy.discard();
             // de presente aceito, já não foge
             player.snapTo(ghost.position().add(-3.0, 0.0, 0.0), 0.0F, 0.0F);
-        }).thenWaitUntil(() -> helper.assertTrue(ghost.work() != null && ghost.work().distSqr(gold) <= 4.0, "não achou o ouro: " + ghost.work())).thenExecute(() -> {
+        }).thenWaitUntil(() -> helper.assertTrue(ghost.work() != null && ghost.work().distSqr(gold) <= 4.0, "não achou o ouro: " + ghost.work() + ", a " + ghost.position().subtract(Vec3.atCenterOf(gold)) + ", escondido " + ghost.isHiding() + ", alvo " + ghost.getTarget() + ", mão " + ghost.getMainHandItem() + ", ouro " + helper.getLevel().getBlockState(gold) + ", quer " + ghost.wanted())).thenExecute(() -> {
             helper.assertTrue(!ghost.isHiding(), "fugiu de quem o presenteou");
             int left = 0;
             for (BlockPos pos : BlockPos.betweenClosed(helper.absolutePos(new BlockPos(9, 1, 0)), helper.absolutePos(new BlockPos(12, 4, 8)))) if (!helper.getLevel().isEmptyBlock(pos)) left++;
@@ -1544,5 +1554,682 @@ public class AlexGameTest {
         cream.use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
         helper.assertTrue(sword.getDamageValue() == 1000 - sword.getMaxDamage() / 4 && cream.getCount() == 2, "ficou em " + sword.getDamageValue());
         helper.succeed();
+    }
+
+    // ---------------------------------------------------------------- bunfungo, centopeia, dropbear e os outros da fatia 28
+
+    /** Um mar de água de margens de pedra, com areia no fundo. */
+    private static void sea(GameTestHelper helper) {
+        hold(helper);
+        for (int x = -12; x <= 19; x++) for (int z = -12; z <= 19; z++) for (int y = -1; y <= 14; y++) {
+            boolean shore = x < -8 || x > 15 || z < -8 || z > 15;
+            helper.getLevel().setBlock(helper.absolutePos(new BlockPos(x, y, z)), (y < 0 ? Blocks.BEDROCK : y == 0 ? Blocks.SAND : y > 7 ? Blocks.AIR : shore ? Blocks.STONE : Blocks.WATER).defaultBlockState(), 2);
+        }
+    }
+
+    private static float bearLeft(Mob bear) {
+        return 1000.0F - bear.getHealth();
+    }
+
+    /** Um coelho que come os esporos do mungo cresce até virar bunfungo, e guarda o nome. */
+    @GameTest(environment = CALM, maxTicks = 4000)
+    public void alexSporesMakeABunfungus(GameTestHelper helper) {
+        room(helper);
+        hold(helper);
+        Player player = player(helper, 2.0, 2.0);
+        Mob rabbit = helper.spawnWithNoFreeWill(EntityTypes.RABBIT, new BlockPos(4, 1, 4));
+        rabbit.setCustomName(net.minecraft.network.chat.Component.literal("Bola de Neve"));
+        ItemStack spores = new ItemStack(AlexItems.MUNGAL_SPORES, 2);
+        player.setItemInHand(InteractionHand.MAIN_HAND, spores);
+        spores.interactLivingEntity(player, rabbit, InteractionHand.MAIN_HAND);
+        Bunfungus grown = near(helper, Bunfungus.class).stream().findFirst().orElseThrow(() -> new AssertionError("não virou nada"));
+        helper.assertTrue(rabbit.isRemoved() && spores.getCount() == 1 && grown.hasCustomName() && grown.store() > 0, "coelho " + rabbit.isRemoved() + ", esporos " + spores.getCount() + ", falta " + grown.store());
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(grown.store() == 0, "ainda cresce: " + grown.store())).thenExecute(() -> {
+            helper.assertTrue(grown.tickCount >= Bunfungus.GROWS - 2, "cresceu cedo: " + grown.tickCount);
+            grown.discard();
+        }).thenSucceed();
+    }
+
+    /** Vai até quem tem uma cenoura na mão, pede, come e fica mais forte. */
+    @GameTest(environment = GUEST, maxTicks = 4000, skyAccess = true, padding = 24)
+    public void alexBunfungusBegsForCarrots(GameTestHelper helper) {
+        field(helper, Blocks.MYCELIUM);
+        Bunfungus rabbit = born(helper, "bunfungus", 4.0, 4.0);
+        ServerPlayer player = hardy(helper, 13.0, 1.0, 4.0);
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.CARROT, 3));
+        helper.onEachTick(player::doTick);
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(rabbit.isBegging() && rabbit.distanceTo(player) < 4.0F, "não pede: a " + rabbit.distanceTo(player))).thenExecute(() -> {
+            rabbit.setHealth(20.0F);
+            player.interactOn(rabbit, InteractionHand.MAIN_HAND, rabbit.position());
+            helper.assertTrue(rabbit.getMainHandItem().is(Items.CARROT) && player.getMainHandItem().getCount() == 2, "não pegou a cenoura");
+        }).thenWaitUntil(() -> helper.assertTrue(rabbit.isCarroted(), "não comeu")).thenExecute(() -> {
+            helper.assertTrue(rabbit.hasEffect(MobEffects.STRENGTH) && rabbit.hasEffect(MobEffects.REGENERATION) && rabbit.getHealth() >= 28.0F && rabbit.getMainHandItem().isEmpty(), "a cenoura não fez efeito: " + rabbit.getHealth());
+            Bunfungus copy = reloaded(helper, rabbit);
+            helper.assertTrue(copy.isCarroted(), "o disco esqueceu a cenoura");
+            copy.discard();
+            rabbit.discard();
+            leave(player);
+        }).thenSucceed();
+    }
+
+    /** Defende o mungo ferido, salta na presa e a joga longe; dos creepers não quer saber. */
+    @GameTest(environment = CALM, maxTicks = 4000, skyAccess = true, padding = 24)
+    public void alexBunfungusGuardsTheMungus(GameTestHelper helper) {
+        field(helper, Blocks.MYCELIUM);
+        Bunfungus rabbit = strong(born(helper, "bunfungus", 2.0, 4.0));
+        Mungus mungus = still(helper, "mungus", 4.0, 7.0);
+        Mob foe = sturdy(helper, 11.0, 1.0, 4.0);
+        Mob creeper = helper.spawnWithNoFreeWill(EntityTypes.CREEPER, new BlockPos(3, 1, 9)), zombie = helper.spawnWithNoFreeWill(EntityTypes.HUSK, new BlockPos(5, 1, 9));
+        helper.assertTrue(!(boolean) ask(rabbit, "despises", creeper) && (boolean) ask(rabbit, "despises", zombie), "despreza quem não deve");
+        creeper.discard();
+        zombie.discard();
+        Set<MowzAnim> blows = new HashSet<>();
+        helper.onEachTick(() -> {
+            if (rabbit.isRemoved()) return;
+            blows.add(rabbit.anim());
+            if (rabbit.tickCount > 5 && rabbit.getTarget() == null) mungus.hurtServer(helper.getLevel(), helper.getLevel().damageSources().mobAttack(foe), 0.5F);
+        });
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(bearLeft(foe) > 20.0F && blows.contains(MowzAnim.BUNFUNGUS_SLAM) && blows.contains(MowzAnim.BUNFUNGUS_BELLY), "alvo " + rabbit.getTarget() + ", dano " + bearLeft(foe) + ", golpes " + blows)).thenExecute(() -> {
+            rabbit.discard();
+            mungus.discard();
+            foe.discard();
+        }).thenSucceed();
+    }
+
+    /** De cinco a oito pedaços, a mordida envenena, e as calças feitas das pernas dela sobem paredes. */
+    @GameTest(environment = NIGHT, maxTicks = 4000, skyAccess = true, padding = 24)
+    public void alexCentipedePoisons(GameTestHelper helper) {
+        field(helper, Blocks.DEEPSLATE);
+        Centipede centipede = strong(born(helper, "centipede", 3.0, 4.0));
+        Mob prey = sturdy(helper, 9.0, 1.0, 4.0);
+        helper.onEachTick(() -> {
+            if (!centipede.isRemoved() && centipede.getTarget() != prey) centipede.setTarget(prey);
+        });
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(prey.hasEffect(MobEffects.POISON) && bearLeft(prey) > 4.0F, "não envenenou: a " + centipede.distanceTo(prey))).thenExecute(() -> {
+            helper.assertTrue(centipede.links() >= Centipede.LEAST && centipede.links() <= Centipede.MOST, "tem " + centipede.links() + " pedaços");
+            List<BodyPart> parts = about(helper, BodyPart.class, 24.0).stream().filter(part -> part.owner() == centipede).toList();
+            helper.assertTrue(parts.size() == centipede.links(), parts.size() + " caixas");
+            float before = centipede.getHealth();
+            parts.getLast().hurtServer(helper.getLevel(), helper.getLevel().damageSources().generic(), 9.0F);
+            helper.assertTrue(centipede.getHealth() < before, "o golpe na cauda não a feriu");
+            Centipede copy = reloaded(helper, centipede);
+            helper.assertTrue(copy.links() == centipede.links(), "voltou do disco com " + copy.links());
+            copy.discard();
+            centipede.discard();
+            prey.discard();
+            Player player = player(helper, 4.0, 4.0);
+            player.horizontalCollision = true;
+            helper.assertTrue(!player.onClimbable(), "sobe sem as calças");
+            player.setItemSlot(EquipmentSlot.LEGS, new ItemStack(AlexItems.CENTIPEDE_LEGGINGS));
+            helper.assertTrue(player.onClimbable(), "as calças não sobem");
+        }).thenSucceed();
+    }
+
+    /** Agarrado ao teto, anda até ficar em cima da presa e se solta; a queda fere quem está embaixo, e não a ele. */
+    @GameTest(environment = CALM, maxTicks = 4000, skyAccess = true, padding = 24)
+    public void alexDropBearFallsOnPrey(GameTestHelper helper) {
+        cave(helper, Blocks.NETHERRACK, 12);
+        DropBear bear = at(helper, born(helper, "dropbear", 4.0, 4.0), 2.0, 10.4, 4.0, 0.0F);
+        bear.hang(true);
+        Mob prey = sturdy(helper, 9.0, 1.0, 4.0);
+        boolean[] seen = {false};
+        helper.onEachTick(() -> {
+            if (bear.isRemoved()) return;
+            if (bear.getTarget() != prey) bear.setTarget(prey);
+            if (bear.isDropping() && bear.getY() > prey.getY() + 1.0) seen[0] = true;
+        });
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(seen[0] && bearLeft(prey) > 1.5F, "caiu " + seen[0] + ", dano " + bearLeft(prey) + ", " + bear)).thenExecute(() -> {
+            helper.assertTrue(bear.getHealth() == bear.getMaxHealth() && !bear.isHanging(), "a queda o feriu");
+            bear.discard();
+            prey.discard();
+        }).thenSucceed();
+    }
+
+    /** Sem ninguém para caçar, pula de volta para o teto e fica lá. */
+    @GameTest(environment = CALM, maxTicks = 4000, skyAccess = true, padding = 24)
+    public void alexDropBearClimbsBack(GameTestHelper helper) {
+        cave(helper, Blocks.NETHERRACK, 10);
+        DropBear bear = born(helper, "dropbear", 4.0, 4.0);
+        int[] hung = {0};
+        helper.onEachTick(() -> {
+            if (!bear.isRemoved()) hung[0] = bear.isHanging() ? hung[0] + 1 : 0;
+        });
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(bear.tickCount > 5 && bear.onGround(), "espera")).thenExecute(() -> {
+            helper.assertTrue(bear.canClimb(), "não vê o teto");
+            bear.animate(MowzAnim.DROPBEAR_JUMPUP);
+        }).thenWaitUntil(() -> helper.assertTrue(hung[0] > 60, "não ficou no teto: " + hung[0] + " " + bear)).thenExecute(() -> {
+            double top = bear.getY() + bear.getBbHeight() - helper.absoluteVec(new Vec3(0.0, 10.0, 0.0)).y;
+            helper.assertTrue(Math.abs(top) < 0.35, "longe do teto: " + top);
+            DropBear copy = reloaded(helper, bear);
+            helper.assertTrue(copy.isHanging(), "o disco o soltou");
+            copy.discard();
+            bear.discard();
+        }).thenSucceed();
+    }
+
+    /** Só flores diferentes o conquistam; no vaso fica mais duro, cabe na mão e sai de lá o mesmo. */
+    @GameTest(environment = CALM, maxTicks = 400)
+    public void alexFlutterWantsNewFlowers(GameTestHelper helper) {
+        room(helper);
+        Flutter flutter = born(helper, "flutter", 4.0, 4.0);
+        Player player = player(helper, 4.0, 4.0);
+        use(flutter, player, new ItemStack(Items.DANDELION, 2));
+        use(flutter, player, new ItemStack(Items.DANDELION, 2));
+        helper.assertTrue(flutter.isShaking() && flutter.flowersEaten() == 1 && player.getMainHandItem().getCount() == 2, "quis a mesma flor");
+        for (Item flower : List.of(Items.POPPY, Items.BLUE_ORCHID)) use(flutter, player, new ItemStack(flower));
+        helper.assertTrue(!flutter.isTame() && flutter.flowersEaten() == 3, "domado com três flores");
+        for (Item flower : List.of(Items.ALLIUM, Items.AZURE_BLUET, Items.RED_TULIP, Items.CORNFLOWER)) if (!flutter.isTame()) use(flutter, player, new ItemStack(flower));
+        helper.assertTrue(flutter.isTame() && flutter.isOwnedBy(player), "sete flores e nada");
+        use(flutter, player, new ItemStack(Items.FLOWER_POT));
+        helper.assertTrue(flutter.isPotted() && flutter.getArmorValue() == 16, "no vaso tem " + flutter.getArmorValue());
+        use(flutter, player, new ItemStack(Items.SHEARS));
+        helper.assertTrue(!flutter.isPotted() && flutter.getArmorValue() == 0 && onGround(helper).contains(Items.FLOWER_POT), "a tesoura não o tirou do vaso");
+        use(flutter, player, new ItemStack(Items.FLOWER_POT));
+        flutter.setCustomName(net.minecraft.network.chat.Component.literal("Petúnia"));
+        flutter.setHealth(5.0F);
+        player.setShiftKeyDown(true);
+        use(flutter, player, ItemStack.EMPTY);
+        ItemStack potted = player.getInventory().getNonEquipmentItems().stream().filter(stack -> stack.is(AlexItems.POTTED_FLUTTER)).findFirst().orElse(ItemStack.EMPTY);
+        helper.assertTrue(flutter.isRemoved() && !potted.isEmpty(), "não coube na mão");
+        Flutter back = Flutter.unpack(helper.getLevel(), potted, helper.absoluteVec(new Vec3(5.0, 1.0, 5.0)), 0.0F, player);
+        helper.assertTrue(back != null && back.isPotted() && back.getOwnerReference() != null && back.getOwnerReference().getUUID().equals(player.getUUID()) && back.hasCustomName() && back.getHealth() == 5.0F && back.flowersEaten() == flutter.flowersEaten(), "saiu outro do vaso: " + back + ", vaso " + back.isPotted() + ", dono " + back.getOwnerReference() + ", vida " + back.getHealth() + ", flores " + back.flowersEaten());
+        back.discard();
+        helper.succeed();
+    }
+
+    /** Domado, luta voando, com bolas de pólen que vão atrás do alvo. */
+    @GameTest(environment = GUEST, maxTicks = 4000, skyAccess = true, padding = 24)
+    public void alexFlutterThrowsPollen(GameTestHelper helper) {
+        field(helper, Blocks.MOSS_BLOCK);
+        Flutter flutter = strong(born(helper, "flutter", 4.0, 4.0));
+        ServerPlayer player = hardy(helper, 4.0, 1.0, 1.0);
+        flutter.tame(player);
+        ask(flutter, "command", IceMount.WANDER);
+        Mob foe = sturdy(helper, 10.0, 1.0, 4.0);
+        boolean[] flew = {false}, thrown = {false};
+        helper.onEachTick(() -> {
+            player.doTick();
+            if (flutter.isRemoved()) return;
+            if (flutter.tickCount > 5 && flutter.getTarget() == null) flutter.setTarget(foe);
+            flew[0] |= flutter.isFlying();
+            thrown[0] |= about(helper, AlexShot.class, 24.0).stream().anyMatch(shot -> shot.flavor() == AlexShot.Flavor.POLLEN && shot.getOwner() == flutter);
+        });
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(flew[0] && thrown[0] && bearLeft(foe) >= 3.0F, "voou " + flew[0] + ", atirou " + thrown[0] + ", dano " + bearLeft(foe))).thenExecute(() -> {
+            flutter.discard();
+            foe.discard();
+            leave(player);
+        }).thenSucceed();
+    }
+
+    /** Do casal nasce um filhote e florescem as azaleias em volta. */
+    @GameTest(environment = GUEST, maxTicks = 4000, skyAccess = true, padding = 16)
+    public void alexFluttersMakeAzaleasBloom(GameTestHelper helper) {
+        field(helper, Blocks.MOSS_BLOCK);
+        ServerPlayer player = hardy(helper, 4.0, 1.0, 2.0);
+        List<Flutter> parents = List.of(born(helper, "flutter", 3.0, 4.0), born(helper, "flutter", 5.0, 4.0));
+        for (Flutter flutter : parents) {
+            flutter.tame(player);
+            ask(flutter, "command", IceMount.WANDER);
+        }
+        for (int x = -8; x <= 16; x += 2) for (int z = -8; z <= 16; z += 2) if (Math.abs(x - 4) + Math.abs(z - 4) > 1) helper.getLevel().setBlock(helper.absolutePos(new BlockPos(x, 1, z)), Blocks.AZALEA.defaultBlockState(), 2);
+        helper.onEachTick(() -> {
+            player.doTick();
+            for (Flutter flutter : parents) if (!flutter.isRemoved() && flutter.age() == 0 && !flutter.isInLove()) ask(flutter, "fallInLove", helper.getLevel());
+        });
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(about(helper, Flutter.class, 24.0).size() == 3, "sem filhote: " + parents)).thenExecute(() -> {
+            helper.assertTrue(about(helper, Flutter.class, 24.0).stream().anyMatch(Flutter::isBaby), "o terceiro não é filhote");
+            boolean bloomed = false;
+            for (int x = -10; x <= 18; x++) for (int z = -10; z <= 18; z++) bloomed |= helper.getLevel().getBlockState(helper.absolutePos(new BlockPos(x, 1, z))).is(Blocks.FLOWERING_AZALEA);
+            helper.assertTrue(bloomed, "nenhuma azaleia floresceu");
+            about(helper, Flutter.class, 24.0).forEach(Entity::discard);
+            leave(player);
+        }).thenSucceed();
+    }
+
+    /** Ferido, sacode os espinhos e os atira; na água, eles crescem de novo; e a água sob os pés vira gelo. */
+    @GameTest(environment = CALM, maxTicks = 4000, skyAccess = true, padding = 24)
+    public void alexFroststalkerShedsSpikes(GameTestHelper helper) {
+        field(helper, Blocks.SNOW_BLOCK);
+        Froststalker stalker = strong(puppet(helper, "froststalker", 4.0, 4.0));
+        Mob foe = sturdy(helper, 7.0, 1.0, 4.0);
+        helper.assertTrue(stalker.hasSpikes() && stalker.getArmorValue() == 12, "nasceu com armadura " + stalker.getArmorValue());
+        boolean[] thrown = {false};
+        helper.onEachTick(() -> {
+            if (stalker.isRemoved() || !stalker.hasSpikes()) return;
+            thrown[0] |= about(helper, AlexShot.class, 24.0).stream().anyMatch(shot -> shot.flavor() == AlexShot.Flavor.ICE);
+            if (stalker.tickCount > 3 && !stalker.isShaking() && !foe.isRemoved()) stalker.hurtServer(helper.getLevel(), helper.getLevel().damageSources().mobAttack(foe), 1.0F);
+        });
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(!stalker.hasSpikes(), "não perdeu os espinhos")).thenExecute(() -> {
+            helper.assertTrue(thrown[0] && stalker.getArmorValue() == 0, "atirou " + thrown[0] + ", armadura " + stalker.getArmorValue());
+            Froststalker copy = reloaded(helper, stalker);
+            helper.assertTrue(!copy.hasSpikes() && copy.getArmorValue() == 0, "o disco lhe devolveu os espinhos");
+            copy.discard();
+            foe.discard();
+            for (int x = 8; x <= 12; x++) for (int z = 2; z <= 6; z++) helper.getLevel().setBlock(helper.absolutePos(new BlockPos(x, 0, z)), Blocks.WATER.defaultBlockState(), 2);
+            stalker.snapTo(helper.absoluteVec(new Vec3(10.5, 0.0, 4.5)), 0.0F, 0.0F);
+        }).thenWaitUntil(() -> helper.assertTrue(stalker.hasSpikes(), "molhado, não cresceram")).thenExecute(() -> {
+            stalker.snapTo(helper.absoluteVec(new Vec3(7.5, 1.0, 4.5)), 0.0F, 0.0F);
+        }).thenWaitUntil(() -> helper.assertTrue(helper.getLevel().getBlockState(helper.absolutePos(new BlockPos(9, 0, 4))).is(Blocks.FROSTED_ICE), "a água não congelou: " + helper.relativeVec(stalker.position())  + ", no chão " + stalker.onGround() + ", espinhos " + stalker.hasSpikes() + ", água " + helper.getLevel().getBlockState(helper.absolutePos(new BlockPos(9, 0, 4))) + ", em cima " + helper.getLevel().getBlockState(helper.absolutePos(new BlockPos(9, 1, 4))))).thenExecute(stalker::discard).thenSucceed();
+    }
+
+    /** Caça em bando: rodeia, pula e morde; o que um caça, os outros caçam. */
+    @GameTest(environment = CALM, maxTicks = 4000, skyAccess = true, padding = 24)
+    public void alexFroststalkersHuntTogether(GameTestHelper helper) {
+        field(helper, Blocks.SNOW_BLOCK);
+        List<Froststalker> pack = new ArrayList<>();
+        for (int i = 0; i < 4; i++) pack.add(strong(born(helper, "froststalker", 1.0 + i * 1.5, 2.0)));
+        Mob prey = sturdy(helper, 9.0, 1.0, 9.0);
+        Froststalker first = pack.getFirst();
+        helper.onEachTick(() -> {
+            if (!first.isRemoved() && first.tickCount > 5 && first.getTarget() != prey) first.setTarget(prey);
+        });
+        helper.startSequence().thenWaitUntil(() -> {
+            helper.assertTrue(pack.stream().skip(1).allMatch(other -> other.leader() == first), "sem chefe: " + pack.stream().map(Froststalker::leader).toList());
+            helper.assertTrue(pack.stream().allMatch(other -> other.getTarget() == prey), "nem todos caçam");
+            helper.assertTrue(bearLeft(prey) > 15.0F, "dano " + bearLeft(prey));
+        }).thenExecute(() -> {
+            pack.forEach(Entity::discard);
+            prey.discard();
+        }).thenSucceed();
+    }
+
+    /** Quem veste o elmo de gelo manda no bando e pode criá-los; do fogo eles fogem. */
+    @GameTest(environment = GUEST, maxTicks = 4000, skyAccess = true, padding = 24)
+    public void alexFroststalkersObeyTheHelmet(GameTestHelper helper) {
+        field(helper, Blocks.SNOW_BLOCK);
+        ServerPlayer chief = hardy(helper, 4.0, 1.0, 4.0);
+        chief.setItemSlot(EquipmentSlot.HEAD, new ItemStack(AlexItems.FROSTSTALKER_HELMET));
+        List<Froststalker> pair = List.of(born(helper, "froststalker", 2.0, 4.0), born(helper, "froststalker", 6.0, 4.0));
+        helper.onEachTick(() -> {
+            chief.doTick();
+            for (Froststalker stalker : pair) if (!stalker.isRemoved() && stalker.age() == 0 && !stalker.isInLove()) use(stalker, chief, new ItemStack(Items.PORKCHOP));
+        });
+        helper.startSequence().thenWaitUntil(() -> {
+            for (Froststalker stalker : pair) helper.assertTrue(stalker.leader() == chief && stalker.getTarget() == null, "não o segue: " + stalker.leader() + " alvo " + stalker.getTarget());
+            helper.assertTrue(about(helper, Froststalker.class, 24.0).stream().anyMatch(Froststalker::isBaby), "sem filhote");
+        }).thenExecute(() -> {
+            helper.assertTrue(chief.getHealth() == 1000.0F, "atacaram o chefe");
+            for (Froststalker other : about(helper, Froststalker.class, 24.0)) if (other != pair.getFirst()) other.discard();
+            leave(chief);
+            BlockPos fire = pair.getFirst().blockPosition().east(2);
+            helper.getLevel().setBlock(fire, Blocks.CAMPFIRE.defaultBlockState(), 2);
+        }).thenWaitUntil(() -> helper.assertTrue(pair.getFirst().isScared(), "não tem medo do fogo"))
+                .thenWaitUntil(() -> helper.assertTrue(!pair.getFirst().isScared(), "não fugiu: " + pair.getFirst())).thenExecute(pair.getFirst()::discard).thenSucceed();
+    }
+
+    /** Levanta a presa, gira com ela e a solta; gira também o que está caído no chão. */
+    @GameTest(environment = CALM, maxTicks = 4000, skyAccess = true, padding = 24)
+    public void alexGusterSpinsPrey(GameTestHelper helper) {
+        field(helper, Blocks.SANDSTONE);
+        Guster guster = strong(born(helper, "guster", 4.0, 4.0));
+        Mob cow = helper.spawnWithNoFreeWill(EntityTypes.COW, new BlockPos(6, 1, 4));
+        cow.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000.0);
+        cow.setHealth(1000.0F);
+        double floor = helper.absoluteVec(new Vec3(0.0, 1.0, 0.0)).y;
+        double[] top = {0.0};
+        boolean[] held = {false, false};
+        helper.onEachTick(() -> {
+            if (guster.isRemoved()) return;
+            if (!cow.isRemoved()) {
+                if (guster.getTarget() != cow) guster.setTarget(cow);
+                top[0] = Math.max(top[0], cow.getY() - floor);
+            } else guster.setTarget(null);
+            held[0] |= guster.cargo() == cow;
+            held[1] |= guster.cargo() instanceof ItemEntity;
+        });
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(held[0] && top[0] > 1.5 && cow.getHealth() < 1000.0F, "girou " + held[0] + ", subiu " + top[0] + ", vida " + cow.getHealth())).thenExecute(() -> {
+            cow.discard();
+            Vec3 at = guster.position();
+            ItemEntity bone = new ItemEntity(helper.getLevel(), at.x, at.y + 0.1, at.z, new ItemStack(Items.BONE));
+            bone.setNoPickUpDelay();
+            helper.getLevel().addFreshEntity(bone);
+        }).thenWaitUntil(() -> {
+            if (about(helper, ItemEntity.class, 24.0).stream().noneMatch(item -> guster.distanceTo(item) < 2.0F)) helper.getLevel().addFreshEntity(new ItemEntity(helper.getLevel(), guster.getX(), guster.getY() + 0.1, guster.getZ(), new ItemStack(Items.BONE)));
+            helper.assertTrue(held[1], "não girou o osso");
+        }).thenExecute(() -> {
+            guster.setHealth(500.0F);
+            float before = guster.getHealth();
+            guster.hurtServer(helper.getLevel(), helper.getLevel().damageSources().mobProjectile(guster, null), 30.0F);
+            helper.assertTrue(Math.abs(before - guster.getHealth() - 10.0F) < 0.1F, "a flecha tirou " + (before - guster.getHealth()));
+            about(helper, ItemEntity.class, 24.0).forEach(Entity::discard);
+            guster.discard();
+        }).thenSucceed();
+    }
+
+    /** No deserto só com o tempo fechado; no vale das almas, em qualquer hora. A chuva o fere. */
+    @GameTest(environment = RAIN, maxTicks = 4000, skyAccess = true, padding = 16)
+    public void alexGusterComesWithTheStorm(GameTestHelper helper) {
+        field(helper, Blocks.SANDSTONE);
+        for (int x = -4; x <= 12; x++) for (int z = -4; z <= 12; z++) helper.getLevel().setBlock(helper.absolutePos(new BlockPos(x, 0, z)), Blocks.SAND.defaultBlockState(), 2);
+        var plains = helper.getLevel().registryAccess().lookupOrThrow(Registries.BIOME).getOrThrow(net.minecraft.world.level.biome.Biomes.PLAINS);
+        net.minecraft.server.commands.FillBiomeCommand.fill(helper.getLevel(), helper.absolutePos(new BlockPos(-4, 0, -4)), helper.absolutePos(new BlockPos(12, 8, 12)), plains);
+        BlockPos here = helper.absolutePos(new BlockPos(4, 1, 4));
+        Kind kind = Kind.byId("guster"), roller = Kind.byId("rocky_roller");
+        Guster guster = puppet(helper, "guster", 6.0, 6.0);
+        // a chuva da prova leva uns segundos para engrossar
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(IceCreature.mayBeBorn(kind, kind.type(), helper.getLevel(), here), "não nasce na chuva: chove " + helper.getLevel().isRaining() + " " + helper.getLevel().getRainLevel(1.0F) + ", chão " + helper.getLevel().getBlockState(here.below()) + ", bioma " + helper.getLevel().getBiome(here))).thenExecute(() -> {
+            helper.assertTrue(!IceCreature.mayBeBorn(roller, roller.type(), helper.getLevel(), here), "o rolador nasceu na areia");
+            helper.getLevel().setBlock(here.below(), Blocks.DRIPSTONE_BLOCK.defaultBlockState(), 2);
+            helper.assertTrue(!IceCreature.mayBeBorn(kind, kind.type(), helper.getLevel(), here), "nasce fora da areia");
+            helper.assertTrue(IceCreature.mayBeBorn(roller, roller.type(), helper.getLevel(), here), "o rolador não nasce no espeleotema");
+        }).thenWaitUntil(() -> helper.assertTrue(guster.isInWaterOrRain() && guster.getHealth() < guster.getMaxHealth(), "a chuva não o fere: " + guster)).thenExecute(guster::discard).thenSucceed();
+    }
+
+    /** De dia limpo, a areia do deserto fica sem ele. */
+    @GameTest(environment = CALM)
+    public void alexGusterStaysAwayInFairWeather(GameTestHelper helper) {
+        helper.setBlock(new BlockPos(3, 0, 3), Blocks.SAND);
+        Kind kind = Kind.byId("guster");
+        helper.assertTrue(!IceCreature.mayBeBorn(kind, kind.type(), helper.getLevel(), helper.absolutePos(new BlockPos(3, 1, 3))), "nasceu com sol");
+        helper.succeed();
+    }
+
+    /** Enrola-se e atropela a presa; parado, a casca fere quem bate nele; o espeleotema não o toca. */
+    @GameTest(environment = CALM, maxTicks = 4000, skyAccess = true, padding = 24)
+    public void alexRockyRollerRollsOver(GameTestHelper helper) {
+        field(helper, Blocks.DRIPSTONE_BLOCK);
+        RockyRoller roller = strong(born(helper, "rocky_roller", 2.0, 4.0));
+        Mob prey = sturdy(helper, 10.0, 1.0, 4.0);
+        roller.hurtServer(helper.getLevel(), helper.getLevel().damageSources().mobAttack(prey), 1.0F);
+        helper.assertTrue(bearLeft(prey) > 0.0F, "a casca não feriu");
+        prey.setHealth(1000.0F);
+        float before = roller.getHealth();
+        roller.hurtServer(helper.getLevel(), helper.getLevel().damageSources().stalagmite(), 10.0F);
+        helper.assertTrue(roller.getHealth() == before, "o espeleotema o feriu");
+        boolean[] rolled = {false};
+        helper.onEachTick(() -> {
+            if (roller.isRemoved()) return;
+            if (roller.getTarget() != prey) roller.setTarget(prey);
+            rolled[0] |= roller.isRolling() && roller.isAngry();
+        });
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(rolled[0] && bearLeft(prey) >= 5.0F, "rolou " + rolled[0] + ", dano " + bearLeft(prey) + ", " + roller)).thenExecute(() -> {
+            roller.discard();
+            prey.discard();
+        }).thenSucceed();
+    }
+
+    /** Com raiva, a pancada na parede treme tudo e derruba as estalactites. */
+    @GameTest(environment = GRIEF, maxTicks = 4000, padding = 24)
+    public void alexRockyRollerShakesTheCave(GameTestHelper helper) {
+        cave(helper, Blocks.DRIPSTONE_BLOCK, 7);
+        for (int x = 4; x <= 9; x++) for (int z = 2; z <= 6; z++) {
+            helper.getLevel().setBlock(helper.absolutePos(new BlockPos(x, 7, z)), Blocks.DRIPSTONE_BLOCK.defaultBlockState(), 2);
+            helper.getLevel().setBlock(helper.absolutePos(new BlockPos(x, 6, z)), Blocks.POINTED_DRIPSTONE.defaultBlockState().setValue(net.minecraft.world.level.block.PointedDripstoneBlock.TIP_DIRECTION, Direction.DOWN), 2);
+        }
+        for (int y = 1; y <= 4; y++) for (int z = 1; z <= 7; z++) helper.getLevel().setBlock(helper.absolutePos(new BlockPos(9, y, z)), Blocks.STONE.defaultBlockState(), 2);
+        RockyRoller roller = strong(puppet(helper, "rocky_roller", 3.0, 4.0));
+        Mob prey = sturdy(helper, 6.0, 1.0, 8.5);
+        helper.onEachTick(() -> {
+            if (roller.isRemoved() || roller.tickCount < 5) return;
+            roller.setTarget(prey);
+            if (roller.isRolling()) return;
+            at(helper, roller, 5.5, 1.0, 4.5, -90.0F);
+            roller.roll(60);
+        });
+        helper.startSequence().thenWaitUntil(() -> {
+            helper.assertTrue(prey.hasEffect(AlexEffects.EARTHQUAKE), "não tremeu: " + roller);
+            int left = 0;
+            for (int x = 4; x <= 9; x++) for (int z = 2; z <= 6; z++) if (helper.getLevel().getBlockState(helper.absolutePos(new BlockPos(x, 6, z))).is(Blocks.POINTED_DRIPSTONE)) left++;
+            helper.assertTrue(left < 30, "nada caiu do teto");
+        }).thenExecute(() -> {
+            roller.discard();
+            prey.discard();
+        }).thenSucceed();
+    }
+
+    /** Com o peitoral rochoso, quem corre rola e atropela; agachar para na hora. */
+    @GameTest(environment = GUEST, maxTicks = 4000, skyAccess = true, padding = 16)
+    public void alexRockyChestplateRolls(GameTestHelper helper) {
+        field(helper, Blocks.STONE);
+        ServerPlayer player = hardy(helper, 4.0, 1.0, 4.0);
+        Mob other = sturdy(helper, 5.5, 1.0, 4.0);
+        helper.onEachTick(player::doTick);
+        helper.startSequence().thenIdle(5).thenExecute(() -> {
+            player.setSprinting(true);
+            player.doTick();
+            helper.assertTrue(!net.mysticalcreatures.item.RockRoll.isRolling(player), "rola sem o peitoral");
+            player.setItemSlot(EquipmentSlot.CHEST, new ItemStack(AlexItems.ROCKY_CHESTPLATE));
+        }).thenWaitUntil(() -> {
+            player.setSprinting(true);
+            helper.assertTrue(net.mysticalcreatures.item.RockRoll.isRolling(player) && bearLeft(other) > 1.0F, "dano " + bearLeft(other));
+        }).thenExecute(() -> {
+            player.doTick();
+            helper.assertTrue(player.getPose() == net.minecraft.world.entity.Pose.SWIMMING, "a pose é " + player.getPose());
+            player.setSprinting(false);
+            player.setShiftKeyDown(true);
+            player.doTick();
+        }).thenIdle(2).thenExecute(() -> {
+            helper.assertTrue(!net.mysticalcreatures.item.RockRoll.isRolling(player), "agachado, ainda rola");
+            other.discard();
+            leave(player);
+        }).thenSucceed();
+    }
+
+    /** O graveto risca o círculo na areia, e só na areia; quebrado, devolve a areia. */
+    @GameTest(environment = CALM)
+    public void alexStickDrawsACircle(GameTestHelper helper) {
+        Player player = player(helper, 3.0, 3.0);
+        helper.setBlock(new BlockPos(3, 1, 4), Blocks.SAND);
+        helper.setBlock(new BlockPos(4, 1, 4), Blocks.RED_SAND);
+        helper.setBlock(new BlockPos(5, 1, 4), Blocks.DIRT);
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.STICK));
+        for (int x = 3; x <= 5; x++) {
+            BlockPos pos = helper.absolutePos(new BlockPos(x, 1, 4));
+            net.fabricmc.fabric.api.event.player.UseBlockCallback.EVENT.invoker().interact(player, helper.getLevel(), InteractionHand.MAIN_HAND, new net.minecraft.world.phys.BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false));
+        }
+        helper.assertBlockPresent(net.mysticalcreatures.block.AlexBlocks.SAND_CIRCLE, new BlockPos(3, 1, 4));
+        helper.assertBlockPresent(net.mysticalcreatures.block.AlexBlocks.RED_SAND_CIRCLE, new BlockPos(4, 1, 4));
+        helper.assertBlockPresent(Blocks.DIRT, new BlockPos(5, 1, 4));
+        List<ItemStack> drops = Block.getDrops(helper.getBlockState(new BlockPos(3, 1, 4)), helper.getLevel(), helper.absolutePos(new BlockPos(3, 1, 4)), null, null, ItemStack.EMPTY);
+        helper.assertTrue(drops.size() == 1 && drops.getFirst().is(Items.SAND), "quebrado, dá " + drops);
+        helper.succeed();
+    }
+
+    /** Só ataca quem entra na água de sombreiro; em cima do círculo, aponta, reclama e o deixa em paz. */
+    @GameTest(environment = GUEST, maxTicks = 4000, skyAccess = true, padding = 24)
+    public void alexSeaBearMindsTheCircle(GameTestHelper helper) {
+        sea(helper);
+        SeaBear bear = at(helper, born(helper, "sea_bear", 4.0, 4.0), 0.0, 3.0, 4.0, 0.0F);
+        ServerPlayer player = hardy(helper, 7.5, 1.0, 4.5);
+        player.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, 100000));
+        BlockPos below = helper.absolutePos(new BlockPos(7, 0, 4));
+        helper.getLevel().setBlock(below, net.mysticalcreatures.block.AlexBlocks.SAND_CIRCLE.defaultBlockState(), 2);
+        boolean[] pointed = {false};
+        helper.onEachTick(() -> {
+            player.snapTo(helper.absoluteVec(new Vec3(7.5, 1.0, 4.5)), 0.0F, 0.0F);
+            player.doTick();
+            pointed[0] |= bear.anim() == MowzAnim.SEABEAR_POINT;
+        });
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(bear.tickCount > 60 && player.isInWater(), "espera")).thenExecute(() -> {
+            helper.assertTrue(bear.getTarget() == null, "ataca quem não o ofendeu");
+            player.setItemSlot(EquipmentSlot.HEAD, new ItemStack(AlexItems.SOMBRERO));
+        }).thenWaitUntil(() -> helper.assertTrue(pointed[0] && bear.isSulking(), "não apontou: alvo " + bear.getTarget() + ", " + bear)).thenExecute(() -> {
+            helper.assertTrue(player.getHealth() == 1000.0F, "feriu quem estava no círculo");
+            helper.getLevel().setBlock(below, Blocks.SAND.defaultBlockState(), 2);
+        }).thenWaitUntil(() -> helper.assertTrue(player.getHealth() < 994.0F, "sem o círculo, não ataca: alvo " + bear.getTarget() + ", " + bear)).thenExecute(() -> {
+            bear.discard();
+            leave(player);
+        }).thenSucceed();
+    }
+
+    /** Investe com a espada na frente e a sacode de perto; em terra, só se debate. */
+    @GameTest(environment = CALM, maxTicks = 4000, skyAccess = true, padding = 24)
+    public void alexSkelewagStabsAndSlashes(GameTestHelper helper) {
+        sea(helper);
+        Skelewag fish = strong(at(helper, born(helper, "skelewag", 4.0, 4.0), -4.0, 4.0, 4.0, 0.0F));
+        Mob prey = sturdy(helper, 10.0, 4.0, 4.0);
+        Set<MowzAnim> blows = new HashSet<>();
+        boolean[] ashore = {false};
+        helper.onEachTick(() -> {
+            if (fish.isRemoved() || ashore[0]) return;
+            if (prey.isInWater() && fish.getTarget() != prey) fish.setTarget(prey);
+            blows.add(fish.anim());
+        });
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(bearLeft(prey) > 6.0F && blows.contains(MowzAnim.SKELEWAG_STAB) && blows.contains(MowzAnim.SKELEWAG_SLASH), "dano " + bearLeft(prey) + ", golpes " + blows + ", " + fish)).thenExecute(() -> {
+            ashore[0] = true;
+            prey.discard();
+            fish.snapTo(helper.absoluteVec(new Vec3(17.5, 8.0, 4.0)), 0.0F, 0.0F);
+        }).thenWaitUntil(() -> helper.assertTrue(!fish.isInWater() && fish.lean(net.mysticalcreatures.entity.ice.Lean.LAND) > 0.0F, "não se debate: " + fish)).thenExecute(fish::discard).thenSucceed();
+    }
+
+    /** A espada dele apara como um escudo. */
+    @GameTest(environment = GUEST, maxTicks = 4000)
+    public void alexSkelewagSwordBlocks(GameTestHelper helper) {
+        room(helper);
+        ServerPlayer player = hardy(helper, 4.0, 1.0, 4.0);
+        Mob foe = dummy(helper, 4.0, 6.0);
+        face(player, foe);
+        helper.onEachTick(player::doTick);
+        helper.startSequence().thenIdle(5).thenExecute(() -> {
+            face(player, foe);
+            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(AlexItems.SKELEWAG_SWORD));
+            player.startUsingItem(InteractionHand.MAIN_HAND);
+        }).thenWaitUntil(() -> {
+            helper.assertTrue(player.isBlocking(), "não apara");
+            player.setHealth(500.0F);
+            player.hurtServer(helper.getLevel(), helper.getLevel().damageSources().mobAttack(foe), 10.0F);
+            helper.assertTrue(player.getHealth() == 500.0F, "o golpe passou: " + player.getHealth());
+        }).thenExecute(() -> {
+            foe.discard();
+            leave(player);
+        }).thenSucceed();
+    }
+
+    /** Abençoa quem está por perto, amaldiçoa quem o fere, e o brilho dele queima os mortos-vivos. */
+    @GameTest(environment = GUEST, maxTicks = 4000, skyAccess = true, padding = 40)
+    public void alexSunbirdBlessesAndBurns(GameTestHelper helper) {
+        field(helper, Blocks.STONE);
+        Sunbird bird = strong(at(helper, born(helper, "sunbird", 4.0, 4.0), 4.0, 8.0, 4.0, 0.0F));
+        ServerPlayer player = hardy(helper, 4.0, 1.0, 4.0);
+        Creature bones = still(helper, "skelewag", 6.0, 6.0);
+        boolean[] shone = {false};
+        helper.onEachTick(() -> {
+            if (bird.isRemoved()) return;
+            // o céu fica longe daqui: a prova o prende
+            bird.setPos(helper.absoluteVec(new Vec3(4.0, 8.0, 4.0)));
+            shone[0] |= bird.isShining();
+            player.doTick();
+        });
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(player.hasEffect(AlexEffects.SUNBIRD_BLESSING), "não abençoou")).thenWaitUntil(() -> helper.assertTrue(shone[0] && bones.isOnFire(), "brilhou " + shone[0])).thenExecute(() -> {
+            player.fallDistance = 40.0;
+            player.setOnGround(false);
+            AlexEffects.tick(player);
+            helper.assertTrue(player.fallDistance == 0.0 && !player.isOnFire(), "a bênção não amacia a queda");
+            bird.hurtServer(helper.getLevel(), helper.getLevel().damageSources().playerAttack(player), 1.0F);
+            helper.assertTrue(player.hasEffect(AlexEffects.SUNBIRD_CURSE) && !player.hasEffect(AlexEffects.SUNBIRD_BLESSING), "não amaldiçoou quem o feriu");
+            bird.discard();
+            bones.discard();
+            leave(player);
+        }).thenSucceed();
+    }
+
+    /** O farol aceso o chama, e ele fica girando em volta. */
+    @GameTest(environment = CALM, maxTicks = 6000, skyAccess = true, padding = 40)
+    public void alexSunbirdCirclesTheBeacon(GameTestHelper helper) {
+        field(helper, Blocks.STONE);
+        for (int x = 3; x <= 5; x++) for (int z = 3; z <= 5; z++) helper.getLevel().setBlock(helper.absolutePos(new BlockPos(x, 1, z)), Blocks.IRON_BLOCK.defaultBlockState(), 2);
+        BlockPos top = helper.absolutePos(new BlockPos(4, 2, 4));
+        helper.getLevel().setBlock(top, Blocks.BEACON.defaultBlockState(), 3);
+        Sunbird bird = at(helper, born(helper, "sunbird", 4.0, 4.0), 10.0, 12.0, 10.0, 0.0F);
+        int[] near = {0};
+        helper.onEachTick(() -> {
+            if (bird.isRemoved()) return;
+            double across = Math.hypot(bird.getX() - top.getX() - 0.5, bird.getZ() - top.getZ() - 0.5);
+            near[0] = top.equals(bird.beacon()) && across < 12.0 ? near[0] + 1 : 0;
+        });
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(near[0] > 200, "gira há " + near[0] + ", farol " + bird.beacon() + ", " + bird)).thenExecute(() -> helper.getLevel().setBlock(top, Blocks.AIR.defaultBlockState(), 3))
+                .thenWaitUntil(() -> helper.assertTrue(bird.beacon() == null, "ainda rodeia o farol apagado")).thenExecute(bird::discard).thenSucceed();
+    }
+
+    /** Selado, aguenta três segundos quem o monta; ferrado, oito. E então o joga longe. */
+    @GameTest(environment = GUEST, maxTicks = 6000, skyAccess = true, padding = 24)
+    public void alexTusklinBucksItsRider(GameTestHelper helper) {
+        field(helper, Blocks.SNOW_BLOCK);
+        Tusklin pig = born(helper, "tusklin", 4.0, 4.0);
+        ServerPlayer player = hardy(helper, 4.0, 1.0, 6.5);
+        helper.onEachTick(player::doTick);
+        int[] start = {0, 0};
+        helper.startSequence().thenExecute(() -> {
+            use(pig, player, new ItemStack(Items.BROWN_MUSHROOM));
+            helper.assertTrue(pig.calm() > 1000, "o cogumelo não o acalmou: " + pig.calm());
+            use(pig, player, new ItemStack(Items.SADDLE));
+            use(pig, player, ItemStack.EMPTY);
+            helper.assertTrue(player.getVehicle() == pig, "não deixou montar");
+            start[0] = pig.tickCount;
+        }).thenWaitUntil(() -> helper.assertTrue(player.getVehicle() == null, "ainda montado há " + (pig.tickCount - start[0]))).thenExecute(() -> {
+            start[1] = pig.tickCount - start[0];
+            helper.assertTrue(start[1] >= Tusklin.RIDE && start[1] < Tusklin.RIDE + 20, "aguentou " + start[1]);
+            use(pig, player, new ItemStack(AlexItems.PIGSHOES));
+            helper.assertTrue(pig.isShod(), "não quis os sapatos");
+        }).thenWaitUntil(() -> {
+            if (player.getVehicle() == null) use(pig, player, ItemStack.EMPTY);
+            helper.assertTrue(player.getVehicle() == pig, "não deixou montar de novo");
+        }).thenExecute(() -> start[0] = pig.tickCount).thenWaitUntil(() -> helper.assertTrue(player.getVehicle() == null, "ainda montado há " + (pig.tickCount - start[0]))).thenExecute(() -> {
+            start[1] = pig.tickCount - start[0];
+            helper.assertTrue(start[1] >= Tusklin.SHOD_RIDE && start[1] < Tusklin.SHOD_RIDE + 20, "ferrado, aguentou " + start[1]);
+            Tusklin copy = reloaded(helper, pig);
+            helper.assertTrue(copy.isShod() && copy.isSaddled() && copy.calm() == pig.calm(), "o disco o mudou");
+            copy.discard();
+            kill(helper, pig, player);
+        }).thenWaitUntil(() -> helper.assertTrue(about(helper, ItemEntity.class, 24.0).stream().anyMatch(item -> item.getItem().is(AlexItems.PIGSHOES)) && about(helper, ItemEntity.class, 24.0).stream().anyMatch(item -> item.getItem().is(Items.SADDLE)), "não largou a sela e os sapatos")).thenExecute(() -> {
+            about(helper, ItemEntity.class, 24.0).forEach(Entity::discard);
+            leave(player);
+        }).thenSucceed();
+    }
+
+    /** As presas ferem; com um cogumelo vermelho o casal faz um filhote, que não ataca ninguém. */
+    @GameTest(environment = CALM, maxTicks = 4000, skyAccess = true, padding = 24)
+    public void alexTusklinsGoreAndBreed(GameTestHelper helper) {
+        field(helper, Blocks.SNOW_BLOCK);
+        List<Tusklin> pair = List.of(strong(born(helper, "tusklin", 2.0, 4.0)), born(helper, "tusklin", 6.0, 4.0));
+        Mob foe = sturdy(helper, 3.0, 1.0, 11.0);
+        Player player = player(helper, 4.0, 4.0);
+        Set<MowzAnim> blows = new HashSet<>();
+        helper.onEachTick(() -> {
+            Tusklin first = pair.getFirst();
+            if (first.isRemoved() || foe.isRemoved()) return;
+            if (first.getTarget() != foe) first.setTarget(foe);
+            // as presas a jogam para os lados: antes que caia do campo, ela volta
+            if (foe.position().distanceTo(helper.absoluteVec(new Vec3(3.0, 1.0, 11.0))) > 7.0) foe.snapTo(helper.absoluteVec(new Vec3(3.0, 1.0, 11.0)), 0.0F, 0.0F);
+            blows.add(first.anim());
+        });
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(bearLeft(foe) > 20.0F && blows.contains(MowzAnim.TUSKLIN_FLING) && (blows.contains(MowzAnim.TUSKLIN_GORE_L) || blows.contains(MowzAnim.TUSKLIN_GORE_R)), "dano " + bearLeft(foe) + ", golpes " + blows)).thenExecute(() -> {
+            foe.discard();
+            for (Tusklin pig : pair) {
+                pig.setTarget(null);
+                use(pig, player, new ItemStack(Items.RED_MUSHROOM));
+                helper.assertTrue(pig.isInLove(), "o cogumelo não agradou");
+            }
+        }).thenWaitUntil(() -> helper.assertTrue(about(helper, Tusklin.class, 24.0).size() == 3, "sem filhote")).thenExecute(() -> {
+            Tusklin baby = about(helper, Tusklin.class, 24.0).stream().filter(Tusklin::isBaby).findFirst().orElseThrow(() -> new AssertionError("o terceiro não é filhote"));
+            use(baby, player, new ItemStack(Items.SADDLE));
+            helper.assertTrue(!baby.isSaddled(), "selou o filhote");
+            // no Nether vira hoglin; aqui a prova chama a mudança
+            Tusklin old = pair.getLast();
+            old.saddle(true);
+            ask(old, "turnHoglin", helper.getLevel());
+            List<? extends Entity> hoglins = helper.getLevel().getEntities(EntityTypes.HOGLIN, helper.getBounds().inflate(24.0), other -> true);
+            helper.assertTrue(old.isRemoved() && hoglins.size() == 1 && about(helper, ItemEntity.class, 24.0).stream().anyMatch(item -> item.getItem().is(Items.SADDLE)), "não virou hoglin: " + hoglins);
+            hoglins.forEach(Entity::discard);
+            about(helper, Tusklin.class, 24.0).forEach(Entity::discard);
+            about(helper, ItemEntity.class, 24.0).forEach(Entity::discard);
+        }).thenSucceed();
+    }
+
+    /** A areia de bolso gasta a areia do inventário e cega quem ela acerta. */
+    @GameTest(environment = CALM, maxTicks = 400)
+    public void alexPocketSandBlinds(GameTestHelper helper) {
+        room(helper);
+        Player player = player(helper, 2.0, 4.0);
+        Mob foe = sturdy(helper, 5.0, 1.0, 4.0);
+        ItemStack pocket = new ItemStack(AlexItems.POCKET_SAND);
+        player.setItemInHand(InteractionHand.MAIN_HAND, pocket);
+        helper.assertTrue(!pocket.use(helper.getLevel(), player, InteractionHand.MAIN_HAND).consumesAction(), "atira sem areia");
+        player.getInventory().add(new ItemStack(Items.RED_SAND, 5));
+        face(player, foe);
+        player.setXRot(10.0F);
+        pocket.use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
+        helper.assertTrue(player.getInventory().countItem(Items.RED_SAND) == 4 && pocket.getDamageValue() == 1, "gastou errado");
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(foe.hasEffect(MobEffects.BLINDNESS) && bearLeft(foe) > 0.0F, "não cegou: dano " + bearLeft(foe))).thenExecute(foe::discard).thenSucceed();
     }
 }

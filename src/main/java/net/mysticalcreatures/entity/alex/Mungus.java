@@ -331,6 +331,10 @@ public final class Mungus extends AlexCreature {
     public boolean hurtServer(ServerLevel level, DamageSource source, float damage) {
         boolean hurt = super.hurtServer(level, source, damage);
         if (hurt) this.unbeam();
+        // os bunfungus em volta tomam as dores dele
+        if (hurt && source.getEntity() instanceof LivingEntity foe) {
+            for (Bunfungus friend : level.getEntitiesOfClass(Bunfungus.class, this.getBoundingBox().inflate(16.0, 10.0, 16.0), LivingEntity::isAlive)) friend.defend(foe);
+        }
         return hurt;
     }
 

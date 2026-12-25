@@ -1,6 +1,7 @@
 package net.mysticalcreatures.item;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.function.Function;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.minecraft.ChatFormatting;
@@ -17,6 +18,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
@@ -29,6 +31,7 @@ import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.animal.rabbit.Rabbit;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodProperties;
@@ -40,11 +43,13 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.MobBucketItem;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.ToolMaterial;
+import net.minecraft.world.item.component.BlocksAttacks;
 import net.minecraft.world.item.component.Consumables;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.item.equipment.EquipmentAsset;
 import net.minecraft.world.item.equipment.EquipmentAssets;
@@ -52,13 +57,19 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.portal.TeleportTransition;
+import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.LootPool;
+import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
 import net.minecraft.world.phys.Vec3;
 import net.mysticalcreatures.Kind;
 import net.mysticalcreatures.MysticalCreatures;
 import net.mysticalcreatures.entity.alex.AlexEffects;
 import net.mysticalcreatures.entity.alex.AlexShot;
+import net.mysticalcreatures.entity.alex.Bunfungus;
+import net.mysticalcreatures.entity.alex.Flutter;
 import net.mysticalcreatures.entity.alex.VoidPortal;
 import net.mysticalcreatures.entity.alex.VoidWorm;
 import org.jspecify.annotations.Nullable;
@@ -67,10 +78,14 @@ import org.jspecify.annotations.Nullable;
 public final class AlexItems {
     public static Item BONE_SERPENT_TOOTH, FARSEER_ARM, SOUL_HEART, STRADDLITE, STRADDLE_SADDLE, STRADDLE_HELMET, MOSQUITO_PROBOSCIS, BLOOD_SAC, HEMOLYMPH_SAC, WARPED_MUSCLE, MOSQUITO_LARVA, WARPED_MIXTURE, BLOOD_SPRAYER, HEMOLYMPH_BLASTER, VOID_WORM_EYE, VOID_WORM_MANDIBLE, MYSTERIOUS_WORM, DIMENSIONAL_CARVER, STRADPOLE_BUCKET;
     public static Item CAPSID, CHORUS_ON_A_STICK, COSMIC_COD, COSMIC_COD_BUCKET, MIMICREAM, ELASTIC_TENDON, UNSETTLING_KIMONO, GHOSTLY_PICKAXE, SKREECHER_SOUL, MUNGAL_SPORES;
+    public static Item CENTIPEDE_LEG, DROPBEAR_CLAW, FROSTSTALKER_HORN, GUSTER_EYE, ROCKY_SHELL, FISH_BONES, SKELEWAG_SWORD, PIGSHOES, POTTED_FLUTTER, POCKET_SAND, FROSTSTALKER_HELMET, ROCKY_CHESTPLATE, CENTIPEDE_LEGGINGS, SOMBRERO;
     /** O que o sapo distorcido come. */
     public static final TagKey<Item> INSECTS = TagKey.create(Registries.ITEM, MysticalCreatures.id("insects"));
     private static final TagKey<Item> PICKAXE_REPAIR = TagKey.create(Registries.ITEM, MysticalCreatures.id("repairs_ghostly_pickaxe"));
-    public static final ResourceKey<EquipmentAsset> KIMONO = ResourceKey.create(EquipmentAssets.ROOT_ID, MysticalCreatures.id("unsettling_kimono"));
+    private static final TagKey<Item> SWORD_REPAIR = TagKey.create(Registries.ITEM, MysticalCreatures.id("repairs_skelewag_sword"));
+    public static final ResourceKey<EquipmentAsset> KIMONO = asset("unsettling_kimono");
+    /** Um em cada quarenta escambos de um piglin traz também os sapatos de porco. */
+    private static final float SHOES = 0.025F;
 
     private AlexItems() {}
 
@@ -103,8 +118,33 @@ public final class AlexItems {
         UNSETTLING_KIMONO = item("unsettling_kimono", Item::new, lore(ModItems.armor(ArmorType.CHESTPLATE, 8, 3, 15, 0.0F, 0.0F, SoundEvents.ARMOR_EQUIP_LEATHER, KIMONO).repairable(ItemTags.WOOL), "unsettling_kimono"));
         GHOSTLY_PICKAXE = item("ghostly_pickaxe", GhostlyPickaxe::new, lore(new Item.Properties().pickaxe(new ToolMaterial(BlockTags.INCORRECT_FOR_IRON_TOOL, 700, 20.0F, 2.0F, 14, PICKAXE_REPAIR), 1.0F, -2.8F), "ghostly_pickaxe"));
         SKREECHER_SOUL = item("skreecher_soul", Item::new, new Item.Properties());
-        MUNGAL_SPORES = item("mungal_spores", Item::new, new Item.Properties());
+        MUNGAL_SPORES = item("mungal_spores", Spores::new, lore(new Item.Properties(), "mungal_spores"));
+        CENTIPEDE_LEG = item("centipede_leg", Item::new, new Item.Properties());
+        DROPBEAR_CLAW = item("dropbear_claw", Item::new, new Item.Properties().fireResistant());
+        FROSTSTALKER_HORN = item("froststalker_horn", Item::new, new Item.Properties());
+        GUSTER_EYE = item("guster_eye", Item::new, new Item.Properties());
+        ROCKY_SHELL = item("rocky_shell", Item::new, new Item.Properties());
+        FISH_BONES = item("fish_bones", Item::new, new Item.Properties());
+        // sem espera entre os golpes, e apara como um escudo
+        SKELEWAG_SWORD = item("skelewag_sword", BlockingSword::new, lore(new Item.Properties().sword(new ToolMaterial(BlockTags.INCORRECT_FOR_IRON_TOOL, 430, 6.0F, 0.0F, 14, SWORD_REPAIR), 3.5F, 0.0F)
+                .delayedComponent(DataComponents.BLOCKS_ATTACKS, context -> new BlocksAttacks(0.25F, 1.0F, List.of(new BlocksAttacks.DamageReduction(90.0F, Optional.empty(), 0.0F, 1.0F)),
+                        new BlocksAttacks.ItemDamageFunction(3.0F, 1.0F, 1.0F), Optional.of(context.getOrThrow(DamageTypeTags.BYPASSES_SHIELD)), Optional.of(SoundEvents.SHIELD_BLOCK), Optional.of(SoundEvents.SHIELD_BREAK))), "skelewag_sword"));
+        PIGSHOES = item("pigshoes", Item::new, lore(new Item.Properties().stacksTo(1), "pigshoes"));
+        POTTED_FLUTTER = item("potted_flutter", PottedFlutter::new, lore(new Item.Properties().stacksTo(1).component(DataComponents.BUCKET_ENTITY_DATA, CustomData.EMPTY), "potted_flutter"));
+        POCKET_SAND = item("pocket_sand", PocketSand::new, lore(new Item.Properties().durability(220), "pocket_sand"));
+        FROSTSTALKER_HELMET = item("froststalker_helmet", Item::new, lore(ModItems.armor(ArmorType.HELMET, 9, 3, 15, 0.5F, 0.0F, SoundEvents.ARMOR_EQUIP_LEATHER, asset("froststalker_helmet")).repairable(FROSTSTALKER_HORN), "froststalker_helmet"));
+        ROCKY_CHESTPLATE = item("rocky_chestplate", Item::new, lore(ModItems.armor(ArmorType.CHESTPLATE, 20, 7, 10, 0.5F, 0.0F, SoundEvents.ARMOR_EQUIP_TURTLE, asset("rocky_chestplate")).repairable(ROCKY_SHELL), "rocky_chestplate"));
+        CENTIPEDE_LEGGINGS = item("centipede_leggings", Item::new, lore(ModItems.armor(ArmorType.LEGGINGS, 20, 6, 22, 0.5F, 0.0F, SoundEvents.ARMOR_EQUIP_TURTLE, asset("centipede_leggings")).repairable(CENTIPEDE_LEG), "centipede_leggings"));
+        SOMBRERO = item("sombrero", Item::new, lore(ModItems.armor(ArmorType.HELMET, 14, 2, 30, 0.5F, 0.0F, SoundEvents.ARMOR_EQUIP_LEATHER, asset("sombrero")).repairable(Items.WHEAT), "sombrero"));
+        RockRoll.register();
+        LootTableEvents.MODIFY.register((key, table, source, registries) -> {
+            if (key.equals(BuiltInLootTables.PIGLIN_BARTERING)) table.withPool(LootPool.lootPool().when(LootItemRandomChanceCondition.randomChance(SHOES)).add(LootItem.lootTableItem(PIGSHOES)));
+        });
         LootTableEvents.MODIFY_DROPS.register((table, context, drops) -> GhostlyPickaxe.keep(context, drops));
+    }
+
+    private static ResourceKey<EquipmentAsset> asset(String id) {
+        return ResourceKey.create(EquipmentAssets.ROOT_ID, MysticalCreatures.id(id));
     }
 
     /** O balde precisa do bicho já registrado; os outros itens vêm antes dos bichos. */
@@ -231,6 +271,85 @@ public final class AlexItems {
         public void onDestroyed(ItemEntity item) {
             ItemUtils.onContainerDestroyed(item, kept(item.getItem()).stream().filter(kept -> !kept.isEmpty()));
             item.getItem().remove(DataComponents.CONTAINER);
+        }
+    }
+
+    /** Os esporos do mungo: um coelho que os come vira um bunfungus. */
+    private static final class Spores extends Item {
+        Spores(Properties properties) {
+            super(properties);
+        }
+
+        @Override
+        public InteractionResult interactLivingEntity(ItemStack stack, Player player, LivingEntity target, InteractionHand hand) {
+            if (!(target instanceof Rabbit rabbit) || rabbit.isBaby() || !rabbit.isAlive()) return InteractionResult.PASS;
+            if (player.level() instanceof ServerLevel level) {
+                if (Bunfungus.grownFrom(level, rabbit) == null) return InteractionResult.FAIL;
+                stack.consume(1, player);
+            }
+            return InteractionResult.SUCCESS;
+        }
+    }
+
+    /** A espada do skelewag: segurar o botão a põe na frente, como um escudo. */
+    private static final class BlockingSword extends Item {
+        BlockingSword(Properties properties) {
+            super(properties);
+        }
+
+        @Override
+        public ItemUseAnimation getUseAnimation(ItemStack stack) {
+            return ItemUseAnimation.BLOCK;
+        }
+    }
+
+    /** O vaso com a flutter dentro: posto no chão, ela acorda. */
+    private static final class PottedFlutter extends Item {
+        PottedFlutter(Properties properties) {
+            super(properties);
+        }
+
+        @Override
+        public InteractionResult useOn(UseOnContext context) {
+            if (!(context.getLevel() instanceof ServerLevel level)) return InteractionResult.SUCCESS;
+            BlockPos pos = context.getClickedPos().relative(context.getClickedFace());
+            if (!level.getBlockState(pos).getCollisionShape(level, pos).isEmpty()) return InteractionResult.FAIL;
+            Player player = context.getPlayer();
+            if (Flutter.unpack(level, context.getItemInHand(), Vec3.atBottomCenterOf(pos), context.getRotation() + 180.0F, player) == null) return InteractionResult.FAIL;
+            level.playSound(null, pos, SoundEvents.DECORATED_POT.placeSound().orElseThrow().value(), SoundSource.BLOCKS, 1.0F, 1.0F);
+            if (player == null) context.getItemInHand().shrink(1);
+            else context.getItemInHand().consume(1, player);
+            return InteractionResult.SUCCESS;
+        }
+    }
+
+    /** Atira a areia do inventário na cara dos outros. */
+    private static final class PocketSand extends Item {
+        PocketSand(Properties properties) {
+            super(properties);
+        }
+
+        private static ItemStack sand(Player player) {
+            for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
+                ItemStack stack = player.getInventory().getItem(i);
+                if (stack.is(ItemTags.SAND)) return stack;
+            }
+            return ItemStack.EMPTY;
+        }
+
+        @Override
+        public InteractionResult use(Level level, Player player, InteractionHand hand) {
+            ItemStack stack = player.getItemInHand(hand), sand = sand(player);
+            if (sand.isEmpty() && !player.hasInfiniteMaterials()) return InteractionResult.FAIL;
+            if (level instanceof ServerLevel server) {
+                Vec3 way = player.getViewVector(1.0F);
+                AlexShot.shoot(server, AlexShot.Flavor.SAND, player, player.getEyePosition().add(way.scale(0.6)).subtract(0.0, 0.15, 0.0), way, 1.2, null);
+                level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.SAND.breakSound().orElseThrow().value(), SoundSource.PLAYERS, 0.5F, 0.4F + player.getRandom().nextFloat() * 0.4F);
+                sand.consume(1, player);
+                stack.hurtAndBreak(1, player, hand);
+            }
+            player.getCooldowns().addCooldown(stack, 2);
+            return InteractionResult.SUCCESS;
         }
     }
 

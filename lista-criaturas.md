@@ -1,4 +1,4 @@
-# Mystical Creatures: lista de criaturas (276)
+# Mystical Creatures: lista de criaturas (287)
 
 | id | Nome | Nome em inglês |
 |---|---|---|
@@ -245,6 +245,17 @@
 | underminer | Subminerador | Underminer |
 | skreecher | Skreecher | Skreecher |
 | mungus | Mungo | Mungus |
+| bunfungus | Bunfungo | Bunfungus |
+| centipede | Centopeia das Cavernas | Cave Centipede |
+| dropbear | Dropbear | Dropbear |
+| flutter | Flutter | Flutter |
+| froststalker | Espreitador do Gelo | Froststalker |
+| guster | Guster | Guster |
+| rocky_roller | Rolador Rochoso | Rocky Roller |
+| sea_bear | Urso-do-Mar | Sea Bear |
+| skelewag | Skelewag | Skelewag |
+| sunbird | Pássaro-Sol | Sunbird |
+| tusklin | Tusklin | Tusklin |
 | elokosa_howler | Elokosa Uivante | Elokosa Howler |
 | elokosa | Elokosa | Elokosa |
 | sculptor | Tongbi, o Escultor | Tongbi, the Sculptor |

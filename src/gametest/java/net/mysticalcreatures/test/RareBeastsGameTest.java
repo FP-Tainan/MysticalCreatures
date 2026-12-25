@@ -230,7 +230,9 @@ public class RareBeastsGameTest {
         boolean[] shooting = {false};
         helper.onEachTick(() -> {
             if (king.getSkin() == 1) shooting[0] = true;
-            if (!shooting[0] && level.getGameTime() % 10 == 0) {
+            // cada golpe tem uma chance em sete: são golpes bastantes para o azar não contar
+            if (!shooting[0] && level.getGameTime() % 2 == 0) {
+                king.setHealth(king.getMaxHealth());
                 king.damageCooldownTime = 0;
                 king.hurtServer(level, level.damageSources().generic(), 1.0F);
             }

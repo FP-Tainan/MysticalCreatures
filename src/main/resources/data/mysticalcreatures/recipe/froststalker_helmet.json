@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " h ",
+    "iii",
+    "i i"
+  ],
+  "key": {
+    "h": "mysticalcreatures:froststalker_horn",
+    "i": "minecraft:packed_ice"
+  },
+  "result": {
+    "id": "mysticalcreatures:froststalker_helmet"
+  }
+}

@@ -43,6 +43,10 @@
     "mysticalcreatures:spectre",
     "mysticalcreatures:warped_toad",
     "mysticalcreatures:skreecher",
-    "mysticalcreatures:underminer"
+    "mysticalcreatures:underminer",
+    "mysticalcreatures:sunbird",
+    "mysticalcreatures:guster",
+    "mysticalcreatures:flutter",
+    "mysticalcreatures:dropbear"
   ]
 }

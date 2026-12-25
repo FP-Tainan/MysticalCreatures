@@ -174,7 +174,7 @@ public final class IceRenderers {
             case DREAD_THRALL, DREAD_KNIGHT, DREAD_LICH, DREAD_GHOUL -> 0.95F;
             case DREAD_QUEEN -> 1.15F;
             case MYRMEX_WORKER, MYRMEX_SOLDIER, MYRMEX_SENTINEL, MYRMEX_ROYAL, MYRMEX_QUEEN, MYRMEX_SWARMER -> MyrmexRenderers.size(species, state.ice.stage);
-            default -> species.isAlex() ? AlexRenderers.size(species) : 1.0F;
+            default -> species.isAlex() ? AlexRenderers.size(species) * (state.ice.baby ? AlexRenderers.young(species) : 1.0F) : 1.0F;
         } * state.ice.size;
         if (size != 1.0F) poseStack.scale(size, size, size);
         if (species == Kind.Ice.SIREN) poseStack.translate(0.0F, 0.0F, -0.5F);

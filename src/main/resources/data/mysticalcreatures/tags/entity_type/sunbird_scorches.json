@@ -1,0 +1,11 @@
+{
+  "values": [
+    "#minecraft:skeletons",
+    "#minecraft:zombies",
+    "minecraft:phantom",
+    "minecraft:wither",
+    "minecraft:warden",
+    "mysticalcreatures:soul_vulture",
+    "mysticalcreatures:skelewag"
+  ]
+}

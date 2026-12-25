@@ -29,6 +29,9 @@ public final class CosmawModel extends CitadelModel {
 
     @Override
     protected void move(float f, float f1, float age, float yaw, float pitch) {
+        if (ice.baby) {
+            scale(part("eyesBase"), 1.5F);
+        }
         float walkSpeed = 0.7F;
         float walkDegree = 0.4F;
         float idleSpeed = 0.1F;

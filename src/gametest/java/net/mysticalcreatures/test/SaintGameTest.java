@@ -57,7 +57,7 @@ import net.mysticalcreatures.world.SaintHome;
 
 /** O Saint's Dragons (fatia 24): os golpes de cada raça, a doma, os ovos, a Ivy, os pequenos e as moradas. */
 public class SaintGameTest {
-    private static final String CALM = "mysticalcreatures:ice", GUEST = "mysticalcreatures:ice_guest", NIGHT = "mysticalcreatures:ice_night", SKY = "mysticalcreatures:ice_sky", GRIEF = "mysticalcreatures:ice_grief", HALL = "mysticalcreatures:ice_hall", RAIN = "mysticalcreatures:ice_rain";
+    private static final String CALM = "mysticalcreatures:ice", GUEST = "mysticalcreatures:ice_guest", NIGHT = "mysticalcreatures:ice_night", SKY = "mysticalcreatures:ice_sky", GRIEF = "mysticalcreatures:ice_grief", HALL = "mysticalcreatures:ice_hall", STORM = "mysticalcreatures:ice_storm";
 
     /** Uma caixa que nem a pancada do hobgoblin quebra, com o chão pedido. */
     private static void room(GameTestHelper helper, net.minecraft.world.level.block.Block floor) {
@@ -693,7 +693,7 @@ public class SaintGameTest {
     }
 
     /** O Raevyx chama o temporal e, carregado, morde mais forte; a faísca salta para o vizinho. */
-    @GameTest(environment = RAIN, maxTicks = 400, skyAccess = true, padding = 24)
+    @GameTest(environment = STORM, maxTicks = 400, skyAccess = true, padding = 24)
     public void saintRaevyxCallsTheStorm(GameTestHelper helper) {
         field(helper);
         ServerLevel level = helper.getLevel();
