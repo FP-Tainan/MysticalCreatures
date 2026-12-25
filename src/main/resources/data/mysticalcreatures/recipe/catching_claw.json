@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": "mysticalcreatures:heavy_claw",
+    "R": "minecraft:fishing_rod"
+  },
+  "pattern": [
+    "CC",
+    "CR"
+  ],
+  "result": {
+    "id": "mysticalcreatures:catching_claw"
+  }
+}

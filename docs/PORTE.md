@@ -669,8 +669,9 @@ Goblins da taverna e da caravana do Goblins Tyranny:
 - **Nomes.** Ogre virou hobgoblin, cave_ogre virou ciclope das cavernas (`cave_cyclops`), hell_ogre virou
   `hell_hobgoblin` e golem virou `dirt_golem`, como você pediu. O goblin e o imp têm os ids `fang_goblin` e `fang_imp`,
   porque os nomes curtos já eram de outros mods. Lobisomem, esqueleto de prata, escorpião e fantasma são dos outros mods.
-- **O verme roxo só sai do ovo ou de comando**, porque no original ele não nasce sozinho em lugar nenhum. O mímico toma o
-  lugar de baús das masmorras e das estruturas, como lá.
+- **O verme roxo vem com o mundo nos desertos e nas planícies**, a seu pedido (25/12/2026; no original ele só sai do ovo). É raro, um a
+  cada 250 pedaços do mundo desses biomas, nunca a menos de 400 blocos do centro nem colado a uma vila (`WildBeasts`). Só aparece em
+  terreno ainda não explorado. O mímico toma o lugar de baús das masmorras e das estruturas, como lá.
 - **Corpo do verme.** Cada parte dele leva golpe onde está desenhada. O original fazia o cliente mandar as posições; aqui o
   servidor calcula os ossos pela animação, então ninguém trapaceia. Braços e partes não ficam no disco.
 - **Mexer no mundo** depende de `mobGriefing`: o golem arrancar blocos e deixar entulho, o goblin roubar.
@@ -683,9 +684,13 @@ Goblins da taverna e da caravana do Goblins Tyranny:
 - **Som.** O passo do golem e do hobgoblin saía com volume 10 a 12, ouvido a mais de 150 blocos; aqui é 2.
 - **Congelado** só vem do golem de gelo, do totem de gelo e da nevasca. O imp marca uma vez por investida.
 - **Poção de peçonha** leva os ferrões do nosso escorpião (Mo'Creatures), já que os do Fangs ficaram fora.
-- **Fora:** garra de captura, sela reforçada, machadinha, flecha veloz, armadilha de urso, equipamento de presa, de pelo e de
-  escorpião, lanterna vil, bloco fantasma, os encantamentos e as conquistas: nenhum deles é preciso para as 15. A garra
-  pesada cai do hobgoblin, mas ainda não serve para nada, porque o que se fazia com ela está nesse grupo.
+- **Garra de captura** (25/12/2026, a seu pedido: dar serventia à garra pesada). Três garras pesadas e uma vara de pesca, como no original,
+  e a de netherita na bancada de ferraria. O primeiro uso lança o gancho, que fere e prende; o segundo atira o alvo para onde você mira. O
+  hobgoblin passou a soltar a garra pesada (zero ou uma), que no original só vem do urso-coruja, do shrike e do lobisomem. Quem nada
+  empurra, como os chefes, só leva o golpe. O golpe do gancho é o da garra (3, ou 4 a de netherita), e o puxão vale inteiro: no original o
+  golpe, dado depois do empurrão, o enfraquecia. Os dois encantamentos que só servem a ela ficaram fora.
+- **Fora:** sela reforçada, machadinha, flecha veloz, armadilha de urso, equipamento de presa, de pelo e de
+  escorpião, lanterna vil, bloco fantasma, os encantamentos e as conquistas: nenhum deles é preciso para as 15.
 
 ## O que as fatias 17 e 18 decidiram (23/12/2026, pode ser revisto)
 
@@ -830,6 +835,7 @@ Goblins da taverna e da caravana do Goblins Tyranny:
 - **Trabalho.** Elas andam pela planta do formigueiro, de ponto em ponto, em vez de procurar caminho às cegas. A operária carrega ovos e
   larvas para o berçário, colhe plantas de dia, junta o que está largado e enche os casulos do celeiro; o soldado escolta uma operária;
   a sentinela sai, se enterra e agarra quem passa; a princesa toma sol e voa. Nada disso quebra bloco com `mobGriefing` desligado.
+  Elas escalam paredes; no teto, ou quando desistem de aonde iam, largam a parede (até 25/12/2026 podiam ficar presas lá em cima).
 - **Infância.** O ovo só choca debaixo de um teto. Larva e pupa duram dez minutos cada uma e não saem do lugar.
 - **Rainha myrmex.** Duas princesas de voo se casam longe de outra colônia, uma vira rainha e cava um formigueiro pequeno, com a planta
   deste mod. A que sai do ovo que um jogador pôs no chão já nasce obedecendo a ele.
@@ -1672,7 +1678,9 @@ com a textura do original. Sem saque (o original só soltava o que ela levava).
   volta; o golem de gelo congela e larga peixe; o goblin rouba e foge; o dardo; a marca do imp; domar o
   urso-coruja e a pancada dele; a nevasca e as penas; o morcego, o olho maligno e o fantasma de fogo; o mímico engole, guarda e devolve; a
   planta e o broto comem; o verme sai, ataca e cospe; o ácido gasta a armadura; as poções; o forcado, a zarabatana, o totem e as
-  armaduras. Rodam nos lotes `fangs*`.
+  armaduras; a garra de captura prende, atira e poupa quem nada empurra; o verme roxo nasce nos biomas dele, longe das vilas. Rodam nos
+  lotes `fangs*`.
+- `ClawClientTest` (cliente): fotos da garra de captura guardada, com o gancho cravado num hobgoblin, por dentro e por fora, e do puxão.
 - `FangClientTest` (cliente): fotos das 15 paradas, atacando, dormindo e voando, dos itens na mão, das armaduras e dos
   efeitos; e confere que os ossos do verme calculados no servidor caem onde o modelo é desenhado.
 
@@ -1702,7 +1710,7 @@ com a textura do original. Sem saque (o original só soltava o que ela levava).
 
 - `DreadGameTest`: os golpes, os gestos e os saques dos sete, o limite de servos, a chave, a rainha ferida e o que some com ela.
 - `DreadClientTest` (cliente): fotos dos sete em cada pose, do cavaleiro montado, das caveiras e dos itens.
-- `MyrmexGameTest`: as fases, os ovos, a confiança, os golpes, o trabalho da operária, o casamento, o enxame, as trocas, a rainha que
+- `MyrmexGameTest`: as fases, os ovos, a confiança, os golpes, o trabalho da operária, a parede que ela larga, o casamento, o enxame, as trocas, a rainha que
   cava e o formigueiro grande, com todo ponto da planta conferido.
 - `MyrmexClientTest` (cliente): fotos das castas das duas raças, da infância, do enxame, dos blocos e dos itens.
 - `DwellingClientTest` (cliente): as moradas da fatia 23 num mundo de semente fixa, como em `HomeClientTest`.

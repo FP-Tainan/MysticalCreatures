@@ -76,13 +76,17 @@ public class Naga extends MowzieCreature {
     static boolean mayBeBorn(ServerLevelAccessor level, BlockPos pos) {
         BlockState ground = level.getBlockState(pos.below());
         if (!ground.is(BlockTags.ANIMALS_SPAWNABLE_ON) && !ground.is(BlockTags.BASE_STONE_OVERWORLD) || !level.canSeeSkyFromBelowWater(pos)) return false;
-        ServerLevel world = level.getLevel();
+        return !nearPeople(level.getLevel(), pos);
+    }
+
+    /** Se há uma vila ou um posto de saqueadores marcado a até três pedaços do mundo daqui. */
+    public static boolean nearPeople(ServerLevel world, BlockPos pos) {
         var sets = world.registryAccess().lookupOrThrow(Registries.STRUCTURE_SET);
         for (var key : java.util.List.of(BuiltinStructureSets.VILLAGES, BuiltinStructureSets.PILLAGER_OUTPOSTS)) {
             Holder<StructureSet> set = sets.get(key).orElse(null);
-            if (set != null && world.getChunkSource().getGeneratorState().hasStructureChunkInRange(set, pos.getX() >> 4, pos.getZ() >> 4, 3)) return false;
+            if (set != null && world.getChunkSource().getGeneratorState().hasStructureChunkInRange(set, pos.getX() >> 4, pos.getZ() >> 4, 3)) return true;
         }
-        return true;
+        return false;
     }
 
     @Override

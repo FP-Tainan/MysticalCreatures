@@ -24,6 +24,7 @@ import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.Goal;
@@ -45,6 +46,7 @@ import net.minecraft.world.item.trading.MerchantOffers;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
@@ -290,7 +292,8 @@ public abstract class Myrmex extends IceCreature implements Merchant {
             this.refreshDimensions();
         }
         if (!(this.level() instanceof ServerLevel level)) return;
-        this.mark(CLIMBING, this.horizontalCollision && this.isGrown());
+        // no teto ela larga a parede, como no original
+        this.mark(CLIMBING, this.horizontalCollision && (this.onGround() || !this.verticalCollision) && this.isGrown());
         if (this.isDeadOrDying()) return;
         if (!this.isGrown()) this.grow(level);
     }
@@ -302,9 +305,44 @@ public abstract class Myrmex extends IceCreature implements Merchant {
 
     @Override
     protected PathNavigation createNavigation(Level level) {
-        PathNavigation navigation = new WallClimberNavigation(this, level);
+        PathNavigation navigation = new Tunnels(this, level);
         navigation.setMaxVisitedNodesMultiplier(4.0F);
         return navigation;
+    }
+
+    /**
+     * Sobe paredes para chegar aonde quer. A do jogo segue empurrando contra a parede depois que ela desiste do passeio, e
+     * a formiga ficava presa lá em cima; esta para quando mandam parar.
+     */
+    private static final class Tunnels extends WallClimberNavigation {
+        private boolean halted;
+
+        Tunnels(Mob mob, Level level) {
+            super(mob, level);
+        }
+
+        @Override
+        public Path createPath(BlockPos pos, int reach) {
+            this.halted = false;
+            return super.createPath(pos, reach);
+        }
+
+        @Override
+        public Path createPath(Entity target, int reach) {
+            this.halted = false;
+            return super.createPath(target, reach);
+        }
+
+        @Override
+        public void stop() {
+            super.stop();
+            this.halted = true;
+        }
+
+        @Override
+        public void tick() {
+            if (!this.halted || !this.isDone()) super.tick();
+        }
     }
 
     @Override

@@ -1,0 +1,14 @@
+{
+  "model": {
+    "type": "minecraft:condition",
+    "property": "mysticalcreatures:catching_claw/cast",
+    "on_false": {
+      "type": "minecraft:model",
+      "model": "mysticalcreatures:item/catching_claw"
+    },
+    "on_true": {
+      "type": "minecraft:model",
+      "model": "mysticalcreatures:item/catching_claw_cast"
+    }
+  }
+}

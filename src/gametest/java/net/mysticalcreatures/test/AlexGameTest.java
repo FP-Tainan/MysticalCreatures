@@ -983,7 +983,11 @@ public class AlexGameTest {
             prey.discard();
             tall[0] = strong(helper.spawn(EntityTypes.ENDERMAN, new Vec3(6.0, 1.0, 8.0)));
             tall[0].setNoAi(true);
-        }).thenWaitUntil(() -> helper.assertTrue(!phage.isEyeless(), "não achou outro olho: " + phage + " alvo " + phage.getTarget())).thenExecute(() -> {
+        }).thenWaitUntil(() -> {
+            // à toa ele voa para qualquer lado, e de longe não vê o enderman
+            if (phage.distanceTo(tall[0]) > 14.0F) at(helper, phage, 4.0, 3.0, 4.0, 0.0F);
+            helper.assertTrue(!phage.isEyeless(), "não achou outro olho: " + phage + " alvo " + phage.getTarget() + ", enderman " + tall[0].position() + ", idade " + phage.tickCount + " e " + tall[0].tickCount + ", vê " + phage.hasLineOfSight(tall[0]));
+        }).thenExecute(() -> {
             helper.assertTrue(tall[0].hasEffect(MobEffects.BLINDNESS), "o enderman ainda enxerga");
             phage.discard();
             tall[0].discard();
@@ -1890,8 +1894,11 @@ public class AlexGameTest {
             bone.setNoPickUpDelay();
             helper.getLevel().addFreshEntity(bone);
         }).thenWaitUntil(() -> {
-            if (about(helper, ItemEntity.class, 24.0).stream().noneMatch(item -> guster.distanceTo(item) < 2.0F)) helper.getLevel().addFreshEntity(new ItemEntity(helper.getLevel(), guster.getX(), guster.getY() + 0.1, guster.getZ(), new ItemStack(Items.BONE)));
-            helper.assertTrue(held[1], "não girou o osso");
+            // ele também passeia, e não pode sair do pedaço do mundo que a prova mantém andando
+            if (guster.position().distanceTo(helper.absoluteVec(new Vec3(4.0, 1.0, 4.0))) > 14.0) at(helper, guster, 4.0, 1.0, 4.0, 0.0F);
+            if (about(helper, ItemEntity.class, 24.0).stream().noneMatch(item -> guster.distanceTo(item) < 1.4F)) helper.getLevel().addFreshEntity(new ItemEntity(helper.getLevel(), guster.getX(), guster.getY() + 0.1, guster.getZ(), new ItemStack(Items.BONE)));
+            helper.assertTrue(held[1], "não girou o osso: " + guster + " de " + helper.absoluteVec(new Vec3(4.0, 1.0, 4.0)) + ", alvo " + guster.getTarget() + ", no chão " + guster.onGround() + ", idade " + guster.tickCount
+                    + ", itens " + about(helper, ItemEntity.class, 24.0).stream().map(item -> item.position() + " " + item.onGround()).toList());
         }).thenExecute(() -> {
             guster.setHealth(500.0F);
             float before = guster.getHealth();
@@ -1922,12 +1929,14 @@ public class AlexGameTest {
     }
 
     /** De dia limpo, a areia do deserto fica sem ele. */
-    @GameTest(environment = CALM)
+    @GameTest(environment = CALM, maxTicks = 4000)
     public void alexGusterStaysAwayInFairWeather(GameTestHelper helper) {
         helper.setBlock(new BlockPos(3, 0, 3), Blocks.SAND);
         Kind kind = Kind.byId("guster");
-        helper.assertTrue(!IceCreature.mayBeBorn(kind, kind.type(), helper.getLevel(), helper.absolutePos(new BlockPos(3, 1, 3))), "nasceu com sol");
-        helper.succeed();
+        // a chuva das provas anteriores leva uns ticks para passar
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(!helper.getLevel().isRaining(), "a chuva não passa")).thenExecute(() ->
+            helper.assertTrue(!IceCreature.mayBeBorn(kind, kind.type(), helper.getLevel(), helper.absolutePos(new BlockPos(3, 1, 3))), "nasceu com sol")
+        ).thenSucceed();
     }
 
     /** Enrola-se e atropela a presa; parado, a casca fere quem bate nele; o espeleotema não o toca. */

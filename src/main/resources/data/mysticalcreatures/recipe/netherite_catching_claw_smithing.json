@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "#minecraft:netherite_tool_materials",
+  "base": "mysticalcreatures:catching_claw",
+  "result": {
+    "id": "mysticalcreatures:netherite_catching_claw"
+  },
+  "template": "minecraft:netherite_upgrade_smithing_template"
+}

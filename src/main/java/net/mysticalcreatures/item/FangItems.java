@@ -49,6 +49,7 @@ import net.minecraft.world.level.storage.loot.providers.number.ints.ResolvableIn
 import net.mysticalcreatures.Kind;
 import net.mysticalcreatures.MysticalCreatures;
 import net.mysticalcreatures.entity.Creature;
+import net.mysticalcreatures.entity.fangs.ClawHook;
 import net.mysticalcreatures.entity.fangs.FangEffects;
 import net.mysticalcreatures.entity.fangs.PoisonousDart;
 import net.mysticalcreatures.entity.fangs.ThrownEvilEye;
@@ -58,7 +59,7 @@ import org.jspecify.annotations.Nullable;
 /** Os itens do Fangs n' Claws que as criaturas da fatia 16 soltam, e o que se faz com eles. */
 public final class FangItems {
     public static Item VILE_FAT, BLACK_HORN, HEAVY_CLAW, GIANT_FEATHER, SNOW_DUVET, OWLBEAR_MEAT, COOKED_OWLBEAR_MEAT, EVIL_EYE, SPECTRAL_ESSENCE, CARNIVOROUS_PLANT_SPROUT;
-    public static Item POISONOUS_DART, BLOWGUN, FIRE_PITCHFORK, HELLFIRE_PITCHFORK, TOTEM_OF_FROST, SHRIKE_TEMPLATE;
+    public static Item POISONOUS_DART, BLOWGUN, FIRE_PITCHFORK, HELLFIRE_PITCHFORK, TOTEM_OF_FROST, SHRIKE_TEMPLATE, CATCHING_CLAW, NETHERITE_CATCHING_CLAW;
     /** Elmo, peitoral, calças e botas. */
     public static final Item[] OWL_ARMOR = new Item[4], SHRIKE_ARMOR = new Item[4];
     private static final ArmorType[] PIECES = {ArmorType.HELMET, ArmorType.CHESTPLATE, ArmorType.LEGGINGS, ArmorType.BOOTS};
@@ -82,6 +83,9 @@ public final class FangItems {
         HELLFIRE_PITCHFORK = ModItems.register("hellfire_pitchfork", Pitchfork::new, pitchfork(256, 7.0, 15, "hellfire_pitchfork"));
         TOTEM_OF_FROST = ModItems.register("totem_of_frost", Item::new, lore(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON), "totem_of_frost"));
         SHRIKE_TEMPLATE = ModItems.register("shrike_upgrade_smithing_template", Item::new, lore(new Item.Properties().rarity(Rarity.UNCOMMON), "shrike_upgrade_smithing_template"));
+
+        CATCHING_CLAW = ModItems.register("catching_claw", CatchingClaw::new, claw(128, 2.0, -3.0F, 14));
+        NETHERITE_CATCHING_CLAW = ModItems.register("netherite_catching_claw", CatchingClaw::new, claw(256, 3.0, -2.8F, 15).fireResistant());
 
         int[] owl = {2, 6, 5, 2}, owlWear = {165, 240, 225, 195}, shrike = {3, 8, 6, 3}, shrikeWear = {363, 528, 495, 429};
         for (int i = 0; i < PIECES.length; i++) {
@@ -116,6 +120,18 @@ public final class FangItems {
         return ModItems.armor(type, 15, defense, enchantment, toughness, 0.0F, sound, asset).durability(durability).attributes(modifiers.build()).repairable(GIANT_FEATHER);
     }
 
+    private static Item.Properties claw(int durability, double damage, float speed, int enchantment) {
+        ItemAttributeModifiers modifiers = ItemAttributeModifiers.builder()
+                .add(Attributes.ATTACK_DAMAGE, new AttributeModifier(Item.BASE_ATTACK_DAMAGE_ID, damage, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
+                .add(Attributes.ATTACK_SPEED, new AttributeModifier(Item.BASE_ATTACK_SPEED_ID, speed, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
+                .build();
+        return lore(new Item.Properties().durability(durability).attributes(modifiers).enchantable(enchantment).repairable(HEAVY_CLAW), "catching_claw");
+    }
+
+    public static boolean isCatchingClaw(ItemStack stack) {
+        return stack.getItem() instanceof CatchingClaw;
+    }
+
     private static Item.Properties pitchfork(int durability, double damage, int enchantment, String lore) {
         ItemAttributeModifiers modifiers = ItemAttributeModifiers.builder()
                 .add(Attributes.ATTACK_DAMAGE, new AttributeModifier(Item.BASE_ATTACK_DAMAGE_ID, damage, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
@@ -129,6 +145,33 @@ public final class FangItems {
     }
 
     // ---------------------------------------------------------------- os itens
+
+    /** Lança o gancho; usada de novo, puxa a linha e atira quem ele prendeu para onde o dono mira. */
+    public static class CatchingClaw extends Item {
+        public CatchingClaw(Properties properties) {
+            super(properties);
+        }
+
+        @Override
+        public InteractionResult use(Level level, Player player, InteractionHand hand) {
+            if (level instanceof ServerLevel server) {
+                ItemStack stack = player.getItemInHand(hand);
+                ClawHook hook = ClawHook.of(player);
+                boolean netherite = stack.is(NETHERITE_CATCHING_CLAW);
+                float pitch = 0.4F / (level.getRandom().nextFloat() * 0.4F + 0.8F);
+                if (hook != null) {
+                    level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.FISHING_BOBBER_RETRIEVE, SoundSource.PLAYERS, 1.0F, pitch);
+                    stack.hurtAndBreak(hook.reel(server, player), player, hand);
+                } else {
+                    level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.FISHING_BOBBER_THROW, SoundSource.PLAYERS, 0.5F, pitch);
+                    Projectile.spawnProjectile(new ClawHook(level, player, netherite), server, stack,
+                            shot -> shot.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0F, netherite ? 1.8F : 1.5F, netherite ? 0.8F : 1.0F));
+                    player.awardStat(Stats.ITEM_USED.get(this));
+                }
+            }
+            return InteractionResult.SUCCESS;
+        }
+    }
 
     /** Arremessado, cega em volta e mata as pragas voadoras. */
     public static class EvilEye extends Item implements ProjectileItem {

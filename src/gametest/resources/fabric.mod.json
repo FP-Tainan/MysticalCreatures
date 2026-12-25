@@ -50,6 +50,7 @@
       "net.mysticalcreatures.test.LuminousClientTest",
       "net.mysticalcreatures.test.LuminousBossesClientTest",
       "net.mysticalcreatures.test.MocClientTest",
+      "net.mysticalcreatures.test.ClawClientTest",
       "net.mysticalcreatures.test.FangClientTest",
       "net.mysticalcreatures.test.MountsClientTest",
       "net.mysticalcreatures.test.DwarfsClientTest",

@@ -42,6 +42,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.level.levelgen.structure.BuiltinStructureSets;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureSet;
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
@@ -1151,6 +1152,23 @@ public class MowzGameTest {
         }).thenWaitUntil(() -> helper.assertTrue(naga.anim() == MowzAnim.NAGA_DODGE, "não desviou")).thenSucceed();
     }
 
+    /** Ela não nasce a três pedaços ou menos de uma vila, e longe das vilas e dos postos nasce. */
+    @GameTest(environment = CALM)
+    public void nagaKeepsAwayFromVillages(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        var sets = level.registryAccess().lookupOrThrow(Registries.STRUCTURE_SET);
+        var villages = (RandomSpreadStructurePlacement) sets.getOrThrow(BuiltinStructureSets.VILLAGES).value().placement();
+        var village = villages.getPotentialStructureChunk(level.getChunkSource().getGeneratorState().getLevelSeed(), 0, 0);
+        for (int[] off : new int[][] {{0, 0}, {3, 0}, {0, -3}, {-3, 3}}) {
+            BlockPos beside = new BlockPos((village.x() + off[0] << 4) + 8, 64, (village.z() + off[1] << 4) + 8);
+            helper.assertTrue(Naga.nearPeople(level, beside), "não viu a vila a " + off[0] + ", " + off[1]);
+        }
+        int free = 0;
+        for (int x = 0; x < 34; x++) for (int z = 0; z < 34; z++) if (!Naga.nearPeople(level, new BlockPos(x << 4, 64, z << 4))) free++;
+        helper.assertTrue(free > 34 * 34 / 2, "quase não sobra lugar para ela: " + free);
+        helper.succeed();
+    }
+
     /** Com a cabeça ligada e sem presa, ela levanta voo do chão e segue no ar. */
     @GameTest(environment = CALM, maxTicks = 4000, skyAccess = true)
     public void nagaTakesOffAndGlides(GameTestHelper helper) {
@@ -1158,10 +1176,12 @@ public class MowzGameTest {
         BlockPos pos = helper.absolutePos(new BlockPos(3, 1, 3));
         Naga[] flyer = {null};
         double[] floor = {0.0};
+        // o servidor sorteia onde ficam as arenas, e de vez em quando esta cai ao lado de uma vila, onde ela não nasce
+        boolean free = !Naga.nearPeople(helper.getLevel(), pos);
         // a luz do céu pode levar uns ticks para chegar aqui
         helper.startSequence().thenWaitUntil(() -> {
             Skylight.settle(helper);
-            helper.assertTrue((boolean) natural("naga", helper, pos), "a naga a céu aberto na pedra");
+            helper.assertTrue(natural("naga", helper, pos) == free, "a naga a céu aberto na pedra, longe das vilas: " + free);
         }).thenExecute(() -> {
             helper.setBlock(new BlockPos(3, 0, 3), Blocks.OAK_PLANKS);
             helper.assertFalse((boolean) natural("naga", helper, pos), "a naga na madeira");
@@ -1177,7 +1197,7 @@ public class MowzGameTest {
             helper.assertTrue(naga.getHealth() == naga.getMaxHealth(), "se machucou");
         }).thenExecute(() -> {
             flyer[0].discard();
-            helper.assertTrue((boolean) natural("naga", helper, pos), "a naga a céu aberto, de novo");
+            helper.assertTrue(natural("naga", helper, pos) == free, "a naga a céu aberto, de novo, longe das vilas: " + free);
             for (int x = 0; x <= 7; x++) for (int z = 0; z <= 7; z++) helper.setBlock(new BlockPos(x, 6, z), Blocks.STONE);
         }).thenWaitUntil(() -> {
             Skylight.settle(helper);

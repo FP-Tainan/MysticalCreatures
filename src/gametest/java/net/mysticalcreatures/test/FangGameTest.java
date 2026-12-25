@@ -36,12 +36,15 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
+import net.minecraft.world.level.levelgen.structure.BuiltinStructures;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.mysticalcreatures.Kind;
 import net.mysticalcreatures.MysticalCreatures;
@@ -49,6 +52,7 @@ import net.mysticalcreatures.entity.Creature;
 import net.mysticalcreatures.entity.fangs.AcidCloud;
 import net.mysticalcreatures.entity.fangs.AcidSplit;
 import net.mysticalcreatures.entity.fangs.CarnivorousPlant;
+import net.mysticalcreatures.entity.fangs.ClawHook;
 import net.mysticalcreatures.entity.fangs.DartGoblin;
 import net.mysticalcreatures.entity.fangs.DirtGolem;
 import net.mysticalcreatures.entity.fangs.EvilBat;
@@ -69,6 +73,7 @@ import net.mysticalcreatures.entity.fangs.ThrownPitchfork;
 import net.mysticalcreatures.entity.fangs.WormArm;
 import net.mysticalcreatures.entity.fangs.WormPart;
 import net.mysticalcreatures.item.FangItems;
+import net.mysticalcreatures.world.WildBeasts;
 
 /** As 15 criaturas do Fangs n' Claws (fatia 16): números, golpes, truques, efeitos e itens. */
 public class FangGameTest {
@@ -217,7 +222,7 @@ public class FangGameTest {
     @GameTest(environment = CALM)
     public void lootMatchesTheOriginal(GameTestHelper helper) {
         Player killer = player(helper, 2, 2);
-        Object[][] table = {{"hobgoblin", "hobgoblin", Set.of(FangItems.VILE_FAT)}, {"dirt_golem", "ice_golem", Set.of(FangItems.TOTEM_OF_FROST)}, {"fang_imp", "fang_imp", Set.of(Items.GOLD_NUGGET, FangItems.FIRE_PITCHFORK)},
+        Object[][] table = {{"hobgoblin", "hobgoblin", Set.of(FangItems.VILE_FAT, FangItems.HEAVY_CLAW)}, {"dirt_golem", "ice_golem", Set.of(FangItems.TOTEM_OF_FROST)}, {"fang_imp", "fang_imp", Set.of(Items.GOLD_NUGGET, FangItems.FIRE_PITCHFORK)},
                 {"owlbear", "owlbear", Set.of(FangItems.HEAVY_CLAW, FangItems.GIANT_FEATHER, FangItems.OWLBEAR_MEAT)}, {"evil_bat", "evil_bat", Set.of(FangItems.EVIL_EYE)},
                 {"fire_ghost", "fire_ghost", Set.of(FangItems.SPECTRAL_ESSENCE, Items.COAL)}, {"carnivorous_plant", "fangs/carnivorous_plant", Set.of(FangItems.CARNIVOROUS_PLANT_SPROUT)},
                 {"carnivorous_plant", "fangs/carnivorous_plant_sprout", Set.of()}, {"mimic", "mimic", Set.of()}, {"purple_worm", "purple_worm", Set.of()}};
@@ -789,6 +794,103 @@ public class FangGameTest {
             helper.assertTrue(bear.hasEffect(FangEffects.HELLFIRE_FLAMEBRAND), "o forcado arremessado não marcou");
             helper.assertTrue(bear.getHealth() == 23.0F, "o forcado arremessado deixou " + bear.getHealth());
         });
+    }
+
+    /** O gancho crava, fere e, no puxão, atira quem está preso para onde o dono mira. */
+    @GameTest(environment = ITEMS, maxTicks = 100)
+    public void catchingClawFlingsWhereTheOwnerAims(GameTestHelper helper) {
+        room(helper);
+        ServerLevel level = helper.getLevel();
+        Player player = player(helper, 1.5, 3.5);
+        Mob bear = dummy(helper, 5.5, 3.5);
+        ItemStack claw = new ItemStack(FangItems.CATCHING_CLAW);
+        player.setItemInHand(InteractionHand.MAIN_HAND, claw);
+        player.snapTo(player.position(), -90.0F, 12.0F);
+        claw.use(level, player, InteractionHand.MAIN_HAND);
+        int[] step = new int[1];
+        helper.onEachTick(() -> {
+            ClawHook hook = ClawHook.of(player);
+            switch (step[0]) {
+                case 0 -> {
+                    helper.assertTrue(hook != null && !hook.isNetherite(), "o gancho sumiu antes de cravar");
+                    if (!hook.hasCaught()) return;
+                    helper.assertTrue(hook.caught() == bear && bear.getHealth() == 27.0F && claw.getDamageValue() == 0, "cravou em " + hook.caught() + " e deixou " + bear.getHealth());
+                    // mira para o sul e um pouco para cima
+                    player.snapTo(player.position(), 0.0F, -30.0F);
+                    claw.use(level, player, InteractionHand.MAIN_HAND);
+                    Vec3 push = bear.getDeltaMovement();
+                    helper.assertTrue(push.length() > 1.0 && push.z > 0.5 && push.y > 0.2 && push.x < 0.0, "o puxão foi " + push);
+                    helper.assertTrue(bear.getHealth() == 24.0F && claw.getDamageValue() == ClawHook.CATCH_COST && ClawHook.of(player) == null, "o puxão deixou " + bear.getHealth() + ", gasto " + claw.getDamageValue());
+                    // quem nada empurra só leva o golpe
+                    bear.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(1.0);
+                    bear.setDeltaMovement(Vec3.ZERO);
+                    bear.damageCooldownTime = 0;
+                    player.snapTo(player.position(), -90.0F, 12.0F);
+                    claw.use(level, player, InteractionHand.MAIN_HAND);
+                    step[0]++;
+                }
+                case 1 -> {
+                    helper.assertTrue(hook != null, "o segundo gancho sumiu");
+                    if (!hook.hasCaught()) return;
+                    claw.use(level, player, InteractionHand.MAIN_HAND);
+                    helper.assertTrue(bear.getDeltaMovement().horizontalDistance() < 1.0E-3 && bear.getHealth() == 18.0F, "moveu quem nada empurra: " + bear.getDeltaMovement() + ", vida " + bear.getHealth());
+                    // no chão vazio, crava e volta quase de graça
+                    player.snapTo(player.position(), 0.0F, 30.0F);
+                    claw.use(level, player, InteractionHand.MAIN_HAND);
+                    step[0]++;
+                }
+                case 2 -> {
+                    helper.assertTrue(hook != null, "o gancho no chão sumiu");
+                    if (!hook.isStuck()) return;
+                    int before = claw.getDamageValue();
+                    claw.use(level, player, InteractionHand.MAIN_HAND);
+                    helper.assertTrue(claw.getDamageValue() == before + ClawHook.EMPTY_COST && ClawHook.of(player) == null, "o puxão vazio gastou " + (claw.getDamageValue() - before));
+                    // a de netherita, e guardada na mochila o gancho some
+                    player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(FangItems.NETHERITE_CATCHING_CLAW));
+                    player.getMainHandItem().use(level, player, InteractionHand.MAIN_HAND);
+                    helper.assertTrue(ClawHook.of(player) != null && ClawHook.of(player).isNetherite(), "a de netherita não lançou o gancho dela");
+                    player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+                    step[0]++;
+                }
+                case 3 -> {
+                    if (hook != null) return;
+                    step[0]++;
+                    helper.succeed();
+                }
+                default -> { }
+            }
+        });
+    }
+
+    /** O verme roxo vem com o mundo nos desertos e nas planícies, longe do centro e das vilas. */
+    @GameTest(skyAccess = true)
+    public void purpleWormLivesInDesertsAndPlains(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        var feature = level.registryAccess().lookupOrThrow(Registries.PLACED_FEATURE).getValueOrThrow(ResourceKey.create(Registries.PLACED_FEATURE, MysticalCreatures.id("wild_purple_worm")));
+        var biomes = level.registryAccess().lookupOrThrow(Registries.BIOME);
+        List<String> wrong = new ArrayList<>();
+        for (var biome : List.of(Biomes.DESERT, Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS)) if (!biomes.getValueOrThrow(biome).getGenerationSettings().hasFeature(feature)) wrong.add("falta em " + biome);
+        for (var biome : List.of(Biomes.FOREST, Biomes.SAVANNA, Biomes.SNOWY_PLAINS, Biomes.BADLANDS, Biomes.BEACH)) if (biomes.getValueOrThrow(biome).getGenerationSettings().hasFeature(feature)) wrong.add("está em " + biome);
+        helper.assertTrue(wrong.isEmpty(), String.join("; ", wrong));
+
+        WildBeasts wild = (WildBeasts) feature.feature().value();
+        var generator = level.getChunkSource().getGenerator();
+        // as arenas ficam muito longe do centro do mundo
+        for (int x = 0; x <= 7; x++) for (int z = 0; z <= 7; z++) helper.setBlock(new BlockPos(x, 0, z), Blocks.SANDSTONE);
+        BlockPos here = helper.absolutePos(new BlockPos(3, 1, 3));
+        var village = level.registryAccess().lookupOrThrow(Registries.STRUCTURE).getValueOrThrow(BuiltinStructures.VILLAGE_DESERT);
+        var beside = level.getChunk((here.getX() >> 4) + 1, here.getZ() >> 4);
+        var before = beside.getAllReferences();
+        beside.setAllReferences(java.util.Map.of(village, new it.unimi.dsi.fastutil.longs.LongOpenHashSet(new long[] {1L})));
+        boolean crowded = wild.place(level, generator, level.getRandom(), here);
+        beside.setAllReferences(before);
+        helper.assertTrue(!crowded, "nasceu ao lado de uma vila");
+        helper.assertTrue(!wild.place(level, generator, level.getRandom(), new BlockPos(100, 100, 100)), "nasceu perto do centro do mundo");
+        helper.assertTrue(wild.place(level, generator, level.getRandom(), here), "não nasceu num chão firme longe de tudo");
+        List<PurpleWorm> worms = level.getEntitiesOfClass(PurpleWorm.class, new AABB(here).inflate(3.0));
+        helper.assertTrue(worms.size() == 1 && worms.getFirst().isHidden() && worms.getFirst().isPersistenceRequired() && worms.getFirst().getY() == here.getY(), "vermes: " + worms);
+        worms.getFirst().discard();
+        helper.succeed();
     }
 
     @GameTest(environment = ITEMS, maxTicks = 60)

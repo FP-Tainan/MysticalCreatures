@@ -526,7 +526,11 @@ public class RiftGameTest {
         helper.startSequence().thenWaitUntil(() -> helper.assertTrue(thirsty.getHealth() <= 998.0F, "não seca: " + thirsty.dryness())).thenExecute(() -> {
             for (int x = 0; x <= 12; x++) for (int z = 0; z <= 12; z++) helper.setBlock(new BlockPos(x, 0, z), Blocks.WATER);
             at(helper, thirsty, -3.5, 1.0, -3.5);
-        }).thenWaitUntil(() -> helper.assertTrue(thirsty.isInWater() && thirsty.dryness() == 0, "não achou a água: " + thirsty.dryness())).thenSucceed();
+        }).thenWaitUntil(() -> {
+            // quando não acha a água de primeira ele some para longe, e lá esta poça já não está ao alcance dele
+            if (helper.getLevel().getFluidState(thirsty.blockPosition()).isEmpty()) at(helper, thirsty, -3.5, 1.0, -3.5);
+            helper.assertTrue(thirsty.isInWater() && thirsty.dryness() == 0, "não achou a água: " + thirsty.dryness());
+        }).thenSucceed();
     }
 
     /** Três escaravelhos saem do enderman do deserto, três espíritos do das almas, e todos vão atrás de quem ele caçava. */

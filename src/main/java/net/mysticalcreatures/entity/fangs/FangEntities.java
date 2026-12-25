@@ -22,6 +22,7 @@ public final class FangEntities {
     public static EntityType<AcidCloud> ACID_CLOUD;
     public static EntityType<WormPart> WORM_PART;
     public static EntityType<WormArm> WORM_ARM;
+    public static EntityType<ClawHook> CLAW_HOOK;
 
     private FangEntities() {}
 
@@ -40,6 +41,7 @@ public final class FangEntities {
         ACID_CLOUD = add("acid_cloud", AcidCloud::new, 12.0F, 6.0F, type -> type.clientTrackingRange(8).updateInterval(20).fireImmune());
         WORM_PART = add("purple_worm_part", WormPart::new, 3.0F, 3.0F, type -> type.clientTrackingRange(10).updateInterval(1).fireImmune().noSave().noSummon());
         WORM_ARM = add("purple_worm_arm", WormArm::new, 1.5F, 7.0F, type -> type.clientTrackingRange(8).updateInterval(1).fireImmune().noSave());
+        CLAW_HOOK = add("claw_hook", ClawHook::new, 0.25F, 0.25F, type -> type.clientTrackingRange(4).updateInterval(5).fireImmune().noSave().noSummon());
     }
 
     private static <T extends Entity> EntityType<T> add(String id, EntityType.EntityFactory<T> factory, float width, float height, UnaryOperator<EntityType.Builder<T>> more) {

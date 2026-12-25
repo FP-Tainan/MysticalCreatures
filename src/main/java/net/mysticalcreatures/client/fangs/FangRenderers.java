@@ -61,6 +61,7 @@ public final class FangRenderers {
     public static void register() {
         FangParticle.register();
         net.minecraft.core.Registry.register(BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, MysticalCreatures.id("pitchfork"), PitchforkItem.Unbaked.MAP_CODEC);
+        net.minecraft.core.Registry.register(BuiltInClientRegistries.CONDITIONAL_ITEM_MODEL_PROPERTY_TYPE, MysticalCreatures.id("catching_claw/cast"), ClawHookRenderer.Cast.CODEC);
         ModelLayerRegistry.registerModelLayer(SplitModel.LAYER, SplitModel::layer);
         EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, FangEntities.FLUNG_BLOCK, BlockRenderer::new);
         EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, FangEntities.POISONOUS_DART, context -> new Shaft(context, "poisonous_dart"));
@@ -73,6 +74,7 @@ public final class FangRenderers {
         EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, FangEntities.ACID_CLOUD, NoopRenderer::new);
         EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, FangEntities.WORM_PART, NoopRenderer::new);
         EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, FangEntities.WORM_ARM, ArmRenderer::new);
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, FangEntities.CLAW_HOOK, ClawHookRenderer::new);
     }
 
     /** O dardo e a pena: a flecha do jogo com outra textura. */

@@ -425,6 +425,22 @@ public class MyrmexGameTest {
                 }).thenSucceed();
     }
 
+    /** Ela sobe a parede atrás do que está do outro lado, e desce quando desiste. */
+    @GameTest(environment = CALM, maxTicks = 4000)
+    public void myrmexLetsGoOfTheWall(GameTestHelper helper) {
+        room(helper);
+        MyrmexWorker worker = ant(helper, "worker", 3.5, 3.5, null);
+        Will.remove(worker);
+        Vec3 beyond = helper.absoluteVec(new Vec3(3.5, 1.0, 12.5));
+        double floor = worker.getY();
+        helper.startSequence().thenWaitUntil(() -> {
+            if (worker.getNavigation().isDone() && worker.tickCount % 20 == 0) worker.getNavigation().moveTo(beyond.x, beyond.y, beyond.z, 1.0);
+            helper.assertTrue(worker.getY() > floor + 3.0, "não sobe: " + (worker.getY() - floor));
+        }).thenExecute(() -> worker.getNavigation().stop()).thenExecuteAfter(200, () ->
+            helper.assertTrue(worker.getY() < floor + 0.1, "ficou na parede, a " + (worker.getY() - floor))
+        ).thenSucceed();
+    }
+
     /** Do lado de fora, de dia, ela corta as plantas e fica com o que elas dão. */
     @GameTest(environment = DIG, maxTicks = 4000, padding = 16)
     public void myrmexWorkerHarvests(GameTestHelper helper) {
