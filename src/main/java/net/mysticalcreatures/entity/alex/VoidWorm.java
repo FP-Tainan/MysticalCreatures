@@ -48,7 +48,7 @@ public final class VoidWorm extends Segmented {
     private static final EntityDataAccessor<Long> CRACKED = SynchedEntityData.defineId(VoidWorm.class, EntityDataSerializers.LONG);
     private static final EntityDataAccessor<Integer> PARENT = SynchedEntityData.defineId(VoidWorm.class, EntityDataSerializers.INT);
     /** Nasceu de um verme partido: vale menos, some depressa e não larga nada. */
-    private static final int SPLINTER = OWN;
+    private static final int SPLINTER = MARK;
     public static final int LEAST = 25, MOST = 39;
     /** A vida de cada pedaço; abaixo da metade ele racha. */
     public static final float PIECE = 30.0F;
@@ -210,7 +210,7 @@ public final class VoidWorm extends Segmented {
 
     // ---------------------------------------------------------------- a cabeça
 
-    private double pace() {
+    private double stride() {
         return this.isSplinter() ? 0.8 : 1.0;
     }
 
@@ -248,7 +248,7 @@ public final class VoidWorm extends Segmented {
             double height = this.getY() - this.ground(this.position());
             this.course = this.airAround(this.position(), 8.0, 24.0, height > 30.0 ? -14.0 : -4.0, height < 8.0 ? 12.0 : 5.0);
         }
-        if (this.course != null) this.glide(this.course, 0.45 * this.pace(), 0.08, 0.0F);
+        if (this.course != null) this.glide(this.course, 0.45 * this.stride(), 0.08, 0.0F);
     }
 
     private void fight(ServerLevel level, LivingEntity target) {
@@ -257,19 +257,19 @@ public final class VoidWorm extends Segmented {
         switch (this.mode) {
             case CIRCLE -> {
                 double wide = this.isSplinter() ? 9.0 : 14.0;
-                this.angle += 0.6 * this.pace() / wide;
+                this.angle += 0.6 * this.stride() / wide;
                 Vec3 to = new Vec3(at.x + Math.cos(this.angle) * wide, at.y + 5.0 + Math.sin(this.tickCount * 0.05) * 3.0, at.z + Math.sin(this.angle) * wide);
-                this.glide(to, 0.65 * this.pace(), 0.1, 0.0F);
+                this.glide(to, 0.65 * this.stride(), 0.1, 0.0F);
                 if (++this.spits >= 40 && this.isOpen(target.getEyePosition())) this.spit(level, target);
                 if (this.modeTicks <= 0) this.turnTo(Mode.RISE, 100);
             }
             case RISE -> {
                 Vec3 to = at.add(0.0, 15.0, 0.0);
-                this.glide(to, 0.85 * this.pace(), 0.12, 0.0F);
+                this.glide(to, 0.85 * this.stride(), 0.12, 0.0F);
                 if (this.modeTicks <= 0 || this.distanceToSqr(to) < 20.0 || this.verticalCollision && this.getY() > at.y + 5.0) this.turnTo(Mode.FALL, 60);
             }
             case FALL -> {
-                this.glide(at.subtract(0.0, this.getBbHeight() * 0.5, 0.0), 1.7 * this.pace(), 0.16, 0.0F);
+                this.glide(at.subtract(0.0, this.getBbHeight() * 0.5, 0.0), 1.7 * this.stride(), 0.16, 0.0F);
                 if (this.modeTicks <= 0 || this.getY() < at.y - 3.0 || this.modeTicks < 50 && (this.verticalCollision || this.horizontalCollision)) this.turnTo(Mode.CIRCLE, 60 + this.random.nextInt(200));
             }
         }
@@ -346,7 +346,7 @@ public final class VoidWorm extends Segmented {
     private void thread() {
         if (this.gate == null || this.exit == null || this.exitSide == null) return;
         Vec3 to = this.gate.position().subtract(0.0, this.getBbHeight() * 0.5, 0.0);
-        this.glide(to, 0.8 * this.pace(), 0.2, 0.0F);
+        this.glide(to, 0.8 * this.stride(), 0.2, 0.0F);
         if (this.gate.tickCount < 12 || this.position().distanceTo(to) > NEAR_PORTAL && ++this.gateTicks < 50 && !this.gate.isRemoved()) return;
         Vec3 way = new Vec3(this.exitSide.step());
         this.snapTo(this.exit, this.getYRot(), this.getXRot());

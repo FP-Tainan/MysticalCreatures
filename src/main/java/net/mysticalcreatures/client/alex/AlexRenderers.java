@@ -10,6 +10,9 @@ import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
+import net.minecraft.client.renderer.item.ItemModelResolver;
+import net.minecraft.client.renderer.item.ItemStackRenderState;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -18,24 +21,37 @@ import net.minecraft.util.ARGB;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.util.Mth;
 import net.minecraft.util.Unit;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ShieldItem;
 import net.minecraft.world.phys.Vec3;
 import net.mysticalcreatures.Kind;
 import net.mysticalcreatures.MysticalCreatures;
 import net.mysticalcreatures.client.CreatureRenderState;
 import net.mysticalcreatures.client.CreatureRenderer;
 import net.mysticalcreatures.client.JsonModels;
+import net.mysticalcreatures.client.ModelArmorRenderer;
 import net.mysticalcreatures.client.MysticalCreaturesClient;
 import net.mysticalcreatures.entity.alex.AlexEntities;
 import net.mysticalcreatures.entity.alex.AlexLook;
 import net.mysticalcreatures.entity.alex.AlexShot;
 import net.mysticalcreatures.entity.ice.IceCreature;
+import net.mysticalcreatures.entity.ice.Lean;
+import net.mysticalcreatures.item.AlexItems;
+import org.joml.Quaternionf;
 import org.jspecify.annotations.Nullable;
 
-/** O desenho das criaturas do Alex's Mobs: os corpos em fila, o vidente e o raio dele, os arreios do laviatã, os rasgos e os tiros. */
+/** O desenho das criaturas do Alex's Mobs: os corpos em fila, o vidente e o raio dele, os arreios do laviatã, a cabeça solta do murmur, os rasgos e os tiros. */
 public final class AlexRenderers {
     /** O meio da altura de cada pedaço, em blocos: é em volta dele que o pedaço se inclina. */
     private static final float BONE_MIDDLE = 0.5F, WORM_MIDDLE = 0.8F;
+    private static final float MURMUR = 0.85F;
+    /** O item da mão, ou da boca, e o da outra mão. */
+    static final String HELD = "alex_held", OTHER = "alex_other";
     private static @Nullable Links bone, worm;
+    private static @Nullable MurmurHeadModel skull;
+    private static @Nullable Model<Unit> neck;
 
     private AlexRenderers() {}
 
@@ -55,7 +71,8 @@ public final class AlexRenderers {
     }
 
     public static void register(MysticalCreaturesClient.Registrar r) {
-        for (String name : new String[] {"bone_serpent_head", "crimson_mosquito", "farseer", "farseer_skin", "laviathan", "soul_vulture", "straddler", "stradpole", "void_worm", "warped_mosco"}) r.layer(JsonModels.location("alex_" + name), () -> JsonModels.layer("alex_" + name));
+        for (String name : new String[] {"bone_serpent_head", "crimson_mosquito", "farseer", "farseer_skin", "laviathan", "soul_vulture", "straddler", "stradpole", "void_worm", "warped_mosco",
+                "cosmaw", "cosmic_cod", "endergrade", "enderiophage", "mimicube", "mungus", "murmur_body", "skreecher", "spectre", "underminer_dwarf", "underminer_human", "warped_toad"}) r.layer(JsonModels.location("alex_" + name), () -> JsonModels.layer("alex_" + name));
         r.kind("bone_serpent", 0.3F, JsonModels.location("alex_bone_serpent_head"), BoneSerpentHeadModel::new);
         r.kind("farseer", 0.9F, JsonModels.location("alex_farseer"), FarseerModel::new);
         r.kind("laviathan", 2.0F, JsonModels.location("alex_laviathan"), LaviathanModel::new);
@@ -65,6 +82,18 @@ public final class AlexRenderers {
         r.kind("soul_vulture", 0.3F, JsonModels.location("alex_soul_vulture"), SoulVultureModel::new);
         r.kind("straddler", 0.6F, JsonModels.location("alex_straddler"), StraddlerModel::new);
         r.kind("stradpole", 0.25F, JsonModels.location("alex_stradpole"), StradpoleModel::new);
+        r.kind("cosmaw", 0.9F, JsonModels.location("alex_cosmaw"), CosmawModel::new);
+        r.kind("cosmic_cod", 0.25F, JsonModels.location("alex_cosmic_cod"), CosmicCodModel::new);
+        r.kind("endergrade", 0.6F, JsonModels.location("alex_endergrade"), EndergradeModel::new);
+        r.kind("enderiophage", 0.5F, JsonModels.location("alex_enderiophage"), EnderiophageModel::new);
+        r.kind("mimicube", 0.3F, JsonModels.location("alex_mimicube"), MimicubeModel::new);
+        r.kind("mungus", 0.5F, JsonModels.location("alex_mungus"), MungusModel::new);
+        r.kind("murmur", 0.5F, JsonModels.location("alex_murmur_body"), MurmurBodyModel::new);
+        r.kind("skreecher", 0.5F, JsonModels.location("alex_skreecher"), SkreecherModel::new);
+        r.kind("spectre", 0.5F, JsonModels.location("alex_spectre"), SpectreModel::new);
+        r.kind("underminer", 0.4F, List.of(JsonModels.location("alex_underminer_dwarf"), JsonModels.location("alex_underminer_human")), List.of(UnderminerModel::dwarf, UnderminerModel::human));
+        r.kind("warped_toad", 0.6F, JsonModels.location("alex_warped_toad"), WarpedToadModel::new);
+        ModelArmorRenderer.registerGeo("armor_unsettling_kimono", "equipment/alex/unsettling_kimono", EquipmentSlot.CHEST, root -> {}, AlexItems.UNSETTLING_KIMONO);
         EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, AlexEntities.VOID_PORTAL, VoidPortalRenderer::new);
         for (AlexShot.Flavor flavor : AlexShot.Flavor.values()) EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, AlexEntities.shot(flavor), context -> new AlexShotRenderer(context, flavor));
     }
@@ -73,23 +102,66 @@ public final class AlexRenderers {
         renderer.addMowzLayer(new AlexLayer(renderer, context, species));
     }
 
-    public static void extract(IceCreature entity, CreatureRenderState state) {
+    public static void extract(IceCreature entity, CreatureRenderState state, ItemModelResolver items) {
         AlexLook look = state.ice.alex;
         String skin = switch (entity.kind().ice) {
-            case FARSEER -> state.ice.lean(net.mysticalcreatures.entity.ice.Lean.ANGRY) > 0.0F ? "farseer_angry" : "farseer";
+            case FARSEER -> state.ice.lean(Lean.ANGRY) > 0.0F ? "farseer_angry" : "farseer";
             case LAVIATHAN -> look.obsidian ? "laviathan_obsidian" : "laviathan";
             case CRIMSON_MOSQUITO -> (Math.floorMod(entity.getVariant(), 2) == 1 ? "crimson_mosquito_fly" : "crimson_mosquito") + (state.ice.form != 0 ? "_blue" : "");
+            case MURMUR -> state.ice.lean(Lean.ANGRY) > 0.0F ? "murmur_angry" : "murmur";
+            case SPECTRE -> "spectre_bone";
+            case WARPED_TOAD -> state.ice.lean(Lean.BLINK) > 0.0F ? "warped_toad_blink" : "warped_toad";
             default -> null;
         };
         if (skin != null) state.mowz.texture = "alex/" + skin;
         // o mosquito doente muda de cor, não de modelo
-        state.ice.form = 0;
-        if (entity.kind().ice == Kind.Ice.FARSEER) state.mowz.alpha = Math.min(state.mowz.alpha, look.opacity);
+        if (entity.kind().ice != Kind.Ice.UNDERMINER) state.ice.form = 0;
+        switch (entity.kind().ice) {
+            case FARSEER -> state.mowz.alpha = Math.min(state.mowz.alpha, look.opacity);
+            case SPECTRE -> state.lightCoords = LightCoordsUtil.pack(15, LightCoordsUtil.sky(state.lightCoords));
+            case UNDERMINER -> {
+                state.mowz.alpha = Math.min(state.mowz.alpha, look.opacity * 0.6F);
+                hold(entity, HELD, look.opacity > 0.4F ? entity.getMainHandItem() : ItemStack.EMPTY, ItemDisplayContext.THIRD_PERSON_RIGHT_HAND, state, items);
+            }
+            case COSMAW -> hold(entity, HELD, entity.getMainHandItem(), ItemDisplayContext.GROUND, state, items);
+            case MIMICUBE -> {
+                look.gear = entity.getMainHandItem().getItem() instanceof ShieldItem;
+                look.loaded = entity.getOffhandItem().getItem() instanceof ShieldItem;
+                hold(entity, HELD, entity.getMainHandItem(), ItemDisplayContext.THIRD_PERSON_RIGHT_HAND, state, items);
+                hold(entity, OTHER, entity.getOffhandItem(), ItemDisplayContext.THIRD_PERSON_RIGHT_HAND, state, items);
+            }
+            case ENDERIOPHAGE, MUNGUS -> watch(entity, state);
+            default -> { }
+        }
     }
 
-    /** O tamanho do original. */
+    private static void hold(IceCreature entity, String place, ItemStack stack, ItemDisplayContext context, CreatureRenderState state, ItemModelResolver items) {
+        items.updateForLiving(state.boneItems.computeIfAbsent(place, key -> new ItemStackRenderState()), stack, context, entity);
+    }
+
+    /** O olho do enderiófago gira para quem olha; o do mungo corre para o lado dele, ou para o cogumelo do raio. */
+    private static void watch(IceCreature entity, CreatureRenderState state) {
+        AlexLook look = state.ice.alex;
+        net.minecraft.world.entity.Entity seer = net.minecraft.client.Minecraft.getInstance().getCameraEntity();
+        Vec3 eye = new Vec3(0.0, entity.getEyeHeight(), 0.0), at = look.to != null ? look.to : seer == null ? null : seer.getEyePosition().subtract(entity.position());
+        if (at == null) return;
+        Vec3 way = at.subtract(eye);
+        if (entity.kind().ice == Kind.Ice.MUNGUS) {
+            look.eyePitch = (float) way.y;
+            look.eyeYaw = (float) entity.getViewVector(1.0F).horizontal().dot(way.horizontal().normalize().scale(-1.0).yRot(Mth.HALF_PI));
+        } else {
+            look.eyeYaw = (float) -Mth.atan2(way.x, way.z) - state.bodyRot * Mth.DEG_TO_RAD;
+            look.eyePitch = (float) -Math.clamp(way.y * 0.5, -Mth.HALF_PI, Mth.HALF_PI);
+        }
+    }
+
+    /** O tamanho do original, para quem não o conta no corpo. */
     public static float size(Kind.Ice species) {
-        return species == Kind.Ice.CRIMSON_MOSQUITO || species == Kind.Ice.STRADDLER ? 1.2F : 1.0F;
+        return switch (species) {
+            case CRIMSON_MOSQUITO, STRADDLER -> 1.2F;
+            case MURMUR -> MURMUR;
+            default -> 1.0F;
+        };
     }
 
     /** O que se desenha fora do modelo: a fila de pedaços, o raio, o rasgo e as rédeas. */
@@ -111,8 +183,71 @@ public final class AlexRenderers {
             case LAVIATHAN -> {
                 if (look.from != null && look.to != null) reins(look.from, look.to, state, poseStack, collector);
             }
+            case MURMUR -> {
+                if (look.from != null && look.to != null && !state.isInvisible) head(look, look.from, look.to, state, poseStack, collector);
+            }
+            case MUNGUS -> {
+                if (look.from != null && look.to != null) beam(look.from, look.to, state.ageInTicks, poseStack, collector);
+            }
             default -> { }
         }
+    }
+
+    /** A cabeça do murmur onde ela estiver, e o pescoço esticado até os ombros, em pedaços de até um bloco. */
+    private static void head(AlexLook look, Vec3 collar, Vec3 chin, CreatureRenderState state, PoseStack poseStack, SubmitNodeCollector collector) {
+        if (skull == null || neck == null) {
+            skull = new MurmurHeadModel(JsonModels.bake("alex_murmur_head"));
+            neck = still("alex_murmur_neck");
+        }
+        RenderType type = RenderTypes.entityCutout(texture(state.ice.lean(Lean.ANGRY) > 0.0F ? "murmur_angry" : "murmur"));
+        int overlay = LivingEntityRenderer.getOverlayCoords(state, 0.0F);
+        poseStack.pushPose();
+        poseStack.translate(chin);
+        poseStack.rotateDegrees(Axis.YP, 180.0F - look.headYaw);
+        poseStack.scale(-MURMUR, -MURMUR, MURMUR);
+        poseStack.translate(0.0F, -1.501F, 0.0F);
+        collector.submitModel(skull, state, poseStack, type, state.lightCoords, overlay, state.outlineColor);
+        poseStack.popPose();
+        Vec3 way = collar.subtract(chin);
+        double far = way.length();
+        if (far < 0.05) return;
+        int count = Mth.ceil(far);
+        Quaternionf turn = new Quaternionf().rotationTo(0.0F, 1.0F, 0.0F, (float) (way.x / far), (float) (way.y / far), (float) (way.z / far));
+        for (int i = 0; i < count; i++) {
+            poseStack.pushPose();
+            poseStack.translate(chin.add(way.scale((double) i / count)));
+            poseStack.rotate(turn);
+            poseStack.scale(MURMUR, (float) (far / count), MURMUR);
+            poseStack.translate(0.0F, -0.75F, 0.0F);
+            collector.submitModel(neck, Unit.INSTANCE, poseStack, type, state.lightCoords, overlay, state.outlineColor);
+            poseStack.popPose();
+        }
+    }
+
+    /** O raio do mungo, em cruz, com a ponta aberta no bloco onde o cogumelo nasce. */
+    private static void beam(Vec3 from, Vec3 to, float time, PoseStack poseStack, SubmitNodeCollector collector) {
+        Vec3 way = to.subtract(from);
+        double far = way.length();
+        if (far < 0.1) return;
+        float length = (float) far, scroll = -1.0F - time * 0.15F % 1.0F, end = length * 0.5F + scroll, row = Mth.floor(time) % 4 > 1 ? 0.5F : 0.0F;
+        poseStack.pushPose();
+        poseStack.translate(from);
+        poseStack.rotateDegrees(Axis.YP, (float) (Mth.atan2(way.x, way.z) * Mth.RAD_TO_DEG));
+        poseStack.rotateDegrees(Axis.XP, (float) (Math.acos(way.y / far) * Mth.RAD_TO_DEG));
+        collector.order(2).submitCustomGeometry(poseStack, RenderTypes.entityTranslucentEmissive(texture("mungus_beam")), (pose, buffer) -> {
+            for (int side = 0; side < 2; side++) {
+                float x = side == 0 ? 0.4F : 0.0F, z = side == 0 ? 0.0F : 0.4F;
+                corner(buffer, pose, -x, length, -z, -1, 0.4999F, end);
+                corner(buffer, pose, -x, 0.0F, -z, -1, 0.4999F, scroll);
+                corner(buffer, pose, x, 0.0F, z, -1, 0.0F, scroll);
+                corner(buffer, pose, x, length, z, -1, 0.0F, end);
+            }
+            corner(buffer, pose, -0.566F, length, 0.566F, -1, 0.5F, row + 0.5F);
+            corner(buffer, pose, 0.566F, length, 0.566F, -1, 1.0F, row + 0.5F);
+            corner(buffer, pose, 0.566F, length, -0.566F, -1, 1.0F, row);
+            corner(buffer, pose, -0.566F, length, -0.566F, -1, 0.5F, row);
+        });
+        poseStack.popPose();
     }
 
     private static void links(Links models, String body, String tail, float middle, boolean glows, CreatureRenderState state, PoseStack poseStack, SubmitNodeCollector collector) {

@@ -2,14 +2,15 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "pattern": [
-    "ph ",
-    "hsh",
+    "hhh",
+    "cbp",
     " m "
   ],
   "key": {
-    "p": "mysticalcreatures:mosquito_proboscis",
     "h": "mysticalcreatures:hemolymph_sac",
-    "s": "mysticalcreatures:blood_sprayer",
+    "c": "mysticalcreatures:mimicream",
+    "b": "mysticalcreatures:blood_sprayer",
+    "p": "mysticalcreatures:mosquito_proboscis",
     "m": "mysticalcreatures:warped_muscle"
   },
   "result": {

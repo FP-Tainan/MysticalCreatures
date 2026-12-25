@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:killed_by_player"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "mysticalcreatures:skreecher_soul"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "mysticalcreatures:entities/skreecher"
+}

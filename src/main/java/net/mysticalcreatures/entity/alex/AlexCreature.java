@@ -13,9 +13,11 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MoverType;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
@@ -30,16 +32,24 @@ import net.minecraft.world.phys.Vec3;
 import net.mysticalcreatures.Kind;
 import net.mysticalcreatures.MysticalCreatures;
 import net.mysticalcreatures.entity.Creature;
-import net.mysticalcreatures.entity.ice.IceCreature;
+import net.mysticalcreatures.entity.Nudge;
 import net.mysticalcreatures.entity.ice.IceLook;
+import net.mysticalcreatures.entity.ice.IceMount;
 import org.jspecify.annotations.Nullable;
 
 /**
- * As criaturas do Alex's Mobs (fatias 26 a 28). O corpo, as animações e os progressos são os mesmos das do Ice and Fire; o que esta base
- * traz é o voo sem peso de quem flutua, a conta do que elas guardam (sangue, almas) e as vozes.
+ * As criaturas do Alex's Mobs (fatias 26 a 28). O corpo, as animações, o dono e os filhotes são os mesmos das do Ice and Fire; o que esta
+ * base traz é o voo sem peso de quem flutua, a conta do que elas guardam (sangue, almas), a outra criatura a que elas se prendem e as vozes.
  */
-public abstract class AlexCreature extends IceCreature {
+public abstract class AlexCreature extends IceMount {
     private static final EntityDataAccessor<Integer> STORE = SynchedEntityData.defineId(AlexCreature.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> HELD = SynchedEntityData.defineId(AlexCreature.class, EntityDataSerializers.INT);
+    /** A primeira marca livre para cada espécie; antes dela vêm as de {@link IceMount}. */
+    protected static final int MARK = OWN << 10;
+    /** Onde voa quem está em cima do nada, no End. */
+    private static final double VOID_HEIGHT = 68.0;
+    private @Nullable Vec3 course;
+    private float dip, dipBefore;
 
     protected AlexCreature(EntityType<? extends Creature> type, Level level) {
         super(type, level);
@@ -50,6 +60,7 @@ public abstract class AlexCreature extends IceCreature {
         return switch (kind.ice) {
             case FARSEER -> Farseer.mayBeBorn(level, pos);
             case SOUL_VULTURE -> SoulVulture.mayBeBorn(level, pos);
+            case SKREECHER -> Skreecher.mayBeBorn(level, pos);
             default -> true;
         };
     }
@@ -72,10 +83,32 @@ public abstract class AlexCreature extends IceCreature {
         return false;
     }
 
+    /** Nenhuma tem inventário. */
+    @Override
+    protected int packSize() {
+        return 0;
+    }
+
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         builder.define(STORE, 0);
+        builder.define(HELD, 0);
+    }
+
+    /** A outra criatura que importa agora, para os dois lados: em quem ela se agarrou, para quem estica a língua. */
+    public final @Nullable LivingEntity held() {
+        int id = this.entityData.get(HELD);
+        return id != 0 && this.level().getEntity(id) instanceof LivingEntity other && other.isAlive() ? other : null;
+    }
+
+    protected final void hold(@Nullable LivingEntity other) {
+        this.entityData.set(HELD, other == null ? 0 : other.getId());
+    }
+
+    /** Se prendeu a alguém, mesmo que esse alguém já não esteja lá. */
+    protected final boolean holds() {
+        return this.entityData.get(HELD) != 0;
     }
 
     /** O que ela guarda: goles de sangue, almas. */
@@ -103,6 +136,53 @@ public abstract class AlexCreature extends IceCreature {
     public void look(IceLook look, float partialTick) {
         super.look(look, partialTick);
         look.alex.store = this.store();
+        look.alex.dip = Mth.lerp(partialTick, this.dipBefore, this.dip);
+    }
+
+    // ---------------------------------------------------------------- dono e filhotes
+
+    /** O filhote nasce ali mesmo, com o dono dos pais. */
+    @Override
+    protected void bear(ServerLevel level, IceMount partner) {
+        if (!(this.getType().create(level, EntitySpawnReason.BREEDING) instanceof AlexCreature baby)) return;
+        baby.setAge(-CHILDHOOD);
+        baby.snapTo(this.getX(), this.getY(), this.getZ(), this.getYRot(), 0.0F);
+        baby.takeAfter(this, (AlexCreature) partner);
+        if (this.getOwner() instanceof Player owner) baby.tame(owner);
+        level.addFreshEntity(baby);
+    }
+
+    /** O que o filhote puxa dos pais. */
+    protected void takeAfter(AlexCreature mother, AlexCreature father) {}
+
+    protected final boolean canCourt() {
+        return !this.isBaby() && !this.isInLove() && this.age() == 0;
+    }
+
+    /** Onde está o par, para quem vai até ele voando. */
+    protected final @Nullable Vec3 matePlace() {
+        AlexCreature near = null;
+        for (AlexCreature other : this.level().getEntitiesOfClass(AlexCreature.class, this.getBoundingBox().inflate(this.mateRange()), other -> other != this && other.getType() == this.getType() && other.isInLove())) if (near == null || this.distanceToSqr(other) < this.distanceToSqr(near)) near = other;
+        return near == null ? null : near.position();
+    }
+
+    /** O dono passa para a ordem seguinte: seguir, ficar, andar à vontade. */
+    protected final void nextOrder(Player owner) {
+        this.command(switch (this.petMode()) {
+            case WANDER -> ESCORT;
+            case ESCORT -> SIT;
+            default -> WANDER;
+        });
+        this.setTarget(null);
+        this.tell(owner, "pet.command." + this.petMode(), this.getDisplayName());
+    }
+
+    protected final boolean isEscorting() {
+        return this.isTame() && this.petMode() == ESCORT;
+    }
+
+    protected final boolean isStaying() {
+        return this.isTame() && this.petMode() == SIT;
     }
 
     // ---------------------------------------------------------------- o voo
@@ -146,7 +226,7 @@ public abstract class AlexCreature extends IceCreature {
     protected final void steer(double x, double z, float turn) {
         if (x * x + z * z < 1.0E-5) return;
         float yaw = (float) (Mth.atan2(z, x) * Mth.RAD_TO_DEG) - 90.0F;
-        this.setYRot(net.mysticalcreatures.entity.Nudge.degrees(this.getYRot(), yaw, turn));
+        this.setYRot(Nudge.degrees(this.getYRot(), yaw, turn));
         this.yBodyRot = this.yHeadRot = this.getYRot();
     }
 
@@ -156,7 +236,34 @@ public abstract class AlexCreature extends IceCreature {
         if (flat > 0.02) this.steer(way.x, way.z, turn);
         else this.yBodyRot = this.yHeadRot = this.getYRot();
         float pitch = flat + Math.abs(way.y) < 0.02 ? 0.0F : (float) (-Mth.atan2(way.y, flat) * Mth.RAD_TO_DEG);
-        this.setXRot(net.mysticalcreatures.entity.Nudge.degrees(this.getXRot(), pitch, dip));
+        this.setXRot(Nudge.degrees(this.getXRot(), pitch, dip));
+    }
+
+    /** Embica tantos graus por bloco que sobe ou desce em um tick, até {@code most}; chamado nos dois lados. */
+    protected final void dip(float degrees, float most) {
+        this.dipBefore = this.dip;
+        this.dip += (Math.clamp((float) (this.yo - this.getY()) * degrees, -most, most) - this.dip) * 0.3F;
+    }
+
+    /** Voa a esmo, entre tantos e tantos blocos do chão; em cima do nada, à altura das ilhas. */
+    protected final void roam(double speed, double grip, float turn, double low, double high) {
+        if (this.course == null || this.course.distanceToSqr(this.position()) < 2.0 || this.horizontalCollision || this.tickCount % 120 == 0) this.course = this.elsewhere(5.0, 16.0, low, high);
+        if (this.course != null) this.glide(this.course, speed, grip, turn);
+    }
+
+    /** Um lugar no ar que ela alcança em linha reta, à altura pedida do chão de lá; nada = não achou. */
+    protected final @Nullable Vec3 elsewhere(double near, double far, double low, double high) {
+        for (int i = 0; i < 8; i++) {
+            double angle = this.random.nextDouble() * Math.PI * 2.0, out = near + this.random.nextDouble() * (far - near);
+            double x = this.getX() + Math.cos(angle) * out, z = this.getZ() + Math.sin(angle) * out;
+            if (!this.level().hasChunkAt(BlockPos.containing(x, this.getY(), z))) continue;
+            double floor = this.ground(new Vec3(x, this.getY() + 4.0, z)), up = low + this.random.nextDouble() * (high - low);
+            Vec3 at = new Vec3(x, floor <= this.level().getMinY() + 1.0 ? VOID_HEIGHT + up : floor + up, z);
+            // para descer ou subir muito, vai aos poucos
+            at = new Vec3(x, Math.clamp(at.y, this.getY() - 8.0, this.getY() + 8.0), z);
+            if (this.isOpen(at)) return at;
+        }
+        return null;
     }
 
     /** Nada de sólido entre os olhos dela e este ponto. */

@@ -30,9 +30,9 @@ import net.mysticalcreatures.entity.mowz.MowzieCreature;
 import net.mysticalcreatures.item.AlexItems;
 import net.mysticalcreatures.item.IceItems;
 
-/** As criaturas do Alex's Mobs em fotos: a pose parada, os golpes, o lago de lava, o rasgo do vidente, o verme inteiro, os tiros e os itens. */
+/** As criaturas da primeira parte do Alex's Mobs em fotos: a pose parada, os golpes, o lago de lava, o rasgo do vidente, o verme inteiro, os tiros e os itens. */
 public class AlexClientTest extends BeastClientTest {
-    private static final MowzAnim NONE = MowzAnim.NONE;
+    static final MowzAnim NONE = MowzAnim.NONE;
 
     @Override
     protected void photos(ClientGameTestContext context, TestServerContext server) {
@@ -64,29 +64,29 @@ public class AlexClientTest extends BeastClientTest {
         this.fly(server, true);
     }
 
-    private static Pose pose(String id, MowzAnim anim, int tick, float yaw) {
+    static Pose pose(String id, MowzAnim anim, int tick, float yaw) {
         return pose(id, anim, tick, yaw, (mob, level) -> {});
     }
 
-    private static BiConsumer<MowzieCreature, ServerLevel> high(double high) {
+    static BiConsumer<MowzieCreature, ServerLevel> high(double high) {
         return (mob, level) -> {
             mob.setNoGravity(true);
             mob.setPos(mob.getX(), mob.getY() + high, mob.getZ());
         };
     }
 
-    private static BiConsumer<MowzieCreature, ServerLevel> store(int store) {
+    static BiConsumer<MowzieCreature, ServerLevel> store(int store) {
         return (mob, level) -> ((AlexCreature) mob).setStore(store);
     }
 
-    private static void fill(TestServerContext server, int reach, int low, int top, BlockState state) {
+    static void fill(TestServerContext server, int reach, int low, int top, BlockState state) {
         server.runOnServer(s -> {
             for (int x = -reach; x <= reach; x++) for (int z = -reach; z <= reach; z++) for (int y = low; y <= top; y++) s.overworld().setBlock(new BlockPos(x, Y + y, z), state, Block.UPDATE_CLIENTS);
         });
     }
 
     /** Um alvo que aguenta tudo, para quem precisa de um. */
-    private static Mob target(ServerLevel level, double x, double y, double z) {
+    static Mob target(ServerLevel level, double x, double y, double z) {
         LivingEntity golem = spawn(level, EntityTypes.IRON_GOLEM, x, 180.0F);
         golem.setPos(x, Y + y, z);
         golem.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(1000.0);

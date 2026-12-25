@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "mysticalcreatures:capsid"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "mysticalcreatures:entities/enderiophage"
+}

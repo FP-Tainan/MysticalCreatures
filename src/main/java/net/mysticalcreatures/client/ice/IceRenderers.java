@@ -119,10 +119,10 @@ public final class IceRenderers {
             state.mowz.texture = "ice/siren_" + Math.floorMod(siren.getVariant(), 3) + (siren.isAggressive() ? "_aggressive" : "");
         } else if (entity instanceof Cyclops cyclops && cyclops.isBlind()) {
             state.mowz.texture = "ice/cyclops_" + Math.floorMod(entity.getVariant(), 4) + "_injured";
-        } else if (state.ice.blink) state.mowz.texture = entity.kind().variants.get(Math.floorMod(entity.getVariant(), entity.kind().variants.size())) + "_blink";
+        } else if (state.ice.blink && !entity.kind().ice.isAlex()) state.mowz.texture = entity.kind().variants.get(Math.floorMod(entity.getVariant(), entity.kind().variants.size())) + "_blink";
         if (entity instanceof SaintDragon dragon) SaintRenderers.extract(dragon, state);
         if (entity instanceof SeaCreature creature) SeaRenderers.extract(creature, state);
-        if (entity.kind().ice.isAlex()) AlexRenderers.extract(entity, state);
+        if (entity.kind().ice.isAlex()) AlexRenderers.extract(entity, state, items);
         if (entity instanceof net.mysticalcreatures.entity.saint.Mossback && state.ice.baby) {
             state.mowz.texture = "saint/baby_mossback";
             state.ageScale = 1.0F;
@@ -178,6 +178,8 @@ public final class IceRenderers {
         } * state.ice.size;
         if (size != 1.0F) poseStack.scale(size, size, size);
         if (species == Kind.Ice.SIREN) poseStack.translate(0.0F, 0.0F, -0.5F);
+        // o Cosmaw flutua meio bloco acima do modelo
+        if (species == Kind.Ice.COSMAW) poseStack.translate(0.0F, -0.5F, 0.0F);
         if (species == Kind.Ice.PIXIE && state.sitting) poseStack.translate(0.0F, 0.5F, 0.0F);
     }
 }

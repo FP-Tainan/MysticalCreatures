@@ -29,7 +29,7 @@ import org.jspecify.annotations.Nullable;
 
 /** O filhote do cavaleiro de basalto: um girino de lava. Atirado por um adulto, quica por toda parte; com larvas de mosquito, cresce. */
 public final class Stradpole extends AlexCreature implements Bucketable {
-    private static final int FROM_BUCKET = OWN;
+    private static final int FROM_BUCKET = MARK;
     private static final float HIT = 3.0F, GROWS = 0.45F;
     private static final int MOST_BOUNCES = 20, LONGEST = 200, FORGOTTEN = 100;
     private static final double WEIGHT = 0.04;

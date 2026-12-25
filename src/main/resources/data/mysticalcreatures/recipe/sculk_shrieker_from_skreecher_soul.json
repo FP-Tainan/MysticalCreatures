@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "bkb",
+    "sss"
+  ],
+  "key": {
+    "b": "minecraft:bone",
+    "k": "mysticalcreatures:skreecher_soul",
+    "s": "minecraft:sculk"
+  },
+  "result": {
+    "id": "minecraft:sculk_shrieker"
+  }
+}

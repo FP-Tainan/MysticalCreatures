@@ -3,15 +3,12 @@ package net.mysticalcreatures.entity.alex;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityDimensions;
-import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -28,12 +25,10 @@ import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
-import net.mysticalcreatures.MysticalCreatures;
 import net.mysticalcreatures.entity.Creature;
 import net.mysticalcreatures.entity.Nudge;
 import net.mysticalcreatures.entity.ice.BodyPart;
 import net.mysticalcreatures.entity.ice.IceLook;
-import net.mysticalcreatures.entity.ice.IceMount;
 import net.mysticalcreatures.entity.ice.Lean;
 import net.mysticalcreatures.item.AlexItems;
 import org.jspecify.annotations.Nullable;
@@ -42,8 +37,8 @@ import org.jspecify.annotations.Nullable;
  * O laviatã: um bicho manso e comprido que nada na lava. Com a sela leva quatro na carapaça, e com o cabresto quem subiu primeiro o
  * guia. Às vezes para à tona, fumegando, e os mosquitos que a fumaça atrai são o jantar dele. A água o apaga: vira obsidiana para sempre.
  */
-public final class Laviathan extends IceMount implements BodyPart.Body {
-    private static final int OBSIDIAN = OWN << 10, CHILLING = OWN << 11;
+public final class Laviathan extends AlexCreature implements BodyPart.Body {
+    private static final int OBSIDIAN = MARK, CHILLING = MARK << 1;
     public static final int SEATS = 4, QUENCH = 300;
     /** O quanto do corpo fica debaixo da tona, e onde se senta quem ele leva. */
     private static final double DRAFT = 1.1, SEAT = 1.5;
@@ -72,16 +67,6 @@ public final class Laviathan extends IceMount implements BodyPart.Body {
     protected void registerGoals() {
         this.goalSelector.addGoal(1, new Mate(this, 1.0));
         this.goalSelector.addGoal(8, new LookAtPlayerGoal(this, Player.class, 10.0F));
-    }
-
-    @Override
-    public boolean turnsToStone() {
-        return false;
-    }
-
-    @Override
-    protected int packSize() {
-        return 0;
     }
 
     @Override
@@ -122,7 +107,7 @@ public final class Laviathan extends IceMount implements BodyPart.Body {
     @Override
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (stack.is(AlexItems.MOSQUITO_LARVA) && !this.isBaby() && !this.isInLove() && this.age() == 0) {
+        if (stack.is(AlexItems.MOSQUITO_LARVA) && this.canCourt()) {
             if (this.level() instanceof ServerLevel level) {
                 this.munch(player, stack, 0.0F);
                 this.fallInLove(level);
@@ -171,14 +156,6 @@ public final class Laviathan extends IceMount implements BodyPart.Body {
     protected void dropEquipment(ServerLevel level) {
         super.dropEquipment(level);
         this.dropGear(level);
-    }
-
-    @Override
-    protected void bear(ServerLevel level, IceMount partner) {
-        if (!(this.getType().create(level, EntitySpawnReason.BREEDING) instanceof Laviathan baby)) return;
-        baby.setAge(-CHILDHOOD);
-        baby.snapTo(this.getX(), this.getY(), this.getZ(), this.getYRot(), 0.0F);
-        level.addFreshEntity(baby);
     }
 
     // ---------------------------------------------------------------- quem ele leva
@@ -274,15 +251,14 @@ public final class Laviathan extends IceMount implements BodyPart.Body {
             return;
         }
         this.bask(level);
-        if (this.isInLove()) this.court(level);
+        if (this.isInLove()) this.court();
         else if (!this.isChilling()) this.swimAbout();
     }
 
     /** O caminho do jogo não o leva pela lava: até o par ele nada por conta própria. */
-    private void court(ServerLevel level) {
-        Laviathan near = null;
-        for (Laviathan other : level.getEntitiesOfClass(Laviathan.class, this.getBoundingBox().inflate(this.mateRange()), other -> other != this && other.isInLove())) if (near == null || this.distanceToSqr(other) < this.distanceToSqr(near)) near = other;
-        if (near != null) this.head(near.position(), 0.02, 5.0F);
+    private void court() {
+        Vec3 there = this.matePlace();
+        if (there != null) this.head(there, 0.02, 5.0F);
     }
 
     /** Os pequenos que encostam nele, com a sela, sobem na carapaça. */
@@ -443,20 +419,5 @@ public final class Laviathan extends IceMount implements BodyPart.Body {
     @Override
     protected @Nullable String lootName() {
         return this.isBaby() ? "" : this.isObsidian() ? "laviathan_obsidian" : null;
-    }
-
-    @Override
-    protected @Nullable SoundEvent getAmbientSound() {
-        return MysticalCreatures.sound("alex.laviathan_idle");
-    }
-
-    @Override
-    protected @Nullable SoundEvent getHurtSound(DamageSource source) {
-        return MysticalCreatures.sound("alex.laviathan_hurt");
-    }
-
-    @Override
-    protected @Nullable SoundEvent getDeathSound() {
-        return MysticalCreatures.sound("alex.laviathan_hurt");
     }
 }

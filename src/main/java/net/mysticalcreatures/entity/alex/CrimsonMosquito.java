@@ -1,9 +1,6 @@
 package net.mysticalcreatures.entity.alex;
 
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -36,8 +33,7 @@ import org.jspecify.annotations.Nullable;
  * fica azul e oito segundos depois é um {@link WarpedMosco}.
  */
 public final class CrimsonMosquito extends AlexCreature {
-    private static final EntityDataAccessor<Integer> GRIP = SynchedEntityData.defineId(CrimsonMosquito.class, EntityDataSerializers.INT);
-    private static final int SICK = OWN;
+    private static final int SICK = MARK;
     public static final int FULL = 4, ENOUGH = 3, SICKENS = 160;
     private static final int LONGEST_DRINK = 81;
     private static final double LURE = 30.0;
@@ -62,13 +58,7 @@ public final class CrimsonMosquito extends AlexCreature {
         this.goalSelector.addGoal(8, new RandomLookAroundGoal(this));
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this, CrimsonMosquito.class, WarpedMosco.class));
         this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false, (other, level) -> this.thirsts()));
-        this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, LivingEntity.class, 50, true, false, (other, level) -> this.thirsts() && other.is(beasts("mosquito_prey"))));
-    }
-
-    @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        builder.define(GRIP, 0);
+        this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, LivingEntity.class, 50, true, false, (other, level) -> this.thirsts() && (other.is(beasts("mosquito_prey")) || other instanceof Mungus mungus && mungus.isRipe())));
     }
 
     private boolean thirsts() {
@@ -83,13 +73,8 @@ public final class CrimsonMosquito extends AlexCreature {
         return this.marked(SICK);
     }
 
-    /** Em quem ele está agarrado. */
-    public @Nullable LivingEntity prey() {
-        return this.entityData.get(GRIP) == 0 ? null : this.level().getEntity(this.entityData.get(GRIP)) instanceof LivingEntity held && held.isAlive() ? held : null;
-    }
-
     private void letGo() {
-        this.entityData.set(GRIP, 0);
+        this.hold(null);
         this.drink = 0;
     }
 
@@ -103,7 +88,7 @@ public final class CrimsonMosquito extends AlexCreature {
 
     @Override
     protected boolean floats() {
-        return this.isAloft() || this.entityData.get(GRIP) != 0;
+        return this.isAloft() || this.holds();
     }
 
     @Override
@@ -144,12 +129,12 @@ public final class CrimsonMosquito extends AlexCreature {
             if (this.sick >= SICKENS && WarpedMosco.grownFrom(level, this) != null) this.discard();
             return;
         }
-        LivingEntity held = this.prey();
+        LivingEntity held = this.held();
         if (held != null) {
             this.sip(level, held);
             return;
         }
-        if (this.entityData.get(GRIP) != 0) this.letGo();
+        if (this.holds()) this.letGo();
         if (target != null) {
             this.lift();
             if (this.store() > 0 || this.flee > 0) this.harass(level, target);
@@ -173,13 +158,18 @@ public final class CrimsonMosquito extends AlexCreature {
         this.wound(level, held, 2.0F);
         this.playSound(SoundEvents.HONEY_DRINK.value(), 0.8F, 1.4F);
         if (this.store() < FULL) this.setStore(this.store() + 1);
+        if (held instanceof Mungus mungus && mungus.isRipe()) {
+            // com o sangue dele vai embora o que o faria estourar
+            mungus.drained();
+            this.sicken();
+        }
         if (held.is(beasts("warps_mosquitoes"))) this.sicken();
     }
 
     private void approach(LivingEntity target) {
         this.glide(front(target).add(0.0, 0.2, 0.0), 0.42, 0.14, 20.0F);
         if (this.touches(target, 0.35) && target.getBbWidth() > 0.3F) {
-            this.entityData.set(GRIP, target.getId());
+            this.hold(target);
             this.drink = 0;
         }
     }
@@ -240,7 +230,7 @@ public final class CrimsonMosquito extends AlexCreature {
     @Override
     public boolean hurtServer(ServerLevel level, DamageSource source, float damage) {
         boolean hurt = super.hurtServer(level, source, damage);
-        if (hurt && this.entityData.get(GRIP) != 0) {
+        if (hurt && this.holds()) {
             this.letGo();
             this.flee = 60;
         }
@@ -257,7 +247,7 @@ public final class CrimsonMosquito extends AlexCreature {
 
     @Override
     protected void tickBody() {
-        LivingEntity held = this.prey();
+        LivingEntity held = this.held();
         if (held != null) {
             Vec3 at = front(held);
             this.setPos(at.x, at.y - this.getBbHeight() * 0.4, at.z);
@@ -275,7 +265,7 @@ public final class CrimsonMosquito extends AlexCreature {
     public void look(IceLook look, float partialTick) {
         super.look(look, partialTick);
         look.flying = this.isAloft();
-        look.riding = this.prey() != null;
+        look.riding = this.held() != null;
         look.form = this.isSick() ? 1 : 0;
         // incha até quase o tamanho do que vai virar
         look.size = this.isSick() ? 1.0F + Math.min(1.0F, (this.shown + partialTick) / SICKENS) * 1.2F : 1.0F;

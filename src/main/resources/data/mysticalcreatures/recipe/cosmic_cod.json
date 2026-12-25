@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "mysticalcreatures:capsid",
+    "minecraft:cod"
+  ],
+  "result": {
+    "id": "mysticalcreatures:cosmic_cod"
+  }
+}

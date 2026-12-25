@@ -102,6 +102,17 @@ public abstract class IceCreature extends MowzieCreature {
             case SOUL_VULTURE -> net.mysticalcreatures.entity.alex.SoulVulture::new;
             case STRADDLER -> net.mysticalcreatures.entity.alex.Straddler::new;
             case STRADPOLE -> net.mysticalcreatures.entity.alex.Stradpole::new;
+            case ENDERIOPHAGE -> net.mysticalcreatures.entity.alex.Enderiophage::new;
+            case ENDERGRADE -> net.mysticalcreatures.entity.alex.Endergrade::new;
+            case COSMAW -> net.mysticalcreatures.entity.alex.Cosmaw::new;
+            case MIMICUBE -> net.mysticalcreatures.entity.alex.Mimicube::new;
+            case WARPED_TOAD -> net.mysticalcreatures.entity.alex.WarpedToad::new;
+            case SPECTRE -> net.mysticalcreatures.entity.alex.Spectre::new;
+            case MURMUR -> net.mysticalcreatures.entity.alex.Murmur::new;
+            case UNDERMINER -> net.mysticalcreatures.entity.alex.Underminer::new;
+            case SKREECHER -> net.mysticalcreatures.entity.alex.Skreecher::new;
+            case MUNGUS -> net.mysticalcreatures.entity.alex.Mungus::new;
+            case COSMIC_COD -> net.mysticalcreatures.entity.alex.CosmicCod::new;
             default -> throw new IllegalArgumentException("sem espécie");
         };
     }

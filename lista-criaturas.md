@@ -1,4 +1,4 @@
-# Mystical Creatures: lista de criaturas (265)
+# Mystical Creatures: lista de criaturas (276)
 
 | id | Nome | Nome em inglês |
 |---|---|---|
@@ -234,6 +234,17 @@
 | soul_vulture | Abutre das Almas | Soul Vulture |
 | straddler | Straddler | Straddler |
 | stradpole | Stradpole | Stradpole |
+| enderiophage | Enderiófago | Enderiophage |
+| endergrade | Endergrade | Endergrade |
+| cosmaw | Cosmaw | Cosmaw |
+| cosmic_cod | Bacalhau Cósmico | Cosmic Cod |
+| spectre | Espectro | Spectre |
+| warped_toad | Sapo Distorcido | Warped Toad |
+| mimicube | Mimicubo | Mimicube |
+| murmur | Murmur | Murmur |
+| underminer | Subminerador | Underminer |
+| skreecher | Skreecher | Skreecher |
+| mungus | Mungo | Mungus |
 | elokosa_howler | Elokosa Uivante | Elokosa Howler |
 | elokosa | Elokosa | Elokosa |
 | sculptor | Tongbi, o Escultor | Tongbi, the Sculptor |

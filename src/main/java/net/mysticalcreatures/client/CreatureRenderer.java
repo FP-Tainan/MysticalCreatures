@@ -283,7 +283,7 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
     /** Asas, cauda e sopro do dragão, e o corpo dos bichos do mar, vão muito além da caixa: eles nunca somem da tela por ela. */
     @Override
     protected boolean affectedByCulling(Creature entity) {
-        return !this.ice.isDragon() && !this.ice.isSaint() && !this.ice.isSea() && this.ice != Kind.Ice.BONE_SERPENT && this.ice != Kind.Ice.VOID_WORM && this.ice != Kind.Ice.FARSEER && super.affectedByCulling(entity);
+        return !this.ice.isDragon() && !this.ice.isSaint() && !this.ice.isSea() && this.ice != Kind.Ice.BONE_SERPENT && this.ice != Kind.Ice.VOID_WORM && this.ice != Kind.Ice.FARSEER && this.ice != Kind.Ice.MURMUR && this.ice != Kind.Ice.MUNGUS && super.affectedByCulling(entity);
     }
 
     /** O verme roxo tem 12 blocos de altura e a caixa dele, 5. */

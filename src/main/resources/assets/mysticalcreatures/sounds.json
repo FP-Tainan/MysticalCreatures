@@ -6868,5 +6868,241 @@
       "mysticalcreatures:alex/void_portal_close"
     ],
     "subtitle": "subtitles.mysticalcreatures.alex.void_portal_close"
+  },
+  "entity.alex.cosmaw_idle": {
+    "sounds": [
+      "mysticalcreatures:alex/cosmaw_idle_0",
+      "mysticalcreatures:alex/cosmaw_idle_1",
+      "mysticalcreatures:alex/cosmaw_idle_2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.alex.cosmaw_idle"
+  },
+  "entity.alex.cosmaw_hurt": {
+    "sounds": [
+      "mysticalcreatures:alex/cosmaw_hurt_0",
+      "mysticalcreatures:alex/cosmaw_hurt_1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.alex.cosmaw_hurt"
+  },
+  "entity.alex.cosmic_cod_hurt": {
+    "sounds": [
+      "mysticalcreatures:alex/cosmic_cod_hurt_0",
+      "mysticalcreatures:alex/cosmic_cod_hurt_1",
+      "mysticalcreatures:alex/cosmic_cod_hurt_2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.alex.cosmic_cod_hurt"
+  },
+  "entity.alex.endergrade_idle": {
+    "sounds": [
+      "mysticalcreatures:alex/endergrade_idle_0",
+      "mysticalcreatures:alex/endergrade_idle_1",
+      "mysticalcreatures:alex/endergrade_idle_2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.alex.endergrade_idle"
+  },
+  "entity.alex.endergrade_hurt": {
+    "sounds": [
+      "mysticalcreatures:alex/endergrade_hurt_0"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.alex.endergrade_hurt"
+  },
+  "entity.alex.enderiophage_hurt": {
+    "sounds": [
+      "mysticalcreatures:alex/enderiophage_hurt_0",
+      "mysticalcreatures:alex/enderiophage_hurt_1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.alex.enderiophage_hurt"
+  },
+  "entity.alex.enderiophage_squish": {
+    "sounds": [
+      "mysticalcreatures:alex/enderiophage_squish_0",
+      "mysticalcreatures:alex/enderiophage_squish_1",
+      "mysticalcreatures:alex/enderiophage_squish_2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.alex.enderiophage_squish"
+  },
+  "entity.alex.enderiophage_walk": {
+    "sounds": [
+      "mysticalcreatures:alex/enderiophage_walk_0",
+      "mysticalcreatures:alex/enderiophage_walk_1",
+      "mysticalcreatures:alex/enderiophage_walk_2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.alex.enderiophage_walk"
+  },
+  "entity.alex.mimicube_hurt": {
+    "sounds": [
+      "mysticalcreatures:alex/mimicube_hurt_0",
+      "mysticalcreatures:alex/mimicube_hurt_1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.alex.mimicube_hurt"
+  },
+  "entity.alex.mimicube_jump": {
+    "sounds": [
+      "mysticalcreatures:alex/mimicube_jump_0",
+      "mysticalcreatures:alex/mimicube_jump_1",
+      "mysticalcreatures:alex/mimicube_jump_2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.alex.mimicube_jump"
+  },
+  "entity.alex.mungus_idle": {
+    "sounds": [
+      "mysticalcreatures:alex/mungus_idle_0",
+      "mysticalcreatures:alex/mungus_idle_1",
+      "mysticalcreatures:alex/mungus_idle_2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.alex.mungus_idle"
+  },
+  "entity.alex.mungus_hurt": {
+    "sounds": [
+      "mysticalcreatures:alex/mungus_hurt_0",
+      "mysticalcreatures:alex/mungus_hurt_1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.alex.mungus_hurt"
+  },
+  "entity.alex.mungus_laser_loop": {
+    "sounds": [
+      "mysticalcreatures:alex/mungus_laser_loop"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.alex.mungus_laser_loop"
+  },
+  "entity.alex.mungus_laser_end": {
+    "sounds": [
+      "mysticalcreatures:alex/mungus_laser_end"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.alex.mungus_laser_end"
+  },
+  "entity.alex.mungus_laser_grow": {
+    "sounds": [
+      "mysticalcreatures:alex/mungus_laser_grow"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.alex.mungus_laser_grow"
+  },
+  "entity.alex.murmur_idle": {
+    "sounds": [
+      "mysticalcreatures:alex/murmur_idle_0",
+      "mysticalcreatures:alex/murmur_idle_1",
+      "mysticalcreatures:alex/murmur_idle_2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.alex.murmur_idle"
+  },
+  "entity.alex.murmur_hurt": {
+    "sounds": [
+      "mysticalcreatures:alex/murmur_hurt_0",
+      "mysticalcreatures:alex/murmur_hurt_1",
+      "mysticalcreatures:alex/murmur_hurt_2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.alex.murmur_hurt"
+  },
+  "entity.alex.murmur_anger": {
+    "sounds": [
+      "mysticalcreatures:alex/murmur_anger_0",
+      "mysticalcreatures:alex/murmur_anger_1",
+      "mysticalcreatures:alex/murmur_anger_2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.alex.murmur_anger"
+  },
+  "entity.alex.murmur_attack": {
+    "sounds": [
+      "mysticalcreatures:alex/murmur_attack_0",
+      "mysticalcreatures:alex/murmur_attack_1",
+      "mysticalcreatures:alex/murmur_attack_2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.alex.murmur_attack"
+  },
+  "entity.alex.murmur_neck": {
+    "sounds": [
+      "mysticalcreatures:alex/murmur_neck_0",
+      "mysticalcreatures:alex/murmur_neck_1",
+      "mysticalcreatures:alex/murmur_neck_2",
+      "mysticalcreatures:alex/murmur_neck_3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.alex.murmur_neck"
+  },
+  "entity.alex.skreecher_hurt": {
+    "sounds": [
+      "mysticalcreatures:alex/skreecher_hurt_0",
+      "mysticalcreatures:alex/skreecher_hurt_1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.alex.skreecher_hurt"
+  },
+  "entity.alex.skreecher_call": {
+    "sounds": [
+      "mysticalcreatures:alex/skreecher_call_0",
+      "mysticalcreatures:alex/skreecher_call_1",
+      "mysticalcreatures:alex/skreecher_call_2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.alex.skreecher_call"
+  },
+  "entity.alex.skreecher_clap": {
+    "sounds": [
+      "mysticalcreatures:alex/skreecher_clap"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.alex.skreecher_clap"
+  },
+  "entity.alex.skreecher_detect": {
+    "sounds": [
+      "mysticalcreatures:alex/skreecher_detect_0",
+      "mysticalcreatures:alex/skreecher_detect_1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.alex.skreecher_detect"
+  },
+  "entity.alex.spectre_idle": {
+    "sounds": [
+      "mysticalcreatures:alex/spectre_idle_0",
+      "mysticalcreatures:alex/spectre_idle_1",
+      "mysticalcreatures:alex/spectre_idle_2",
+      "mysticalcreatures:alex/spectre_idle_3",
+      "mysticalcreatures:alex/spectre_idle_4"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.alex.spectre_idle"
+  },
+  "entity.alex.spectre_hurt": {
+    "sounds": [
+      "mysticalcreatures:alex/spectre_hurt_0",
+      "mysticalcreatures:alex/spectre_hurt_1",
+      "mysticalcreatures:alex/spectre_hurt_2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.alex.spectre_hurt"
+  },
+  "entity.alex.underminer_idle": {
+    "sounds": [
+      "mysticalcreatures:alex/underminer_idle_0",
+      "mysticalcreatures:alex/underminer_idle_1",
+      "mysticalcreatures:alex/underminer_idle_2",
+      "mysticalcreatures:alex/underminer_idle_3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.alex.underminer_idle"
+  },
+  "entity.alex.underminer_hurt": {
+    "sounds": [
+      "mysticalcreatures:alex/underminer_hurt_0",
+      "mysticalcreatures:alex/underminer_hurt_1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.alex.underminer_hurt"
+  },
+  "entity.alex.underminer_step": {
+    "sounds": [
+      "mysticalcreatures:alex/underminer_step_0",
+      "mysticalcreatures:alex/underminer_step_1",
+      "mysticalcreatures:alex/underminer_step_2",
+      "mysticalcreatures:alex/underminer_step_3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.alex.underminer_step"
+  },
+  "entity.alex.warped_toad_idle": {
+    "sounds": [
+      "mysticalcreatures:alex/warped_toad_idle_0",
+      "mysticalcreatures:alex/warped_toad_idle_1",
+      "mysticalcreatures:alex/warped_toad_idle_2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.alex.warped_toad_idle"
+  },
+  "entity.alex.warped_toad_hurt": {
+    "sounds": [
+      "mysticalcreatures:alex/warped_toad_hurt_0",
+      "mysticalcreatures:alex/warped_toad_hurt_1",
+      "mysticalcreatures:alex/warped_toad_hurt_2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.alex.warped_toad_hurt"
   }
 }

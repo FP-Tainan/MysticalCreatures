@@ -1,6 +1,6 @@
 # Porte das criaturas para o 26.4
 
-O Mystical Creatures junta 265 criaturas de 22 mods (lista em `lista-criaturas.md`) numa entidade só, `Creature`,
+O Mystical Creatures junta 276 criaturas de 22 mods (lista em `lista-criaturas.md`) numa entidade só, `Creature`,
 guiada pelos dados de cada `Kind` (lista em `Kinds.java`). Este arquivo diz de onde vem cada uma, o que já está pronto,
 o que falta e em que ordem o trabalho vai.
 
@@ -14,7 +14,11 @@ O resumo que importa está aqui.
 **100% (560 de 560 pontos)** da lista de 89 criaturas. A fatia 11 trouxe as quatro estruturas: o acampamento orc, a
 estátua dos gnomos, o acampamento dos homens-lagarto e o acampamento goblin.
 
-**Na conta geral, 80% (1633 de 2040).** A fatia 26 trouxe a primeira parte do Alex's Mobs (62 pontos): os cinco grandes (a serpente de
+**Na conta geral, 83% (1697 de 2040).** A fatia 27 trouxe a segunda parte do Alex's Mobs (64 pontos): do End, o enderiófago, o endergrade, o
+cosmaw, o bacalhau cósmico, o espectro e o mimicubo; do Nether, o sapo distorcido; das cavernas, o murmur, o minerador fantasma e o skreecher;
+e o mungo, da ilha dos cogumelos.
+
+Antes da fatia 27: **80% (1633 de 2040).** A fatia 26 trouxe a primeira parte do Alex's Mobs (62 pontos): os cinco grandes (a serpente de
 ossos, o vidente, o laviatã, o verme do vazio, que é um chefe, e o mosco distorcido) e, do Nether, o mosquito carmesim, o abutre das almas,
 o straddler e o filhote dele, o stradpole, com o que eles soltam e o que se faz com isso.
 
@@ -169,7 +173,7 @@ Se uma peça sair (por exemplo, se a licença não deixar portar os discos), ela
 | 24 | **Saint's Dragons**: os 9 dragões, a mercadora e o Moop | 6 + 82 | feita |
 | 25 | **Mar**: Thalassophobia e o dragão do oceano e o mermorph do Sea Dwellers | 100 | feita |
 | 26 | **Alex's Mobs, parte 1**: os 5 grandes, o mosquito carmesim, o abutre das almas, o straddler e o stradpole | 62 | feita |
-| 27 | **Alex's Mobs, parte 2** | 64 | a fazer |
+| 27 | **Alex's Mobs, parte 2**: os do End, o sapo distorcido, os das cavernas e o mungo | 64 | feita |
 | 28 | **Alex's Mobs, parte 3** | 66 | a fazer |
 | 29 | **Creatures and Beasts** e os pequenos (Ribbits, Snuffles, Familiar Fauna, Bee Queen) | 72 | a fazer |
 | 30 | **Exotic Birds** e as aranhas (Spider Overhaul, Realistic Spider) | 2 + 74 | a fazer |
@@ -894,6 +898,22 @@ Goblins da taverna e da caravana do Goblins Tyranny:
 - **Ficaram fora**, como itens à parte, a prancha de straddler, a mesa de transmutação e a efígie do vidente.
 - **Raridade.** Como nas fatias 24 e 25, os pesos são menores que os do original, para caber com as outras criaturas do Nether.
 
+## O que a fatia 27 decidiu (24/12/2026, pode ser revisto)
+
+- **Enderiófago.** Prende-se à presa e passa a gripe do End, que estoura em filhotes dele quando acaba. O capsídeo é um item, não um bloco: as
+  trocas que ele fazia pousado no chão do End viraram receitas.
+- **Mimicreme.** Na outra mão, devolve um quarto da resistência do item gasto. É o que o canhão de hemolinfa da fatia 26 passou a pedir, e o
+  verme misterioso agora leva o capsídeo, a larva de mosquito e um olho de ender.
+- **Skreecher e guardião.** Pendurado no teto, bate palmas até o guardião vir, uma vez só na vida. A alma dele vira um gritador de sculk, e o
+  tendão do murmur vira guias: são receitas deste mod.
+- **Minerador fantasma.** Bate na pedra que esconde o minério e as rachaduras aparecem de verdade, mas a pedra nunca quebra. A picareta que ele
+  solta guarda o que não cabe no inventário.
+- **Mungo.** Estourado, muda também o bioma em volta, e a batata venenosa desfaz. O dos cogumelos distorcidos é quem adoece o mosquito
+  carmesim, como no original; a mistura distorcida da fatia 26 continua servindo.
+- **Cosmaw.** Quem ele apanha no vazio é solto pendurado logo abaixo dele, no chão firme, e não em cima do lombo.
+- **Ficaram fora**, como itens à parte, o chicote de tendão, o foguete de enderiófago e o bumerangue de sculk; e também as duas texturas de
+  brincadeira, a do sapo e a dos sapatos do mungo.
+
 ## Licenças dos mods de origem (lidas em 23/12/2026)
 
 O `fabric.mod.json` diz "porte particular, sem distribuição", mas o repositório no GitHub é **público**, então as texturas,
@@ -1152,7 +1172,7 @@ Todos: animação própria para cada golpe, brilho, e uma hora de dormir. Os gra
 | ocean_dragon | Ocean Dragon | os dez pedidos e a amizade | G |
 | mermorph | Mermorph | três povos, seis ofícios, as trocas e a raiva da maré | M |
 
-### Alex's Mobs (Forge 1.20.1, Citadel) — 9 de 31 (feitas na fatia 26)
+### Alex's Mobs (Forge 1.20.1, Citadel) — 20 de 31 (feitas nas fatias 26 e 27)
 
 | criatura | original | o que tem de seu | tam. |
 |---|---|---|---|
@@ -1165,6 +1185,17 @@ Todos: animação própria para cada golpe, brilho, e uma hora de dormir. Os gra
 | soul_vulture | Soul Vulture | pousa em ossos; cada bicada é uma alma, e três acendem o coração | M |
 | straddler | Straddler | anda por cima da lava e atira os filhotes | M |
 | stradpole | Stradpole | nada na lava, cabe no balde e cresce com larvas | P |
+| enderiophage | Enderiophage | prende-se à presa, passa a gripe e rouba o olho do enderman | M |
+| endergrade | Endergrade | come flores de coro; com sela, voa para onde o dono olha | M |
+| cosmaw | Cosmaw | engole bacalhaus e apanha o dono que cai no vazio | M |
+| cosmic_cod | Cosmic Cod | cardume que some inteiro quando um se fere | P |
+| spectre | Spectre | atravessa as ilhas; a guia puxa quem a segura | M |
+| warped_toad | Warped Toad | língua de sete blocos; engole mosquitos e nada na lava | M |
+| mimicube | Mimicube | copia o elmo e as armas de quem o fere e luta com eles | M |
+| murmur | Murmur | a cabeça se solta do corpo na ponta do pescoço | M |
+| underminer | Underminer | mostra onde há minério; some de quem chega perto | M |
+| skreecher | Skreecher | pendurado no teto, bate palmas e chama o guardião | M |
+| mungus | Mungus | cria cogumelos, incha, estoura e muda o bioma | M |
 
 ### The Orcs (Fabric 1.20, GeckoLib; `PathfinderMob`) — 4
 
@@ -1525,5 +1556,12 @@ com a textura do original. Sem saque (o original só soltava o que ela levava).
   atiradeira e a lava do straddler, o balde e o crescimento do stradpole, e, do verme, a isca, a partida em dois, os rasgos, a luta e a morte;
   e o talhador, as armas de bolsa e os tiros.
 - `AlexClientTest` (cliente): fotos das nove paradas e nos golpes, do rasgo e do raio, do lago de lava, do verme inteiro, dos tiros e dos itens.
+
+- `AlexGameTest` ganhou, dos onze: números, onde nascem e os saques; a gripe, o olho roubado e os filhotes do enderiófago; o pasto, o namoro e a vara
+  do endergrade; a amizade, o resgate e a caça do cosmaw; o sumiço do cardume e o balde do bacalhau; a isca e a guia do espectro; os mosquitos e a
+  lava do sapo; as cópias e o escudo do mimicubo; a cabeça do murmur e o quimono; o minério, o sumiço e o presente do minerador, e a picareta; o
+  guardião e a subida do skreecher; o raio, o estouro e o namoro do mungo.
+- `AlexOthersClientTest` (cliente): fotos dos onze parados, da cabeça do murmur, da língua do sapo, do mungo estourando, da guia do espectro, do
+  skreecher no teto, do quimono e dos itens.
 
 Filtros: `./gradlew runGameTest -PtestesServidor=MobAttributes` e `./gradlew runClientGameTest -PtestesCliente=Showcase`.
