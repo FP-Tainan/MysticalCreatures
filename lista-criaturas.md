@@ -1,4 +1,4 @@
-# Mystical Creatures: lista de criaturas (320)
+# Mystical Creatures: lista de criaturas (343)
 
 | id | Nome | Nome em inglês |
 |---|---|---|
@@ -289,6 +289,29 @@
 | savanna_spider | Aranha da Savana | Savanna Spider |
 | swamp_spider | Aranha do Brejo | Swamp Spider |
 | realistic_spider | Aranha Realista | Realistic Spider |
+| badlands_enderman | Enderman do Ermo | Badlands Enderman |
+| cave_enderman | Enderman das Cavernas | Cave Enderman |
+| coral_enderman | Enderman dos Corais | Coral Enderman |
+| crimson_forest_enderman | Enderman da Floresta Carmesim | Crimson Forest Enderman |
+| dark_oak_enderman | Enderman do Carvalho Escuro | Dark Oak Enderman |
+| desert_enderman | Enderman do Deserto | Desert Enderman |
+| end_enderman | Enderman do End | End Enderman |
+| end_islands_enderman | Enderman das Ilhas do End | End Islands Enderman |
+| flower_fields_enderman | Enderman dos Campos Floridos | Flower Fields Enderman |
+| ice_spikes_enderman | Enderman dos Pináculos de Gelo | Ice Spikes Enderman |
+| mushroom_fields_enderman | Enderman dos Campos de Cogumelos | Mushroom Fields Enderman |
+| nether_wastes_enderman | Enderman dos Ermos do Nether | Nether Wastes Enderman |
+| savanna_enderman | Enderman da Savana | Savanna Enderman |
+| snowy_enderman | Enderman da Neve | Snowy Enderman |
+| soulsand_valley_enderman | Enderman do Vale das Almas | Soul Sand Valley Enderman |
+| swamp_enderman | Enderman do Pântano | Swamp Enderman |
+| warped_forest_enderman | Enderman da Floresta Distorcida | Warped Forest Enderman |
+| windswept_hills_enderman | Enderman das Colinas Ventosas | Windswept Hills Enderman |
+| pet_enderman | Enderman de Estimação | Pet Enderman |
+| hammerhead_pet_enderman | Enderman Tubarão-Martelo de Estimação | Hammerhead Pet Enderman |
+| axolotl_pet_enderman | Enderman Axolote de Estimação | Axolotl Pet Enderman |
+| scarab | Escaravelho | Scarab |
+| spirit | Espírito | Spirit |
 | elokosa_howler | Elokosa Uivante | Elokosa Howler |
 | elokosa | Elokosa | Elokosa |
 | sculptor | Tongbi, o Escultor | Tongbi, the Sculptor |

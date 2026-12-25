@@ -7668,5 +7668,146 @@
       "mysticalcreatures:small/phoenix_flap"
     ],
     "subtitle": "subtitles.mysticalcreatures.small.phoenix_flap"
+  },
+  "entity.rift.cave_idle": {
+    "sounds": [
+      "mysticalcreatures:rift/cave/idle1",
+      "mysticalcreatures:rift/cave/idle2",
+      "mysticalcreatures:rift/cave/idle3",
+      "mysticalcreatures:rift/cave/idle4"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.rift.cave_idle"
+  },
+  "entity.rift.cave_hurt": {
+    "sounds": [
+      "mysticalcreatures:rift/cave/hit1",
+      "mysticalcreatures:rift/cave/hit2",
+      "mysticalcreatures:rift/cave/hit3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.rift.cave_hurt"
+  },
+  "entity.rift.plant_idle": {
+    "sounds": [
+      "mysticalcreatures:rift/plant/idle1",
+      "mysticalcreatures:rift/plant/idle2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.rift.plant_idle"
+  },
+  "entity.rift.plant_hurt": {
+    "sounds": [
+      "mysticalcreatures:rift/plant/hit1",
+      "mysticalcreatures:rift/plant/hit2",
+      "mysticalcreatures:rift/plant/hit3",
+      "mysticalcreatures:rift/plant/hit4"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.rift.plant_hurt"
+  },
+  "entity.rift.tall_idle": {
+    "sounds": [
+      "mysticalcreatures:rift/tall/idle1",
+      "mysticalcreatures:rift/tall/idle2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.rift.tall_idle"
+  },
+  "entity.rift.tall_die": {
+    "sounds": [
+      "mysticalcreatures:rift/tall/death1",
+      "mysticalcreatures:rift/tall/death2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.rift.tall_die"
+  },
+  "entity.rift.tall_stare": {
+    "sounds": [
+      "mysticalcreatures:rift/tall/stare"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.rift.tall_stare"
+  },
+  "entity.rift.dark_oak_idle": {
+    "sounds": [
+      "mysticalcreatures:rift/dark_oak/idle1",
+      "mysticalcreatures:rift/dark_oak/idle2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.rift.dark_oak_idle"
+  },
+  "entity.rift.dark_oak_darkness": {
+    "sounds": [
+      "mysticalcreatures:rift/dark_oak/darkness"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.rift.dark_oak_darkness"
+  },
+  "entity.rift.dark_oak_stare": {
+    "sounds": [
+      "mysticalcreatures:rift/dark_oak/stare"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.rift.dark_oak_stare"
+  },
+  "entity.rift.flower_idle": {
+    "sounds": [
+      "mysticalcreatures:rift/flower_fields/idle1",
+      "mysticalcreatures:rift/flower_fields/idle2",
+      "mysticalcreatures:rift/flower_fields/idle3",
+      "mysticalcreatures:rift/flower_fields/idle4",
+      "mysticalcreatures:rift/flower_fields/idle5"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.rift.flower_idle"
+  },
+  "entity.rift.flower_hurt": {
+    "sounds": [
+      "mysticalcreatures:rift/flower_fields/hurt1",
+      "mysticalcreatures:rift/flower_fields/hurt2",
+      "mysticalcreatures:rift/flower_fields/hurt3",
+      "mysticalcreatures:rift/flower_fields/hurt4"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.rift.flower_hurt"
+  },
+  "entity.rift.flower_die": {
+    "sounds": [
+      "mysticalcreatures:rift/flower_fields/death1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.rift.flower_die"
+  },
+  "entity.rift.ancient_pearl_hit": {
+    "sounds": [
+      "mysticalcreatures:rift/pearls/ancient_pearl_hit_1",
+      "mysticalcreatures:rift/pearls/ancient_pearl_hit_2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.rift.ancient_pearl_hit"
+  },
+  "entity.rift.bubble_pearl_hit": {
+    "sounds": [
+      "mysticalcreatures:rift/pearls/bubble_pearl_hit"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.rift.bubble_pearl_hit"
+  },
+  "entity.rift.bubble_pearl_throw": {
+    "sounds": [
+      "mysticalcreatures:rift/pearls/bubble_pearl_thrown"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.rift.bubble_pearl_throw"
+  },
+  "entity.rift.corrupted_pearl_hit": {
+    "sounds": [
+      "mysticalcreatures:rift/pearls/corrupted_pearl_hit_1",
+      "mysticalcreatures:rift/pearls/corrupted_pearl_hit_2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.rift.corrupted_pearl_hit"
+  },
+  "entity.rift.soul_pearl_hit": {
+    "sounds": [
+      "mysticalcreatures:rift/pearls/soul_pearl_hit"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.rift.soul_pearl_hit"
+  },
+  "entity.rift.summoner_pearl_hit": {
+    "sounds": [
+      "mysticalcreatures:rift/pearls/summoner_pearl_hit"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.rift.summoner_pearl_hit"
+  },
+  "entity.rift.icy_pearl_hit": {
+    "sounds": [
+      "mysticalcreatures:rift/pearls/icy_pearl_hit"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.rift.icy_pearl_hit"
   }
 }

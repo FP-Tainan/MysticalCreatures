@@ -12,6 +12,7 @@ import net.mysticalcreatures.entity.mowz.EarthPower;
 import net.mysticalcreatures.entity.mowz.MowzEffects;
 import net.mysticalcreatures.item.AlexItems;
 import net.mysticalcreatures.item.EarthItems;
+import net.mysticalcreatures.item.RiftItems;
 import net.mysticalcreatures.item.RockRoll;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -65,6 +66,12 @@ abstract class LivingEntityMixin {
         BroodEffects.tick((LivingEntity) (Object) this);
         AlexEffects.tick((LivingEntity) (Object) this);
         RockRoll.tick((LivingEntity) (Object) this);
+    }
+
+    /** O escudo corrompido atira longe quem ele apara. */
+    @Inject(method = "blockUsingItem", at = @At("TAIL"))
+    private void mysticalcreatures$parried(ServerLevel level, LivingEntity attacker, DamageSource source, float damage, boolean fullyBlocked, CallbackInfo info) {
+        RiftItems.parried(level, (LivingEntity) (Object) this, attacker);
     }
 
     /** As calças de centopeia sobem qualquer parede. */

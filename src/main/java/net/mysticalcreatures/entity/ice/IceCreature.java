@@ -149,6 +149,16 @@ public abstract class IceCreature extends MowzieCreature {
             case SAVANNA_SPIDER -> net.mysticalcreatures.entity.brood.SavannaSpider::new;
             case SWAMP_SPIDER -> net.mysticalcreatures.entity.brood.SwampSpider::new;
             case REALISTIC_SPIDER -> net.mysticalcreatures.entity.brood.RealisticSpider::new;
+            case BADLANDS_ENDERMAN, CRIMSON_FOREST_ENDERMAN, DARK_OAK_ENDERMAN, ICE_SPIKES_ENDERMAN, NETHER_WASTES_ENDERMAN, SAVANNA_ENDERMAN, SNOWY_ENDERMAN, SWAMP_ENDERMAN, WARPED_FOREST_ENDERMAN,
+                    WINDSWEPT_HILLS_ENDERMAN -> net.mysticalcreatures.entity.rift.RiftEnderman::new;
+            case CAVE_ENDERMAN -> net.mysticalcreatures.entity.rift.CaveEnderman::new;
+            case CORAL_ENDERMAN -> net.mysticalcreatures.entity.rift.CoralEnderman::new;
+            case DESERT_ENDERMAN, END_ENDERMAN, SOULSAND_VALLEY_ENDERMAN -> net.mysticalcreatures.entity.rift.HauntedEnderman::new;
+            case END_ISLANDS_ENDERMAN -> net.mysticalcreatures.entity.rift.EndIslandsEnderman::new;
+            case FLOWER_FIELDS_ENDERMAN, MUSHROOM_FIELDS_ENDERMAN -> net.mysticalcreatures.entity.rift.MeekEnderman::new;
+            case PET_ENDERMAN, HAMMERHEAD_PET_ENDERMAN, AXOLOTL_PET_ENDERMAN -> net.mysticalcreatures.entity.rift.PetEnderman::new;
+            case SCARAB -> net.mysticalcreatures.entity.rift.Scarab::new;
+            case SPIRIT -> net.mysticalcreatures.entity.rift.Spirit::new;
             default -> throw new IllegalArgumentException("sem espécie");
         };
     }
@@ -162,6 +172,7 @@ public abstract class IceCreature extends MowzieCreature {
                 if (kind.ice.isSea()) yield net.mysticalcreatures.entity.sea.SeaCreature.mayBeBorn(kind, level, pos);
                 if (kind.ice.isSmall()) yield net.mysticalcreatures.entity.small.SmallCreature.mayBeBorn(kind, level, pos);
                 if (kind.ice.isBrood()) yield net.mysticalcreatures.entity.brood.WebSpider.mayBeBorn(kind, level, pos);
+                if (kind.ice.isRift()) yield net.mysticalcreatures.entity.rift.RiftEnderman.mayBeBorn(kind, level, pos);
                 yield !kind.ice.isAlex() || net.mysticalcreatures.entity.alex.AlexCreature.mayBeBorn(kind, level, pos);
             }
         };

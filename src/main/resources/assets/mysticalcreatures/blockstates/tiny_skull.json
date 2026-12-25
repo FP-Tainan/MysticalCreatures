@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "rotation=0": {
+      "model": "mysticalcreatures:block/tiny_skull"
+    },
+    "rotation=1": {
+      "model": "mysticalcreatures:block/tiny_skull_angle_1"
+    },
+    "rotation=2": {
+      "model": "mysticalcreatures:block/tiny_skull_angle_2"
+    },
+    "rotation=3": {
+      "model": "mysticalcreatures:block/tiny_skull_angle_3"
+    },
+    "rotation=4": {
+      "model": "mysticalcreatures:block/tiny_skull",
+      "y": 90
+    },
+    "rotation=5": {
+      "model": "mysticalcreatures:block/tiny_skull_angle_1",
+      "y": 90
+    },
+    "rotation=6": {
+      "model": "mysticalcreatures:block/tiny_skull_angle_2",
+      "y": 90
+    },
+    "rotation=7": {
+      "model": "mysticalcreatures:block/tiny_skull_angle_3",
+      "y": 90
+    },
+    "rotation=8": {
+      "model": "mysticalcreatures:block/tiny_skull",
+      "y": 180
+    },
+    "rotation=9": {
+      "model": "mysticalcreatures:block/tiny_skull_angle_1",
+      "y": 180
+    },
+    "rotation=10": {
+      "model": "mysticalcreatures:block/tiny_skull_angle_2",
+      "y": 180
+    },
+    "rotation=11": {
+      "model": "mysticalcreatures:block/tiny_skull_angle_3",
+      "y": 180
+    },
+    "rotation=12": {
+      "model": "mysticalcreatures:block/tiny_skull",
+      "y": 270
+    },
+    "rotation=13": {
+      "model": "mysticalcreatures:block/tiny_skull_angle_1",
+      "y": 270
+    },
+    "rotation=14": {
+      "model": "mysticalcreatures:block/tiny_skull_angle_2",
+      "y": 270
+    },
+    "rotation=15": {
+      "model": "mysticalcreatures:block/tiny_skull_angle_3",
+      "y": 270
+    }
+  }
+}

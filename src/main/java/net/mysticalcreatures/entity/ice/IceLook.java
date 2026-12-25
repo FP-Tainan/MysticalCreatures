@@ -67,7 +67,7 @@ public final class IceLook {
         return this.leans[lean.ordinal()];
     }
 
-    void reset() {
+    public void reset() {
         Arrays.fill(this.leans, 0.0F);
         this.baby = this.flying = this.hovering = this.inWater = this.saddled = this.ridden = this.chested = this.blink = false;
         this.onGround = this.male = true;

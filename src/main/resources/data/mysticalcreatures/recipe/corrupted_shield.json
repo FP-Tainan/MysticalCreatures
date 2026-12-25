@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "ToT",
+    "oWo",
+    "ToT"
+  ],
+  "key": {
+    "T": "mysticalcreatures:enderman_tooth",
+    "o": "minecraft:iron_ingot",
+    "W": "#minecraft:planks"
+  },
+  "result": {
+    "id": "mysticalcreatures:corrupted_shield"
+  }
+}

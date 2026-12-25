@@ -37,6 +37,7 @@
       "net.mysticalcreatures.test.SeaGameTest",
       "net.mysticalcreatures.test.AlexGameTest",
       "net.mysticalcreatures.test.SmallGameTest",
+      "net.mysticalcreatures.test.RiftGameTest",
       "net.mysticalcreatures.test.BroodGameTest",
       "net.mysticalcreatures.test.TavernGameTest"
     ],
@@ -78,6 +79,7 @@
       "net.mysticalcreatures.test.AlexOthersClientTest",
       "net.mysticalcreatures.test.AlexLastClientTest",
       "net.mysticalcreatures.test.SmallClientTest",
+      "net.mysticalcreatures.test.RiftClientTest",
       "net.mysticalcreatures.test.BroodClientTest",
       "net.mysticalcreatures.test.SmallHomeClientTest",
       "net.mysticalcreatures.test.ShowcaseClientTest",

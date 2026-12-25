@@ -292,7 +292,11 @@ public final class Kind {
         // as fênix do Exotic Birds, as aranhas do Spider Overhaul e a do Realistic Spider (fatia 30)
         FIRE_PHOENIX, CLOUD_PHOENIX, DESERT_PHOENIX, ENDER_PHOENIX, NETHER_PHOENIX, SKELETON_PHOENIX, SNOWY_PHOENIX, TWILIGHT_PHOENIX, WATER_PHOENIX,
         CAVERN_SPIDER, DESERT_SPIDER, ICE_SPIDER, JUNGLE_SPIDER, MUSHROOM_SPIDER, SPIDER_CRAB, SCULK_SPIDER, TAIGA_SPIDER, BIRCH_SPIDER, SAVANNA_SPIDER, SWAMP_SPIDER,
-        REALISTIC_SPIDER;
+        REALISTIC_SPIDER,
+        // o Enderman Overhaul (fatias 31 e 32)
+        BADLANDS_ENDERMAN, CAVE_ENDERMAN, CORAL_ENDERMAN, CRIMSON_FOREST_ENDERMAN, DARK_OAK_ENDERMAN, DESERT_ENDERMAN, END_ENDERMAN, END_ISLANDS_ENDERMAN, FLOWER_FIELDS_ENDERMAN,
+        ICE_SPIKES_ENDERMAN, MUSHROOM_FIELDS_ENDERMAN, NETHER_WASTES_ENDERMAN, SAVANNA_ENDERMAN, SNOWY_ENDERMAN, SOULSAND_VALLEY_ENDERMAN, SWAMP_ENDERMAN, WARPED_FOREST_ENDERMAN,
+        WINDSWEPT_HILLS_ENDERMAN, PET_ENDERMAN, HAMMERHEAD_PET_ENDERMAN, AXOLOTL_PET_ENDERMAN, SCARAB, SPIRIT;
 
         /** As criaturas do mar da fatia 25. */
         public boolean isSea() {
@@ -317,6 +321,11 @@ public final class Kind {
         /** Só as nove fênix. */
         public boolean isPhoenix() {
             return this.ordinal() >= FIRE_PHOENIX.ordinal() && this.ordinal() <= WATER_PHOENIX.ordinal();
+        }
+
+        /** Os endermen do Enderman Overhaul e o que sai de dentro deles. */
+        public boolean isRift() {
+            return this.ordinal() >= BADLANDS_ENDERMAN.ordinal() && this.ordinal() <= SPIRIT.ordinal();
         }
 
         /** As raças de dragão do Saint's Dragons. */

@@ -38,6 +38,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.ShieldItem;
 import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.component.BlocksAttacks;
 import net.minecraft.world.item.component.Consumables;
@@ -108,7 +109,7 @@ public final class GoblinItems {
                 .sword(tool(2031, 6.0F, 6.0F, 22, NETHERITE_SCRAP_REPAIR), 3.0F, -3.0F).fireResistant());
         GOBLIN_SPEAR = ModItems.register("goblin_spear", Item::new, new Item.Properties()
                 .sword(tool(1256, 6.0F, 4.0F, 22, ItemTags.IRON_TOOL_MATERIALS), 3.0F, -2.6F));
-        GOBLIN_SHIELD = ModItems.register("goblin_shield", Item::new, shield());
+        GOBLIN_SHIELD = ModItems.register("goblin_shield", ShieldItem::new, shield());
         // martelos: picaretas de ferro que, num bloco, chamam um grobô domado; o melhorado minera como o básico
         // (no original, como pedra, o que parece erro)
         GOBLIN_HAMMER = ModItems.register("goblin_hammer", p -> new Hammer(p, 100), new Item.Properties()

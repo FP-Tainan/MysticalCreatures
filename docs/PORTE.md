@@ -1,6 +1,6 @@
 # Porte das criaturas para o 26.4
 
-O Mystical Creatures junta 320 criaturas de 30 mods (lista em `lista-criaturas.md`) numa entidade só, `Creature`,
+O Mystical Creatures junta 343 criaturas de 31 mods (lista em `lista-criaturas.md`) numa entidade só, `Creature`,
 guiada pelos dados de cada `Kind` (lista em `Kinds.java`). Este arquivo diz de onde vem cada uma, o que já está pronto,
 o que falta e em que ordem o trabalho vai.
 
@@ -14,7 +14,11 @@ O resumo que importa está aqui.
 **100% (560 de 560 pontos)** da lista de 89 criaturas. A fatia 11 trouxe as quatro estruturas: o acampamento orc, a
 estátua dos gnomos, o acampamento dos homens-lagarto e o acampamento goblin.
 
-**Na conta geral, 94% (1931 de 2056).** A fatia 30 trouxe as nove fênix do Exotic Birds e as aranhas (92 pontos): as onze do Spider Overhaul e a do Realistic
+**Na conta geral, 100% (2056 de 2056).** As fatias 31 e 32 trouxeram o Enderman Overhaul inteiro (125 pontos): os dezoito endermen dos biomas, os três
+mascotes, o escaravelho e o espírito que saem de dentro de outros, as oito pérolas, os três capuzes, a lâmina, o escudo e o craniozinho. Com ele, tudo o que
+estava na lista do pente fino está aqui.
+
+Antes das fatias 31 e 32: **94% (1931 de 2056).** A fatia 30 trouxe as nove fênix do Exotic Birds e as aranhas (92 pontos): as onze do Spider Overhaul e a do Realistic
 Spider. A conta subiu de 2040 para 2056, porque o Spider Overhaul tem onze aranhas, e não sete.
 O pronto ganhou também 4 pontos que faltavam na soma desde a fatia 23: ela valia 86 (4 da base da colônia dos myrmex e 82 das criaturas) e entrou como 82.
 
@@ -189,12 +193,12 @@ Se uma peça sair (por exemplo, se a licença não deixar portar os discos), ela
 | 28 | **Alex's Mobs, parte 3**: do bunfungo ao tusklin, com os círculos na areia | 66 | feita |
 | 29 | **Creatures and Beasts** e os pequenos (Ribbits, Snuffles, Familiar Fauna, Bee Queen), com a vila do brejo dos ribbits | 72 | feita |
 | 30 | **Exotic Birds** e as aranhas (Spider Overhaul, Realistic Spider), com os ninhos das fênix e os das bétulas | 2 + 90 | feita |
-| 31 | **Enderman Overhaul, parte 1** | 3 + 59 | a fazer |
-| 32 | **Enderman Overhaul, parte 2** | 63 | a fazer |
+| 31 | **Enderman Overhaul, parte 1**: os endermen de cada bioma | 3 + 59 | feita |
+| 32 | **Enderman Overhaul, parte 2**: os do End e do Nether, os mascotes, as pérolas e o que se faz com o dente | 63 | feita |
 
 O creepling vai inteiro na fatia 7, porque o que falta nele é quase todo a parte domada.
 
-As fatias 12 a 32 (plano de 20/12/2026) contam sobre os pontos da conta geral (2082 no plano, 2048 desde a fatia 18, 2040 desde a 21, 2056 desde a 30); ao fim de cada uma, ela fica
+O plano terminou em 25/12/2026, com a fatia 32. As fatias 12 a 32 (plano de 20/12/2026) contam sobre os pontos da conta geral (2082 no plano, 2048 desde a fatia 18, 2040 desde a 21, 2056 desde a 30); ao fim de cada uma, ela fica
 em 30, 34, 37, 41, 45, 49, 53, 56, 58, 61, 65, 69, 73, 78, 81, 84, 87, 90, 94, 97 e 100%. Os pontos são a
 estimativa do pente fino; o levantamento de cada mod acerta o número antes da fatia dele. A ordem começa pelo que
 já tem base (os restos dos 9 mods, os anões ao lado dos goblins), põe o Ice and Fire depois que a montaria e o voo
@@ -229,8 +233,8 @@ os itens e estruturas à parte, como as centenas de itens do Ice and Fire, ficam
 - **Teto por região.** O Legendary tem uma categoria de spawn própria (até 5) e as montarias, um teto global. Aqui
   viram um teto por criatura num raio de 128 blocos (`Kind.cap`), e os pesos altos do original (50, 100) viram pesos
   menores, porque vinham junto de chance e frequência por chunk.
-- **Ataque à distância provisório.** Goblins arqueiros, xamã goblin, engenheiro, feiticeiros e gnomo arqueiro ainda
-  usam o golpe genérico, com o dano do projétil do original (2 ou 3). O orc batedor e o orc xamã já atiram (fatia 3).
+- **Ataque à distância provisório (acabou na fatia de cada grupo).** Goblins arqueiros, xamã goblin, engenheiro, feiticeiros e gnomo arqueiro
+  usavam o golpe genérico, com o dano do projétil do original (2 ou 3), até a vez do grupo deles.
   A engenheira goblin, que no original não bate (só invoca grobôs), persegue com dano 0.
 - **XP.** Onde o levantamento achou o número, ele está em `Kinds`; orcs e goblins dão 0, como a classe-mãe deles. Onde
   não achou, vale o padrão do jogo (5 para hostis, 1 a 3 para os outros).
@@ -969,6 +973,20 @@ Goblins da taverna e da caravana do Goblins Tyranny:
 - **Aranha realista.** Vem adulta. O estágio de filhote, os sacos de ovos e a versão de brincadeira ficaram fora.
 - **Ícone da necrose** e as receitas da poção do escorregão são deste mod.
 
+## O que as fatias 31 e 32 decidiram (25/12/2026, pode ser revisto)
+
+- **Duas fatias de uma vez.** Os dezoito dividem quase tudo (o olhar, o teleporte, o bloco na mão), então as duas partes foram feitas juntas.
+- **Os endermen do jogo ficam.** O original tira o enderman comum dos biomas que têm um dele; aqui os novos nascem ao lado dos comuns.
+- **O escaravelho e o espírito** ganharam ovo gerador, como no original, e entram na contagem de criaturas (343), mas não somam pontos: o pente fino contava 21.
+- **Flechas.** Os que não se teleportam (o do End e o das ilhas do End) levam a flecha; no original eles são imunes a ela.
+- **Mascotes.** Saem da pérola ancestral, já com dono, e voltam para dentro dela com um toque do dono, com a vida, o nome e o que mais tinham. O que sai
+  do ovo gerador fica com o primeiro que encostar nele. A pérola ancestral vem do enderman das ilhas do End.
+- **Pérolas.** As oito são uma entidade só, e o item diz o que ela faz. Não seguram pedaços do mundo carregados enquanto voam, como a do jogo faz.
+- **Quem não sai do lugar.** Chefes, e tudo o que o jogo e os outros mods marcam como "não se teleporta", não são atirados longe por nada daqui.
+- **Peles que se mexem.** As do vale das almas e a do espírito, que lá são texturas animadas, viram quadros trocados pelo desenho.
+- **O escudo dos goblins** (fatia 10) ficava torto em primeira pessoa ao aparar, porque o jogo só poupa do gesto de espada os itens da classe de escudo dele. Os
+  dois escudos do mod agora são dessa classe.
+
 ## Licenças dos mods de origem (lidas em 23/12/2026)
 
 O `fabric.mod.json` diz "porte particular, sem distribuição", mas o repositório no GitHub é **público**, então as texturas,
@@ -1317,6 +1335,34 @@ As nove dividem o corpo, a sela, o voo e o ninho; muda o que cada uma larga, sol
 | savanna_spider | Savanna Spider | a mais veloz | P |
 | swamp_spider | Swamp Spider | esconde-se debaixo da vitória-régia; afunda quem ela pica | P |
 | realistic_spider | Realistic Spider | chama as outras aranhas, faz teias e necrosa | M |
+
+### Enderman Overhaul (NeoForge 1.21.1, GeckoLib) — 23 (feitas nas fatias 31 e 32)
+
+O fundo é o do enderman do jogo: o olhar que ofende, o teleporte, a água que queima. Quem treme, corre, abre a boca ou leva blocos segue o original, espécie por
+espécie (em `RiftBreed`).
+
+| daqui | no original | o que faz | tamanho |
+|---|---|---|---|
+| badlands_enderman | Badlands Enderman | a base de todos; às vezes larga o craniozinho e o capuz | M |
+| cave_enderman | Cave Enderman | leva pedra e minério, foge da luz e arde no sol | M |
+| coral_enderman | Coral Enderman | nada atrás da presa e seca fora da água | M |
+| crimson_forest_enderman | Crimson Forest Enderman | abre a boca de raiva; não queima | M |
+| dark_oak_enderman | Dark Oak Enderman | escurece a vista de quem ele caça | M |
+| desert_enderman | Desert Enderman | morto, solta três escaravelhos | M |
+| end_enderman | End Enderman | não se teleporta: morde, e metade das mordidas atira longe | M |
+| end_islands_enderman | End Islands Enderman | ataca sem ser encarado, comanda os outros endermen e lança projéteis | M |
+| flower_fields_enderman | Flower Fields Enderman | manso e miúdo; ferido, some | M |
+| ice_spikes_enderman | Ice Spikes Enderman | alto, abre a boca de raiva | M |
+| mushroom_fields_enderman | Mushroom Fields Enderman | manso | M |
+| nether_wastes_enderman | Nether Wastes Enderman | braços compridos; não queima | M |
+| savanna_enderman | Savanna Enderman | larga o capuz da savana | M |
+| snowy_enderman | Snowy Enderman | gela a presa e a água por onde anda | M |
+| soulsand_valley_enderman | Soulsand Valley Enderman | morde; morto, solta três espíritos | M |
+| swamp_enderman | Swamp Enderman | envenena e não liga para a água | M |
+| warped_forest_enderman | Warped Forest Enderman | abre a boca de raiva; não queima | M |
+| windswept_hills_enderman | Windswept Hills Enderman | o mais alto dos que andam na superfície; deixa a presa lenta | M |
+| pet_enderman, hammerhead_pet_enderman, axolotl_pet_enderman | Pet, Hammerhead e Axolotl Pet Enderman | os três que saem da pérola ancestral | M, P, P |
+| scarab, spirit | Scarab, Spirit | saem do do deserto e do das almas | na conta deles |
 
 ### The Orcs (Fabric 1.20, GeckoLib; `PathfinderMob`) — 4
 
@@ -1706,5 +1752,11 @@ com a textura do original. Sem saque (o original só soltava o que ela levava).
   vitória-régia.
 - `BroodClientTest` (cliente): fotos de todas, dos golpes, dos olhos no escuro, dos ovos, itens e projéteis, do jogador enredado por fora e por dentro,
   da fênix montada e do ninho em sete lugares.
+
+- `RiftGameTest`: das 23, números; dos endermen, os saques; as receitas; o olhar (com e sem capuz), a flecha, o bloco na mão, a raiva que passa de dia; a luz e o
+  sol do das cavernas, o nado e a sede do dos corais, o que sai do do deserto e do das almas, a mordida do End, o comando e os projéteis do das ilhas, os
+  mansos, o veneno, o frio, a escuridão e o peso; os mascotes, as oito pérolas, a lâmina, o escudo e o craniozinho.
+- `RiftClientTest` (cliente): fotos de todos, da raiva, dos blocos na mão, dos golpes, da posse, da corrida, dos brilhos no escuro, do projétil, dos
+  capuzes, do escudo e da lâmina, do clarão de quem é atirado longe e do dos corais nadando.
 
 Filtros: `./gradlew runGameTest -PtestesServidor=MobAttributes` e `./gradlew runClientGameTest -PtestesCliente=Showcase`.

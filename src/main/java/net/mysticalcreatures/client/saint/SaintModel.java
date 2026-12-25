@@ -95,6 +95,7 @@ public class SaintModel extends EntityModel<CreatureRenderState> {
         if (look.role != null) this.stand(look, seconds);
         else this.settle(look.poses, seconds);
         this.cover(look.over, seconds);
+        this.cover(look.also, seconds);
         this.act(state.mowz, state.deathTime > 0.0F);
         if (state.deathTime > 0.0F || look.closed) return;
         this.gaze(Math.clamp(state.yRot, -60.0F, 60.0F) * Mth.DEG_TO_RAD, Math.clamp(state.xRot, -40.0F, 40.0F) * Mth.DEG_TO_RAD);
