@@ -404,9 +404,13 @@ public class RiftGameTest {
         });
         helper.startSequence().thenWaitUntil(() -> helper.assertTrue(mob.tickCount > 120, "cedo")).thenExecute(() -> {
             helper.assertTrue(mob.getTarget() == null, "o capuz não o enganou");
+            // ele passeou até aqui; a menos de quatro blocos de quem o encara, em vez de parar, ele some
+            at(helper, mob, 5.5, 1.0, 5.5);
             player.setItemSlot(EquipmentSlot.CHEST, ItemStack.EMPTY);
-        }).thenWaitUntil(() -> helper.assertTrue(mob.getTarget() == player && mob.isAngry(), "não se ofendeu"))
-                .thenExecute(() -> helper.assertTrue(mob.getAttributeValue(Attributes.MOVEMENT_SPEED) > 0.35, "a raiva não o apressou")).thenIdle(10).thenExecute(() -> spot[0] = mob.position()).thenIdle(20).thenExecute(() -> {
+        }).thenWaitUntil(() -> helper.assertTrue(mob.getTarget() == player && mob.isAngry(), "não se ofendeu")).thenExecute(() -> {
+            helper.assertTrue(mob.getAttributeValue(Attributes.MOVEMENT_SPEED) > 0.35, "a raiva não o apressou");
+            at(helper, mob, 5.5, 1.0, 5.5);
+        }).thenIdle(10).thenExecute(() -> spot[0] = mob.position()).thenIdle(20).thenExecute(() -> {
             helper.assertTrue(mob.position().distanceTo(spot[0]) < 0.3, "andou enquanto o olhavam: " + mob.position().distanceTo(spot[0]));
             away[0] = true;
         }).thenWaitUntil(() -> helper.assertTrue(player.getHealth() < 1000.0F, "de costas, não apanhou")).thenExecute(() -> leave(player)).thenSucceed();

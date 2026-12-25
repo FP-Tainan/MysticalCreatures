@@ -225,7 +225,9 @@ public class FangGameTest {
         Object[][] table = {{"hobgoblin", "hobgoblin", Set.of(FangItems.VILE_FAT, FangItems.HEAVY_CLAW)}, {"dirt_golem", "ice_golem", Set.of(FangItems.TOTEM_OF_FROST)}, {"fang_imp", "fang_imp", Set.of(Items.GOLD_NUGGET, FangItems.FIRE_PITCHFORK)},
                 {"owlbear", "owlbear", Set.of(FangItems.HEAVY_CLAW, FangItems.GIANT_FEATHER, FangItems.OWLBEAR_MEAT)}, {"evil_bat", "evil_bat", Set.of(FangItems.EVIL_EYE)},
                 {"fire_ghost", "fire_ghost", Set.of(FangItems.SPECTRAL_ESSENCE, Items.COAL)}, {"carnivorous_plant", "fangs/carnivorous_plant", Set.of(FangItems.CARNIVOROUS_PLANT_SPROUT)},
-                {"carnivorous_plant", "fangs/carnivorous_plant_sprout", Set.of()}, {"mimic", "mimic", Set.of()}, {"purple_worm", "purple_worm", Set.of()}};
+                {"carnivorous_plant", "fangs/carnivorous_plant_sprout", Set.of()}, {"mimic", "mimic", Set.of()}, 
+                // no original o verme não solta nada; este saque é deste mod
+                {"purple_worm", "purple_worm", Set.of(FangItems.HEAVY_CLAW, Items.LINGERING_POTION, Items.GOLD_INGOT, Items.AMETHYST_SHARD, Items.EMERALD, Items.DIAMOND, Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE)}};
         List<String> wrong = new ArrayList<>();
         for (Object[] row : table) {
             Creature mob = still(helper, (String) row[0], 3.5, 3.5);
@@ -714,6 +716,27 @@ public class FangGameTest {
                 default -> { }
             }
         });
+    }
+
+    /** Morto por um jogador, larga ali as garras, o ácido engarrafado e o que tinha engolido. */
+    @GameTest(environment = ITEMS, maxTicks = 500, skyAccess = true)
+    public void purpleWormLeavesItsHoard(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        for (int x = 0; x <= 7; x++) for (int z = 0; z <= 7; z++) helper.setBlock(new BlockPos(x, 0, z), Blocks.BEDROCK);
+        PurpleWorm worm = puppet(helper, "purple_worm", 3.5, 3.5);
+        Player killer = player(helper, 6.5, 6.5);
+        AABB around = worm.getBoundingBox().inflate(6.0);
+        worm.emerge();
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(worm.state() == PurpleWorm.OUT, "não saiu")).thenExecute(() -> {
+            worm.hurtServer(level, level.damageSources().playerAttack(killer), 100000.0F);
+            helper.assertTrue(worm.isDeadOrDying(), "sobrou com " + worm.getHealth());
+        }).thenWaitUntil(() -> helper.assertTrue(worm.isRemoved(), "não sumiu")).thenExecute(() -> {
+            List<ItemStack> got = level.getEntitiesOfClass(ItemEntity.class, around).stream().map(ItemEntity::getItem).toList();
+            int claws = got.stream().filter(stack -> stack.is(FangItems.HEAVY_CLAW)).mapToInt(ItemStack::getCount).sum(), acid = got.stream().filter(AcidCloud::isAcid).mapToInt(ItemStack::getCount).sum();
+            int hoard = got.stream().filter(stack -> stack.is(Items.GOLD_INGOT) || stack.is(Items.AMETHYST_SHARD) || stack.is(Items.EMERALD) || stack.is(Items.DIAMOND)).mapToInt(ItemStack::getCount).sum();
+            helper.assertTrue(claws >= 2 && claws <= 4 && acid >= 1 && acid <= 2 && hoard >= 3 && hoard <= 30, "largou " + got);
+            level.getEntitiesOfClass(ItemEntity.class, around).forEach(Entity::discard);
+        }).thenSucceed();
     }
 
     @GameTest(environment = SPIT, maxTicks = 200, skyAccess = true)

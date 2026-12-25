@@ -672,6 +672,9 @@ Goblins da taverna e da caravana do Goblins Tyranny:
 - **O verme roxo vem com o mundo nos desertos e nas planícies**, a seu pedido (25/12/2026; no original ele só sai do ovo). É raro, um a
   cada 250 pedaços do mundo desses biomas, nunca a menos de 400 blocos do centro nem colado a uma vila (`WildBeasts`). Só aparece em
   terreno ainda não explorado. O mímico toma o lugar de baús das masmorras e das estruturas, como lá.
+- **Saque do verme roxo**, a seu pedido (25/12/2026; no original ele só dá experiência): duas a quatro garras pesadas, um ou dois frascos do
+  ácido dele, três punhados do que engoliu (ouro, ametista, esmeralda ou diamante) e, uma vez em quatro, se um jogador o matou, o molde de
+  netherita, que a garra de captura de netherita pede.
 - **Corpo do verme.** Cada parte dele leva golpe onde está desenhada. O original fazia o cliente mandar as posições; aqui o
   servidor calcula os ossos pela animação, então ninguém trapaceia. Braços e partes não ficam no disco.
 - **Mexer no mundo** depende de `mobGriefing`: o golem arrancar blocos e deixar entulho, o goblin roubar.
@@ -1677,7 +1680,7 @@ com a textura do original. Sem saque (o original só soltava o que ela levava).
 - `FangGameTest`: os números das 15 e os saques; a pancada e o sopro dos hobgoblins; as fases do golem de terra e a mão que
   volta; o golem de gelo congela e larga peixe; o goblin rouba e foge; o dardo; a marca do imp; domar o
   urso-coruja e a pancada dele; a nevasca e as penas; o morcego, o olho maligno e o fantasma de fogo; o mímico engole, guarda e devolve; a
-  planta e o broto comem; o verme sai, ataca e cospe; o ácido gasta a armadura; as poções; o forcado, a zarabatana, o totem e as
+  planta e o broto comem; o verme sai, ataca, cospe e larga o que engoliu; o ácido gasta a armadura; as poções; o forcado, a zarabatana, o totem e as
   armaduras; a garra de captura prende, atira e poupa quem nada empurra; o verme roxo nasce nos biomas dele, longe das vilas. Rodam nos
   lotes `fangs*`.
 - `ClawClientTest` (cliente): fotos da garra de captura guardada, com o gancho cravado num hobgoblin, por dentro e por fora, e do puxão.
