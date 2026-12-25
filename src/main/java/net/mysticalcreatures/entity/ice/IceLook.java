@@ -42,6 +42,7 @@ public final class IceLook {
     public boolean carrying, hiding;
     public final DragonLook dragon = new DragonLook();
     public final net.mysticalcreatures.entity.saint.SaintLook saint = new net.mysticalcreatures.entity.saint.SaintLook();
+    public final net.mysticalcreatures.entity.alex.AlexLook alex = new net.mysticalcreatures.entity.alex.AlexLook();
     public final Heads heads = new Heads();
 
     /** As nove cabeças da hidra: quanto cada uma já abriu a boca, esticou para morder e ergueu para soprar. */
@@ -82,6 +83,7 @@ public final class IceLook {
         this.weapon = 0;
         this.dragon.reset();
         this.saint.reset();
+        this.alex.reset();
         this.heads.reset();
     }
 }

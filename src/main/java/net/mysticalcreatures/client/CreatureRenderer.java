@@ -283,7 +283,7 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
     /** Asas, cauda e sopro do dragão, e o corpo dos bichos do mar, vão muito além da caixa: eles nunca somem da tela por ela. */
     @Override
     protected boolean affectedByCulling(Creature entity) {
-        return !this.ice.isDragon() && !this.ice.isSaint() && !this.ice.isSea() && super.affectedByCulling(entity);
+        return !this.ice.isDragon() && !this.ice.isSaint() && !this.ice.isSea() && this.ice != Kind.Ice.BONE_SERPENT && this.ice != Kind.Ice.VOID_WORM && this.ice != Kind.Ice.FARSEER && super.affectedByCulling(entity);
     }
 
     /** O verme roxo tem 12 blocos de altura e a caixa dele, 5. */
@@ -339,6 +339,8 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
         if (this.ice.isDragon()) return super.getShadowRadius(state) * state.ice.size;
         // a Elokosa do dia tem menos da metade da sombra
         if (this.mowz == Kind.Mowz.ELOKOSA && !state.mowz.active) return super.getShadowRadius(state) * 0.444F;
+        // o vidente que ainda não saiu do rasgo não faz sombra
+        if (this.ice == Kind.Ice.FARSEER) return super.getShadowRadius(state) * state.ice.alex.opacity;
         if (this.mowz == Kind.Mowz.SCULPTOR) return super.getShadowRadius(state) * (1.0F - state.mowz.values[0]);
         return super.getShadowRadius(state) * (this.prim == Kind.Prim.BRAIN_SLIME || this.prim == Kind.Prim.TREASURE_SLIME ? state.prim.width : 1.0F);
     }
@@ -455,7 +457,7 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
         this.model = state.moc.human ? this.models.getLast() : this.ice != Kind.Ice.NONE ? this.modelFor(net.mysticalcreatures.client.ice.IceRenderers.model(state)) : this.modelFor(state.moc.texture.isEmpty() ? state.variant : 0);
         super.submit(state, poseStack, collector, camera);
         if (this.prim == Kind.Prim.VOID_EYE) net.mysticalcreatures.client.prim.PrimRenderers.beam(state, poseStack, collector);
-        if (this.ice != Kind.Ice.NONE) net.mysticalcreatures.client.ice.IceRenderers.ray(this.ice, state, poseStack, collector);
+        if (this.ice != Kind.Ice.NONE) net.mysticalcreatures.client.ice.IceRenderers.ray(this.ice, state, poseStack, collector, camera);
         if (state.requestItem.isEmpty()) return;
         // a gema que ele quer flutua sobre a cabeça, virada para quem olha
         poseStack.pushPose();

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "s",
+    "c",
+    "s"
+  ],
+  "key": {
+    "s": "mysticalcreatures:straddlite",
+    "c": "minecraft:saddle"
+  },
+  "result": {
+    "id": "mysticalcreatures:straddle_saddle"
+  }
+}

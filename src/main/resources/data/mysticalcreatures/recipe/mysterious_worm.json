@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "cec",
+    "ele",
+    "cec"
+  ],
+  "key": {
+    "c": "minecraft:chorus_fruit",
+    "e": "minecraft:ender_eye",
+    "l": "mysticalcreatures:mosquito_larva"
+  },
+  "result": {
+    "id": "mysticalcreatures:mysterious_worm"
+  }
+}

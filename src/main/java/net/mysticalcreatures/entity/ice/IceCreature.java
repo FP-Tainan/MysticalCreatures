@@ -93,6 +93,15 @@ public abstract class IceCreature extends MowzieCreature {
             case ZAPFIN -> net.mysticalcreatures.entity.sea.Zapfin::new;
             case OCEAN_DRAGON -> net.mysticalcreatures.entity.sea.OceanDragon::new;
             case MERMORPH -> net.mysticalcreatures.entity.sea.Mermorph::new;
+            case BONE_SERPENT -> net.mysticalcreatures.entity.alex.BoneSerpent::new;
+            case FARSEER -> net.mysticalcreatures.entity.alex.Farseer::new;
+            case LAVIATHAN -> net.mysticalcreatures.entity.alex.Laviathan::new;
+            case VOID_WORM -> net.mysticalcreatures.entity.alex.VoidWorm::new;
+            case WARPED_MOSCO -> net.mysticalcreatures.entity.alex.WarpedMosco::new;
+            case CRIMSON_MOSQUITO -> net.mysticalcreatures.entity.alex.CrimsonMosquito::new;
+            case SOUL_VULTURE -> net.mysticalcreatures.entity.alex.SoulVulture::new;
+            case STRADDLER -> net.mysticalcreatures.entity.alex.Straddler::new;
+            case STRADPOLE -> net.mysticalcreatures.entity.alex.Stradpole::new;
             default -> throw new IllegalArgumentException("sem espécie");
         };
     }
@@ -102,7 +111,7 @@ public abstract class IceCreature extends MowzieCreature {
         return switch (kind.ice) {
             case AMPHITHERE -> Amphithere.mayBeBorn(level, pos);
             case TROLL -> Troll.mayBeBorn(level, pos);
-            default -> !kind.ice.isSea() || net.mysticalcreatures.entity.sea.SeaCreature.mayBeBorn(kind, level, pos);
+            default -> kind.ice.isSea() ? net.mysticalcreatures.entity.sea.SeaCreature.mayBeBorn(kind, level, pos) : !kind.ice.isAlex() || net.mysticalcreatures.entity.alex.AlexCreature.mayBeBorn(kind, level, pos);
         };
     }
 

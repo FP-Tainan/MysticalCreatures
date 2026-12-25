@@ -10,6 +10,7 @@ import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.client.renderer.item.ItemModelResolver;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
@@ -22,6 +23,7 @@ import net.mysticalcreatures.client.CreatureRenderState;
 import net.mysticalcreatures.client.CreatureRenderer;
 import net.mysticalcreatures.client.JsonModels;
 import net.mysticalcreatures.client.MysticalCreaturesClient;
+import net.mysticalcreatures.client.alex.AlexRenderers;
 import net.mysticalcreatures.client.saint.SaintRenderers;
 import net.mysticalcreatures.entity.ice.Cockatrice;
 import net.mysticalcreatures.entity.ice.Cyclops;
@@ -63,6 +65,7 @@ public final class IceRenderers {
         MyrmexRenderers.register(r);
         SaintRenderers.register();
         SeaRenderers.register();
+        AlexRenderers.register(r);
         EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, IceEntities.HIPPOGRYPH_EGG, ThrownItemRenderer::new);
         MenuScreens.ScreenConstructor<IceMenu, IceScreen> screen = IceScreen::new;
         Registry.register(BuiltInClientRegistries.MENU_SCREEN, BuiltInRegistries.MENU.getKey(IceMenu.TYPE), screen);
@@ -90,6 +93,7 @@ public final class IceRenderers {
             case IVY -> renderer.addMowzLayer(new SaintRenderers.SwordLayer(renderer));
             default -> {
                 if (species.isSea()) renderer.addMowzLayer(new SeaRenderers.Glow(renderer));
+                if (species.isAlex()) AlexRenderers.layers(renderer, context, species);
             }
         }
     }
@@ -118,6 +122,7 @@ public final class IceRenderers {
         } else if (state.ice.blink) state.mowz.texture = entity.kind().variants.get(Math.floorMod(entity.getVariant(), entity.kind().variants.size())) + "_blink";
         if (entity instanceof SaintDragon dragon) SaintRenderers.extract(dragon, state);
         if (entity instanceof SeaCreature creature) SeaRenderers.extract(creature, state);
+        if (entity.kind().ice.isAlex()) AlexRenderers.extract(entity, state);
         if (entity instanceof net.mysticalcreatures.entity.saint.Mossback && state.ice.baby) {
             state.mowz.texture = "saint/baby_mossback";
             state.ageScale = 1.0F;
@@ -139,10 +144,11 @@ public final class IceRenderers {
     }
 
     /** O que sai do olho ou da boca até a presa. */
-    public static void ray(Kind.Ice species, CreatureRenderState state, PoseStack poseStack, SubmitNodeCollector collector) {
+    public static void ray(Kind.Ice species, CreatureRenderState state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
         if (species == Kind.Ice.LIGHTNING_DRAGON) bolt(state, poseStack, collector);
         else if (species == Kind.Ice.RAEVYX && state.ice.saint.beamFrom != null && state.ice.saint.beamTo != null) DragonBolt.submit(state.ice.saint.beamFrom, state.ice.saint.beamTo, state.ageInTicks, 7L, 0.12F, poseStack, collector);
         else if (species == Kind.Ice.COCKATRICE) BeastRenderers.beam(state, poseStack, collector);
+        else if (species.isAlex()) AlexRenderers.after(species, state, poseStack, collector, camera);
     }
 
     /** O raio que o dragão sopra, da boca até onde acerta. */
@@ -168,7 +174,7 @@ public final class IceRenderers {
             case DREAD_THRALL, DREAD_KNIGHT, DREAD_LICH, DREAD_GHOUL -> 0.95F;
             case DREAD_QUEEN -> 1.15F;
             case MYRMEX_WORKER, MYRMEX_SOLDIER, MYRMEX_SENTINEL, MYRMEX_ROYAL, MYRMEX_QUEEN, MYRMEX_SWARMER -> MyrmexRenderers.size(species, state.ice.stage);
-            default -> 1.0F;
+            default -> species.isAlex() ? AlexRenderers.size(species) : 1.0F;
         } * state.ice.size;
         if (size != 1.0F) poseStack.scale(size, size, size);
         if (species == Kind.Ice.SIREN) poseStack.translate(0.0F, 0.0F, -0.5F);

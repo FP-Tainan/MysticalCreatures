@@ -58,6 +58,7 @@ public abstract class MowzieCreature extends Creature {
         super(type, level);
         BossEvent.BossBarColor color = this.barColor();
         this.bar = color == null ? null : new ServerBossEvent(Mth.createInsecureUUID(this.random), this.getDisplayName(), color, BossEvent.BossBarOverlay.PROGRESS);
+        if (this.bar != null) this.bar.setDarkenScreen(this.barDarkens());
     }
 
     /** A classe de cada espécie. */
@@ -283,6 +284,11 @@ public abstract class MowzieCreature extends Creature {
 
     protected boolean barShown() {
         return true;
+    }
+
+    /** O céu escurece para quem vê a barra. */
+    protected boolean barDarkens() {
+        return false;
     }
 
     protected Component barName() {

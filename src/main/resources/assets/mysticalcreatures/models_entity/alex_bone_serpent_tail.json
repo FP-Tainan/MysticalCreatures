@@ -1,0 +1,1 @@
+{"texW":64,"texH":64,"scale":1,"parts":[{"name":"root","pos":[0,24,0],"rot":[0,0,0],"cubes":[]},{"name":"tail","parent":"root","pos":[0,-4.75,0],"rot":[0,0,0],"cubes":[{"uv":[0,0],"from":[-5,-5.25,-8],"size":[10,10,16],"mirror":false,"inflate":0},{"uv":[0,27],"from":[-1,-6.25,-8],"size":[2,1,16],"mirror":false,"inflate":0}]}],"keys":{}}

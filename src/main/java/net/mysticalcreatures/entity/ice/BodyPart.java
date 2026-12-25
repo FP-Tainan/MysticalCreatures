@@ -53,7 +53,7 @@ public final class BodyPart extends Entity {
     }
 
     /** Põe os pedaços que faltam no mundo e tira os que sobram; {@code parts} é onde o dono os guarda. */
-    static <T extends Entity & Body> void attach(ServerLevel level, T body, BodyPart[] parts) {
+    public static <T extends Entity & Body> void attach(ServerLevel level, T body, BodyPart[] parts) {
         for (int i = 0; i < parts.length; i++) {
             if (i >= body.partCount()) {
                 if (parts[i] != null) parts[i].discard();
@@ -69,7 +69,7 @@ public final class BodyPart extends Entity {
         }
     }
 
-    static void detach(BodyPart[] parts) {
+    public static void detach(BodyPart[] parts) {
         for (int i = 0; i < parts.length; i++) {
             if (parts[i] != null) parts[i].discard();
             parts[i] = null;

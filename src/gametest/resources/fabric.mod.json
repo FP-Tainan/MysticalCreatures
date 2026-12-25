@@ -35,6 +35,7 @@
       "net.mysticalcreatures.test.MyrmexGameTest",
       "net.mysticalcreatures.test.SaintGameTest",
       "net.mysticalcreatures.test.SeaGameTest",
+      "net.mysticalcreatures.test.AlexGameTest",
       "net.mysticalcreatures.test.TavernGameTest"
     ],
     "fabric-client-gametest": [
@@ -71,6 +72,7 @@
       "net.mysticalcreatures.test.TribeClientTest",
       "net.mysticalcreatures.test.WildClientTest",
       "net.mysticalcreatures.test.RareBeastsClientTest",
+      "net.mysticalcreatures.test.AlexClientTest",
       "net.mysticalcreatures.test.ShowcaseClientTest",
       "net.mysticalcreatures.test.StructuresClientTest",
       "net.mysticalcreatures.test.TavernClientTest",

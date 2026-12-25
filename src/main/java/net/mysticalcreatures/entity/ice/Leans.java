@@ -7,7 +7,7 @@ public final class Leans {
     private final float[] now = new float[Lean.COUNT], before = new float[Lean.COUNT];
 
     /** Guarda os do tick que passou; chamado uma vez por tick, antes de mexer neles. */
-    void begin() {
+    public void begin() {
         System.arraycopy(this.now, 0, this.before, 0, this.now.length);
     }
 

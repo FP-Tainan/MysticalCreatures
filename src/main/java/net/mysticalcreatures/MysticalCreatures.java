@@ -95,6 +95,7 @@ public final class MysticalCreatures implements ModInitializer {
         net.mysticalcreatures.entity.ice.IceEntities.register();
         net.mysticalcreatures.entity.saint.SaintEntities.register();
         net.mysticalcreatures.entity.sea.SeaEntities.register();
+        net.mysticalcreatures.entity.alex.AlexEntities.register();
         net.minecraft.core.Registry.register(BuiltInRegistries.FEATURE_TYPE, id("wyvern_tree"), net.mysticalcreatures.world.WyvernTreeFeature.CODEC);
         // o totem na mão de um fantasma salva o dono da morte, antes do totem do próprio jogador
         net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.ALLOW_DEATH.register((entity, source, amount) ->
@@ -147,6 +148,7 @@ public final class MysticalCreatures implements ModInitializer {
 
         net.mysticalcreatures.item.SaintItems.registerBucket();
         net.mysticalcreatures.item.SeaItems.registerBuckets();
+        net.mysticalcreatures.item.AlexItems.registerBucket();
         net.mysticalcreatures.entity.SkeletonDwarf.registerPatrols();
 
         Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, ResourceKey.create(Registries.CREATIVE_MODE_TAB, id("main")),

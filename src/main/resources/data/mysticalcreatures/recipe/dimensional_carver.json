@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " me",
+    " nm",
+    "n  "
+  ],
+  "key": {
+    "m": "mysticalcreatures:void_worm_mandible",
+    "e": "mysticalcreatures:void_worm_eye",
+    "n": "minecraft:netherite_ingot"
+  },
+  "result": {
+    "id": "mysticalcreatures:dimensional_carver"
+  }
+}

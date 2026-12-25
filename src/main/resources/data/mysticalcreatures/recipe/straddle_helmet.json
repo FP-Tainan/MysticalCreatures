@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "sss",
+    "f f"
+  ],
+  "key": {
+    "s": "mysticalcreatures:straddlite",
+    "f": "minecraft:string"
+  },
+  "result": {
+    "id": "mysticalcreatures:straddle_helmet"
+  }
+}

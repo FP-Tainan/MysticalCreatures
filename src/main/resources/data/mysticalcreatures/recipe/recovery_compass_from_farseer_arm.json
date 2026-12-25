@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "mysticalcreatures:farseer_arm",
+    "minecraft:compass"
+  ],
+  "result": {
+    "id": "minecraft:recovery_compass"
+  }
+}

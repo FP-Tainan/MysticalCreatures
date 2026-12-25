@@ -6669,5 +6669,204 @@
       "mysticalcreatures:sea/elgranmaja_roar"
     ],
     "subtitle": "subtitles.mysticalcreatures.sea.roar"
+  },
+  "entity.alex.bone_serpent_idle": {
+    "sounds": [
+      "mysticalcreatures:alex/bone_serpent_idle_0",
+      "mysticalcreatures:alex/bone_serpent_idle_1",
+      "mysticalcreatures:alex/bone_serpent_idle_2",
+      "mysticalcreatures:alex/bone_serpent_idle_3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.alex.bone_serpent_idle"
+  },
+  "entity.alex.bone_serpent_hurt": {
+    "sounds": [
+      "mysticalcreatures:alex/bone_serpent_hurt_0",
+      "mysticalcreatures:alex/bone_serpent_hurt_1",
+      "mysticalcreatures:alex/bone_serpent_hurt_2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.alex.bone_serpent_hurt"
+  },
+  "entity.alex.bone_serpent_die": {
+    "sounds": [
+      "mysticalcreatures:alex/bone_serpent_hurt_0",
+      "mysticalcreatures:alex/bone_serpent_hurt_1",
+      "mysticalcreatures:alex/bone_serpent_hurt_2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.alex.bone_serpent_die"
+  },
+  "entity.alex.soul_vulture_idle": {
+    "sounds": [
+      "mysticalcreatures:alex/soul_vulture_idle_0",
+      "mysticalcreatures:alex/soul_vulture_idle_1",
+      "mysticalcreatures:alex/soul_vulture_idle_2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.alex.soul_vulture_idle"
+  },
+  "entity.alex.soul_vulture_hurt": {
+    "sounds": [
+      "mysticalcreatures:alex/soul_vulture_hurt_0",
+      "mysticalcreatures:alex/soul_vulture_hurt_1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.alex.soul_vulture_hurt"
+  },
+  "entity.alex.soul_vulture_die": {
+    "sounds": [
+      "mysticalcreatures:alex/soul_vulture_hurt_0",
+      "mysticalcreatures:alex/soul_vulture_hurt_1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.alex.soul_vulture_die"
+  },
+  "entity.alex.warped_mosco_idle": {
+    "sounds": [
+      "mysticalcreatures:alex/warped_mosco_idle_0",
+      "mysticalcreatures:alex/warped_mosco_idle_1",
+      "mysticalcreatures:alex/warped_mosco_idle_2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.alex.warped_mosco_idle"
+  },
+  "entity.alex.warped_mosco_hurt": {
+    "sounds": [
+      "mysticalcreatures:alex/warped_mosco_hurt_0",
+      "mysticalcreatures:alex/warped_mosco_hurt_1",
+      "mysticalcreatures:alex/warped_mosco_hurt_2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.alex.warped_mosco_hurt"
+  },
+  "entity.alex.warped_mosco_die": {
+    "sounds": [
+      "mysticalcreatures:alex/warped_mosco_hurt_0",
+      "mysticalcreatures:alex/warped_mosco_hurt_1",
+      "mysticalcreatures:alex/warped_mosco_hurt_2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.alex.warped_mosco_die"
+  },
+  "entity.alex.straddler_idle": {
+    "sounds": [
+      "mysticalcreatures:alex/straddler_idle_0",
+      "mysticalcreatures:alex/straddler_idle_1",
+      "mysticalcreatures:alex/straddler_idle_2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.alex.straddler_idle"
+  },
+  "entity.alex.straddler_hurt": {
+    "sounds": [
+      "mysticalcreatures:alex/straddler_hurt_0",
+      "mysticalcreatures:alex/straddler_hurt_1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.alex.straddler_hurt"
+  },
+  "entity.alex.straddler_die": {
+    "sounds": [
+      "mysticalcreatures:alex/straddler_hurt_0",
+      "mysticalcreatures:alex/straddler_hurt_1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.alex.straddler_die"
+  },
+  "entity.alex.farseer_idle": {
+    "sounds": [
+      "mysticalcreatures:alex/farseer_idle_0",
+      "mysticalcreatures:alex/farseer_idle_1",
+      "mysticalcreatures:alex/farseer_idle_2",
+      "mysticalcreatures:alex/farseer_idle_3"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.alex.farseer_idle"
+  },
+  "entity.alex.farseer_hurt": {
+    "sounds": [
+      "mysticalcreatures:alex/farseer_hurt_0",
+      "mysticalcreatures:alex/farseer_hurt_1",
+      "mysticalcreatures:alex/farseer_hurt_2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.alex.farseer_hurt"
+  },
+  "entity.alex.farseer_die": {
+    "sounds": [
+      "mysticalcreatures:alex/farseer_hurt_0",
+      "mysticalcreatures:alex/farseer_hurt_1",
+      "mysticalcreatures:alex/farseer_hurt_2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.alex.farseer_die"
+  },
+  "entity.alex.farseer_emerge": {
+    "sounds": [
+      "mysticalcreatures:alex/farseer_emerge"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.alex.farseer_emerge"
+  },
+  "entity.alex.farseer_beam": {
+    "sounds": [
+      "mysticalcreatures:alex/farseer_beam_0",
+      "mysticalcreatures:alex/farseer_beam_1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.alex.farseer_beam"
+  },
+  "entity.alex.laviathan_idle": {
+    "sounds": [
+      "mysticalcreatures:alex/laviathan_idle_0",
+      "mysticalcreatures:alex/laviathan_idle_1",
+      "mysticalcreatures:alex/laviathan_idle_2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.alex.laviathan_idle"
+  },
+  "entity.alex.laviathan_hurt": {
+    "sounds": [
+      "mysticalcreatures:alex/laviathan_hurt_0",
+      "mysticalcreatures:alex/laviathan_hurt_1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.alex.laviathan_hurt"
+  },
+  "entity.alex.void_worm_idle": {
+    "sounds": [
+      "mysticalcreatures:alex/void_worm_idle_0",
+      "mysticalcreatures:alex/void_worm_idle_1",
+      "mysticalcreatures:alex/void_worm_idle_2"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.alex.void_worm_idle"
+  },
+  "entity.alex.void_worm_hurt": {
+    "sounds": [
+      "mysticalcreatures:alex/void_worm_hurt_0",
+      "mysticalcreatures:alex/void_worm_hurt_1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.alex.void_worm_hurt"
+  },
+  "entity.alex.mosquito_loop": {
+    "sounds": [
+      "mysticalcreatures:alex/mosquito_loop"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.alex.mosquito_loop"
+  },
+  "entity.alex.mosquito_hurt": {
+    "sounds": [
+      "mysticalcreatures:alex/mosquito_hurt_0",
+      "mysticalcreatures:alex/mosquito_hurt_1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.alex.mosquito_hurt"
+  },
+  "entity.alex.mosquito_die": {
+    "sounds": [
+      "mysticalcreatures:alex/mosquito_die_0",
+      "mysticalcreatures:alex/mosquito_die_1"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.alex.mosquito_die"
+  },
+  "entity.alex.mosquito_capsid_convert": {
+    "sounds": [
+      "mysticalcreatures:alex/mosquito_capsid_convert"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.alex.mosquito_capsid_convert"
+  },
+  "entity.alex.void_portal_open": {
+    "sounds": [
+      "mysticalcreatures:alex/void_portal_open"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.alex.void_portal_open"
+  },
+  "entity.alex.void_portal_close": {
+    "sounds": [
+      "mysticalcreatures:alex/void_portal_close"
+    ],
+    "subtitle": "subtitles.mysticalcreatures.alex.void_portal_close"
   }
 }

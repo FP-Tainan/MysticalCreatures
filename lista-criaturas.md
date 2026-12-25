@@ -1,4 +1,4 @@
-# Mystical Creatures: lista de criaturas (256)
+# Mystical Creatures: lista de criaturas (265)
 
 | id | Nome | Nome em inglês |
 |---|---|---|
@@ -225,6 +225,15 @@
 | zapfin | Zapfin | Zapfin |
 | ocean_dragon | Dragão do Oceano | Ocean Dragon |
 | mermorph | Mermorfo | Mermorph |
+| bone_serpent | Serpente de Ossos | Bone Serpent |
+| farseer | Vidente | Farseer |
+| laviathan | Laviatã | Laviathan |
+| void_worm | Verme do Vazio | Void Worm |
+| warped_mosco | Mosco Distorcido | Warped Mosco |
+| crimson_mosquito | Mosquito Carmesim | Crimson Mosquito |
+| soul_vulture | Abutre das Almas | Soul Vulture |
+| straddler | Straddler | Straddler |
+| stradpole | Stradpole | Stradpole |
 | elokosa_howler | Elokosa Uivante | Elokosa Howler |
 | elokosa | Elokosa | Elokosa |
 | sculptor | Tongbi, o Escultor | Tongbi, the Sculptor |

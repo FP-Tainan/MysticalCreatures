@@ -282,11 +282,18 @@ public final class Kind {
         ATROXIIA, CINDERVANE, IGNIVORUS, NULLJAW, RAEVYX, STEGONAUT, VARASUCHUS, VOLITANS, IVY, MOOP, MOSSBACK,
         // o mar: o Thalassophobia e o Sea Dwellers (fatia 25)
         COLOSSOTEUS, GRAN_MAJA, ALPHA_REAVERFISH, REAVERFISH, BATHOTRAP, CNIDARIA, MAKA_MAKA,
-        MEGASTAR, OCTUS, RIFFHEAD, SEA_PHANTOM, SEA_SLUDGE, VERTEBRAT, ZAPFIN, OCEAN_DRAGON, MERMORPH;
+        MEGASTAR, OCTUS, RIFFHEAD, SEA_PHANTOM, SEA_SLUDGE, VERTEBRAT, ZAPFIN, OCEAN_DRAGON, MERMORPH,
+        // o Alex's Mobs (fatia 26)
+        BONE_SERPENT, FARSEER, LAVIATHAN, VOID_WORM, WARPED_MOSCO, CRIMSON_MOSQUITO, SOUL_VULTURE, STRADDLER, STRADPOLE;
 
         /** As criaturas do mar da fatia 25. */
         public boolean isSea() {
-            return this.ordinal() >= COLOSSOTEUS.ordinal();
+            return this.ordinal() >= COLOSSOTEUS.ordinal() && this.ordinal() <= MERMORPH.ordinal();
+        }
+
+        /** As criaturas do Alex's Mobs. */
+        public boolean isAlex() {
+            return this.ordinal() >= BONE_SERPENT.ordinal();
         }
 
         /** As raças de dragão do Saint's Dragons. */

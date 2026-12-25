@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "mysticalcreatures:blood_sac",
+    "minecraft:rotten_flesh",
+    "minecraft:crimson_fungus"
+  ],
+  "result": {
+    "id": "mysticalcreatures:mosquito_larva",
+    "count": 2
+  }
+}

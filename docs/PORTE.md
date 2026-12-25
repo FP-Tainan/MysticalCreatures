@@ -1,6 +1,6 @@
 # Porte das criaturas para o 26.4
 
-O Mystical Creatures junta 256 criaturas de 21 mods (lista em `lista-criaturas.md`) numa entidade só, `Creature`,
+O Mystical Creatures junta 265 criaturas de 22 mods (lista em `lista-criaturas.md`) numa entidade só, `Creature`,
 guiada pelos dados de cada `Kind` (lista em `Kinds.java`). Este arquivo diz de onde vem cada uma, o que já está pronto,
 o que falta e em que ordem o trabalho vai.
 
@@ -14,7 +14,11 @@ O resumo que importa está aqui.
 **100% (560 de 560 pontos)** da lista de 89 criaturas. A fatia 11 trouxe as quatro estruturas: o acampamento orc, a
 estátua dos gnomos, o acampamento dos homens-lagarto e o acampamento goblin.
 
-**Na conta geral, 77% (1571 de 2040).** A fatia 25 trouxe o mar (100 pontos): as catorze criaturas do Thalassophobia, dos três
+**Na conta geral, 80% (1633 de 2040).** A fatia 26 trouxe a primeira parte do Alex's Mobs (62 pontos): os cinco grandes (a serpente de
+ossos, o vidente, o laviatã, o verme do vazio, que é um chefe, e o mosco distorcido) e, do Nether, o mosquito carmesim, o abutre das almas,
+o straddler e o filhote dele, o stradpole, com o que eles soltam e o que se faz com isso.
+
+Antes da fatia 26: **77% (1571 de 2040).** A fatia 25 trouxe o mar (100 pontos): as catorze criaturas do Thalassophobia, dos três
 leviatãs (Colossoteus, com o filhote, El Gran Maja e Alpha Reaverfish) aos peixes pequenos, com os itens, os baldes e o choque
 elétrico; e, com modelos próprios, o dragão do oceano e o mermorfo, com a gruta de um e a vila do outro no fundo do mar.
 
@@ -164,9 +168,9 @@ Se uma peça sair (por exemplo, se a licença não deixar portar os discos), ela
 | 23 | **Ice and Fire, parte 3**: a colônia dos myrmex e as 7 criaturas do pavor | 4 + 82 | feita |
 | 24 | **Saint's Dragons**: os 9 dragões, a mercadora e o Moop | 6 + 82 | feita |
 | 25 | **Mar**: Thalassophobia e o dragão do oceano e o mermorph do Sea Dwellers | 100 | feita |
-| 26 | **Alex's Mobs, parte 1**: os 5 grandes e alguns médios | 64 | a fazer |
+| 26 | **Alex's Mobs, parte 1**: os 5 grandes, o mosquito carmesim, o abutre das almas, o straddler e o stradpole | 62 | feita |
 | 27 | **Alex's Mobs, parte 2** | 64 | a fazer |
-| 28 | **Alex's Mobs, parte 3** | 64 | a fazer |
+| 28 | **Alex's Mobs, parte 3** | 66 | a fazer |
 | 29 | **Creatures and Beasts** e os pequenos (Ribbits, Snuffles, Familiar Fauna, Bee Queen) | 72 | a fazer |
 | 30 | **Exotic Birds** e as aranhas (Spider Overhaul, Realistic Spider) | 2 + 74 | a fazer |
 | 31 | **Enderman Overhaul, parte 1** | 3 + 59 | a fazer |
@@ -871,6 +875,25 @@ Goblins da taverna e da caravana do Goblins Tyranny:
 - **Volitans.** O dragão do mar da fatia 24 nunca nascia sozinho, porque o jogo procurava chão firme para ele. Corrigido: toda criatura cuja
   regra é a água agora nasce dentro dela.
 
+## O que a fatia 26 decidiu (24/12/2026, pode ser revisto)
+
+- **Alex's Mobs.** O próprio jar declara a LGPL. Vieram os modelos, as texturas e os sons; o comportamento foi reescrito. As 31 criaturas
+  míticas dele somam 192 pontos e foram divididas em três fatias de 62, 64 e 66.
+- **Vidente.** No original ele só nasce encostado na borda do mundo, a trinta milhões de blocos. Aqui nasce, raro, a partir de dois mil
+  blocos do começo do mundo. Fica escondido num rasgo, sem poder ser tocado, e sai quando alguém chega a nove blocos.
+- **Verme do vazio.** Não nasce sozinho: o verme misterioso, jogado abaixo do End, o chama. Cada pedaço do corpo tem a própria vida; quebrado
+  um, o que vinha atrás vira outro verme, com metade da vida e sem despojos. O que o verme solta fica parado no ar.
+- **Talhador dimensional.** Cinco segundos talhando o ar abrem um rasgo que leva ao lugar onde o jogador renasce.
+- **Laviatã.** Leva quatro na carapaça e só obedece com o cabresto. A sela e o cabresto são feitos com o que o straddler solta. Quinze segundos
+  de água o endurecem para sempre, e aí ele aguenta mais e solta obsidiana. As larvas de mosquito o põem para namorar.
+- **Mosquito e mosco.** A mistura distorcida adoece o mosquito, que oito segundos depois vira um mosco; beber de um enderman também o adoece.
+  No original quem o adoece é o mungo com cogumelos distorcidos, que chega na fatia 27.
+- **Receitas próprias.** O original usa a mosca, a larva dela e o creme do mimicube, que não existem aqui ou chegam depois: a larva de
+  mosquito, a mistura distorcida, o verme misterioso, a sela e o canhão de hemolinfa têm receitas deste mod.
+- **Armas de bolsa.** O borrifador de sangue e o canhão de hemolinfa não quebram: vazios, enchem de novo com a bolsa certa do inventário.
+- **Ficaram fora**, como itens à parte, a prancha de straddler, a mesa de transmutação e a efígie do vidente.
+- **Raridade.** Como nas fatias 24 e 25, os pesos são menores que os do original, para caber com as outras criaturas do Nether.
+
 ## Licenças dos mods de origem (lidas em 23/12/2026)
 
 O `fabric.mod.json` diz "porte particular, sem distribuição", mas o repositório no GitHub é **público**, então as texturas,
@@ -1128,6 +1151,20 @@ Todos: animação própria para cada golpe, brilho, e uma hora de dormir. Os gra
 |---|---|---|---|
 | ocean_dragon | Ocean Dragon | os dez pedidos e a amizade | G |
 | mermorph | Mermorph | três povos, seis ofícios, as trocas e a raiva da maré | M |
+
+### Alex's Mobs (Forge 1.20.1, Citadel) — 9 de 31 (feitas na fatia 26)
+
+| criatura | original | o que tem de seu | tam. |
+|---|---|---|---|
+| bone_serpent | Bone Serpent | nada na lava e salta dela; o corpo é uma fila de pedaços | G |
+| farseer | Farseer | escondido num rasgo; o raio de longe e as quatro mãos de perto | G |
+| laviathan | Laviathan | montaria da lava, para quatro; endurece na água | G |
+| void_worm | Void Worm | chefe do End; parte-se em dois, abre rasgos, cai de boca aberta | G |
+| warped_mosco | Warped Mosco | voa até a presa; soco, pancada no chão, agarra e suga, cospe | G |
+| crimson_mosquito | Crimson Mosquito | agarra-se, bebe e cospe o sangue; adoece e vira mosco | M |
+| soul_vulture | Soul Vulture | pousa em ossos; cada bicada é uma alma, e três acendem o coração | M |
+| straddler | Straddler | anda por cima da lava e atira os filhotes | M |
+| stradpole | Stradpole | nada na lava, cabe no balde e cresce com larvas | P |
 
 ### The Orcs (Fabric 1.20, GeckoLib; `PathfinderMob`) — 4
 
@@ -1482,5 +1519,11 @@ com a textura do original. Sem saque (o original só soltava o que ela levava).
   moradas em seis sementes.
 - `SeaClientTest` (cliente): fotos das dezesseis paradas e nadando, dos golpes, dos itens, e de várias delas dentro d'água.
 - `SeaHomeClientTest` (cliente): as duas moradas num mundo de semente fixa, como em `HomeClientTest`.
+
+- `AlexGameTest`: números, onde nascem, os saques, o salto e o corpo da serpente, o rasgo e o raio do vidente, os quatro assentos, a água, a
+  isca e o filhote do laviatã, o gole, a doença e a troca do mosquito, os quatro golpes e o voo do mosco, as almas e o poleiro do abutre, a
+  atiradeira e a lava do straddler, o balde e o crescimento do stradpole, e, do verme, a isca, a partida em dois, os rasgos, a luta e a morte;
+  e o talhador, as armas de bolsa e os tiros.
+- `AlexClientTest` (cliente): fotos das nove paradas e nos golpes, do rasgo e do raio, do lago de lava, do verme inteiro, dos tiros e dos itens.
 
 Filtros: `./gradlew runGameTest -PtestesServidor=MobAttributes` e `./gradlew runClientGameTest -PtestesCliente=Showcase`.

@@ -2,6 +2,8 @@
   "replace": false,
   "values": [
     "mysticalcreatures:nightmare",
-    "mysticalcreatures:graveyard_ghost"
+    "mysticalcreatures:graveyard_ghost",
+    "mysticalcreatures:bone_serpent",
+    "mysticalcreatures:void_worm"
   ]
 }

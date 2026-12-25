@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:glass_bottle",
+    "mysticalcreatures:blood_sac",
+    "minecraft:warped_fungus",
+    "minecraft:fermented_spider_eye"
+  ],
+  "result": {
+    "id": "mysticalcreatures:warped_mixture"
+  }
+}
