@@ -277,7 +277,8 @@ os itens e estruturas à parte, como as centenas de itens do Ice and Fire, ficam
   bolas de neve, de terra e assombrada); o segundo dano de 2 das bolas do yeti, que a invulnerabilidade do primeiro
   anulava, ficou de fora. A bola de terra é desenhada como o item `dirt_ball`, que não aparece na aba criativa, como no original.
 - **Ent dourado (fatia 5).** O ouro sai pela vida depois do golpe (o original olha a de antes, um golpe atrasado). O
-  brilho dourado, uma partícula própria, ficou de fora. O troféu cai sempre (fatia 10).
+  brilho dourado, uma partícula própria, ficou de fora. O troféu cai sempre (fatia 10). Até 25/12/2026 ele vestia
+  `gildedent.png`, que é a textura do troféu (64x64); a dele é `gilded_tree_ent.png`, de 128x128 como o modelo.
 - **Stalker e crocodilo (fatia 5).** A Escuridão do stalker pega em todos os atingidos, mas o sumiço (50%) e o salto
   para trás (25%) saem uma vez por golpe, e o veneno ou a lentidão (70%) e o pulo (60%) do crocodilo, só no alvo do
   golpe; o original rola cada um por atingido. As Sombras invocadas não somem longe do jogador, como no original.
@@ -295,9 +296,11 @@ os itens e estruturas à parte, como as centenas de itens do Ice and Fire, ficam
   direto e indireto (veneno, poções arremessadas e nuvens), como no original.
 - **Fornalha (fatia 6).** O original acende e apaga a fornalha no mesmo instante ao nascer; aqui ela só não queima.
   Apagada na morte, ela continua com o brilho, como no original, que desenha sempre o mesmo `furnaceglow`.
-- **Brilhos (fatia 6).** Só as feras da fatia 6 ganharam brilho; o das feras da fatia 5 espera conferir qual textura
-  de brilho vai em cada variante. As partículas da morte viraram o estalo do jogo, menos a fumaça e a lava da
-  fornalha e as chamas do ember, que saem como no original.
+- **Brilhos (fatia 6).** As feras da fatia 5 ganharam o delas depois do porte, conferido fera a fera nas camadas do
+  original: yetis, ents, múmias (o mesmo `mummyglow` nas quatro caras), stalkers (`bonestalkerglow2` e
+  `rarebonestalkerglow`), a Sombra do pântano e os crocodilos. A Sombra comum não brilha, como no original. As
+  partículas da morte viraram o estalo do jogo, menos a fumaça e a lava da fornalha e as chamas do ember, que saem como
+  no original.
 - **Etiquetas do jogo (fatia 6).** Entraram as que o original estende e a fatia 5 deixou de fora: mortos-vivos (as
   Sombras e os lacaios), imunes a veneno e a regeneração, cura invertida e amigos do Wither (stalkers e múmias), e o
   yeti andando na neve fofa.
@@ -1769,5 +1772,8 @@ com a textura do original. Sem saque (o original só soltava o que ela levava).
   mansos, o veneno, o frio, a escuridão e o peso; os mascotes, as oito pérolas, a lâmina, o escudo e o craniozinho.
 - `RiftClientTest` (cliente): fotos de todos, da raiva, dos blocos na mão, dos golpes, da posse, da corrida, dos brilhos no escuro, do projétil, dos
   capuzes, do escudo e da lâmina, do clarão de quem é atirado longe e do dos corais nadando.
+
+- `SkinClientTest` (cliente): a textura de cada variante de cada criatura medida contra o modelo com que é desenhada (o defeito do ent dourado), o
+  tamanho do brilho, e fotos dos três ents de dia e das feras da fatia 5 brilhando à noite.
 
 Filtros: `./gradlew runGameTest -PtestesServidor=MobAttributes` e `./gradlew runClientGameTest -PtestesCliente=Showcase`.

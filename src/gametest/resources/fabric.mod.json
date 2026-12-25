@@ -83,6 +83,7 @@
       "net.mysticalcreatures.test.RiftClientTest",
       "net.mysticalcreatures.test.BroodClientTest",
       "net.mysticalcreatures.test.SmallHomeClientTest",
+      "net.mysticalcreatures.test.SkinClientTest",
       "net.mysticalcreatures.test.ShowcaseClientTest",
       "net.mysticalcreatures.test.StructuresClientTest",
       "net.mysticalcreatures.test.TavernClientTest",

@@ -449,12 +449,16 @@ public class CreatureRenderer extends MobRenderer<Creature, CreatureRenderState,
         }
     }
 
+    /** O modelo com que este estado é desenhado. O lobisomem tem dois: o lobo e a gente. */
+    public EntityModel<CreatureRenderState> modelOf(CreatureRenderState state) {
+        return state.moc.human ? this.models.getLast() : this.ice != Kind.Ice.NONE ? this.modelFor(net.mysticalcreatures.client.ice.IceRenderers.model(state)) : this.modelFor(state.moc.texture.isEmpty() ? state.variant : 0);
+    }
+
     /** Troca o modelo pelo da variante antes de desenhar: o desenho do jogo e as camadas usam o modelo do renderizador. */
     @Override
     public void submit(CreatureRenderState state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
         if (state.fangs.hidden) return;
-        // o lobisomem tem dois modelos: o lobo e a gente
-        this.model = state.moc.human ? this.models.getLast() : this.ice != Kind.Ice.NONE ? this.modelFor(net.mysticalcreatures.client.ice.IceRenderers.model(state)) : this.modelFor(state.moc.texture.isEmpty() ? state.variant : 0);
+        this.model = this.modelOf(state);
         super.submit(state, poseStack, collector, camera);
         if (this.prim == Kind.Prim.VOID_EYE) net.mysticalcreatures.client.prim.PrimRenderers.beam(state, poseStack, collector);
         if (this.ice != Kind.Ice.NONE) net.mysticalcreatures.client.ice.IceRenderers.ray(this.ice, state, poseStack, collector, camera);
